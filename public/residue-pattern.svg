@@ -1,33 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 384">
   <defs>
     <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
       <path d="M24 0H0V24" fill="none" stroke="#d5c2ed" stroke-opacity=".12"/>
     </pattern>
     <radialGradient id="field" cx="54%" cy="43%" r="68%">
-      <stop stop-color="#53376e"/>
-      <stop offset="1" stop-color="#2f1e4e"/>
+      <stop stop-color="#654486"/>
+      <stop offset=".55" stop-color="#3d285a"/>
+      <stop offset="1" stop-color="#211633"/>
+    </radialGradient>
+    <linearGradient id="bond" x2="0" y2="1">
+      <stop stop-color="#fff3ff"/>
+      <stop offset="1" stop-color="#ae8ecb"/>
+    </linearGradient>
+    <radialGradient id="highlight">
+      <stop stop-color="#ffe08a" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffc107" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="480" height="480" fill="url(#field)"/>
-  <rect width="480" height="480" fill="url(#grid)"/>
-  <g fill="none" stroke="#cab4e3" stroke-opacity=".26">
-    <circle cx="240" cy="240" r="158"/>
-    <circle cx="240" cy="240" r="122" stroke-dasharray="2 6"/>
-    <path d="M240 55v370M55 240h370"/>
+  <rect width="480" height="384" fill="url(#field)"/>
+  <rect width="480" height="384" fill="url(#grid)"/>
+  <rect x="15.5" y="15.5" width="449" height="353" rx="9" fill="none" stroke="#d5c2ed" stroke-opacity=".24"/>
+  <g transform="translate(0 -48)">
+    <g fill="none" stroke="#cab4e3" stroke-opacity=".26">
+      <circle cx="240" cy="240" r="158"/>
+      <circle cx="240" cy="240" r="122" stroke-dasharray="2 6"/>
+      <path d="M240 55v370M55 240h370"/>
+    </g>
+    <g stroke="url(#bond)" stroke-width="3" stroke-linejoin="round" fill="none">
+      <path d="m99 280 38-33 40 8 31-64 39 22 43-60 39 55 46-17 22 47-38 51-55-4-36 50-43-13-47 30-42-26-52 2"/>
+    </g>
+    <g fill="#f8f2ff">
+      <circle cx="99" cy="280" r="5"/><circle cx="137" cy="247" r="6"/>
+      <circle cx="177" cy="255" r="6"/><circle cx="208" cy="191" r="7"/>
+      <circle cx="247" cy="213" r="7"/><circle cx="329" cy="208" r="7"/>
+      <circle cx="375" cy="191" r="5"/><circle cx="397" cy="238" r="6"/>
+      <circle cx="359" cy="289" r="6"/><circle cx="304" cy="285" r="7"/>
+      <circle cx="268" cy="335" r="6"/><circle cx="225" cy="322" r="7"/>
+      <circle cx="178" cy="352" r="5"/><circle cx="136" cy="326" r="6"/>
+      <circle cx="84" cy="328" r="5"/>
+    </g>
+    <circle cx="290" cy="153" r="32" fill="url(#highlight)"/>
+    <circle cx="290" cy="153" r="10" fill="#ffc107"/>
   </g>
-  <g stroke="#e2d0f4" stroke-width="3" stroke-linejoin="round" fill="none">
-    <path d="m99 280 38-33 40 8 31-64 39 22 43-60 39 55 46-17 22 47-38 51-55-4-36 50-43-13-47 30-42-26-52 2"/>
-  </g>
-  <g fill="#f8f2ff">
-    <circle cx="99" cy="280" r="5"/><circle cx="137" cy="247" r="6"/>
-    <circle cx="177" cy="255" r="6"/><circle cx="208" cy="191" r="7"/>
-    <circle cx="247" cy="213" r="7"/><circle cx="329" cy="208" r="7"/>
-    <circle cx="375" cy="191" r="5"/><circle cx="397" cy="238" r="6"/>
-    <circle cx="359" cy="289" r="6"/><circle cx="304" cy="285" r="7"/>
-    <circle cx="268" cy="335" r="6"/><circle cx="225" cy="322" r="7"/>
-    <circle cx="178" cy="352" r="5"/><circle cx="136" cy="326" r="6"/>
-    <circle cx="84" cy="328" r="5"/>
-  </g>
-  <circle cx="290" cy="153" r="19" fill="#ffc107" opacity=".18"/>
-  <circle cx="290" cy="153" r="10" fill="#ffc107"/>
 </svg>

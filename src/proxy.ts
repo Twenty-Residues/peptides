@@ -80,21 +80,21 @@ const COMING_SOON_HTML = `<!doctype html>
 <style>
   :root {
     color-scheme: light;
-    --paper: #f8f5ef;
+    --paper: #faf7f1;
     --ink: #2f1e4e;
     --muted: #5e5267;
-    --rule: #d9cfdd;
+    --rule: #ded3db;
     --gold: #ffc107;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: var(--paper);
+    background: radial-gradient(ellipse at 85% 35%, #eee4f0, transparent 56%), var(--paper);
     color: var(--ink);
     font-family: system-ui, sans-serif;
   }
   .page {
-    width: min(calc(100% - 3rem), 75rem);
+    width: min(calc(100% - 2 * clamp(1.125rem, 5vw, 4rem)), 75rem);
     min-height: 100svh;
     margin-inline: auto;
     display: grid;
@@ -112,16 +112,20 @@ const COMING_SOON_HTML = `<!doctype html>
   .wordmark img { display: block; }
   main {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     align-items: center;
-    gap: clamp(2rem, 6vw, 6rem);
+    gap: clamp(2rem, 5vw, 5rem);
     padding-block: clamp(2rem, 6vh, 5rem);
   }
   .status {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: .65rem;
     margin: 0;
+    padding: .5rem .75rem;
+    border: 1px solid var(--rule);
+    border-radius: 99px;
+    background: #fff9;
     color: var(--muted);
     font-size: .75rem;
     font-weight: 700;
@@ -137,11 +141,11 @@ const COMING_SOON_HTML = `<!doctype html>
     box-shadow: 0 0 0 .2rem #f1e5c8;
   }
   h1 {
-    margin: 1.15rem 0 1.35rem;
+    margin: 1.4rem 0 1.25rem;
     font: 400 clamp(3rem, 6.5vw, 6.25rem)/.98 Georgia, serif;
     letter-spacing: -.055em;
-    max-width: 9ch;
   }
+  h1 em { color: #69467b; font-weight: 400; }
   .description {
     max-width: 32ch;
     margin: 0;
@@ -154,7 +158,8 @@ const COMING_SOON_HTML = `<!doctype html>
     width: 100%;
     height: auto;
     background: var(--ink);
-    border-radius: .65rem;
+    border-radius: 1.25rem;
+    box-shadow: 0 1.3rem 3rem -1.6rem #2f1e4e80;
   }
   footer {
     padding-block: 1.25rem;
@@ -163,9 +168,9 @@ const COMING_SOON_HTML = `<!doctype html>
     font-size: .83rem;
   }
   @media (max-width: 42rem) {
-    main { grid-template-columns: 1fr; gap: 2rem; }
-    h1 { font-size: clamp(2.9rem, 10vw, 4.5rem); }
-    .art { aspect-ratio: 16 / 10; object-fit: cover; }
+    main { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 1.75rem; }
+    h1 { font-size: clamp(2.85rem, 11vw, 4.5rem); margin-block: .9rem .8rem; }
+    .art { border-radius: .9rem; }
   }
 </style>
 </head>
@@ -177,10 +182,10 @@ const COMING_SOON_HTML = `<!doctype html>
   <main>
     <div>
       <p class="status">Coming soon</p>
-      <h1>We&rsquo;ll be back.</h1>
+      <h1>We&rsquo;ll be <em>back.</em></h1>
       <p class="description">Peptides.info is temporarily paused while we complete a review.</p>
     </div>
-    <img class="art" src="/residue-pattern.svg" width="480" height="480" alt="" />
+    <img class="art" src="/residue-pattern.svg" width="480" height="384" alt="" />
   </main>
   <footer>&copy; Twenty Residues</footer>
 </div>
