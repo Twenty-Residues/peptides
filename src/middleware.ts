@@ -72,98 +72,117 @@ const COMING_SOON_HTML = `<!doctype html>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex" />
+<meta name="theme-color" content="#2f1e4e" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-icon.png" />
 <title>Coming soon · Peptides.info</title>
 <style>
   :root {
-    --surface: #ffffff;
-    --bg: #f6f4fa;
-    --plum: #2f1e4e;
-    --plum-500: #5e3a72;
-    --ink: #33303a;
-    --muted: #6b6577;
-    --line: #e7e3ee;
+    color-scheme: light;
+    --paper: #f8f5ef;
+    --ink: #2f1e4e;
+    --muted: #5e5267;
+    --rule: #d9cfdd;
     --gold: #ffc107;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; }
   body {
-    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
+    margin: 0;
+    background: var(--paper);
     color: var(--ink);
+    font-family: system-ui, sans-serif;
+  }
+  .page {
+    width: min(calc(100% - 3rem), 75rem);
+    min-height: 100svh;
+    margin-inline: auto;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+  header, footer { display: flex; align-items: center; }
+  header { padding-block: 1.5rem; border-bottom: 1px solid var(--rule); }
+  .wordmark {
     display: flex;
     align-items: center;
-    justify-content: center;
-    min-height: 100%;
-    padding: 24px;
+    gap: .75rem;
+    font: 700 1.5rem Georgia, serif;
+    letter-spacing: -.035em;
   }
+  .wordmark img { display: block; }
   main {
-    max-width: 34rem;
-    width: 100%;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 48px 40px;
-    text-align: center;
-    box-shadow: 0 1px 2px rgba(47, 30, 78, 0.04);
-  }
-  .mark {
-    display: inline-flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
-    gap: 10px;
-    margin-bottom: 28px;
-    font-weight: 600;
-    color: var(--plum);
-    font-size: 1.05rem;
+    gap: clamp(2rem, 6vw, 6rem);
+    padding-block: clamp(2rem, 6vh, 5rem);
   }
-  .dot {
-    width: 14px; height: 14px; border-radius: 50%;
-    background: var(--gold);
-    box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.18);
-  }
-  .eyebrow {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--plum-500);
+  .status {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
     margin: 0;
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+  .status::before {
+    content: "";
+    width: .55rem;
+    height: .55rem;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 .2rem #f1e5c8;
   }
   h1 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-weight: 500;
-    font-size: 2rem;
-    line-height: 1.15;
-    color: var(--plum);
-    margin: 18px 0 0;
+    margin: 1.15rem 0 1.35rem;
+    font: 400 clamp(3rem, 6.5vw, 6.25rem)/.98 Georgia, serif;
+    letter-spacing: -.055em;
+    max-width: 9ch;
   }
-  p {
-    font-size: 1.02rem;
-    line-height: 1.6;
-    color: var(--ink);
-    opacity: 0.85;
-    margin: 20px auto 0;
-  }
-  .note {
-    font-size: 0.85rem;
+  .description {
+    max-width: 32ch;
+    margin: 0;
     color: var(--muted);
-    margin-top: 28px;
+    font-size: clamp(1rem, 1.6vw, 1.18rem);
+    line-height: 1.65;
   }
-  @media (max-width: 480px) {
-    main { padding: 36px 24px; }
-    h1 { font-size: 1.6rem; }
+  .art {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--ink);
+    border-radius: .65rem;
+  }
+  footer {
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: .83rem;
+  }
+  @media (max-width: 42rem) {
+    main { grid-template-columns: 1fr; gap: 2rem; }
+    h1 { font-size: clamp(2.9rem, 10vw, 4.5rem); }
+    .art { aspect-ratio: 16 / 10; object-fit: cover; }
   }
 </style>
 </head>
 <body>
-<main>
-  <div class="mark"><span class="dot" aria-hidden="true"></span>Peptides.info</div>
-  <p class="eyebrow">Coming soon</p>
-  <h1>We&rsquo;ll be back shortly.</h1>
-  <p>
-    The site is paused while we complete a review. Thanks for your patience &mdash;
-    please check back soon.
-  </p>
-  <p class="note">&copy; Twenty Residues</p>
-</main>
+<div class="page">
+  <header>
+    <div class="wordmark"><img src="/icon.svg" width="38" height="38" alt="" />Peptides.info</div>
+  </header>
+  <main>
+    <div>
+      <p class="status">Coming soon</p>
+      <h1>We&rsquo;ll be back.</h1>
+      <p class="description">Peptides.info is temporarily paused while we complete a review.</p>
+    </div>
+    <img class="art" src="/residue-pattern.svg" width="480" height="480" alt="" />
+  </main>
+  <footer>&copy; Twenty Residues</footer>
+</div>
 </body>
 </html>`;
