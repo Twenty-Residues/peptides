@@ -22,7 +22,7 @@ function isPaused(): boolean {
   return process.env.SITE_PAUSED !== "false";
 }
 
-export function middleware(req: NextRequest): NextResponse {
+export function proxy(req: NextRequest): NextResponse {
   if (!isPaused()) return NextResponse.next();
 
   const key = process.env.SITE_PREVIEW_KEY;
