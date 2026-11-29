@@ -96,8 +96,6 @@ export function SearchPalette({ index }: { index: SearchEntry[] }) {
     };
   }, [open]);
 
-  useEffect(() => setCursor(0), [q]);
-
   useEffect(() => {
     const el = listRef.current?.querySelector<HTMLElement>(`[data-i="${cursor}"]`);
     el?.scrollIntoView({ block: "nearest" });
@@ -139,7 +137,10 @@ export function SearchPalette({ index }: { index: SearchEntry[] }) {
             ref={inputRef}
             type="search"
             value={q}
-            onChange={(e) => setQ(e.target.value)}
+            onChange={(e) => {
+              setQ(e.target.value);
+              setCursor(0);
+            }}
             onKeyDown={(e) => {
               if (e.key === "Escape") close();
               else if (e.key === "ArrowDown") {

@@ -15,19 +15,18 @@ export function LogoMark({
       aria-hidden
       focusable="false"
     >
-      <rect width="64" height="64" rx="14" fill="#2f1e4e" />
+      <rect width="64" height="64" rx="15" fill="#2f1e4e" />
       <path
-        d="M14 38 L32 26 L50 38"
+        d="M15 41 32 22 49 41"
         fill="none"
-        stroke="#ffffff"
-        strokeOpacity="0.55"
+        stroke="#c1afd9"
         strokeWidth="4"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="14" cy="38" r="8" fill="#ffffff" />
-      <circle cx="32" cy="26" r="9" fill="#ffc107" />
-      <circle cx="50" cy="38" r="8" fill="#ffffff" />
+      <circle cx="15" cy="41" r="6.5" fill="#faf6ff" />
+      <circle cx="32" cy="22" r="8" fill="#ffc107" />
+      <circle cx="49" cy="41" r="6.5" fill="#faf6ff" />
     </svg>
   );
 }

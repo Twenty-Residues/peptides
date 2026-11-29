@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- Peptides.info mark: three residues in a chain, the middle one gold. -->
-  <rect width="64" height="64" rx="14" fill="#2f1e4e"/>
-  <path d="M14 38 L32 26 L50 38" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="14" cy="38" r="8" fill="#ffffff"/>
-  <circle cx="32" cy="26" r="9" fill="#ffc107"/>
-  <circle cx="50" cy="38" r="8" fill="#ffffff"/>
+  <rect width="64" height="64" rx="15" fill="#2f1e4e"/>
+  <path d="M15 41 32 22 49 41" fill="none" stroke="#c1afd9" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="15" cy="41" r="6.5" fill="#faf6ff"/>
+  <circle cx="32" cy="22" r="8" fill="#ffc107"/>
+  <circle cx="49" cy="41" r="6.5" fill="#faf6ff"/>
 </svg>

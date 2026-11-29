@@ -4,7 +4,7 @@ A plain-language, research-grade reference for peptides — "Examine for peptide
 Every claim is graded by how well it's proven (the Standard) and cited to a fixed
 record. We sell nothing.
 
-Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · Node ≥ 22.6.
+Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Node ≥ 22.6.
 
 ## What's here
 

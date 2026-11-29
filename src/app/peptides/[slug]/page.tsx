@@ -58,6 +58,50 @@ function fmtDate(iso: string) {
   });
 }
 
+const Section = ({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children: React.ReactNode;
+}) => (
+  <section id={id} className="mt-14 scroll-mt-24">
+    <h2 className="border-b border-line pb-2 text-2xl font-medium text-plum">
+      {title}
+    </h2>
+    <div className="mt-5">{children}</div>
+  </section>
+);
+
+const Cite = ({ s, index, className = "" }: { s: Source; index: number; className?: string }) => (
+  <a
+    href={s.href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className={`inline-flex items-center gap-1 text-sm font-medium text-plum-500 underline underline-offset-4 hover:text-plum-600 ${className}`}
+  >
+    <span className="font-mono text-xs text-muted">[{index}]</span>
+    {s.label}
+    <svg
+      width="12"
+      height="12"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      className="shrink-0 opacity-60"
+    >
+      <path d="M14 4h6v6M20 4l-9 9M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6" />
+    </svg>
+    <span className="sr-only">(opens in a new tab)</span>
+  </a>
+);
+
 export default async function PeptidePage({
   params,
 }: {
@@ -137,50 +181,6 @@ export default async function PeptidePage({
         ]
       : []),
   ];
-
-  const Section = ({
-    id,
-    title,
-    children,
-  }: {
-    id: string;
-    title: string;
-    children: React.ReactNode;
-  }) => (
-    <section id={id} className="mt-14 scroll-mt-24">
-      <h2 className="border-b border-line pb-2 text-2xl font-medium text-plum">
-        {title}
-      </h2>
-      <div className="mt-5">{children}</div>
-    </section>
-  );
-
-  const Cite = ({ s, className = "" }: { s: Source; className?: string }) => (
-    <a
-      href={s.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`inline-flex items-center gap-1 text-sm font-medium text-plum-500 underline underline-offset-4 hover:text-plum-600 ${className}`}
-    >
-      <span className="font-mono text-xs text-muted">[{refIndex(s.href)}]</span>
-      {s.label}
-      <svg
-        width="12"
-        height="12"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden
-        className="shrink-0 opacity-60"
-      >
-        <path d="M14 4h6v6M20 4l-9 9M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6" />
-      </svg>
-      <span className="sr-only">(opens in a new tab)</span>
-    </a>
-  );
 
   const toc = [
     p.mechanism && { id: "how-it-works", label: "How it works" },
@@ -358,7 +358,7 @@ export default async function PeptidePage({
                     <TierBadge tier={c.tier} />
                   </div>
                 </div>
-                {c.source && <Cite s={c.source} className="mt-3" />}
+                {c.source && <Cite s={c.source} index={refIndex(c.source.href)} className="mt-3" />}
               </li>
             ))}
         </ul>
@@ -371,7 +371,7 @@ export default async function PeptidePage({
             {p.safety.map((s, i) => (
               <div key={i} className="max-w-prose">
                 <p className="leading-relaxed text-ink/85">{s.text}</p>
-                {s.source && <Cite s={s.source} className="mt-1" />}
+                {s.source && <Cite s={s.source} index={refIndex(s.source.href)} className="mt-1" />}
               </div>
             ))}
           </div>
@@ -389,7 +389,7 @@ export default async function PeptidePage({
               {p.regulatory.detail}
             </p>
             {p.regulatory.source && (
-              <Cite s={p.regulatory.source} className="mt-3" />
+              <Cite s={p.regulatory.source} index={refIndex(p.regulatory.source.href)} className="mt-3" />
             )}
           </div>
         </Section>
