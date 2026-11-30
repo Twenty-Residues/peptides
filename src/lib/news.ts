@@ -80,17 +80,20 @@ export const news: NewsStory[] = [
     dek: "The September 21 revision of Import Alert 66-80 broadens detention-without-examination to more peptide product codes and names which foreign API makers have cleared FDA's bar.",
     category: "regulation",
     published: "2026-10-03",
-    status: "developing",
+    updated: "2026-11-30",
+    status: "updated",
     documented: [
       "Import Alert 66-80 (\"Detention Without Physical Examination of GLP-1 Receptor Agonist Bulk Drug Substances\") was republished September 21, 2026.",
       "FDA says that of 48 GLP-1 API sites it evaluated, 21% were noncompliant with manufacturing standards, and describes a pattern of firms registering as GLP-1 API makers, refusing records requests, then deregistering.",
       "The Green List names firms and drugs excluded from detention. Orforglipron API was added for three manufacturers in China and one in Ireland; an orforglipron drug-product intermediate was added for one Portugal-based manufacturer.",
       "Covered product codes include semaglutide, tirzepatide, liraglutide, exenatide, and dulaglutide, plus additional hormone and peptide codes.",
+      "As of November 30, 2026 the alert page shows a Published Date of 11/25/2026 and calls the change a \"major revision\" made in response to a CDER Imports Compliance Branch request supporting a March 19, 2026 Office of Manufacturing Quality memo. The change summary lists an updated guidance section on what a manufacturer should submit to be considered for the Green List, the orforglipron additions above, a new orforglipron product code (61P--77), and four new Hormone N.E.C. product codes (64R--S99, --T99, --R99, --Z99).",
     ],
     notEstablished: [
       "The alert concerns bulk API entering the U.S. supply chain for compounding and manufacturing. It does not, by itself, say anything about the quality of any finished product sold to consumers.",
       "Being absent from the Green List is not a finding of noncompliance. It means FDA has not evaluated the firm against the criteria, or the firm has not applied.",
       "The alert is not a ban on GLP-1 imports. Listed firms continue to ship.",
+      "The page's change summary for the 11/25/2026 publication reads the same on orforglipron as the September 21 revision this story first described. Whether FDA re-issued the same changes, or the September date was a different step, is not explained on the page, and we have not seen the earlier text to compare.",
     ],
     wouldChange:
       "A published list of the 21% noncompliant sites, or an FDA statement connecting a specific detained shipment to a named downstream seller, would turn this from supply-chain policy into a consumer-facing story.",
@@ -103,6 +106,12 @@ export const news: NewsStory[] = [
         kind: "FDA import alert",
         label: "Import Alert 66-80 (FDA, published 2026-09-21)",
         href: "https://www.accessdata.fda.gov/cms_ia/importalert_1186.html",
+      },
+    ],
+    changelog: [
+      {
+        date: "2026-11-30",
+        note: "Import Alert 66-80 now shows a Published Date of 11/25/2026 and a major-revision note (updated Green List guidance, new orforglipron and Hormone N.E.C. product codes). Added to the record; open discrepancy with the September 21 date noted under 'not established'.",
       },
     ],
   },
@@ -598,6 +607,45 @@ export const news: NewsStory[] = [
         kind: "Company press release",
         label: "Novo's Wegovy was associated with a reduction in food noise according to real-world studies at ObesityWeek 2026 (Novo Nordisk, 2026-11-14)",
         href: "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=920563",
+      },
+    ],
+  },
+  {
+    slug: "retatrutide-meta-analysis-dom-november-2026",
+    title: "Retatrutide meta-analysis of five placebo-controlled trials (2,323 participants): –10.77 kg body weight, more GI adverse events, comparable serious adverse events",
+    dek: "A systematic review and meta-analysis posted online November 26, 2026 in Diabetes, Obesity & Metabolism pools five randomized trials comparing retatrutide with placebo. It is a pooled analysis of existing trials, not a new trial.",
+    category: "clinical",
+    published: "2026-11-30",
+    status: "settled",
+    documented: [
+      "The paper (Elbahloul MA et al., Diabetes Obes Metab, published online 2026-11-26, DOI 10.1111/dom.71573, PMID 43098770) pools five randomized controlled trials including 2,323 participants with type 2 diabetes, overweight, or obesity, comparing retatrutide with placebo. Random-effects models; the primary outcome was absolute change in body weight.",
+      "Pooled mean differences versus placebo: body weight −10.77 kg (95% CI −14.56 to −6.98), HbA1c −1.03 percentage points (−1.17 to −0.89), waist circumference −8.20 cm (−10.28 to −6.11).",
+      "Retatrutide increased the risks of nausea, vomiting, diarrhoea, and constipation. The authors report serious adverse events were comparable with placebo.",
+      "The authors write that further large-scale trials are needed to establish long-term efficacy, safety, and cardiovascular effects. The PubMed record lists the publication status as ahead of print; the record shown does not include a funding statement.",
+    ],
+    notEstablished: [
+      "A meta-analysis of five trials is only as informative as the trials in it. It adds no new participants, and pooling doses and populations with different durations produces an average that no single trial arm reported.",
+      "The record does not say which five trials were pooled or how heterogeneous they were; the abstract gives pooled estimates only. Readers should not treat −10.77 kg as the expected result for any dose.",
+      "'Comparable' serious adverse events across a few thousand participants over trial-length follow-up does not show the absence of rarer or later harms, and the authors themselves call for longer trials. Equally, it is not a signal of harm.",
+      "Retatrutide is not approved anywhere. The trials involved supervised, sponsor-supplied drug; nothing here characterizes products sold outside trials.",
+    ],
+    wouldChange:
+      "The full text with the trial list and heterogeneity statistics, peer-reviewed publication of the TRIUMPH Phase 3 trials, or cardiovascular outcome data.",
+    openQuestion:
+      "When a pooled analysis rolls different doses, durations, and populations into one number, who is that number useful to: the reader weighing the drug, or the one deciding what trial to run next?",
+    compounds: ["retatrutide"],
+    sources: [
+      {
+        grade: "primary",
+        kind: "Peer-reviewed article",
+        label: "Elbahloul MA et al. Efficacy and Safety of Retatrutide in Adults With Type 2 Diabetes, Overweight or Obesity: A Meta-Analysis of Randomized Controlled Trials. Diabetes Obes Metab, online 2026-11-26 (PMID 43098770)",
+        href: "https://pubmed.ncbi.nlm.nih.gov/43098770/",
+      },
+      {
+        grade: "primary",
+        kind: "Peer-reviewed article",
+        label: "Same article, publisher record (DOI 10.1111/dom.71573)",
+        href: "https://doi.org/10.1111/dom.71573",
       },
     ],
   },
