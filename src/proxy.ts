@@ -3,18 +3,15 @@ import { NextResponse, type NextRequest } from "next/server";
 /**
  * Site-wide pause gate.
  *
- * The site owner has paused further development pending a legal consult. While
- * paused, every page request is answered with a self-contained "coming soon"
- * page and an HTTP 503 (Service Unavailable) so search engines treat the
- * outage as temporary rather than de-indexing the site.
+ * While paused, the public homepage serves the coming-soon page with HTTP 200.
+ * Other gated URLs serve the same notice with HTTP 404 because their content
+ * is unavailable to the public. Neither response is cached or indexable.
  *
  *   SITE_PAUSED unset or "true"   → paused (the default): everyone sees the veil
  *   SITE_PAUSED="false"           → live: the gate lifts, the real site serves
  *   SITE_PREVIEW_KEY=<key>        → visiting /?preview=<key> sets a cookie that
  *                                   lifts the veil for that browser only
- *
- * Defaulting to paused means the pause is a deploy, not a flag flip — shipping
- * this takes the public site dark until the consult clears it.
+
  */
 const PREVIEW_COOKIE = "site-preview";
 
@@ -49,11 +46,10 @@ export function proxy(req: NextRequest): NextResponse {
   }
 
   return new NextResponse(COMING_SOON_HTML, {
-    status: 503,
+    status: req.nextUrl.pathname === "/" ? 200 : 404,
     headers: {
       "content-type": "text/html; charset=utf-8",
       "cache-control": "no-store",
-      "retry-after": "86400",
     },
   });
 }
