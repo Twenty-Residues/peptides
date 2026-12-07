@@ -649,6 +649,39 @@ export const news: NewsStory[] = [
       },
     ],
   },
+  {
+    slug: "fda-approves-ozempic-pill-25-mg-december-2026",
+    title: "Novo: FDA approves a 25 mg dose of the oral semaglutide 'Ozempic pill' – HbA1c −1.9 vs −1.5 points, body weight −7.0 vs −4.5 kg against the 14 mg dose",
+    dek: "Novo Nordisk's release dated December 3, 2026 (page metadata December 2) says the FDA approved a higher oral semaglutide dose for adults with type 2 diabetes, based on the Phase 3b PIONEER PLUS trial. The FDA's own action document was not reviewed for this story.",
+    category: "regulation",
+    published: "2026-12-07",
+    status: "developing",
+    documented: [
+      "Novo's release states the FDA approved a 25 mg once-daily dose of the Ozempic pill (oral semaglutide) for adults with type 2 diabetes, and that the approval is based on PIONEER PLUS.",
+      "PIONEER PLUS is described as a 68-week, randomised, double-blinded Phase 3b trial. At week 52, per the release, HbA1c fell 1.9 percentage points on 25 mg vs 1.5 on 14 mg; body weight fell a mean 7.0 kg vs 4.5 kg.",
+      "The release says gastrointestinal side effects were mostly mild to moderate and that the trial reaffirmed semaglutide's well-known safety profile. It gives no adverse-event rates or discontinuation figures.",
+      "Novo says it expects a US launch of the 25 mg dose in January 2027, and that the 1.5, 4 and 9 mg Ozempic pill doses launched in the US in May 2026.",
+    ],
+    notEstablished: [
+      "This record is the sponsor's release. The FDA approval letter and label were not reviewed here, so the approved indication wording, warnings and any dose restrictions are not part of this story.",
+      "The release reports differences between two doses in people with type 2 diabetes. It does not show how the 25 mg dose compares with injectable semaglutide, and it does not report the 50 mg arm's results.",
+      "The release gives no discontinuation or adverse-event rates. 'Mostly mild to moderate' is the sponsor's summary; skeptics should not read its absence of numbers as a hidden problem, and enthusiasts should not read it as a clean record.",
+      "This is a branded, approved oral product studied in a diabetes population. Nothing here describes compounded or research-use semaglutide, whose contents and doses lie outside this evidence.",
+    ],
+    wouldChange:
+      "The FDA approval letter and label for the 25 mg dose, the PIONEER PLUS peer-reviewed publication with full adverse-event and discontinuation tables, or the 50 mg arm's results.",
+    openQuestion:
+      "When a higher dose of the same molecule gives a larger average change, is the question what it adds on top of the lower dose, or what it costs the people who cannot stay on it?",
+    compounds: ["semaglutide"],
+    sources: [
+      {
+        grade: "primary",
+        kind: "Company press release",
+        label: "Novo's Ozempic pill, the only oral GLP-1 peptide for adults with type 2 diabetes, now FDA-approved in a higher 25 mg dose (Novo Nordisk, 2026-12-03)",
+        href: "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=921440",
+      },
+    ],
+  },
 ];
 
 export function getStory(slug: string): NewsStory | undefined {
