@@ -682,6 +682,91 @@ export const news: NewsStory[] = [
       },
     ],
   },
+  {
+    slug: "fda-warning-letters-nine-telehealth-glp1-december-2026",
+    title: "FDA posts warning letters to nine telehealth firms over compounded GLP-1 marketing; two letters also cite retatrutide",
+    dek: "Nine letters dated November 24, 2026 appeared on FDA's warning letter index on December 8. FDA's stated objection is to website claims such as 'FDA-approved' and 'FDA-registered' applied to compounded semaglutide and tirzepatide.",
+    category: "enforcement",
+    published: "2026-12-13",
+    status: "developing",
+    documented: [
+      "FDA's index lists nine letters with the subject 'False & Misleading Claims/Misbranded (Telehealth)', all with a December 8, 2026 posting date and a November 24, 2026 letter date: AgelessRX, DrBrainRX, beyondMD, California Trim Clinic, Vital Step, Levers, OmniRx, PlexusDx, and Goal.MD. We read all nine letters.",
+      "All nine name compounded semaglutide and tirzepatide and cite misbranding under sections 502(a) and 502(bb) of the FD&C Act. Recurring claims FDA calls misleading: product labels showing the telehealth firm's logo (implying it is the compounder), 'FDA-approved' applied to compounded products or pharmacies, and 'FDA-registered' pharmacies or facilities.",
+      "Two letters, to DrBrainRX and California Trim Clinic, also name compounded retatrutide. FDA states there are no approved applications on file for retatrutide, and that it is not eligible for the section 503A or 503B compounding exemptions because it is not on the applicable bulks lists, in an approved drug, or on the shortage list.",
+      "Several letters state that only outsourcing facilities register with FDA, that registration is not FDA approval, and that outsourcing facilities may not compound GLP-1 products from bulk substances under section 503B.",
+      "Each firm was given 15 working days from receipt to respond, identify the entities producing its products, and provide representative labeling.",
+    ],
+    notEstablished: [
+      "A warning letter is FDA's allegation and a request for a response. It is not a court finding, seizure, or shutdown.",
+      "The letters concern how the firms describe their products on websites. They do not report testing of any product, and they do not say what any product contained.",
+      "The retatrutide language comes from two of nine letters. It does not show FDA has changed its position on compounded GLP-1s generally, and it does not decide whether any compounded product helps or harms the people using it.",
+      "The posting date is the index date. The letters are dated November 24, so we do not know when the firms received them, or whether any has responded.",
+    ],
+    wouldChange:
+      "The firms' responses, a follow-up FDA action such as an injunction, or letters that name additional telehealth firms or other peptides.",
+    openQuestion:
+      "If telehealth firms are barred from implying they compound what a partner pharmacy compounds, who is the patient supposed to hold responsible for what is in the vial?",
+    compounds: ["semaglutide", "tirzepatide", "retatrutide"],
+    sources: [
+      {
+        grade: "primary",
+        kind: "FDA warning letter index",
+        label: "Warning Letters index, entries posted 2026-12-08 (FDA)",
+        href: "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters",
+      },
+      {
+        grade: "primary",
+        kind: "FDA warning letter",
+        label: "Siavoshi, Inc. dba DrBrainRX — Warning Letter 736490 (FDA, 2026-11-24)",
+        href: "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/siavoshi-inc-dba-drbrainrx-736490-11242026",
+      },
+      {
+        grade: "primary",
+        kind: "FDA warning letter",
+        label: "California Trim Clinic — Warning Letter 736487 (FDA, 2026-11-24)",
+        href: "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/california-trim-clinic-736487-11242026",
+      },
+      {
+        grade: "primary",
+        kind: "FDA warning letter",
+        label: "AgelessRX — Warning Letter 736478 (FDA, 2026-11-24)",
+        href: "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/agelessrx-736478-11242026",
+      },
+    ],
+  },
+  {
+    slug: "novo-wegovy-menopause-lancet-december-2026",
+    title: "Novo: semaglutide weight loss of 16.5%–17.8% (2.4 mg) and 19.7%–22.6% (7.2 mg) across menopausal stages – an exploratory post hoc analysis",
+    dek: "Novo Nordisk's December 8, 2026 release reports pooled STEP and STEP UP analyses by menopausal status in women without diabetes. The company labels the work exploratory and post hoc and says the two doses were not compared directly.",
+    category: "clinical",
+    published: "2026-12-13",
+    status: "developing",
+    documented: [
+      "Novo's release cites Hurtado Andrade MD, Dunsmoor-Su R, Jacobsen CSF et al., The Lancet Obstetrics, Gynaecology, & Women's Health, 2026 (article ID PIIS3050-5038(26)00330-4): an exploratory analysis of the STEP and STEP UP trials in women with overweight or obesity, grouped as pre-, peri-, and postmenopausal.",
+      "Per the release, mean weight loss with semaglutide 2.4 mg in pooled STEP trials (68 weeks) was 16.5% to 17.8% of starting weight, and with 7.2 mg in STEP UP (72 weeks) 19.7% to 22.6%. At least 74% of women in every menopausal group lost 10% or more at 68 weeks on the combined STEP data.",
+      "The release says 2.4 mg produced greater weight loss than placebo at every menopausal stage, and reports improvements from baseline in waist circumference, blood pressure, lipids, blood sugar, physical function, and weight-related quality of life, without numeric values.",
+      "Novo states the analyses are exploratory and post hoc, that the two doses were not compared directly, and that only selected STEP analyses are reported. The release gives no adverse-event data.",
+    ],
+    notEstablished: [
+      "We have not reviewed the journal article itself, only the company's description of it. The figures above are the sponsor's and are not independently verified here.",
+      "Similar weight loss across menopausal stages does not show that menopause makes no difference, and the analysis was not designed to test that.",
+      "The release gives no numbers for the non-weight outcomes and describes the incontinence finding only as 'some women' in an exploratory analysis.",
+      "Nothing here concerns compounded or research-use semaglutide, whose contents and dose lie outside these trials.",
+    ],
+    wouldChange:
+      "The full paper's tables with confidence intervals and adverse events, or a pre-specified menopause analysis in a dedicated trial.",
+    openQuestion:
+      "If the drug performs about the same before and after menopause, is that the finding, or only what a subgroup split designed after the fact can show?",
+    compounds: ["semaglutide"],
+    sources: [
+      {
+        grade: "primary",
+        kind: "Company press release",
+        label: "Wegovy (semaglutide) weight loss before, during and after menopause – The Lancet Obstetrics, Gynaecology, & Women's Health (Novo Nordisk, 2026-12-08)",
+        href: "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=921922",
+      },
+    ],
+  },
 ];
 
 export function getStory(slug: string): NewsStory | undefined {
