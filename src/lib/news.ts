@@ -767,6 +767,46 @@ export const news: NewsStory[] = [
       },
     ],
   },
+  {
+    slug: "retatrutide-meta-analysis-naunyn-schmiedeberg-december-2026",
+    title: "Second retatrutide meta-analysis (six trials, 4,369 participants): –10.76 to –18.35 percentage points of body weight by dose, with more GI discontinuations at 12 mg",
+    dek: "A systematic review and meta-analysis published online December 8, 2026 in Naunyn-Schmiedeberg's Archives of Pharmacology pools six randomized trials. It follows a November meta-analysis of five trials and overlaps with it; it is a pooled analysis, not a new trial.",
+    category: "clinical",
+    published: "2026-12-14",
+    status: "settled",
+    documented: [
+      "The paper (Abbas M et al., Naunyn Schmiedebergs Arch Pharmacol, electronic date 2026-12-08, DOI 10.1007/s00210-026-06170-3, PMID 43149865) searched PubMed, Embase, Scopus, and ClinicalTrials.gov through October 2, 2026 and included six randomized trials with 4,369 participants, using random-effects models, RoB 2 for bias, and GRADE for certainty.",
+      "Dose-specific body-weight reductions versus comparator: 10.76 percentage points at 4 mg (95% CI 6.36 to 15.15), 16.69 at 9 mg (9.22 to 24.16), and 18.35 at 12 mg (12.63 to 24.08). The authors label the overall mean difference of 15.05 points exploratory.",
+      "Other overall mean differences reported: HbA1c 1.25 points, fasting glucose 33.15 mg/dL, systolic blood pressure 5.17 mmHg, waist circumference 8.67 cm. The authors report substantial heterogeneity for several outcomes.",
+      "Treatment-emergent and gastrointestinal adverse events leading to discontinuation increased significantly, particularly at 12 mg. Serious adverse events and adverse-event discontinuations showed borderline upward signals. All-cause mortality did not differ significantly (risk ratio 0.80, 95% CI 0.29 to 2.18).",
+      "The record declares no competing interests; funding is not stated in the record we read. The PubMed status is ahead of print.",
+    ],
+    notEstablished: [
+      "A pooled analysis adds no new participants. The abstract does not say which six trials were pooled, so we cannot say how much they overlap with the five-trial analysis published in November. The two should not be counted as independent confirmation of each other.",
+      "The authors themselves caution that improvements in weight, glucose, lipids, and blood pressure are surrogate markers and do not establish fewer cardiovascular events or lower mortality.",
+      "A mortality risk ratio of 0.80 with a confidence interval of 0.29 to 2.18 is compatible with benefit, no difference, or harm. Enthusiasts should not read it as protection; skeptics should not read the borderline serious-adverse-event signal as demonstrated harm, since the authors call safety events sparse.",
+      "Retatrutide is not approved anywhere. The trials used supervised, sponsor-supplied drug, and nothing here characterizes products sold outside trials.",
+    ],
+    wouldChange:
+      "The full text with the trial list and heterogeneity statistics, peer-reviewed publication of the TRIUMPH Phase 3 trials, or cardiovascular outcome data from a dedicated trial.",
+    openQuestion:
+      "When two independent teams pool overlapping trials and land on different headline numbers, is the spread a sign of how fragile pooled estimates are, or of how much the choice of trials and comparators matters?",
+    compounds: ["retatrutide"],
+    sources: [
+      {
+        grade: "primary",
+        kind: "Peer-reviewed article",
+        label: "Abbas M et al. Efficacy and safety of retatrutide in adults with overweight, obesity, or type 2 diabetes: a systematic review and meta-analysis of randomized controlled trials. Naunyn Schmiedebergs Arch Pharmacol, online 2026-12-08 (PMID 43149865)",
+        href: "https://pubmed.ncbi.nlm.nih.gov/43149865/",
+      },
+      {
+        grade: "primary",
+        kind: "Peer-reviewed article",
+        label: "Same article, publisher record (DOI 10.1007/s00210-026-06170-3)",
+        href: "https://doi.org/10.1007/s00210-026-06170-3",
+      },
+    ],
+  },
 ];
 
 export function getStory(slug: string): NewsStory | undefined {
