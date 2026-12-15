@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "News",
   description:
-    "Peptide news held to the record: enforcement, regulation, litigation, and clinical results — what's documented, what isn't, and what would change it.",
+    "Peptide developments held to the record: research results, regulatory updates, and legal filings – what's documented, what isn't, and what would change it.",
   alternates: {
     canonical: "/news",
     types: { "application/rss+xml": "/news/feed.xml" },
@@ -48,10 +48,11 @@ export default function NewsIndex() {
         <div>
           <h1 className="text-4xl font-medium text-plum">News</h1>
           <p className="mt-4 max-w-prose leading-relaxed text-ink/75">
-            Who&apos;s being shut down, what&apos;s being approved, what the
-            trials actually said. Every story is split into what the record
-            establishes, what it doesn&apos;t, and what would change it. No
-            verdicts, no ads, no vendor placements. Sources are graded:{" "}
+            What the trials reported, where approvals stand, and how
+            regulators and courts are treating the peptide market. Every story
+            is split into what the record establishes, what it doesn&apos;t,
+            and what would change it. No verdicts, no ads, no vendor
+            placements. Sources are graded:{" "}
             <strong className="font-semibold text-ink">primary</strong> is the
             document itself,{" "}
             <strong className="font-semibold text-ink">secondary</strong> is a
@@ -112,8 +113,8 @@ export default function NewsIndex() {
             dated status: developing, updated, or settled record.
           </li>
           <li>
-            We never take a position on whether a peptide is safe, effective, or
-            worthless. We publish the question. Corrections:{" "}
+            We don&apos;t rule on whether a peptide works or is safe. We lay out
+            the open question and leave it open. Corrections:{" "}
             <a
               href="mailto:corrections@peptides.info"
               className="font-medium text-plum-500 underline-offset-4 hover:underline"

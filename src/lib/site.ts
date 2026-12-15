@@ -11,11 +11,8 @@ export const site = {
 
 export type NavItem = { href: string; label: string };
 
-/** Primary header navigation — the two things a reader comes here to do. */
-export const nav: readonly NavItem[] = [
-  { href: "/peptides", label: "Catalog" },
-  { href: "/news", label: "News" },
-];
+/** Primary header navigation — the main thing a reader comes here to do. */
+export const nav: readonly NavItem[] = [{ href: "/peptides", label: "Catalog" }];
 
 /** Primary header navigation. */
 export function primaryNav(): readonly NavItem[] {
@@ -24,6 +21,7 @@ export function primaryNav(): readonly NavItem[] {
 
 /** Secondary routes and trust pages — footer only. */
 export const footerNav: readonly NavItem[] = [
+  { href: "/news", label: "News" },
   { href: "/map", label: "Therapy map" },
   { href: "/compare", label: "Compare" },
   { href: "/data", label: "Open data" },
