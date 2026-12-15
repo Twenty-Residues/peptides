@@ -75,6 +75,100 @@ export type NewsStory = {
 
 export const news: NewsStory[] = [
   {
+    slug: "retatrutide-sleep-apnea-nejm-phase-3-2026",
+    title: "Retatrutide sleep-apnea trials in NEJM: 14 to 24 fewer breathing events per hour than placebo at 80 weeks",
+    dek: "Two Phase 3 trials nested inside TRIUMPH-1 and TRIUMPH-2, published online October 21, 2026 in the New England Journal of Medicine, report larger drops in the apnea-hypopnea index with retatrutide than with placebo, in adults with and without type 2 diabetes.",
+    category: "clinical",
+    published: "2026-12-15",
+    status: "settled",
+    documented: [
+      "The paper (Grunstein RR, Somers VK, Azarbarzin A, Malhotra A et al., N Engl J Med, online 2026-10-21, DOI 10.1056/NEJMoa2611477, PMID 42904878) reports two double-blind, placebo-controlled Phase 3 trials nested in larger basket trials: TRIUMPH-1-OSA (243 adults without diabetes) and TRIUMPH-2-OSA (448 adults with type 2 diabetes), all with moderate-to-severe obstructive sleep apnea and a BMI of at least 27.",
+      "Baseline apnea-hypopnea index (AHI) averaged 58.6 and 55.9 events per hour. The primary end point was the change in AHI at 80 weeks on the two higher doses.",
+      "Difference from placebo in AHI change (hybrid-treatment estimand), lowest to highest dose: −13.0, −24.4, and −21.9 events per hour without diabetes; −8.9, −14.4, and −15.1 with diabetes. The intention-to-treat estimand gives similar figures (−13.2, −24.7, −22.5 and −8.8, −13.9, −15.0). Placebo groups fell by about 10 events per hour.",
+      "Mean body-weight change was −12.5% to −22.2% (without diabetes) and −12.1% to −18.5% (with diabetes) on retatrutide, versus −4.8% and −5.6% on placebo. The most common adverse events were gastrointestinal.",
+      "The trials were funded by Eli Lilly (NCT05929066 and NCT05929079).",
+    ],
+    notEstablished: [
+      "The TRIUMPH-1 sleep-apnea group is the same 243 participants already reported in the September TRIUMPH-1 paper. Only the diabetes trial is new data.",
+      "AHI is a count of breathing events, not a measure of how people feel or of cardiovascular outcomes. The abstract does not report sleepiness, quality of life, or whether participants could stop using CPAP.",
+      "Subtracting the average drop from the average starting value leaves roughly 24 to 31 events per hour on the higher doses, which is still in the moderate-to-severe range (15 or more counts as moderate). How many participants reached remission is not in the abstract.",
+      "The trials do not separate the effect of weight loss from any direct effect of the drug on breathing during sleep.",
+      "Retatrutide is not approved anywhere. Nothing here describes products sold outside these trials.",
+    ],
+    wouldChange:
+      "Published remission rates and patient-reported outcomes from the full paper, a regulatory submission for sleep apnea, or a head-to-head trial against tirzepatide, which is already approved for this use.",
+    openQuestion:
+      "Tirzepatide is approved for sleep apnea on the strength of weight loss. If retatrutide works the same way, is a second drug for the same use progress, or a larger dose of the same idea?",
+    compounds: ["retatrutide", "tirzepatide"],
+    sources: [
+      {
+        grade: "primary",
+        kind: "Peer-reviewed article",
+        label: "Grunstein RR et al. Retatrutide Once Weekly for Treatment of Obstructive Sleep Apnea. N Engl J Med, online 2026-10-21 (PMID 42904878)",
+        href: "https://pubmed.ncbi.nlm.nih.gov/42904878/",
+      },
+      {
+        grade: "primary",
+        kind: "Peer-reviewed article",
+        label: "Same article, publisher record (DOI 10.1056/NEJMoa2611477)",
+        href: "https://doi.org/10.1056/NEJMoa2611477",
+      },
+      {
+        grade: "primary",
+        kind: "Trial registry",
+        label: "NCT05929079 — TRIUMPH-2 (ClinicalTrials.gov)",
+        href: "https://clinicaltrials.gov/study/NCT05929079",
+      },
+    ],
+  },
+  {
+    slug: "retatrutide-knee-osteoarthritis-nejm-phase-3-2026",
+    title: "Retatrutide knee-osteoarthritis trials in NEJM: about 1.4 to 1.8 points less pain than placebo on a 10-point scale",
+    dek: "TRIUMPH-4 and a knee-osteoarthritis group within TRIUMPH-1, published online November 8, 2026 in the New England Journal of Medicine, report reductions in pain and body weight with retatrutide, and more serious adverse events than with placebo.",
+    category: "clinical",
+    published: "2026-12-15",
+    status: "settled",
+    documented: [
+      "The paper (Schnitzer TJ, Hunter DJ, Conaghan PG, Sharma AM et al., N Engl J Med, online 2026-11-08, DOI 10.1056/NEJMoa2610676, PMID 43001755) reports two Phase 3 trials in adults without diabetes who had painful knee osteoarthritis and a BMI of at least 27: TRIUMPH-4 (445 participants, 68 weeks) and TRIUMPH-1-OA (574 participants, 80 weeks).",
+      "Pain was measured with the WOMAC pain score (0 to 10, higher is worse). In TRIUMPH-4, the difference from placebo was −1.83 and −1.61 points on the two doses tested (hybrid-treatment estimand), or −1.70 and −1.38 with intention-to-treat. Placebo groups improved by about 2 points.",
+      "In TRIUMPH-1-OA, the differences from placebo were −1.35, −1.61, and −1.77 points across the three doses (hybrid-treatment estimand), or −0.96, −1.41, and −1.64 with intention-to-treat.",
+      "In TRIUMPH-4, body weight fell 20.0% and 23.7% on retatrutide versus 4.6% on placebo. In both trials serious adverse events were more common with retatrutide than with placebo, and the most common adverse events were gastrointestinal.",
+      "The trials were funded by Eli Lilly (NCT05931367 and NCT05929066).",
+    ],
+    notEstablished: [
+      "The TRIUMPH-1 knee group is the same 574 participants already reported in the September TRIUMPH-1 paper. TRIUMPH-4 is the new trial.",
+      "Pain scores improved, but the abstract reports nothing about joint structure, cartilage, or need for knee replacement. Less pain is not evidence that the disease changed course.",
+      "The trials do not separate pain relief from weight loss from any direct effect of the drug on the joint.",
+      "The abstract says serious adverse events were more common on retatrutide but gives no numbers. Without them, the size of that trade-off cannot be judged here.",
+      "Retatrutide is not approved anywhere. Nothing here describes products sold outside these trials.",
+    ],
+    wouldChange:
+      "The full serious-adverse-event tables, imaging or joint-replacement outcomes over a longer follow-up, or a trial that compares retatrutide with equal weight loss by another route.",
+    openQuestion:
+      "Placebo groups also improved by about two points. How much of the drug's benefit on a 10-point pain scale would a patient notice, and how should that weigh against the serious-adverse-event signal?",
+    compounds: ["retatrutide"],
+    sources: [
+      {
+        grade: "primary",
+        kind: "Peer-reviewed article",
+        label: "Schnitzer TJ et al. Retatrutide Once Weekly in Adults with Knee Osteoarthritis Pain and Obesity. N Engl J Med, online 2026-11-08 (PMID 43001755)",
+        href: "https://pubmed.ncbi.nlm.nih.gov/43001755/",
+      },
+      {
+        grade: "primary",
+        kind: "Peer-reviewed article",
+        label: "Same article, publisher record (DOI 10.1056/NEJMoa2610676)",
+        href: "https://doi.org/10.1056/NEJMoa2610676",
+      },
+      {
+        grade: "primary",
+        kind: "Trial registry",
+        label: "NCT05931367 — TRIUMPH-4 (ClinicalTrials.gov)",
+        href: "https://clinicaltrials.gov/study/NCT05931367",
+      },
+    ],
+  },
+  {
     slug: "fda-import-alert-66-80-september-2026",
     title: "FDA widens GLP-1 import alert; adds orforglipron to the Green List",
     dek: "The September 21 revision of Import Alert 66-80 broadens detention-without-examination to more peptide product codes and names which foreign API makers have cleared FDA's bar.",
@@ -285,21 +379,22 @@ export const news: NewsStory[] = [
     dek: "Lilly's May 21, 2026 topline release for TRIUMPH-1 reports all three doses met primary and key secondary endpoints. The same release reports discontinuation for adverse events rising with dose.",
     category: "clinical",
     published: "2026-10-03",
-    status: "developing",
+    updated: "2026-12-15",
+    status: "updated",
     documented: [
       "TRIUMPH-1 (NCT05929066) is an 80-week, randomized, double-blind, placebo-controlled Phase 3 trial in adults with obesity or overweight plus at least one weight-related comorbidity, without diabetes.",
       "Efficacy-estimand mean weight change at 80 weeks: −19.0% (4 mg), −25.9% (9 mg), −28.3% (12 mg), −2.2% (placebo). The treatment-regimen estimand, which counts people who stopped, reads −17.6%, −23.7%, −25.0%, and −3.9%.",
       "45.3% of the 12 mg group lost at least 30% of body weight, versus 0.5% on placebo. In a pre-specified extension of 532 participants with BMI ≥35, the 12 mg-to-maximum-tolerated-dose arm reached −30.3% at 104 weeks.",
       "Most common adverse events at 12 mg vs placebo: nausea 42.4% vs 14.8%, diarrhea 32.0% vs 13.5%, vomiting 25.3% vs 4.8%. Dysesthesia 12.5% vs 0.9%. Discontinuation due to adverse events: 4.1%, 6.9%, 11.3% across doses vs 4.9% on placebo.",
-      "Results are topline, from a company release. Lilly says full results will be presented at medical meetings and published in peer-reviewed journals.",
+      "Results were first reported as topline in a company release. The full trial was published online September 29, 2026 in the New England Journal of Medicine (PMID 42814954), with the same treatment-regimen figures: −17.6%, −23.7%, and −25.0% versus −3.9% on placebo.",
     ],
     notEstablished: [
-      "Topline means the sponsor's summary. The trial has not been peer-reviewed, and the full adverse-event tables, dropout patterns, and subgroup results are not public.",
+      "The May figures were the sponsor's summary. The September paper is the peer-reviewed record; the knee-osteoarthritis and sleep-apnea groups within the trial are reported in separate papers.",
       "Weight loss at 80 weeks says nothing yet about what happens after stopping, cardiovascular outcomes, or safety over years. Those are separate trials (TRIUMPH-2, -3, and an outcomes study).",
       "Retatrutide is not approved anywhere. Anything sold under that name today is outside this trial and outside this evidence.",
     ],
     wouldChange:
-      "Peer-reviewed publication of TRIUMPH-1, topline results from TRIUMPH-2 and -3, or a regulatory submission.",
+      "Topline results from TRIUMPH-3 or the cardiovascular outcomes trial, or a regulatory submission.",
     openQuestion:
       "The 12 mg arm produced surgery-level weight loss and more than one in ten participants stopped because of side effects. Is the right dose the one that works best or the one most people can stay on? The 4 mg arm, with a lower dropout rate than placebo, is the quiet half of this release.",
     compounds: ["retatrutide"],
@@ -316,6 +411,15 @@ export const news: NewsStory[] = [
         label: "NCT05929066 — TRIUMPH-1 (ClinicalTrials.gov)",
         href: "https://clinicaltrials.gov/study/NCT05929066",
       },
+      {
+        grade: "primary",
+        kind: "Peer-reviewed article",
+        label: "Jastreboff AM et al. Retatrutide, a Triple Hormone Receptor Agonist, for Treatment of Obesity. N Engl J Med, online 2026-09-29 (PMID 42814954)",
+        href: "https://pubmed.ncbi.nlm.nih.gov/42814954/",
+      },
+    ],
+    changelog: [
+      { date: "2026-12-15", note: "Added the peer-reviewed NEJM publication of TRIUMPH-1; removed the statement that the trial had not been peer-reviewed." },
     ],
   },
   {
