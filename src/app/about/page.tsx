@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { editorial, site } from "@/lib/site";
 import { peptides } from "@/lib/peptides";
+import { Disclaimer } from "@/components/Disclaimer";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Who is behind Peptides.info, how we work, and why we sell nothing.",
+    "Who is behind Peptides.info, how we work, and how we stay independent.",
   alternates: { canonical: "/about" },
 };
 
@@ -35,7 +36,7 @@ export default function AboutPage() {
       </h2>
       <ul className="mt-3 max-w-prose list-disc space-y-2 pl-5 leading-relaxed text-ink/75">
         <li>
-          <span className="font-semibold text-plum">We sell nothing.</span> No
+          <span className="font-semibold text-plum">Independent by design.</span> No
           products, no affiliate links, no commissions. Nothing on this page is
           tuned to move a sale, so we can call thin evidence thin.
         </li>
@@ -97,11 +98,7 @@ export default function AboutPage() {
         .
       </p>
 
-      <div className="mt-12 rounded-2xl border border-line bg-surface p-5 text-sm leading-relaxed text-muted">
-        {site.name} is a reference for research and education. Nothing here is
-        medical advice or an endorsement to use any substance. Many peptides
-        discussed are not approved for human use.
-      </div>
+      <Disclaimer className="mt-12 rounded-2xl border border-line bg-surface p-5 text-sm text-muted" />
     </main>
   );
 }

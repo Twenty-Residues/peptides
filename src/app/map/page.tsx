@@ -83,8 +83,7 @@ export default function TherapyMapPage() {
           of clinics paying to be found. This is the other map: every goal
           people reach for peptides to meet, the peptides actually studied for
           it, how strong that evidence is, and — the part the directories skip —
-          what obtaining each one legally means. We sell nothing and link to no
-          clinic.
+          what obtaining each one legally means. No products, no clinic referrals.
         </p>
       </header>
 

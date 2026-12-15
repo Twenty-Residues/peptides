@@ -104,8 +104,8 @@ export default function Home() {
         <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
           {[
             {
-              k: "We sell nothing",
-              v: "No products, no affiliate links. That is what lets us call thin evidence thin.",
+              k: "Independent by design",
+              v: "No products, no affiliate links, no commissions. That is what lets us call thin evidence thin.",
             },
             {
               k: `${totalClaims} claims, each tiered`,

@@ -70,7 +70,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-xs">
           <span>
-            © {new Date().getFullYear()} {site.org}. We sell nothing.
+            © {new Date().getFullYear()} {site.org}
           </span>
           <span>Every claim tiered and cited to a fixed record.</span>
         </div>

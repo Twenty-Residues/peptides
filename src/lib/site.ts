@@ -30,6 +30,7 @@ export const footerNav: readonly NavItem[] = [
   { href: "/methodology", label: "Methodology" },
   { href: "/about", label: "About" },
   { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms of use" },
 ];
 
 /**
