@@ -147,6 +147,8 @@ export function cardData(p: Peptide): CardData {
 
 /** Date of the sourced-review pass that verified every entry below. */
 const REVIEWED = "2026-09-19";
+/** December 2026 status review: Drugs@FDA, PubMed and ClinicalTrials.gov re-checked. */
+const DEC_REVIEW = "2026-12-15";
 const VERIFIED_LOG: ChangeLogEntry[] = [
   {
     date: REVIEWED,
@@ -163,7 +165,7 @@ export const peptides: Peptide[] = [
     class: "GLP-1 receptor agonist",
     hook: "The molecule that rewrote what weight loss looks like.",
     summary:
-      "A long-acting GLP-1 analog that turns down appetite and slows gastric emptying. It is FDA-approved for type 2 diabetes and chronic weight management, and it carries some of the largest randomized outcome data of any peptide in this catalog.",
+      "A long-acting GLP-1 analog that turns down appetite and slows gastric emptying. It is FDA-approved for type 2 diabetes, chronic weight management, cardiovascular risk reduction and a form of fatty-liver disease (MASH), and it carries some of the largest randomized outcome data of any peptide in this catalog.",
     mechanism:
       "Semaglutide mimics GLP-1, a gut hormone released after eating. It boosts glucose-dependent insulin release, slows how fast the stomach empties, and acts on appetite centers in the hypothalamus – so you feel full sooner and stay full longer. A fatty-acid chain lets it bind albumin in the blood, stretching its action to about a week per dose.",
     sequence: {
@@ -178,10 +180,10 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "approved",
       detail:
-        "FDA-approved: Ozempic (type 2 diabetes, 2017), Rybelsus (oral, type 2 diabetes, 2019), and Wegovy (chronic weight management, 2021; cardiovascular risk reduction added 2024).",
+        "FDA-approved: Ozempic injection (type 2 diabetes, 2017); oral semaglutide for type 2 diabetes (2019 as Rybelsus, now labeled Ozempic tablets; cardiovascular risk reduction added 2025, a higher maintenance dose in 2026); Wegovy injection (chronic weight management, 2021; cardiovascular risk reduction, 2024; noncirrhotic MASH with F2–F3 fibrosis under accelerated approval, 2025; a higher dose, 2026); and Wegovy tablets (chronic weight management, 2025).",
       source: {
-        label: "FDA label – Ozempic (accessdata)",
-        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/209637lbl.pdf",
+        label: "FDA label – Wegovy injection and tablets, 2026 (accessdata)",
+        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256s031,218316s00lbl.pdf",
       },
     },
     safety: [
@@ -196,7 +198,7 @@ export const peptides: Peptide[] = [
     faqs: [
       {
         q: "Is semaglutide the same as Ozempic and Wegovy?",
-        a: "Yes – those are brand names for semaglutide at different doses and indications. Ozempic and Rybelsus are for type 2 diabetes; Wegovy is dosed for weight management.",
+        a: "Yes – those are brand names for semaglutide at different doses and indications. Ozempic (an injection, and tablets formerly sold as Rybelsus) is for type 2 diabetes; Wegovy (an injection or tablets) is for weight management, and the injection is also approved for cardiovascular risk reduction and MASH.",
       },
       {
         q: "Does the weight come back if you stop?",
@@ -226,9 +228,18 @@ export const peptides: Peptide[] = [
           href: "https://pubmed.ncbi.nlm.nih.gov/37952131/",
         },
       },
+      {
+        text: "FDA-approved as Ozempic tablets (oral semaglutide, formerly Rybelsus) for type 2 diabetes, including a higher maintenance dose approved in December 2026 on the PIONEER PLUS trial.",
+        tier: 1,
+        kind: "regulatory",
+        source: {
+          label: "FDA label – Ozempic tablets, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/213051s032s035lbl.pdf",
+        },
+      },
     ],
-    updated: REVIEWED,
-    changelog: VERIFIED_LOG,
+    updated: DEC_REVIEW,
+    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added the MASH accelerated approval (Aug 2025), the oral cardiovascular indication (Oct 2025), Wegovy tablets (Dec 2025), a higher Wegovy injection dose (Mar 2026) and a higher Ozempic tablet dose (Dec 2026)." }],
   },
   {
     slug: "tirzepatide",
@@ -237,7 +248,7 @@ export const peptides: Peptide[] = [
     class: "GIP / GLP-1 dual receptor agonist",
     hook: "Two incretin receptors, one injection, up to ~21% body weight gone.",
     summary:
-      "A once-weekly dual agonist that hits both the GIP and GLP-1 receptors. In its pivotal obesity trial it drove weight loss rivaling bariatric surgery, and it is FDA-approved for type 2 diabetes, obesity, and obstructive sleep apnea.",
+      "A once-weekly dual agonist that hits both the GIP and GLP-1 receptors. In its pivotal obesity trial it drove weight loss rivaling bariatric surgery, and it is FDA-approved for type 2 diabetes, obesity, obstructive sleep apnea, and cardiovascular risk reduction in type 2 diabetes.",
     mechanism:
       "Tirzepatide activates two gut-hormone receptors at once – GIP and GLP-1 – which together improve insulin response, blunt appetite, and slow gastric emptying. Adding GIP to the GLP-1 effect appears to amplify the metabolic response. A C20 fatty-acid chain gives it a ~5-day half-life.",
     sequence: {
@@ -252,10 +263,10 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "approved",
       detail:
-        "FDA-approved: Mounjaro (type 2 diabetes, 2022) and Zepbound (chronic weight management, 2023; moderate-to-severe obstructive sleep apnea in obesity, 2024).",
+        "FDA-approved: Mounjaro (type 2 diabetes, 2022; extended to children 10 and older in 2025; cardiovascular risk reduction in type 2 diabetes at high risk, 2026) and Zepbound (chronic weight management, 2023; moderate-to-severe obstructive sleep apnea in obesity, 2024).",
       source: {
-        label: "FDA label – Zepbound (accessdata)",
-        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/217806s000lbl.pdf",
+        label: "FDA label – Mounjaro, 2026 (accessdata)",
+        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s044s045lbl.pdf",
       },
     },
     safety: [
@@ -297,9 +308,18 @@ export const peptides: Peptide[] = [
           href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/217806s000lbl.pdf",
         },
       },
+      {
+        text: "FDA-approved (August 2026) to reduce the risk of major adverse cardiovascular events in adults with type 2 diabetes at high risk, based on SURPASS-CVOT against dulaglutide.",
+        tier: 1,
+        kind: "regulatory",
+        source: {
+          label: "FDA label – Mounjaro, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s044s045lbl.pdf",
+        },
+      },
     ],
-    updated: REVIEWED,
-    changelog: VERIFIED_LOG,
+    updated: DEC_REVIEW,
+    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added pediatric type 2 diabetes (Dec 2025) and the cardiovascular risk-reduction indication from SURPASS-CVOT (Aug 2026)." }],
   },
   {
     slug: "retatrutide",
@@ -308,7 +328,7 @@ export const peptides: Peptide[] = [
     class: "GIP / GLP-1 / glucagon triple agonist",
     hook: "The triple agonist posting the biggest weight-loss numbers yet.",
     summary:
-      "An investigational once-weekly peptide that activates three metabolic receptors at once. Phase 2 data are striking, but it is not yet approved – this is late-stage clinical promise, not a settled therapy.",
+      "An investigational once-weekly peptide that activates three metabolic receptors at once. Its Phase 3 obesity trial is now published, but it is not yet approved – this is late-stage clinical evidence, not a settled therapy.",
     mechanism:
       "Retatrutide adds glucagon-receptor activity to the GIP + GLP-1 combination. The glucagon arm is thought to raise energy expenditure on top of the appetite and insulin effects of the other two – a three-receptor bet on bigger metabolic swings.",
     sequence: {
@@ -323,7 +343,7 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "Not approved anywhere as of 2026. The Phase 3 TRIUMPH program is complete, and Eli Lilly has said it plans to file for approval in Q1 2027.",
+        "Not approved anywhere as of December 2026. TRIUMPH-1, the first Phase 3 obesity trial, was published in NEJM in 2026, and Eli Lilly has said it plans to file for approval in Q1 2027.",
       source: {
         label: "ClinicalTrials.gov – TRIUMPH-1 (NCT05929066)",
         href: "https://clinicaltrials.gov/study/NCT05929066",
@@ -352,6 +372,14 @@ export const peptides: Peptide[] = [
     tags: ["metabolic", "GLP-1", "GIP", "glucagon", "investigational"],
     claims: [
       {
+        text: "Produced 25.0% mean body-weight loss at 80 weeks on the top dose vs 3.9% on placebo (treatment-regimen estimand) in 2,339 adults with obesity without diabetes; it also reduced knee-osteoarthritis pain and sleep-apnea events in prespecified subgroups (TRIUMPH-1, Phase 3).",
+        tier: 1,
+        source: {
+          label: "Jastreboff et al., 2026 (NEJM, TRIUMPH-1)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42814954/",
+        },
+      },
+      {
         text: "83% of participants lost ≥15% body weight and mean loss reached ~24.2% at 48 weeks on the top dose in a Phase 2 RCT.",
         tier: 2,
         source: {
@@ -368,7 +396,7 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "No approved indication as of 2026; Phase 3 complete, filing planned for Q1 2027.",
+        text: "No approved indication as of December 2026; filing planned for Q1 2027.",
         tier: 1,
         kind: "regulatory",
         source: {
@@ -377,8 +405,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: REVIEWED,
-    changelog: VERIFIED_LOG,
+    updated: DEC_REVIEW,
+    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Added the published Phase 3 TRIUMPH-1 result (NEJM, 2026) as Tier 1; confirmed no approval in Drugs@FDA." }],
   },
   {
     slug: "aod-9604",
@@ -472,10 +500,10 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "approved",
       detail:
-        "FDA-approved (2010) to reduce excess visceral abdominal fat in adults with HIV-associated lipodystrophy. Marketed as Egrifta / Egrifta SV.",
+        "FDA-approved (2010) to reduce excess visceral abdominal fat in adults with HIV-associated lipodystrophy. Marketed as Egrifta SV and, since 2025, as Egrifta WR, a new multiple-dose formulation.",
       source: {
-        label: "FDA label – Egrifta SV (accessdata)",
-        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/022505s012s013lbl.pdf",
+        label: "FDA label – Egrifta WR, 2025 (accessdata)",
+        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf",
       },
     },
     safety: [
@@ -516,8 +544,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: REVIEWED,
-    changelog: VERIFIED_LOG,
+    updated: DEC_REVIEW,
+    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added the Egrifta WR formulation (Mar 2025); indication unchanged." }],
   },
   {
     slug: "cjc-1295",
@@ -1503,8 +1531,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: REVIEWED,
-    changelog: VERIFIED_LOG,
+    updated: DEC_REVIEW,
+    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA; no change to the indication." }],
   },
   {
     slug: "melanotan-ii",
@@ -1669,8 +1697,11 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-10-01",
-    changelog: [{ date: "2026-10-01", note: "Entry added." }],
+    updated: DEC_REVIEW,
+    changelog: [
+      { date: "2026-10-01", note: "Entry added." },
+      { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA; no change to the indications." },
+    ],
   },
   {
     slug: "cagrilintide",
@@ -1694,7 +1725,7 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "Investigational. Neither cagrilintide alone nor the CagriSema combination is approved anywhere as of this review; Phase 3 results for the combination were published in 2025.",
+        "Investigational. Neither cagrilintide alone nor the CagriSema combination is approved anywhere as of December 2026. Phase 3 results for the combination were published in 2025, and Novo Nordisk filed CagriSema with the FDA in December 2025; no FDA decision had been announced at this review.",
       source: {
         label: "Garvey et al., 2025 (NEJM, REDEFINE 1)",
         href: "https://pubmed.ncbi.nlm.nih.gov/40544433/",
@@ -1758,8 +1789,11 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-10-01",
-    changelog: [{ date: "2026-10-01", note: "Entry added." }],
+    updated: DEC_REVIEW,
+    changelog: [
+      { date: "2026-10-01", note: "Entry added." },
+      { date: DEC_REVIEW, note: "Confirmed no approval in Drugs@FDA; noted the December 2025 US filing for CagriSema." },
+    ],
   },
   {
     slug: "sermorelin",
@@ -2161,8 +2195,11 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-10-01",
-    changelog: [{ date: "2026-10-01", note: "Entry added." }],
+    updated: DEC_REVIEW,
+    changelog: [
+      { date: "2026-10-01", note: "Entry added." },
+      { date: DEC_REVIEW, note: "US regulatory status re-checked against Drugs@FDA; no change to the indication." },
+    ],
   },
   {
     slug: "ll-37",
@@ -2279,7 +2316,7 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "Not approved in any jurisdiction. The ophthalmic formulation (RGN-259) has completed Phase 2 and entered Phase 3 for dry eye and neurotrophic keratopathy.",
+        "Not approved in any jurisdiction. The ophthalmic formulation (RGN-259) has completed Phase 3 trials in dry eye, which did not separate from placebo on their primary endpoints, and in neurotrophic keratopathy, whose results were not posted at this review.",
       source: {
         label: "Sosne, 2018 (Expert Opin Biol Ther)",
         href: "https://pubmed.ncbi.nlm.nih.gov/30063853/",
@@ -2312,7 +2349,7 @@ export const peptides: Peptide[] = [
       },
     ],
     openQuestions: [
-      "Phase 3 trials in dry eye are underway for this full-length protein, the one grey-market 'TB-500' is named after. If the eye trials succeed, does that say anything about systemic injection of the fragment?",
+      "The dry-eye Phase 3 trials of this full-length protein, the one grey-market ‘TB-500’ is named after, did not beat placebo on their primary endpoints. If the eye drops could not show a benefit, what should anyone expect from systemic injection of a fragment?",
       "Missed both primary endpoints but improved secondaries in a 72-patient Phase 2. Is that a signal, noise, or a trial designed around the wrong endpoints?",
     ],
     tags: ["repair", "angiogenesis", "investigational"],
@@ -2334,16 +2371,19 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "Phase 3 trials in dry eye and neurotrophic keratopathy are ongoing; no result has been published at review.",
-        tier: 4,
+        text: "In ARISE-3, a Phase 3 RCT of 699 adults with dry eye, RGN-259 drops for 14 days matched placebo on both primary endpoints: inferior corneal staining changed −0.41 vs −0.46 and ocular discomfort −0.4 vs −0.4 (posted results).",
+        tier: 2,
         source: {
-          label: "Sosne, 2018 (Expert Opin Biol Ther)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/30063853/",
+          label: "ClinicalTrials.gov – ARISE-3 (NCT03937882), posted results",
+          href: "https://clinicaltrials.gov/study/NCT03937882",
         },
       },
     ],
-    updated: "2026-10-01",
-    changelog: [{ date: "2026-10-01", note: "Entry added." }],
+    updated: DEC_REVIEW,
+    changelog: [
+      { date: "2026-10-01", note: "Entry added." },
+      { date: DEC_REVIEW, note: "Replaced the “Phase 3 ongoing” claim with ARISE-3’s posted Phase 3 results (no difference from placebo) and noted the completed neurotrophic keratopathy Phase 3 (NCT05555589, no results posted)." },
+    ],
   },
   {
     slug: "dihexa",
