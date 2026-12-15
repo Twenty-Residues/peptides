@@ -473,8 +473,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-10-01",
-    changelog: [...VERIFIED_LOG, { date: "2026-10-01", note: "Added FAQs." }],
+    updated: DEC_REVIEW,
+    changelog: [...VERIFIED_LOG, { date: "2026-10-01", note: "Added FAQs." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register); no new published human trial since the last review." }],
   },
 
   // ── GH secretagogues / GHRH ───────────────────────────────────────────────
@@ -628,13 +628,14 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-10-01",
+    updated: DEC_REVIEW,
     changelog: [
       ...VERIFIED_LOG,
       {
         date: "2026-10-01",
         note: "Added safety section citing the human PK studies.",
       },
+      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register); no new published human trial since the last review." },
     ],
   },
   {
@@ -737,13 +738,14 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-10-01",
+    updated: DEC_REVIEW,
     changelog: [
       ...VERIFIED_LOG,
       {
         date: "2026-10-01",
         note: "Added the human PK study and the Phase 2 ileus RCT as Tier 2 claims; added safety and FAQs.",
       },
+      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register); no new published human trial since the last review." },
     ],
   },
 
@@ -765,7 +767,7 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "Not approved for human use in any major jurisdiction. A Phase 2 trial for acute hamstring injury is registered but has no efficacy results yet.",
+        "Not approved for human use in any major jurisdiction. A Phase 2 trial for acute hamstring injury and a Phase 1 trial after rotator-cuff repair are registered; neither has results yet.",
       source: {
         label: "Safety of intravenous BPC-157 in humans (PubMed)",
         href: "https://pubmed.ncbi.nlm.nih.gov/40131143/",
@@ -819,8 +821,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: REVIEWED,
-    changelog: VERIFIED_LOG,
+    updated: DEC_REVIEW,
+    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorisation (EMA register); added the registered rotator-cuff Phase 1 trial. No new published human trial." }],
   },
   {
     slug: "tb-500",
@@ -871,19 +873,19 @@ export const peptides: Peptide[] = [
     tags: ["repair", "angiogenesis", "investigational"],
     claims: [
       {
+        text: "The first registered randomized trial of the fragment itself, a Phase 1/2 study of cardiovascular biomarkers in stable atherosclerotic disease, was posted in 2026 and is recruiting. It has no results and does not test recovery or injury.",
+        tier: 4,
+        source: {
+          label: "ClinicalTrials.gov – TB-500 Phase 1/2 (NCT07487363)",
+          href: "https://clinicaltrials.gov/study/NCT07487363",
+        },
+      },
+      {
         text: "Full-length thymosin β4 promotes cell migration and angiogenesis in vitro and in animal wound models.",
         tier: 3,
         source: {
           label: "Goldstein et al., 2005 (Ann N Y Acad Sci)",
           href: "https://pubmed.ncbi.nlm.nih.gov/16110805/",
-        },
-      },
-      {
-        text: "TB-500 is a synthetic Ac-LKKTETQ fragment of thymosin β4, not the native protein.",
-        tier: 1,
-        source: {
-          label: "UniProt – thymosin β4 (P62328)",
-          href: "https://www.uniprot.org/uniprotkb/P62328/entry",
         },
       },
       {
@@ -895,13 +897,14 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-10-01",
+    updated: DEC_REVIEW,
     changelog: [
       ...VERIFIED_LOG,
       {
         date: "2026-10-01",
         note: "Cited the no-human-trial claim to the 2012 thymosin β4 review, whose trial list covers only the full protein.",
       },
+      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorisation (EMA register); added the first registered trial of the fragment (NCT07487363, no results). Removed a sequence-identity statement from the evidence claims (it stays under Sequence), so the evidence badge reflects the preclinical record." },
     ],
   },
   {
@@ -969,8 +972,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: REVIEWED,
-    changelog: VERIFIED_LOG,
+    updated: DEC_REVIEW,
+    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register); no new published human trial since the last review." }],
   },
   {
     slug: "kpv",
@@ -1045,13 +1048,14 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-10-01",
+    updated: DEC_REVIEW,
     changelog: [
       ...VERIFIED_LOG,
       {
         date: "2026-10-01",
         note: "Added safety section; cited the no-human-trials claim to the Endocrine Reviews overview.",
       },
+      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register); no new published human trial since the last review." },
     ],
   },
 
@@ -1076,7 +1080,7 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "Not an approved drug in any jurisdiction; research-only. There is no interventional human safety data on administered MOTS-c.",
+        "Not an approved drug in any jurisdiction; research-only. There is no interventional human safety data on administered MOTS-c; a first Phase 2a trial in prediabetes was registered in 2026 and has no results.",
       source: {
         label: "Lee et al., 2015 (Cell Metabolism)",
         href: "https://pubmed.ncbi.nlm.nih.gov/25738459/",
@@ -1115,6 +1119,14 @@ export const peptides: Peptide[] = [
     tags: ["metabolic", "longevity", "investigational"],
     claims: [
       {
+        text: "A Phase 2a randomized, placebo-controlled trial of injected MOTS-c in adults with prediabetes and overweight was registered in 2026 and is recruiting; it has posted no results.",
+        tier: 4,
+        source: {
+          label: "ClinicalTrials.gov – MOTS-c Phase 2a (NCT07505745)",
+          href: "https://clinicaltrials.gov/study/NCT07505745",
+        },
+      },
+      {
         text: "Activated AMPK and improved insulin sensitivity, reversing diet-induced obesity in mice.",
         tier: 3,
         source: {
@@ -1139,13 +1151,14 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-10-01",
+    updated: DEC_REVIEW,
     changelog: [
       ...VERIFIED_LOG,
       {
         date: "2026-10-01",
         note: "Added safety and FAQs; added the 2021 healthspan study.",
       },
+      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorisation (EMA register); added the registered Phase 2a trial (NCT07505745, no results)." },
     ],
   },
   {
@@ -1220,13 +1233,14 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-10-01",
+    updated: DEC_REVIEW,
     changelog: [
       ...VERIFIED_LOG,
       {
         date: "2026-10-01",
         note: "Added safety section; cited the longevity claim to the originating group's review.",
       },
+      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register); no new published human trial since the last review." },
     ],
   },
 
@@ -1299,10 +1313,11 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-10-01",
+    updated: DEC_REVIEW,
     changelog: [
       ...VERIFIED_LOG,
       { date: "2026-10-01", note: "Added safety section." },
+      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register). The Russian registration was not re-verified: the Russian state register was unreachable from our checks." },
     ],
   },
   {
@@ -1385,13 +1400,14 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-10-01",
+    updated: DEC_REVIEW,
     changelog: [
       ...VERIFIED_LOG,
       {
         date: "2026-10-01",
         note: "Added safety section; cited the Russian stroke data.",
       },
+      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register). The Russian registration was not re-verified: the Russian state register was unreachable from our checks." },
     ],
   },
 
@@ -1461,8 +1477,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: REVIEWED,
-    changelog: VERIFIED_LOG,
+    updated: DEC_REVIEW,
+    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA); no centralised EU authorisation (EMA register). Approvals in other countries were not individually re-verified." }],
   },
 
   // ── Melanocortin ──────────────────────────────────────────────────────────
@@ -1555,7 +1571,7 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "No regulatory approval for human use in any major jurisdiction; sold only as an unlicensed grey-market injectable. Only early Phase I and small pigmentation studies were ever conducted.",
+        "No regulatory approval for human use in any major jurisdiction; sold only as an unlicensed grey-market injectable. Only early Phase I and small pigmentation studies have been published; a Phase 2 vitiligo trial registered in 2026 is recruiting and has no results.",
       source: {
         label: "Dorr et al., 1996 (Life Sci, Phase I)",
         href: "https://pubmed.ncbi.nlm.nih.gov/8637402/",
@@ -1583,6 +1599,14 @@ export const peptides: Peptide[] = [
     tags: ["melanocortin", "pigmentation", "frontier", "investigational"],
     claims: [
       {
+        text: "A randomized, placebo-controlled Phase 2 trial of melanotan II alongside phototherapy for vitiligo was registered in 2026 and is recruiting; it has posted no results.",
+        tier: 4,
+        source: {
+          label: "ClinicalTrials.gov – Melanotan II Phase 2 (NCT07437560)",
+          href: "https://clinicaltrials.gov/study/NCT07437560",
+        },
+      },
+      {
         text: "A broad-spectrum α-MSH analog and potent agonist at MC1R/MC3R/MC4R, driving pigmentation and sexual response (early human Phase I).",
         tier: 2,
         source: {
@@ -1608,8 +1632,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: REVIEWED,
-    changelog: VERIFIED_LOG,
+    updated: DEC_REVIEW,
+    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorisation (EMA register); added the registered Phase 2 vitiligo trial (NCT07437560, no results)." }],
   },
   // ── Added 2026-10-01: a deliberate widening, one batch per browse gap ──
   {
@@ -1873,8 +1897,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-10-01",
-    changelog: [{ date: "2026-10-01", note: "Entry added." }],
+    updated: DEC_REVIEW,
+    changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: Geref remains listed as discontinued in Drugs@FDA; no other approved product." }],
   },
   {
     slug: "ghrp-2",
@@ -1950,8 +1974,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-10-01",
-    changelog: [{ date: "2026-10-01", note: "Entry added." }],
+    updated: DEC_REVIEW,
+    changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: Japan's PMDA still lists pralmorelin as a diagnostic agent (label revised July 2025); no US approval or EU authorisation." }],
   },
   {
     slug: "ghrp-6",
@@ -2032,8 +2056,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-10-01",
-    changelog: [{ date: "2026-10-01", note: "Entry added." }],
+    updated: DEC_REVIEW,
+    changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register); no new published human trial since the last review." }],
   },
   {
     slug: "hexarelin",
@@ -2115,8 +2139,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-10-01",
-    changelog: [{ date: "2026-10-01", note: "Entry added." }],
+    updated: DEC_REVIEW,
+    changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register); no new published human trial since the last review." }],
   },
   {
     slug: "afamelanotide",
@@ -2292,8 +2316,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-10-01",
-    changelog: [{ date: "2026-10-01", note: "Entry added." }],
+    updated: DEC_REVIEW,
+    changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorisation (EMA register). The topical program's later Phase 2 trial (NCT05608187) is listed as terminated." }],
   },
   {
     slug: "thymosin-beta-4",
@@ -2472,8 +2496,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-10-01",
-    changelog: [{ date: "2026-10-01", note: "Entry added." }],
+    updated: DEC_REVIEW,
+    changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register); no new published human trial since the last review." }],
   },
 ];
 
