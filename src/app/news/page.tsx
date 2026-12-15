@@ -60,7 +60,7 @@ export default function NewsIndex() {
         </div>
         <a
           href="/news/feed.xml"
-          className="text-sm font-medium text-plum-500 underline-offset-4 hover:underline"
+          className="inline-block py-1 text-sm font-medium text-plum-500 underline-offset-4 hover:underline"
         >
           RSS feed
         </a>
@@ -73,12 +73,14 @@ export default function NewsIndex() {
             <Link
               key={c}
               href={`/news#${c}`}
-              className="rounded-full bg-plum-050 px-3 py-1 text-xs font-medium text-plum-500 hover:bg-plum-500 hover:text-surface"
+              className="rounded-full bg-plum-050 px-3 py-1.5 text-xs font-medium text-plum-500 hover:bg-plum-500 hover:text-surface"
             >
               {CATEGORY_LABEL[c]} · {counts[c]}
             </Link>
           ))}
       </div>
+
+      <h2 className="sr-only">Stories</h2>
 
       {lead && (
         <section className="mt-10">

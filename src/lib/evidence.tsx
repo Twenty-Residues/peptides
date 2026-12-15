@@ -25,7 +25,7 @@ export const TIERS: Record<Tier, TierMeta> = {
       "Regulatory approval or a pivotal (Phase 3 / confirmatory) randomized controlled trial in humans. The strongest evidence there is.",
     plain: "Approved, or proven in a pivotal human trial.",
     className:
-      "bg-emerald-50 text-emerald-800 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-400/20",
+      "bg-good-bg text-good ring-good-ring/20",
   },
   2: {
     label: "Tier 2 — Clinical",
@@ -34,7 +34,7 @@ export const TIERS: Record<Tier, TierMeta> = {
       "Human clinical data short of a pivotal trial: Phase 2 RCTs, cohorts, open-label studies, or well-powered pilots.",
     plain: "Tested in people, but not yet at pivotal scale.",
     className:
-      "bg-sky-50 text-sky-800 ring-sky-600/20 dark:bg-sky-500/10 dark:text-sky-300 dark:ring-sky-400/20",
+      "bg-info-bg text-info ring-info-ring/20",
   },
   3: {
     label: "Tier 3 — Preclinical",
@@ -43,7 +43,7 @@ export const TIERS: Record<Tier, TierMeta> = {
       "Animal models and in-vitro work. Mechanistically informative; not yet shown in people.",
     plain: "Shown in animals or cells, not yet in people.",
     className:
-      "bg-amber-50 text-amber-800 ring-amber-600/20 dark:bg-amber-500/10 dark:text-amber-300 dark:ring-amber-400/20",
+      "bg-caution-bg text-caution ring-caution-ring/20",
   },
   4: {
     label: "Tier 4 — Emerging",
@@ -52,7 +52,7 @@ export const TIERS: Record<Tier, TierMeta> = {
       "Early signals, theory, or community observation without controlled evidence. The frontier.",
     plain: "Early signals and theory. The frontier.",
     className:
-      "bg-neutral-100 text-neutral-700 ring-neutral-500/20 dark:bg-neutral-500/10 dark:text-neutral-300 dark:ring-neutral-400/20",
+      "bg-quiet-bg text-quiet ring-quiet-ring/20",
   },
 };
 

@@ -190,7 +190,7 @@ export default function ComparePage() {
           <div className="mt-4 overflow-x-auto rounded-2xl border border-line bg-surface shadow-sm">
             <table className="w-full border-collapse text-left">
               <thead>
-                <tr className="border-b border-line text-[11px] font-medium tracking-wide text-muted uppercase">
+                <tr className="border-b border-line text-xs font-medium tracking-wide text-muted uppercase">
                   <th
                     scope="col"
                     className="sticky left-0 z-10 bg-surface py-3 pr-4 pl-5"
