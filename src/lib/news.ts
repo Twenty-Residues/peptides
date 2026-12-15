@@ -51,6 +51,11 @@ export const STATUS_LABEL: Record<NewsStatus, string> = {
 export type NewsStory = {
   slug: string;
   title: string;
+  /**
+   * Optional card and share-image headline, ~80 characters at most. Falls
+   * back to `title`. Must say the same thing as the title, only shorter.
+   */
+  shortTitle?: string;
   /** One-sentence dek. States the fact, not the take. */
   dek: string;
   category: NewsCategory;
@@ -69,6 +74,14 @@ export type NewsStory = {
   openQuestion: string;
   /** Monograph slugs this story touches. */
   compounds: string[];
+  /**
+   * For trial-result and enforcement stories: per compound slug, one line on
+   * why the monograph already reflects this story (or why the story changes
+   * nothing in it). scripts/check-supersession.mjs requires this, or a
+   * `supersededBy` on the entry or one of its claims pointing here, for every
+   * compound listed.
+   */
+  newsReflected?: Record<string, string>;
   sources: NewsSource[];
   changelog?: ChangeLogEntry[];
 };
@@ -77,6 +90,7 @@ export const news: NewsStory[] = [
   {
     slug: "retatrutide-sleep-apnea-nejm-phase-3-2026",
     title: "Retatrutide sleep-apnea trials in NEJM: 14 to 24 fewer breathing events per hour than placebo at 80 weeks",
+    shortTitle: "Retatrutide sleep-apnea trials: 14 to 24 fewer events per hour than placebo",
     dek: "Two Phase 3 trials nested inside TRIUMPH-1 and TRIUMPH-2, published online October 21, 2026 in the New England Journal of Medicine, report larger drops in the apnea-hypopnea index with retatrutide than with placebo, in adults with and without type 2 diabetes.",
     category: "clinical",
     published: "2026-12-15",
@@ -100,6 +114,10 @@ export const news: NewsStory[] = [
     openQuestion:
       "Tirzepatide is approved for sleep apnea on the strength of weight loss. If retatrutide works the same way, is a second drug for the same use progress, or a larger dose of the same idea?",
     compounds: ["retatrutide", "tirzepatide"],
+    newsReflected: {
+      retatrutide: "The TRIUMPH-1 subgroup is in the TRIUMPH-1 claim; the TRIUMPH-2 sleep-apnea result is its own Tier 1 claim citing this paper.",
+      tirzepatide: "Named only as the approved comparator; the story has no new tirzepatide data, and the entry already lists the sleep-apnea approval.",
+    },
     sources: [
       {
         grade: "primary",
@@ -124,6 +142,7 @@ export const news: NewsStory[] = [
   {
     slug: "retatrutide-knee-osteoarthritis-nejm-phase-3-2026",
     title: "Retatrutide knee-osteoarthritis trials in NEJM: about 1.4 to 1.8 points less pain than placebo on a 10-point scale",
+    shortTitle: "Retatrutide knee-osteoarthritis trials: 1.4 to 1.8 points less pain than placebo",
     dek: "TRIUMPH-4 and a knee-osteoarthritis group within TRIUMPH-1, published online November 8, 2026 in the New England Journal of Medicine, report reductions in pain and body weight with retatrutide, and more serious adverse events than with placebo.",
     category: "clinical",
     published: "2026-12-15",
@@ -147,6 +166,9 @@ export const news: NewsStory[] = [
     openQuestion:
       "Placebo groups also improved by about two points. How much of the drug's benefit on a 10-point pain scale would a patient notice, and how should that weigh against the serious-adverse-event signal?",
     compounds: ["retatrutide"],
+    newsReflected: {
+      retatrutide: "The TRIUMPH-1 knee group is in the TRIUMPH-1 claim; TRIUMPH-4 is its own Tier 1 claim citing this paper.",
+    },
     sources: [
       {
         grade: "primary",
@@ -232,6 +254,13 @@ export const news: NewsStory[] = [
     openQuestion:
       "FDA's position is that a 'research use only' label is irrelevant if the surrounding context implies human use. If that reading stands, is there any way to sell a research peptide online that FDA would accept?",
     compounds: ["tirzepatide", "semaglutide", "retatrutide", "tesamorelin", "bremelanotide"],
+    newsReflected: {
+      tirzepatide: "Action against sellers, not against the approved product; the entry's status and evidence are unchanged.",
+      semaglutide: "Action against sellers, not against the approved product; the entry's status and evidence are unchanged.",
+      retatrutide: "Letters to sellers; the entry already says no product is approved and material sold outside trials is unapproved and unverified.",
+      tesamorelin: "Action against sellers, not against the approved product; the entry's status and evidence are unchanged.",
+      bremelanotide: "Action against sellers, not against the approved product; the entry's status and evidence are unchanged.",
+    },
     sources: [
       {
         grade: "primary",
@@ -398,6 +427,9 @@ export const news: NewsStory[] = [
     openQuestion:
       "The 12 mg arm produced surgery-level weight loss and more than one in ten participants stopped because of side effects. Is the right dose the one that works best or the one most people can stay on? The 4 mg arm, with a lower dropout rate than placebo, is the quiet half of this release.",
     compounds: ["retatrutide"],
+    newsReflected: {
+      retatrutide: "The entry cites the peer-reviewed TRIUMPH-1 paper as Tier 1, which replaces this May sponsor topline as the record.",
+    },
     sources: [
       {
         grade: "primary",
@@ -446,6 +478,9 @@ export const news: NewsStory[] = [
     openQuestion:
       "The alleged fakes copied the packaging of an approved drug. When a counterfeit and a grey-market copy both depend on trusting an unverified label, where does one category end and the other begin?",
     compounds: ["semaglutide"],
+    newsReflected: {
+      semaglutide: "A counterfeit-supply case, not a finding about the approved product; the entry's status and evidence are unchanged.",
+    },
     sources: [
       {
         grade: "primary",
@@ -470,6 +505,7 @@ export const news: NewsStory[] = [
   {
     slug: "novo-wegovy-liver-fat-step-up-easd-october-2026",
     title: "Novo: 23 of 26 semaglutide 7.2 mg participants with excess liver fat reached normal levels – in a post hoc analysis of 55 people",
+    shortTitle: "Novo post hoc analysis: liver fat normalized in 23 of 26 on semaglutide 7.2 mg",
     dek: "Novo Nordisk's October 1, 2026 release, tied to a presentation at EASD 2026, reports a liver-fat sub-analysis of the STEP UP trials. The company itself labels it post hoc and exploratory.",
     category: "clinical",
     published: "2026-10-05",
@@ -491,6 +527,9 @@ export const news: NewsStory[] = [
     openQuestion:
       "If a small post hoc subgroup is the only place a liver signal appears, is it a hypothesis worth chasing or a result that was found because someone went looking?",
     compounds: ["semaglutide"],
+    newsReflected: {
+      semaglutide: "Post hoc sponsor release, not a fixed record, so it cannot carry a claim; it contradicts none, and the MASH approval stands on the label.",
+    },
     sources: [
       {
         grade: "primary",
@@ -503,6 +542,7 @@ export const news: NewsStory[] = [
   {
     slug: "retatrutide-metabolomics-phase-2-jcem-october-2026",
     title: "Retatrutide Phase 2 metabolomics: biomarker shifts mediated 23.2% of weight loss without T2D, 12.7% with T2D",
+    shortTitle: "Retatrutide Phase 2 metabolomics: biomarkers mediated 13% to 23% of weight loss",
     dek: "A post hoc analysis of two Lilly-sponsored Phase 2 trials, published October 16, 2026 in the Journal of Clinical Endocrinology & Metabolism, reports changes in fatty-acid-oxidation and insulin-resistance metabolite clusters.",
     category: "science",
     published: "2026-10-19",
@@ -543,6 +583,7 @@ export const news: NewsStory[] = [
   {
     slug: "novo-cagrisema-redefine-1-women-menopause-october-2026",
     title: "Novo: CagriSema –25.0% body weight in women at 68 weeks – in a post hoc analysis that was not adjusted for multiplicity",
+    shortTitle: "Novo: CagriSema –25.0% body weight in women, in an unadjusted post hoc analysis",
     dek: "Novo Nordisk's October 20, 2026 release, tied to posters at The Menopause Society annual meeting, reports women-only analyses of REDEFINE 1. The company labels both analyses post hoc, exploratory, and hypothesis-generating.",
     category: "clinical",
     published: "2026-10-26",
@@ -564,6 +605,10 @@ export const news: NewsStory[] = [
     openQuestion:
       "If weight loss is similar across menopausal stages but not identical, is the spread a biological signal or the ordinary scatter of subgroups sliced after the fact?",
     compounds: ["cagrilintide", "semaglutide"],
+    newsReflected: {
+      cagrilintide: "Post hoc sponsor analysis of REDEFINE 1, whose primary result the entry already cites; it changes no claim.",
+      semaglutide: "CagriSema data; the semaglutide entry makes no claim about the combination.",
+    },
     sources: [
       {
         grade: "primary",
@@ -576,6 +621,7 @@ export const news: NewsStory[] = [
   {
     slug: "novo-semaglutide-mash-aasld-november-2026",
     title: "Novo's AASLD releases: semaglutide 2.4 mg vs resmetirom in a non-randomized records comparison, and a post hoc subgroup of 106 patients with BMI under 27",
+    shortTitle: "Novo at AASLD: semaglutide MASH records comparison and post hoc subgroup",
     dek: "Two Novo Nordisk releases dated November 6 and 8, 2026, tied to The Liver Meeting (AASLD) in Denver, report semaglutide 2.4 mg liver-marker data in MASH. The company labels one analysis observational and the other post hoc and exploratory.",
     category: "clinical",
     published: "2026-11-09",
@@ -599,6 +645,9 @@ export const news: NewsStory[] = [
     openQuestion:
       "When a sponsor reports records-based comparisons against a competitor and a post hoc subgroup in the same week, how much weight should each carry, and what would each camp need to see to move?",
     compounds: ["semaglutide"],
+    newsReflected: {
+      semaglutide: "Observational and post hoc sponsor releases, not fixed records; they contradict no claim, and the MASH approval stands on the label.",
+    },
     sources: [
       {
         grade: "primary",
@@ -617,6 +666,7 @@ export const news: NewsStory[] = [
   {
     slug: "novo-cagrisema-redefine-9-lower-doses-november-2026",
     title: "Novo: CagriSema at lower doses –20.7% and –21.0% body weight at 68 weeks (efficacy estimand), –19.4% and –18.6% counting everyone randomized",
+    shortTitle: "Novo: lower-dose CagriSema, about 19% to 21% body-weight loss at 68 weeks",
     dek: "Novo Nordisk's November 14, 2026 release reports primary results of REDEFINE 9, the first Phase 3 weight-management trial of CagriSema below 2.4 mg/2.4 mg, presented at ObesityWeek 2026 and stated to be published in The Lancet Diabetes & Endocrinology.",
     category: "clinical",
     published: "2026-11-16",
@@ -639,6 +689,10 @@ export const news: NewsStory[] = [
     openQuestion:
       "If a lower dose produces a similar average result in a trial not built to tell the doses apart, is the interesting number the weight loss or the dropout rate, and who decides which one a dose is chosen for?",
     compounds: ["cagrilintide", "semaglutide"],
+    newsReflected: {
+      cagrilintide: "Sponsor summary of lower CagriSema doses; no claim is added until the journal paper is reviewed, and the cited REDEFINE 1 result still stands.",
+      semaglutide: "CagriSema data; the semaglutide entry makes no claim about the combination.",
+    },
     sources: [
       {
         grade: "primary",
@@ -651,6 +705,7 @@ export const news: NewsStory[] = [
   {
     slug: "novo-cagrisema-early-responders-redefine-1-november-2026",
     title: "Novo: CagriSema early responders lost 25.4% by week 68 vs 17.8% for delayed responders – a post hoc split on observed on-treatment data",
+    shortTitle: "Novo post hoc split: early CagriSema responders lost 25.4% vs 17.8% by week 68",
     dek: "Novo Nordisk's November 15, 2026 release, tied to ObesityWeek 2026, reports two post hoc analyses of REDEFINE 1: weight loss by response at week 8, and patient-reported physical and psychosocial function. The company says the values are not the basis for changing clinical decision-making.",
     category: "clinical",
     published: "2026-11-16",
@@ -672,6 +727,10 @@ export const news: NewsStory[] = [
     openQuestion:
       "If response at eight weeks sorts people into very different outcomes, is that a tool for deciding who continues, or a description that only exists after the fact?",
     compounds: ["cagrilintide", "semaglutide"],
+    newsReflected: {
+      cagrilintide: "Post hoc sponsor analysis of REDEFINE 1, whose primary result the entry already cites; it changes no claim.",
+      semaglutide: "CagriSema data; the semaglutide entry makes no claim about the combination.",
+    },
     sources: [
       {
         grade: "primary",
@@ -684,6 +743,7 @@ export const news: NewsStory[] = [
   {
     slug: "novo-wegovy-food-noise-real-world-obesityweek-november-2026",
     title: "Novo: self-reported food noise fell 0.72 points on a 5-point scale at six months in 26,213 telehealth semaglutide starters – an uncontrolled records study",
+    shortTitle: "Novo: food-noise scores fell on semaglutide in an uncontrolled records study",
     dek: "Two retrospective studies of de-identified Ro telehealth data, announced by Novo Nordisk on November 14, 2026 at ObesityWeek, report lower scores on a food-noise questionnaire after starting semaglutide. Novo says real-world studies cannot determine causality.",
     category: "clinical",
     published: "2026-11-16",
@@ -705,6 +765,9 @@ export const news: NewsStory[] = [
     openQuestion:
       "If people who like the effect are the ones who keep taking the drug and keep answering the survey, is the score measuring the drug or the people who stayed?",
     compounds: ["semaglutide"],
+    newsReflected: {
+      semaglutide: "Uncontrolled records study in a sponsor release; it cannot carry a claim and contradicts none.",
+    },
     sources: [
       {
         grade: "primary",
@@ -717,6 +780,7 @@ export const news: NewsStory[] = [
   {
     slug: "retatrutide-meta-analysis-dom-november-2026",
     title: "Retatrutide meta-analysis of five placebo-controlled trials (2,323 participants): –10.77 kg body weight, more GI adverse events, comparable serious adverse events",
+    shortTitle: "Retatrutide meta-analysis of five trials: –10.77 kg, more GI adverse events",
     dek: "A systematic review and meta-analysis posted online November 26, 2026 in Diabetes, Obesity & Metabolism pools five randomized trials comparing retatrutide with placebo. It is a pooled analysis of existing trials, not a new trial.",
     category: "clinical",
     published: "2026-11-30",
@@ -738,6 +802,9 @@ export const news: NewsStory[] = [
     openQuestion:
       "When a pooled analysis rolls different doses, durations, and populations into one number, who is that number useful to: the reader weighing the drug, or the one deciding what trial to run next?",
     compounds: ["retatrutide"],
+    newsReflected: {
+      retatrutide: "Pools existing trials and adds no participants; it agrees in direction with the cited Phase 2 and Phase 3 claims.",
+    },
     sources: [
       {
         grade: "primary",
@@ -756,6 +823,7 @@ export const news: NewsStory[] = [
   {
     slug: "fda-approves-ozempic-pill-25-mg-december-2026",
     title: "Novo: FDA approves a 25 mg dose of the oral semaglutide 'Ozempic pill' – HbA1c −1.9 vs −1.5 points, body weight −7.0 vs −4.5 kg against the 14 mg dose",
+    shortTitle: "Novo: FDA approves a 25 mg dose of the oral semaglutide 'Ozempic pill'",
     dek: "Novo Nordisk's release dated December 3, 2026 (page metadata December 2) says the FDA approved a higher oral semaglutide dose for adults with type 2 diabetes, based on the Phase 3b PIONEER PLUS trial. The FDA's own action document was not reviewed for this story.",
     category: "regulation",
     published: "2026-12-07",
@@ -789,6 +857,7 @@ export const news: NewsStory[] = [
   {
     slug: "fda-warning-letters-nine-telehealth-glp1-december-2026",
     title: "FDA posts warning letters to nine telehealth firms over compounded GLP-1 marketing; two letters also cite retatrutide",
+    shortTitle: "Nine FDA warning letters on compounded GLP-1 marketing; two cite retatrutide",
     dek: "Nine letters dated November 24, 2026 appeared on FDA's warning letter index on December 8. FDA's stated objection is to website claims such as 'FDA-approved' and 'FDA-registered' applied to compounded semaglutide and tirzepatide.",
     category: "enforcement",
     published: "2026-12-13",
@@ -811,6 +880,11 @@ export const news: NewsStory[] = [
     openQuestion:
       "If telehealth firms are barred from implying they compound what a partner pharmacy compounds, who is the patient supposed to hold responsible for what is in the vial?",
     compounds: ["semaglutide", "tirzepatide", "retatrutide"],
+    newsReflected: {
+      semaglutide: "Letters about marketing of compounded copies, not the approved product; the entry's status and evidence are unchanged.",
+      tirzepatide: "Letters about marketing of compounded copies, not the approved product; the entry's status and evidence are unchanged.",
+      retatrutide: "Letters to sellers; the entry already says no product is approved and material sold outside trials is unapproved and unverified.",
+    },
     sources: [
       {
         grade: "primary",
@@ -841,6 +915,7 @@ export const news: NewsStory[] = [
   {
     slug: "novo-wegovy-menopause-lancet-december-2026",
     title: "Novo: semaglutide weight loss of 16.5%–17.8% (2.4 mg) and 19.7%–22.6% (7.2 mg) across menopausal stages – an exploratory post hoc analysis",
+    shortTitle: "Novo post hoc: semaglutide weight loss by menopausal stage, 16.5% to 22.6%",
     dek: "Novo Nordisk's December 8, 2026 release reports pooled STEP and STEP UP analyses by menopausal status in women without diabetes. The company labels the work exploratory and post hoc and says the two doses were not compared directly.",
     category: "clinical",
     published: "2026-12-13",
@@ -862,6 +937,9 @@ export const news: NewsStory[] = [
     openQuestion:
       "If the drug performs about the same before and after menopause, is that the finding, or only what a subgroup split designed after the fact can show?",
     compounds: ["semaglutide"],
+    newsReflected: {
+      semaglutide: "Exploratory post hoc sponsor summary of STEP and STEP UP; the journal article was not reviewed, and it contradicts no claim.",
+    },
     sources: [
       {
         grade: "primary",
@@ -874,6 +952,7 @@ export const news: NewsStory[] = [
   {
     slug: "retatrutide-meta-analysis-naunyn-schmiedeberg-december-2026",
     title: "Second retatrutide meta-analysis (six trials, 4,369 participants): –10.76 to –18.35 percentage points of body weight by dose, with more GI discontinuations at 12 mg",
+    shortTitle: "Second retatrutide meta-analysis: –10.76 to –18.35 points of body weight by dose",
     dek: "A systematic review and meta-analysis published online December 8, 2026 in Naunyn-Schmiedeberg's Archives of Pharmacology pools six randomized trials. It follows a November meta-analysis of five trials and overlaps with it; it is a pooled analysis, not a new trial.",
     category: "clinical",
     published: "2026-12-14",
@@ -896,6 +975,9 @@ export const news: NewsStory[] = [
     openQuestion:
       "When two independent teams pool overlapping trials and land on different headline numbers, is the spread a sign of how fragile pooled estimates are, or of how much the choice of trials and comparators matters?",
     compounds: ["retatrutide"],
+    newsReflected: {
+      retatrutide: "Pools existing trials and adds no participants; it agrees in direction with the cited Phase 2 and Phase 3 claims.",
+    },
     sources: [
       {
         grade: "primary",
@@ -912,6 +994,11 @@ export const news: NewsStory[] = [
     ],
   },
 ];
+
+/** The card and share-image headline: `shortTitle`, else the full title. */
+export function cardTitle(n: Pick<NewsStory, "title" | "shortTitle">): string {
+  return n.shortTitle ?? n.title;
+}
 
 export function getStory(slug: string): NewsStory | undefined {
   return news.find((n) => n.slug === slug);

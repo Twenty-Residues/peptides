@@ -22,14 +22,22 @@ jobs:
         run: npm run check:sources
       - name: Catalog integrity (schema, tags, dates, citations)
         run: npm run check:catalog:ci
+      - name: Review freshness (warn at 90 days, fail at 180)
+        run: npm run check:review:ci
+      - name: Supersession (news and monographs agree)
+        run: npm run check:supersession:ci
       - name: Voice (VOICE.md rules, strict)
         run: npm run check:voice:ci
       - name: Worklists are current
+        # review-check.md carries an age column that changes daily, so it is
+        # regenerated here but not diffed.
         run: |
           npm run check:voice
           npm run check:catalog
-          git diff --exit-code -I '^Generated ' docs/ || {
-            echo "::error::docs/*-check.md is stale. Run 'npm run check:voice' and 'npm run check:catalog' and commit the result."; exit 1; }
+          npm run check:review
+          npm run check:supersession
+          git diff --exit-code -I '^Generated ' -- docs/ ':!docs/review-check.md' || {
+            echo "::error::docs/*-check.md is stale. Run 'npm run check:voice', 'npm run check:catalog' and 'npm run check:supersession' and commit the result."; exit 1; }
       - name: Unit tests
         run: npm test
       - name: Typecheck

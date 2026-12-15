@@ -105,7 +105,7 @@ export default function Home() {
           {[
             {
               k: "Independent by design",
-              v: "No products, no affiliate links, no commissions. That is what lets us call thin evidence thin.",
+              v: "No products, no affiliate links, no commissions.",
             },
             {
               k: `${totalClaims} claims, each tiered`,

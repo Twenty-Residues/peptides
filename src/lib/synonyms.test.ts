@@ -1,0 +1,76 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { cardData, peptides } from "./peptides";
+import { buildSearchIndex, scoreEntry } from "./search";
+import { cardMatches, levenshtein, SYNONYMS, synonymSlugs } from "./synonyms";
+
+const slugs = new Set(peptides.map((p) => p.slug));
+const index = buildSearchIndex();
+const search = (q: string) => {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  return index
+    .map((e) => ({ e, s: scoreEntry(e, words) }))
+    .filter((x) => x.s > 0)
+    .sort((a, b) => b.s - a.s)
+    .map((x) => x.e);
+};
+const peptideHits = (q: string) =>
+  search(q).filter((e) => e.kind === "peptide").map((e) => e.slug);
+const catalogHits = (q: string) =>
+  peptides.map(cardData).filter((c) => cardMatches(c, q)).map((c) => c.slug);
+
+test("every slug in the synonym map exists in the catalog", () => {
+  for (const [key, list] of Object.entries(SYNONYMS)) {
+    assert.ok(list.length > 0, `"${key}" maps to nothing`);
+    assert.equal(key, key.toLowerCase().trim(), `"${key}" must be lower-case`);
+    for (const s of list) assert.ok(slugs.has(s), `"${key}" → unknown slug "${s}"`);
+  }
+});
+
+test("synonyms match whole words and phrases, not fragments", () => {
+  assert.ok(synonymSlugs("fat loss").has("semaglutide"));
+  assert.ok(synonymSlugs("Healing").has("bpc-157"));
+  assert.equal(synonymSlugs("tanzania").size, 0);
+  assert.equal(synonymSlugs("fat").size, 0);
+});
+
+test('"fat loss" returns the GLP-1 entries in search and in the catalog', () => {
+  const glp1 = peptides.filter((p) => p.tags.includes("GLP-1")).map((p) => p.slug);
+  assert.ok(glp1.length >= 4);
+  for (const hits of [peptideHits("fat loss"), catalogHits("fat loss")]) {
+    for (const s of glp1) assert.ok(hits.includes(s), `${s} missing from ${hits.join(", ")}`);
+  }
+});
+
+test('"healing" returns bpc-157 in search and in the catalog', () => {
+  assert.ok(peptideHits("healing").includes("bpc-157"));
+  assert.ok(catalogHits("healing").includes("bpc-157"));
+});
+
+test("a synonym hit scores like a tag hit (+2)", () => {
+  const bpc = index.find((e) => e.slug === "bpc-157")!;
+  assert.equal(scoreEntry(bpc, ["healing"]), 2);
+  assert.equal(scoreEntry({ ...bpc, slug: undefined }, ["healing"]), 0);
+});
+
+test("a one-letter misspelling of a drug name still finds it", () => {
+  assert.equal(levenshtein("tirzepatid", "tirzepatide"), 1);
+  assert.equal(levenshtein("semaglutdie", "semaglutide"), 2);
+  assert.equal(peptideHits("tirzepatid")[0], "tirzepatide");
+  assert.equal(peptideHits("semeglutide")[0], "semaglutide");
+  assert.ok(catalogHits("retatrutid").includes("retatrutide"));
+  assert.ok(catalogHits("ozempik").includes("semaglutide"), "brand names count as names");
+});
+
+test("typo tolerance is for names and titles only, not keywords or prose", () => {
+  // "recovery" is in no title; one edit away ("recovary") must not match via keywords.
+  assert.deepEqual(peptideHits("recovary"), []);
+  // Short words are never fuzzed.
+  assert.deepEqual(peptideHits("kpx"), []);
+});
+
+test("plain queries behave as before", () => {
+  assert.equal(peptideHits("reta")[0], "retatrutide");
+  assert.deepEqual(peptideHits("zzzz"), []);
+  assert.equal(catalogHits("").length, peptides.length);
+});

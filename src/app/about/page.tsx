@@ -36,9 +36,7 @@ export default function AboutPage() {
       </h2>
       <ul className="mt-3 max-w-prose list-disc space-y-2 pl-5 leading-relaxed text-ink/75">
         <li>
-          <span className="font-semibold text-plum">Independent by design.</span> No
-          products, no affiliate links, no commissions. Nothing on this page is
-          tuned to move a sale, so we can call thin evidence thin.
+          <span className="font-semibold text-plum">Independent by design.</span>
         </li>
         <li>
           <span className="font-semibold text-plum">We grade claims, not

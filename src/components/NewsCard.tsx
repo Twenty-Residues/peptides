@@ -2,6 +2,7 @@ import Link from "next/link";
 import {
   CATEGORY_LABEL,
   STATUS_LABEL,
+  cardTitle,
   primaryCount,
   type NewsStory,
 } from "@/lib/news";
@@ -44,8 +45,11 @@ export function NewsCard({ story }: { story: NewsStory }) {
         <span className="text-muted">{fmtDate(story.updated ?? story.published)}</span>
         <StatusPill status={story.status} />
       </div>
-      <h3 className="mt-2 font-serif text-xl leading-snug font-semibold text-plum group-hover:text-plum-500">
-        {story.title}
+      <h3
+        title={story.shortTitle ? story.title : undefined}
+        className="mt-2 line-clamp-3 font-serif text-xl leading-snug font-semibold text-plum group-hover:text-plum-500"
+      >
+        {cardTitle(story)}
       </h3>
       <p className="mt-2 max-w-prose text-sm leading-relaxed text-ink/75">
         {story.dek}

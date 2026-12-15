@@ -1,4 +1,4 @@
-import { CATEGORY_LABEL, getStory, news, primaryCount, STATUS_LABEL } from "@/lib/news";
+import { CATEGORY_LABEL, cardTitle, getStory, news, primaryCount, STATUS_LABEL } from "@/lib/news";
 import { ogCard, OG_SIZE } from "@/lib/og";
 import { BRAND, SIGNAL_ON_DARK } from "@/lib/brand";
 
@@ -21,7 +21,7 @@ export default async function Image({
   const primaries = primaryCount(s);
   return ogCard({
     eyebrow: CATEGORY_LABEL[s.category],
-    headline: s.title,
+    headline: cardTitle(s),
     sub: s.openQuestion,
     pills: [
       {
@@ -32,7 +32,7 @@ export default async function Image({
         color: SIGNAL_ON_DARK.info,
         label: `${primaries} primary ${primaries === 1 ? "record" : "records"}`,
       },
-      { color: BRAND.gold, label: "No ads · no verdicts" },
+      { color: BRAND.gold, label: "No ads" },
     ],
   });
 }

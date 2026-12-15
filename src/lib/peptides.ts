@@ -13,6 +13,8 @@ export type Claim = {
    */
   kind?: "efficacy" | "regulatory";
   source?: Source;
+  /** Set when a newer record overtakes this claim. See {@link Supersession}. */
+  supersededBy?: Supersession;
 };
 
 /** Regulatory posture — stated as fact, per VOICE.md (replaces "dosage"). */
@@ -36,6 +38,23 @@ export type Sequence = {
 export type Safety = { text: string; source?: Source };
 export type FAQ = { q: string; a: string };
 export type ChangeLogEntry = { date: string; note: string };
+
+/**
+ * A pointer from something on the page to the record that has overtaken it.
+ * Set on a claim (banner under the claim) or on the entry (banner above the
+ * evidence section). The site must not contradict itself: when a news story
+ * or a newer record changes what a claim says, either the claim is raised to
+ * match or it carries this.
+ */
+export type Supersession = {
+  /** Site path (e.g. /news/…) or a fixed-record URL. */
+  href: string;
+  /** One line: what changed and what the reader should read instead. */
+  note: string;
+};
+
+/** A named medical reviewer. Never filled with a placeholder. */
+export type Reviewer = { name: string; credential: string };
 
 /** Tiers of the efficacy claims only — what the floor badge should reflect. */
 export function efficacyTiers(p: Peptide): Tier[] {
@@ -98,10 +117,25 @@ export type Peptide = {
   openQuestions?: string[];
   tags: string[];
   claims: Claim[];
-  /** Placeholder byline until the reviewer is named (user-owned). */
-  reviewedBy?: string;
-  /** ISO date of last substantive review — drives "Last updated" + schema. */
+  /**
+   * The named medical reviewer. Leave unset until a real person has reviewed
+   * the entry: the byline then shows the honest "pending" line.
+   */
+  reviewedBy?: Reviewer;
+  /**
+   * ISO date the content last changed — drives "Last updated", the sitemap's
+   * lastModified and dateModified. A review that changes nothing does not
+   * move it.
+   */
   updated?: string;
+  /**
+   * ISO date an editor last re-read the entry against the record and found it
+   * still accurate. Distinct from `updated`; never older than it. Checked by
+   * scripts/check-review.mjs (warn past 90 days, fail past 180).
+   */
+  reviewed: string;
+  /** Set when the whole entry is overtaken (banner above the evidence). */
+  supersededBy?: Supersession;
   changelog?: ChangeLogEntry[];
 };
 
@@ -149,6 +183,14 @@ export function cardData(p: Peptide): CardData {
 const REVIEWED = "2026-09-19";
 /** December 2026 status review: Drugs@FDA, PubMed and ClinicalTrials.gov re-checked. */
 const DEC_REVIEW = "2026-12-15";
+/**
+ * Backfill for `reviewed`. Inferred, not a fresh review: it is the date of the
+ * December 2026 status review, the latest re-check each entry's changelog
+ * records. That pass re-checked regulatory status and new trials; it did not
+ * re-read every claim. The September batch date (REVIEWED) can't be used: it
+ * is older than every entry's `updated`, and ten entries were added after it.
+ */
+const BACKFILL_REVIEWED = DEC_REVIEW;
 const VERIFIED_LOG: ChangeLogEntry[] = [
   {
     date: REVIEWED,
@@ -239,6 +281,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added the MASH accelerated approval (Aug 2025), the oral cardiovascular indication (Oct 2025), Wegovy tablets (Dec 2025), a higher Wegovy injection dose (Mar 2026) and a higher Ozempic tablet dose (Dec 2026)." }],
   },
   {
@@ -319,6 +362,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added pediatric type 2 diabetes (Dec 2025) and the cardiovascular risk-reduction indication from SURPASS-CVOT (Aug 2026)." }],
   },
   {
@@ -380,6 +424,22 @@ export const peptides: Peptide[] = [
         },
       },
       {
+        text: "Reduced knee-osteoarthritis pain by 1.61 to 1.83 points more than placebo on the 0 to 10 WOMAC pain score at 68 weeks in 445 adults with obesity, with more serious adverse events than placebo (TRIUMPH-4, Phase 3).",
+        tier: 1,
+        source: {
+          label: "Schnitzer et al., 2026 (NEJM, TRIUMPH-4)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/43001755/",
+        },
+      },
+      {
+        text: "Lowered the apnea-hypopnea index by 8.9 to 15.1 more events per hour than placebo at 80 weeks in 448 adults with type 2 diabetes and moderate-to-severe sleep apnea (TRIUMPH-2-OSA, Phase 3).",
+        tier: 1,
+        source: {
+          label: "Grunstein et al., 2026 (NEJM, TRIUMPH sleep apnea)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42904878/",
+        },
+      },
+      {
         text: "83% of participants lost ≥15% body weight and mean loss reached ~24.2% at 48 weeks on the top dose in a Phase 2 RCT.",
         tier: 2,
         source: {
@@ -406,7 +466,8 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
-    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Added the published Phase 3 TRIUMPH-1 result (NEJM, 2026) as Tier 1; confirmed no approval in Drugs@FDA." }],
+    reviewed: BACKFILL_REVIEWED,
+    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Added the published Phase 3 TRIUMPH-1 result (NEJM, 2026) as Tier 1; confirmed no approval in Drugs@FDA." }, { date: DEC_REVIEW, note: "Added the published TRIUMPH-4 knee-osteoarthritis and TRIUMPH-2 sleep-apnea results (NEJM, 2026) as Tier 1 claims, so the entry matches the news desk. Reviewed against those records." }],
   },
   {
     slug: "aod-9604",
@@ -474,6 +535,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [...VERIFIED_LOG, { date: "2026-10-01", note: "Added FAQs." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register); no new published human trial since the last review." }],
   },
 
@@ -545,6 +607,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added the Egrifta WR formulation (Mar 2025); indication unchanged." }],
   },
   {
@@ -629,6 +692,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -739,6 +803,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -822,6 +887,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorisation (EMA register); added the registered rotator-cuff Phase 1 trial. No new published human trial." }],
   },
   {
@@ -898,6 +964,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -973,6 +1040,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register); no new published human trial since the last review." }],
   },
   {
@@ -1049,6 +1117,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -1152,6 +1221,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -1234,6 +1304,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -1314,6 +1385,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [
       ...VERIFIED_LOG,
       { date: "2026-10-01", note: "Added safety section." },
@@ -1401,6 +1473,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -1478,6 +1551,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA); no centralised EU authorisation (EMA register). Approvals in other countries were not individually re-verified." }],
   },
 
@@ -1548,6 +1622,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA; no change to the indication." }],
   },
   {
@@ -1633,6 +1708,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorisation (EMA register); added the registered Phase 2 vitiligo trial (NCT07437560, no results)." }],
   },
   // ── Added 2026-10-01: a deliberate widening, one batch per browse gap ──
@@ -1722,6 +1798,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA; no change to the indications." },
@@ -1814,6 +1891,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Confirmed no approval in Drugs@FDA; noted the December 2025 US filing for CagriSema." },
@@ -1898,6 +1976,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: Geref remains listed as discontinued in Drugs@FDA; no other approved product." }],
   },
   {
@@ -1975,6 +2054,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: Japan's PMDA still lists pralmorelin as a diagnostic agent (label revised July 2025); no US approval or EU authorisation." }],
   },
   {
@@ -2057,6 +2137,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register); no new published human trial since the last review." }],
   },
   {
@@ -2140,6 +2221,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register); no new published human trial since the last review." }],
   },
   {
@@ -2220,6 +2302,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "US regulatory status re-checked against Drugs@FDA; no change to the indication." },
@@ -2317,6 +2400,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorisation (EMA register). The topical program's later Phase 2 trial (NCT05608187) is listed as terminated." }],
   },
   {
@@ -2404,6 +2488,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Replaced the “Phase 3 ongoing” claim with ARISE-3’s posted Phase 3 results (no difference from placebo) and noted the completed neurotrophic keratopathy Phase 3 (NCT05555589, no results posted)." },
@@ -2497,6 +2582,7 @@ export const peptides: Peptide[] = [
       },
     ],
     updated: DEC_REVIEW,
+    reviewed: BACKFILL_REVIEWED,
     changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register); no new published human trial since the last review." }],
   },
 ];

@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { BRAND, SIGNAL_ON_DARK } from "@/lib/brand";
+import { headlineSize, OG_HEADLINE_LINES } from "@/lib/og-headline";
 
 /**
  * Shared Open Graph card. The share unit of the site is a single line — a
@@ -15,6 +16,7 @@ const font = (file: string) =>
 export const OG_SIZE = { width: 1200, height: 630 };
 
 export type OgPill = { color: string; label: string };
+
 
 export async function ogCard({
   eyebrow,
@@ -31,7 +33,6 @@ export async function ogCard({
     font("Lora-Medium.ttf"),
     font("Inter-Regular.ttf"),
   ]);
-  const long = headline.length > 90;
   return new ImageResponse(
     (
       <div
@@ -90,10 +91,11 @@ export async function ogCard({
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
-              fontSize: long ? 50 : 62,
+              fontSize: headlineSize(headline),
               lineHeight: 1.12,
               maxWidth: 1040,
-              display: "flex",
+              display: "block",
+              lineClamp: OG_HEADLINE_LINES,
             }}
           >
             {headline}
