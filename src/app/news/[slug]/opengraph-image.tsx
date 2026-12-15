@@ -1,5 +1,6 @@
 import { CATEGORY_LABEL, getStory, news, primaryCount, STATUS_LABEL } from "@/lib/news";
 import { ogCard, OG_SIZE } from "@/lib/og";
+import { BRAND, SIGNAL_ON_DARK } from "@/lib/brand";
 
 export const alt = "Peptides.info news";
 export const size = OG_SIZE;
@@ -24,14 +25,14 @@ export default async function Image({
     sub: s.openQuestion,
     pills: [
       {
-        color: s.status === "settled" ? "#34d399" : "#fbbf24",
+        color: s.status === "settled" ? SIGNAL_ON_DARK.good : SIGNAL_ON_DARK.caution,
         label: STATUS_LABEL[s.status],
       },
       {
-        color: "#38bdf8",
+        color: SIGNAL_ON_DARK.info,
         label: `${primaries} primary ${primaries === 1 ? "record" : "records"}`,
       },
-      { color: "#ffc107", label: "No ads · no verdicts" },
+      { color: BRAND.gold, label: "No ads · no verdicts" },
     ],
   });
 }

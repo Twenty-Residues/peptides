@@ -236,7 +236,7 @@ export default function Home() {
               <h2 className="font-serif text-2xl font-medium text-surface">
                 How to read a badge
               </h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-surface/85">
+              <p className="mt-3 text-base leading-relaxed text-surface/85">
                 Every claim on the site carries one of four tiers. The badge on
                 an entry shows the strongest tier any of its claims reaches, so
                 you know the ceiling before you read a word.

@@ -122,7 +122,7 @@ export default async function ComparisonPage({
     <tr key={label} className="align-top">
       <th
         scope="row"
-        className="py-3 pr-4 pl-5 text-left text-[11px] font-medium tracking-wide text-muted uppercase"
+        className="py-3 pr-4 pl-5 text-left text-xs font-medium tracking-wide text-muted uppercase"
       >
         {label}
       </th>
@@ -208,7 +208,7 @@ export default async function ComparisonPage({
             <tr className="align-top">
               <th
                 scope="row"
-                className="py-3 pr-4 pl-5 text-left text-[11px] font-medium tracking-wide text-muted uppercase"
+                className="py-3 pr-4 pl-5 text-left text-xs font-medium tracking-wide text-muted uppercase"
               >
                 Best evidence
               </th>
@@ -259,7 +259,7 @@ export default async function ComparisonPage({
         <div className="mt-5 overflow-x-auto rounded-2xl border border-line bg-surface shadow-sm">
           <table className="w-full border-collapse text-left">
             <thead>
-              <tr className="border-b border-line text-[11px] font-medium tracking-wide text-muted uppercase">
+              <tr className="border-b border-line text-xs font-medium tracking-wide text-muted uppercase">
                 <th scope="col" className="py-3 pr-4 pl-5">
                   Aspect
                 </th>

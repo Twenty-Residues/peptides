@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { BRAND, SIGNAL_ON_DARK } from "@/lib/brand";
 
 /**
  * Shared Open Graph card. The share unit of the site is a single line — a
@@ -40,8 +41,8 @@ export async function ogCard({
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "linear-gradient(135deg, #2f1e4e 0%, #241539 100%)",
-          color: "#ffffff",
+          background: `linear-gradient(135deg, ${BRAND.plum} 0%, ${BRAND.plumDeep} 100%)`,
+          color: BRAND.white,
           padding: "64px 80px",
           fontFamily: "Lora, Georgia, serif",
         }}
@@ -56,19 +57,19 @@ export async function ogCard({
         >
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
             <svg viewBox="0 0 64 64" width="52" height="52">
-              <rect width="64" height="64" rx="14" fill="#ffffff" fillOpacity="0.08" />
+              <rect width="64" height="64" rx="14" fill={BRAND.white} fillOpacity="0.08" />
               <path
                 d="M14 38 L32 26 L50 38"
                 fill="none"
-                stroke="#ffffff"
+                stroke={BRAND.white}
                 strokeOpacity="0.55"
                 strokeWidth="4"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
-              <circle cx="14" cy="38" r="8" fill="#ffffff" />
-              <circle cx="32" cy="26" r="9" fill="#ffc107" />
-              <circle cx="50" cy="38" r="8" fill="#ffffff" />
+              <circle cx="14" cy="38" r="8" fill={BRAND.white} />
+              <circle cx="32" cy="26" r="9" fill={BRAND.gold} />
+              <circle cx="50" cy="38" r="8" fill={BRAND.white} />
             </svg>
             <div style={{ fontSize: 30, fontWeight: 600, fontFamily: "Lora" }}>
               Peptides.info
@@ -79,7 +80,7 @@ export async function ogCard({
               fontSize: 22,
               letterSpacing: 3,
               textTransform: "uppercase",
-              color: "#ffc107",
+              color: BRAND.gold,
             }}
           >
             {eyebrow}
@@ -102,7 +103,7 @@ export async function ogCard({
               style={{
                 fontSize: 26,
                 marginTop: 24,
-                color: "#d9cfe6",
+                color: BRAND.haze,
                 maxWidth: 1000,
                 fontFamily: "Inter, Arial, sans-serif",
                 display: "flex",
@@ -131,7 +132,7 @@ export async function ogCard({
                 padding: "8px 18px",
                 borderRadius: 999,
                 border: "1.5px solid rgba(255,255,255,0.25)",
-                color: "#efe9f5",
+                color: BRAND.mist,
               }}
             >
               <div
@@ -159,8 +160,8 @@ export async function ogCard({
 }
 
 export const TIER_COLOR: Record<number, string> = {
-  1: "#34d399",
-  2: "#38bdf8",
-  3: "#fbbf24",
-  4: "#a3a3a3",
+  1: SIGNAL_ON_DARK.good,
+  2: SIGNAL_ON_DARK.info,
+  3: SIGNAL_ON_DARK.caution,
+  4: SIGNAL_ON_DARK.quiet,
 };

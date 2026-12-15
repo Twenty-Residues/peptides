@@ -22,12 +22,12 @@ export function Footer() {
             <p className="text-xs font-semibold tracking-widest text-plum-500 uppercase">
               Browse
             </p>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-2 space-y-0.5">
               {categories.map((c) => (
                 <li key={c.slug}>
                   <Link
                     href={`/peptides?category=${c.slug}`}
-                    className="hover:text-plum hover:underline"
+                    className="inline-block py-1 hover:text-plum hover:underline"
                   >
                     {c.label}
                   </Link>
@@ -40,7 +40,7 @@ export function Footer() {
             <p className="text-xs font-semibold tracking-widest text-plum-500 uppercase">
               Site
             </p>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-2 space-y-0.5">
               {[
                 ...primaryNav(),
                 ...footerNav.filter(
@@ -50,7 +50,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="hover:text-plum hover:underline"
+                    className="inline-block py-1 hover:text-plum hover:underline"
                   >
                     {item.label}
                   </Link>
@@ -59,7 +59,7 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${editorial.contact}`}
-                  className="hover:text-plum hover:underline"
+                  className="inline-block py-1 hover:text-plum hover:underline"
                 >
                   Report a correction
                 </a>

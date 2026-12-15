@@ -22,7 +22,7 @@ export function NavLinks({
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`${className} text-sm font-medium transition-colors hover:text-plum ${
+            className={`${className} py-1 text-sm font-medium transition-colors hover:text-plum ${
               active ? "text-plum" : "text-ink/70"
             }`}
           >

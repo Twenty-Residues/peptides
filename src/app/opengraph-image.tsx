@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { BRAND, SIGNAL_ON_DARK } from "@/lib/brand";
 
 /** Bundled so the OG image uses the site's own type pairing. */
 const font = (file: string) =>
@@ -23,26 +24,26 @@ export default async function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "linear-gradient(135deg, #2f1e4e 0%, #241539 100%)",
-          color: "#ffffff",
+          background: `linear-gradient(135deg, ${BRAND.plum} 0%, ${BRAND.plumDeep} 100%)`,
+          color: BRAND.white,
           padding: "72px 80px",
           fontFamily: "Lora, Georgia, serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <svg viewBox="0 0 64 64" width="72" height="72">
-            <rect width="64" height="64" rx="15" fill="#ffffff" fillOpacity="0.08" />
+            <rect width="64" height="64" rx="15" fill={BRAND.white} fillOpacity="0.08" />
             <path
               d="M15 41 32 22 49 41"
               fill="none"
-              stroke="#c1afd9"
+              stroke={BRAND.lilac}
               strokeWidth="4"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            <circle cx="15" cy="41" r="6.5" fill="#faf6ff" />
-            <circle cx="32" cy="22" r="8" fill="#ffc107" />
-            <circle cx="49" cy="41" r="6.5" fill="#faf6ff" />
+            <circle cx="15" cy="41" r="6.5" fill={BRAND.pearl} />
+            <circle cx="32" cy="22" r="8" fill={BRAND.gold} />
+            <circle cx="49" cy="41" r="6.5" fill={BRAND.pearl} />
           </svg>
           <div style={{ fontSize: 40, fontWeight: 600, letterSpacing: -0.5 }}>
             Peptides.info
@@ -62,14 +63,14 @@ export default async function OpengraphImage() {
             <span>Every peptide, graded</span>
             <div style={{ display: "flex", gap: 22 }}>
               <span>by how well it&apos;s</span>
-              <span style={{ color: "#ffc107" }}>proven.</span>
+              <span style={{ color: BRAND.gold }}>proven.</span>
             </div>
           </div>
           <div
             style={{
               fontSize: 30,
               marginTop: 32,
-              color: "#d9cfe6",
+              color: BRAND.haze,
               fontFamily: "Inter, Arial, sans-serif",
             }}
           >
@@ -86,10 +87,10 @@ export default async function OpengraphImage() {
           }}
         >
           {[
-            ["#34d399", "T1 Established"],
-            ["#38bdf8", "T2 Clinical"],
-            ["#fbbf24", "T3 Preclinical"],
-            ["#a3a3a3", "T4 Emerging"],
+            [SIGNAL_ON_DARK.good, "T1 Established"],
+            [SIGNAL_ON_DARK.info, "T2 Clinical"],
+            [SIGNAL_ON_DARK.caution, "T3 Preclinical"],
+            [SIGNAL_ON_DARK.quiet, "T4 Emerging"],
           ].map(([c, label]) => (
             <div
               key={label}
@@ -100,7 +101,7 @@ export default async function OpengraphImage() {
                 padding: "8px 18px",
                 borderRadius: 999,
                 border: "1.5px solid rgba(255,255,255,0.25)",
-                color: "#efe9f5",
+                color: BRAND.mist,
               }}
             >
               <div
