@@ -5,21 +5,10 @@ import { useRouter } from "next/navigation";
 import type { CardData } from "@/lib/peptides";
 import { TIERS, type Tier } from "@/lib/evidence";
 import { categories, inCategory } from "@/lib/categories";
+import { cardMatches as matches } from "@/lib/synonyms";
 import { PeptideCard } from "./PeptideCard";
 
 type Sort = "evidence" | "name";
-
-function matches(p: CardData, q: string) {
-  if (!q) return true;
-  const hay = [p.name, ...p.aka, p.class, p.hook, ...p.tags]
-    .join(" ")
-    .toLowerCase();
-  return q
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean)
-    .every((word) => hay.includes(word));
-}
 
 export function CatalogExplorer({
   peptides,
@@ -169,6 +158,26 @@ export function CatalogExplorer({
             Try a brand name, a class like “GLP-1”, or a goal like “repair”.
             Missing a peptide you expected? Tell us and we&apos;ll queue it.
           </p>
+          <p className="mt-5 text-xs font-semibold tracking-widest text-muted uppercase">
+            Or browse a category
+          </p>
+          <ul className="mt-2 flex flex-wrap justify-center gap-2">
+            {categories.map((c) => (
+              <li key={c.slug}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQ("");
+                    setTier(0);
+                    setCategory(c.slug);
+                  }}
+                  className={chip(false)}
+                >
+                  {c.label}
+                </button>
+              </li>
+            ))}
+          </ul>
           <button
             type="button"
             onClick={clear}

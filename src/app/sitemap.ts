@@ -19,6 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/terms`, changeFrequency: "yearly", priority: 0.3 },
   ];
 
+  // lastModified follows `updated` (the content changed), never `reviewed`:
+  // a review that changes nothing must not make a page look newer than it is.
   const monographs: MetadataRoute.Sitemap = peptides.map((p) => ({
     url: `${base}/peptides/${p.slug}`,
     lastModified: p.updated ? new Date(p.updated) : undefined,

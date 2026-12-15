@@ -39,9 +39,6 @@ export default function MethodologyPage() {
                 {TIERS[t].label}.
               </span>{" "}
               {TIERS[t].blurb}
-              <span className="mt-1 block text-sm text-muted">
-                In short: {TIERS[t].plain}
-              </span>
             </dd>
           </div>
         ))}
@@ -76,13 +73,8 @@ export default function MethodologyPage() {
         revise the entry and log what changed and when.
       </p>
 
-      <h2 className="mt-12 text-2xl font-medium text-plum">
-        No conflict of interest
-      </h2>
-      <p className="mt-3 max-w-prose text-ink/75">
-        We don&apos;t sell or promote products – no affiliate links, no
-        commissions. Nothing in a monograph is written to move a transaction, which is
-        precisely what lets us grade thin evidence as thin.
+      <p className="mt-12 max-w-prose font-semibold text-plum">
+        No conflict of interest.
       </p>
 
       <h2 className="mt-12 text-2xl font-medium text-plum">Corrections</h2>

@@ -3,6 +3,7 @@ import { evidenceFloor } from "./evidence";
 import { comparisons } from "./comparisons";
 import { CATEGORY_LABEL, sortedNews } from "./news";
 import { footerNav } from "./site";
+import { fuzzyNameHit, synonymSlugs, synonymWords } from "./synonyms";
 
 /**
  * One static index for the whole site. Built on the server at render time
@@ -21,6 +22,8 @@ export type SearchEntry = {
   meta?: string;
   /** Lower-cased words the query is matched against. Not shown. */
   keywords: string;
+  /** Catalog slug, for peptide entries: lets synonyms (src/lib/synonyms.ts) reach them. */
+  slug?: string;
 };
 
 export const KIND_LABEL: Record<SearchKind, string> = {
@@ -40,6 +43,7 @@ export function buildSearchIndex(): SearchEntry[] {
       title: p.name,
       sub: p.hook,
       href: `/peptides/${p.slug}`,
+      slug: p.slug,
       meta: floor ? `T${floor}` : undefined,
       keywords: [p.name, ...(p.aka ?? []), p.class, p.hook, ...p.tags, p.slug]
         .join(" ")
@@ -122,16 +126,27 @@ export function buildSearchIndex(): SearchEntry[] {
  * title hits outrank keyword hits, and prefix hits outrank substring hits.
  * Keywords match on word prefixes only, so "reta" finds retatrutide and not
  * sec-reta-gogue.
+ *
+ * Two fallbacks widen recall without outranking a real match:
+ *   - a synonym ("fat loss", "healing", see src/lib/synonyms.ts) that maps to
+ *     this entry's slug scores like a keyword hit (+2), once per synonym phrase;
+ *   - a word within one edit of a title word ("tirzepatid") scores +1.
+ *     Titles only, never keywords, so typos can't match prose.
  */
 export function scoreEntry(e: SearchEntry, words: string[]): number {
   const title = e.title.toLowerCase();
-  let score = 0;
+  const query = words.join(" ");
+  const synHit = e.slug !== undefined && synonymSlugs(query).has(e.slug);
+  const consumed = synHit ? synonymWords(query) : new Set<string>();
+  let score = synHit ? 2 : 0;
   for (const w of words) {
     if (title.startsWith(w)) score += 6;
     else if (title.split(/[\s\-–]+/).some((t) => t.startsWith(w))) score += 4;
     else if (title.includes(w)) score += 3;
     else if (e.keywords.split(/[\s\-–/(),.]+/).some((k) => k.startsWith(w)))
       score += 2;
+    else if (consumed.has(w)) continue;
+    else if (fuzzyNameHit(w, e.title)) score += 1;
     else return 0;
   }
   return score;

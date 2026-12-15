@@ -20,6 +20,7 @@ import { comparisons, comparisonsFor, pairOf } from "./comparisons";
 
 const fixture: Peptide = {
   slug: "x",
+  reviewed: "2026-12-15",
   name: "X",
   class: "test",
   hook: "h",

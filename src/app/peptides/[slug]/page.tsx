@@ -20,6 +20,8 @@ import { newsForCompound } from "@/lib/news";
 import { NewsCard } from "@/components/NewsCard";
 import { ProposeQuestion } from "@/components/ProposeQuestion";
 import { ShareRow } from "@/components/ShareRow";
+import { SupersededBanner } from "@/components/SupersededBanner";
+import { reviewOverdue, todayIso } from "@/lib/review";
 
 export function generateStaticParams() {
   return peptides.map((p) => ({ slug: p.slug }));
@@ -115,6 +117,8 @@ export default async function PeptidePage({
   const cats = categoriesFor(p);
   const headToHead = comparisonsFor(p);
   const inTheNews = newsForCompound(p.slug);
+  // Static pages: "today" is the build date, so a rebuild refreshes the chip.
+  const overdue = reviewOverdue(p.reviewed, todayIso());
 
   // Collect a de-duplicated, numbered reference list across the whole entry.
   const refs: Source[] = [];
@@ -144,6 +148,13 @@ export default async function PeptidePage({
       lastReviewed: p.updated,
       dateModified: p.updated,
       author: { "@type": "Organization", name: editorial.writtenBy },
+      ...(p.reviewedBy && {
+        reviewedBy: {
+          "@type": "Person",
+          name: p.reviewedBy.name,
+          jobTitle: p.reviewedBy.credential,
+        },
+      }),
       citation: refs.map((r) => ({
         "@type": "CreativeWork",
         name: r.label,
@@ -338,6 +349,9 @@ export default async function PeptidePage({
       )}
 
       {/* Evidence matrix */}
+      {p.supersededBy && (
+        <SupersededBanner s={p.supersededBy} scope="entry" className="mt-14" />
+      )}
       <Section id="evidence" title="What it's studied for">
         <p className="mb-5 max-w-prose text-sm text-muted">
           One claim per card, each with its own tier and source. Tiers 1 and 2
@@ -358,6 +372,9 @@ export default async function PeptidePage({
                   </div>
                 </div>
                 {c.source && <Cite s={c.source} index={refIndex(c.source.href)} className="mt-3" />}
+                {c.supersededBy && (
+                  <SupersededBanner s={c.supersededBy} scope="claim" className="mt-3" />
+                )}
               </li>
             ))}
         </ul>
@@ -539,12 +556,25 @@ export default async function PeptidePage({
       {/* Meta footer */}
       <div className="mt-14 border-t border-line pt-6 text-sm text-muted">
         <p>
-          Written by {editorial.writtenBy}. Medical review:{" "}
-          {editorial.reviewStatus}.
+          Written by {editorial.writtenBy}.{" "}
+          {p.reviewedBy ? (
+            <>
+              Medically reviewed by {p.reviewedBy.name},{" "}
+              {p.reviewedBy.credential}.
+            </>
+          ) : (
+            <>Medical review: {editorial.reviewStatus}.</>
+          )}
         </p>
-        {p.updated && (
-          <p className="mt-1">Last updated {fmtDate(p.updated)}.</p>
-        )}
+        <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+          {p.updated && <span>Last updated {fmtDate(p.updated)}.</span>}
+          <span>Reviewed {fmtDate(p.reviewed)}.</span>
+          {overdue && (
+            <span className="inline-flex items-center rounded-full bg-caution-bg px-2 py-0.5 text-xs font-medium text-caution ring-1 ring-caution-ring/20 ring-inset">
+              Review overdue
+            </span>
+          )}
+        </p>
         <p className="mt-3">
           Spot an error or a better source?{" "}
           <a
