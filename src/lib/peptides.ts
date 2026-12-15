@@ -2402,7 +2402,7 @@ export const peptides: Peptide[] = [
     ],
     openQuestions: [
       "The key mechanism paper was retracted in 2025 and the original rat study is under a Notice of Concern. An independent group still reported effects in an Alzheimer's mouse model. Does that result survive the retraction, or depend on what was retracted?",
-      "A compound with no human data and a retracted mechanism is sold as a nootropic. What is a buyer actually buying: the molecule, or the story?",
+      "A compound with no human data and a retracted mechanism is sold as a nootropic. What does anyone taking it actually get: the molecule, or the story?",
     ],
     tags: ["neuro", "nootropic", "frontier", "investigational"],
     claims: [

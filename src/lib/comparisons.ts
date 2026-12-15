@@ -156,7 +156,7 @@ export const comparisons: Comparison[] = [
     summary:
       "CJC-1295 is a long-acting GHRH analog; ipamorelin is a short-acting ghrelin-receptor agonist. They are often paired on the theory that two inputs to the pituitary add up, but that combination has never been tested in a controlled human trial. Each has a small human evidence base of its own.",
     verdict:
-      "The pairing makes mechanistic sense, and nothing more than that. CJC-1295 has one human PK study showing days of elevated GH and IGF-1. Ipamorelin has a PK study and a Phase 2 trial that found it safe but ineffective for its tested indication. Neither has long-term human safety data, and the combination has none at all. Anyone describing the stack's effects is describing theory.",
+      "The pairing makes mechanistic sense, and nothing more than that. CJC-1295 has one human PK study showing days of elevated GH and IGF-1. Ipamorelin has a PK study and a Phase 2 trial that found it safe but ineffective for its tested indication. Neither has long-term human safety data, and the combination has none at all. Anyone describing the combination's effects is describing theory.",
     differences: [
       {
         aspect: "Receptor",

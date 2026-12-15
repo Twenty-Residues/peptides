@@ -6,12 +6,10 @@ import {
   DATASET_LICENSE,
   datasetVersion,
   dataFiles,
-  companyRows,
   newsRows,
   peptideRows,
 } from "@/lib/dataset";
 import { site } from "@/lib/site";
-import { registerIsPublic } from "@/lib/register-flag";
 
 export const metadata: Metadata = {
   title: "Open data",
@@ -27,7 +25,6 @@ export default function DataPage() {
   const stories = newsRows();
   const cite = citation();
   const FILES = dataFiles();
-  const register = registerIsPublic() ? companyRows() : null;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -77,21 +74,17 @@ export default function DataPage() {
       <p className="mt-5 max-w-prose text-lg leading-relaxed text-ink/80">
         The site is built from a single record. This is that record: every claim
         with its tier and the fixed source behind it, every monograph, every
-        story with its graded sources
-        {register ? ", every company with its dated records" : ""}. Same data
+        story with its graded sources. Same data
         the pages render from, so it cannot disagree with what you read here.
       </p>
 
       <dl
-        className={`mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line ${register ? "sm:grid-cols-5" : "sm:grid-cols-4"}`}
+        className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4"
       >
         {[
           ["Monographs", String(monographs.length)],
           ["Claims", String(claims.length)],
           ["Stories", String(stories.length)],
-          ...(register
-            ? [["Companies", String(register.length)] as const]
-            : []),
           ["License", DATASET_LICENSE.name],
         ].map(([k, v]) => (
           <div key={k} className="bg-surface px-4 py-3">
