@@ -1,6 +1,7 @@
 import { efficacyTiers, getPeptide, peptides, snapshot } from "@/lib/peptides";
 import { evidenceFloor, TIERS } from "@/lib/evidence";
 import { ogCard, OG_SIZE, TIER_COLOR } from "@/lib/og";
+import { BRAND } from "@/lib/brand";
 
 export const alt = "Peptides.info monograph";
 export const size = OG_SIZE;
@@ -36,9 +37,9 @@ export default async function Image({
         ? [{ color: TIER_COLOR[floor], label: `T${floor} ${TIERS[floor].short}` }]
         : []),
       ...(p.regulatory
-        ? [{ color: "#efe9f5", label: REG[p.regulatory.status] }]
+        ? [{ color: BRAND.mist, label: REG[p.regulatory.status] }]
         : []),
-      { color: "#ffc107", label: "We sell nothing" },
+      { color: BRAND.gold, label: "We sell nothing" },
     ],
   });
 }

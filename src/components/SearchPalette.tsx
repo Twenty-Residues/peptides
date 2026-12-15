@@ -159,7 +159,7 @@ export function SearchPalette({ index }: { index: SearchEntry[] }) {
             spellCheck={false}
             className="w-full bg-transparent py-4 pr-20 pl-11 text-base text-ink outline-none placeholder:text-ink/45"
           />
-          <kbd className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 rounded border border-line px-1.5 py-0.5 font-mono text-[11px] text-muted">
+          <kbd className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 rounded border border-line px-1.5 py-0.5 font-mono text-xs text-muted">
             esc
           </kbd>
         </label>
@@ -177,7 +177,7 @@ export function SearchPalette({ index }: { index: SearchEntry[] }) {
           ) : (
             grouped.map(([kind, list]) => (
               <li key={kind}>
-                <p className="px-5 pt-3 pb-1 text-[11px] font-semibold tracking-widest text-muted uppercase">
+                <p className="px-5 pt-3 pb-1 text-xs font-semibold tracking-widest text-muted uppercase">
                   {KIND_LABEL[kind]}
                 </p>
                 <ul>
@@ -219,7 +219,7 @@ export function SearchPalette({ index }: { index: SearchEntry[] }) {
           )}
         </ul>
 
-        <div className="flex items-center justify-between border-t border-line px-5 py-2 text-[11px] text-muted">
+        <div className="flex items-center justify-between border-t border-line px-5 py-2 text-xs text-muted">
           <span>↑↓ to move · ↵ to open</span>
           <span>No tracking. Search runs in your browser.</span>
         </div>
@@ -237,7 +237,7 @@ export function SearchButton({ className = "" }: { className?: string }) {
         e.preventDefault();
         window.dispatchEvent(new Event(OPEN_SEARCH_EVENT));
       }}
-      aria-label="Search the site"
+      aria-label="Search"
       className={`inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-ink/70 transition-colors hover:border-plum-500/40 hover:text-plum ${className}`}
     >
       <svg
@@ -254,7 +254,7 @@ export function SearchButton({ className = "" }: { className?: string }) {
         <path d="m21 21-4.3-4.3" />
       </svg>
       <span className="hidden md:inline">Search</span>
-      <kbd className="hidden rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-muted md:inline">
+      <kbd aria-hidden className="hidden rounded border border-line px-1.5 py-0.5 font-mono text-xs text-muted md:inline">
         ⌘K
       </kbd>
     </Link>

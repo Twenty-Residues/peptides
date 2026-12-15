@@ -43,7 +43,7 @@ function Block({
   items: string[];
   tone: "yes" | "no";
 }) {
-  const mark = tone === "yes" ? "text-emerald-700" : "text-amber-700";
+  const mark = tone === "yes" ? "text-good" : "text-caution";
   return (
     <section className="mt-10">
       <h2 className="text-sm font-semibold tracking-widest text-plum-500 uppercase">
@@ -214,8 +214,8 @@ export default async function StoryPage({
                   <span
                     className={`mr-2 rounded px-1.5 py-0.5 font-medium ${
                       r.grade === "primary"
-                        ? "bg-emerald-50 text-emerald-800"
-                        : "bg-neutral-100 text-neutral-700"
+                        ? "bg-good-bg text-good"
+                        : "bg-quiet-bg text-quiet"
                     }`}
                   >
                     {r.grade}

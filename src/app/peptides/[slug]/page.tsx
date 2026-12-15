@@ -268,7 +268,7 @@ export default async function PeptidePage({
           },
         ].map((s) => (
           <div key={s.k} className="bg-surface px-4 py-3">
-            <dt className="text-[11px] font-medium tracking-wide text-muted uppercase">
+            <dt className="text-xs font-medium tracking-wide text-muted uppercase">
               {s.k}
             </dt>
             <dd className="mt-0.5 font-serif text-lg text-plum">{s.v}</dd>

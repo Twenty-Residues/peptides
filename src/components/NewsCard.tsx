@@ -17,10 +17,10 @@ export function fmtDate(iso: string) {
 export function StatusPill({ status }: { status: NewsStory["status"] }) {
   const cls =
     status === "developing"
-      ? "bg-amber-50 text-amber-800 ring-amber-600/20"
+      ? "bg-caution-bg text-caution ring-caution-ring/20"
       : status === "updated"
-        ? "bg-sky-50 text-sky-800 ring-sky-600/20"
-        : "bg-emerald-50 text-emerald-800 ring-emerald-600/20";
+        ? "bg-info-bg text-info ring-info-ring/20"
+        : "bg-good-bg text-good ring-good-ring/20";
   return (
     <span
       className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${cls}`}

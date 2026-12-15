@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Examine-inspired aesthetic: deep plum + gold on a soft gray canvas.
+ * Deep plum + gold on a soft gray canvas.
  * Light-only, to match the reference. `dark:` utilities are neutered so an
  * OS in dark mode still gets the intended look.
  */
@@ -27,6 +27,25 @@
   --ink: #33303a;
   --muted: #6b6577;
   --line: #e7e3ee;
+
+  /*
+   * Signal colours: the only hues besides plum and gold. Each carries a
+   * meaning (evidence tier, story status, source grade), never decoration.
+   * fg on bg meets WCAG AA. Dark-canvas variants (OG images) live in
+   * src/lib/brand.ts.
+   */
+  --good: #065f46;     /* Tier 1, settled, primary source */
+  --good-bg: #ecfdf5;
+  --good-ring: #059669;
+  --info: #075985;     /* Tier 2, updated */
+  --info-bg: #f0f9ff;
+  --info-ring: #0284c7;
+  --caution: #92400e;  /* Tier 3, developing, "not established" */
+  --caution-bg: #fffbeb;
+  --caution-ring: #d97706;
+  --quiet: #404040;    /* Tier 4, secondary source */
+  --quiet-bg: #f5f5f5;
+  --quiet-ring: #737373;
 }
 
 @theme inline {
@@ -42,6 +61,18 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-good: var(--good);
+  --color-good-bg: var(--good-bg);
+  --color-good-ring: var(--good-ring);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-info-ring: var(--info-ring);
+  --color-caution: var(--caution);
+  --color-caution-bg: var(--caution-bg);
+  --color-caution-ring: var(--caution-ring);
+  --color-quiet: var(--quiet);
+  --color-quiet-bg: var(--quiet-bg);
+  --color-quiet-ring: var(--quiet-ring);
 
   --font-serif: var(--font-lora), Georgia, Cambria, "Times New Roman", serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,

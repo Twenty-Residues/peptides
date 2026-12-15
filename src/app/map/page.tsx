@@ -242,7 +242,7 @@ export default function TherapyMapPage() {
         <h2 className="font-serif text-2xl font-medium text-surface">
           The map is the catalog
         </h2>
-        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-surface/85">
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-surface/85">
           Every peptide above links to a full monograph: the tiered evidence
           matrix, the regulatory record, the safety notes, and the open
           questions the record cannot yet answer. {peptides.length} entries, each
