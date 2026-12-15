@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 /**
- * Link liveness — fetches every unique citation in the catalog, the
- * comparisons and the company register, and reports
- * the ones that no longer resolve. Network-bound, so it is NOT part of the
- * build; CI runs it on a weekly schedule and on demand.
+ * Link liveness — fetches every unique citation in the catalog and the
+ * comparisons, and reports the ones that no longer resolve. Network-bound,
+ * so it is NOT part of the build; CI runs it on a weekly schedule and on demand.
  *
  *   node scripts/check-links.mjs
  *
@@ -25,9 +24,6 @@ const comparisonsSrc = readFileSync(
   join(root, "src/lib/comparisons.ts"),
   "utf8",
 );
-const { companies } = await import(
-  pathToFileURL(join(root, "src/lib/companies.ts")).href
-);
 
 const hrefs = new Map(); // href -> [slug, ...]
 const note = (slug, s) =>
@@ -40,8 +36,6 @@ for (const p of peptides) {
 }
 for (const m of comparisonsSrc.matchAll(/href:\s*"([^"]+)"/g))
   note("comparisons", { href: m[1] });
-for (const c of companies)
-  for (const e of c.events ?? []) note(`company:${c.slug}`, e.source);
 
 const CONCURRENCY = 4;
 const TIMEOUT_MS = 20_000;

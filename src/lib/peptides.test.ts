@@ -17,17 +17,6 @@ import {
   headlineClaim,
 } from "./compare";
 import { comparisons, comparisonsFor, pairOf } from "./comparisons";
-import {
-  companies,
-  companiesFor,
-  compareCompanies,
-  finderRows,
-  recordSummary,
-  peptideCoverage,
-  registerCounts,
-  timeline,
-  timelineByYear,
-} from "./companies";
 
 const fixture: Peptide = {
   slug: "x",
@@ -184,58 +173,4 @@ test("a monograph can find the comparisons it appears in", () => {
   const [a] = pairOf(first);
   assert.ok(comparisonsFor(a).some((c) => c.slug === first.slug));
   assert.deepEqual(comparisonsFor({ slug: "no-such-peptide" }), []);
-});
-
-test("register: every company resolves its peptides and sorts regulated first", () => {
-  const slugs = new Set(peptides.map((p) => p.slug));
-  for (const c of companies)
-    for (const s of c.peptides ?? [])
-      assert.ok(slugs.has(s), `${c.slug} → ${s}`);
-  const sorted = [...companies].sort(compareCompanies);
-  assert.equal(sorted[0].status, "active-regulated");
-  assert.equal(sorted.at(-1)!.status, "unverified");
-});
-
-test("register: timeline is newest first and counts match", () => {
-  const t = timeline();
-  for (let i = 1; i < t.length; i++) assert.ok(t[i - 1].date >= t[i].date);
-  assert.equal(t.length, registerCounts().events);
-});
-
-test("register: companiesFor finds the approval holder for semaglutide", () => {
-  assert.ok(companiesFor("semaglutide").some((c) => c.slug === "novo-nordisk"));
-  assert.deepEqual(companiesFor("no-such-peptide"), []);
-});
-
-test("register: finder rows match on domains and peptides, summary counts add up", () => {
-  const rows = finderRows();
-  assert.equal(rows.length, companies.length);
-  const royal = rows.find((r) => r.slug === "royal-peptides")!;
-  assert.ok(royal.keywords.includes("royal-peptides.com"));
-  assert.ok(royal.keywords.includes("tirzepatide"));
-  for (const c of companies) {
-    const total = recordSummary(c).reduce((n: number, s) => n + s.n, 0);
-    assert.equal(total, c.events?.length ?? 0, c.slug);
-  }
-});
-
-test("register: year rows cover every record once and every year in range", () => {
-  const rows = timelineByYear();
-  const sum = rows.reduce(
-    (n: number, r) => n + r.enforcement + r.recall + r.legal + r.corporate,
-    0,
-  );
-  assert.equal(sum, registerCounts().events);
-  for (let i = 1; i < rows.length; i++)
-    assert.equal(Number(rows[i].year), Number(rows[i - 1].year) + 1);
-  const cov = peptideCoverage();
-  assert.ok(cov.find((c) => c.slug === "semaglutide")!.companies > 10);
-  for (const c of cov) assert.equal(companiesFor(c.slug).length, c.companies);
-});
-
-test("dataset: register rows mirror the register", async () => {
-  const { companyRows, recordRows } = await import("./dataset");
-  assert.equal(companyRows().length, companies.length);
-  assert.equal(recordRows().length, registerCounts().events);
-  for (const r of recordRows()) assert.match(r.source_url, /^https:\/\//);
 });

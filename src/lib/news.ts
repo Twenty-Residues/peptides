@@ -118,13 +118,13 @@ export const news: NewsStory[] = [
   {
     slug: "fda-warning-letters-five-peptide-sellers-august-2026",
     title: "FDA sends warning letters to five online peptide sellers in one day",
-    dek: "Letters dated August 24, 2026 name NuScience Peptides, Royal Peptides, Peptide Partners, Peak Performance Peptides, and TXP Innovations. FDA says 'research use only' labels did not change its reading of intended use.",
+    dek: "Five letters dated August 24, 2026 went to online sellers of research-use peptides. FDA says 'research use only' labels did not change its reading of intended use.",
     category: "enforcement",
     published: "2026-10-03",
     status: "settled",
     documented: [
       "All five letters are dated August 24, 2026 and allege the firms marketed unapproved new drugs and misbranded drugs under the Federal Food, Drug, and Cosmetic Act.",
-      "The Royal Peptides letter names tirzepatide, semaglutide, retatrutide, SS-31 (elamipretide), PT-141, tesamorelin, and BIMORELIN.",
+      "One letter names tirzepatide, semaglutide, retatrutide, SS-31 (elamipretide), PT-141, tesamorelin, and BIMORELIN.",
       "FDA's stated reasoning: despite 'for research use only' and 'not for human or animal consumption' labeling, website evidence established the products were intended as drugs for human use. It cites the sale of bacteriostatic water alongside a 'peptide guide' and 'peptide calculator.'",
       "Each firm was given 15 business days to respond with corrective steps.",
     ],
@@ -142,13 +142,13 @@ export const news: NewsStory[] = [
       {
         grade: "primary",
         kind: "FDA warning letter",
-        label: "Royal Peptides LLC — Warning Letter 734884 (FDA, 2026-08-24)",
+        label: "Warning Letter 734884 (FDA, 2026-08-24)",
         href: "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/royal-peptides-llc-734884-08242026",
       },
       {
         grade: "primary",
         kind: "FDA warning letter",
-        label: "NuScience Peptides LLC — Warning Letter 733652 (FDA, 2026-08-24)",
+        label: "Warning Letter 733652 (FDA, 2026-08-24)",
         href: "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/nuscience-peptides-llc-733652-08242026",
       },
       {
@@ -167,7 +167,7 @@ export const news: NewsStory[] = [
     published: "2026-10-03",
     status: "developing",
     documented: [
-      "Lilly's release names six defendants: Aesthetic Envy Cosmetic Centers (N.D. Cal.), Astra LLC d/b/a Astra Peptides (W.D. Tex.), Legendary Peptides (E.D. Tex.), Striker Pharmacy (S.D. Tex.), Texas Peptides (W.D. Tex.), and Lone Star Peptide Co. (S.D. Tex.).",
+      "Lilly's release lists six defendants: a med spa (N.D. Cal.), a compounding pharmacy (S.D. Tex.), and four online peptide sellers (one in E.D. Tex., two in W.D. Tex., one in S.D. Tex.).",
       "Lilly states retatrutide is investigational, in Phase 3, and not approved for human use by any regulator anywhere.",
       "Lilly says it has referred more than 200 individuals and entities to FDA, DOJ, state attorneys general, law enforcement, and licensing boards, and reported more than 14,000 listings in over 100 countries to platforms and carriers.",
       "The release calls on payment processors, platforms, and shipping carriers to cut off sellers.",
@@ -198,17 +198,17 @@ export const news: NewsStory[] = [
     ],
   },
   {
-    slug: "paradigm-peptides-owner-sentenced-70-months",
-    title: "Paradigm Peptides owner sentenced to 70 months in federal prison",
-    dek: "Matthew J. Kawa pleaded guilty to introducing unapproved new drugs into interstate commerce with intent to defraud. DOJ says the company sold to 54,000 customers and that some products labeled as SARMs were testosterone.",
+    slug: "peptide-seller-owner-sentenced-70-months",
+    title: "Online peptide seller's owner sentenced to 70 months in federal prison",
+    dek: "The owner of an online peptide and SARMs business pleaded guilty to introducing unapproved new drugs into interstate commerce with intent to defraud. DOJ says the company sold to 54,000 customers and that some products labeled as SARMs were testosterone.",
     category: "enforcement",
     published: "2026-10-03",
     status: "settled",
     documented: [
-      "Sentencing was announced by the U.S. Attorney's Office, Northern District of Indiana, on July 30, 2026. Kawa received 70 months' prison and one year supervised release; his sister Jennifer L. Stechkober received 16 months and one year.",
-      "Kawa pleaded guilty to introducing unapproved new drugs into interstate commerce with intent to defraud and mislead, and to illegally importing merchandise. Both defendants were ordered to pay $78,317.52 in restitution; a $5 million money judgment was entered against Kawa.",
+      "Sentencing was announced by the U.S. Attorney's Office, Northern District of Indiana, on July 30, 2026. The owner received 70 months' prison and one year supervised release; a co-defendant received 16 months and one year.",
+      "The owner pleaded guilty to introducing unapproved new drugs into interstate commerce with intent to defraud and mislead, and to illegally importing merchandise. Both defendants were ordered to pay $78,317.52 in restitution; a $5 million money judgment was entered against the owner.",
       "DOJ states the business claimed FDA registration, U.S. manufacturing, and in-house testing, while in fact importing from China and India and not testing. Lab analysis found many products sold as SARMs were testosterone.",
-      "DOJ states Kawa received FDA warning letters in 2020 and 2022 and continued selling; from 2019 to 2024 the business sold to more than 54,000 customers in 50 states and over 80 countries.",
+      "DOJ states the owner received FDA warning letters in 2020 and 2022 and continued selling; from 2019 to 2024 the business sold to more than 54,000 customers in 50 states and over 80 countries.",
     ],
     notEstablished: [
       "The charges and the reported harms center on mislabeled SARMs and false claims about origin and testing. The press release does not identify any peptide product as adulterated or mislabeled.",
@@ -326,7 +326,7 @@ export const news: NewsStory[] = [
     published: "2026-10-05",
     status: "developing",
     documented: [
-      "DOJ announced charges September 29, 2026 against Swapnadip Roy, 33, and Vicky Ramancha, 37, both Indian nationals: one count of conspiracy to commit smuggling and to defraud the United States, three counts of smuggling, and two counts of selling counterfeit drugs and holding counterfeit drugs for sale.",
+      "DOJ announced charges September 29, 2026 against two Indian nationals: one count of conspiracy to commit smuggling and to defraud the United States, three counts of smuggling, and two counts of selling counterfeit drugs and holding counterfeit drugs for sale.",
       "The indictment alleges they obtained counterfeit Ozempic from unauthorized sources in China between July 2023 and April 2024, with fake boxes, inserts, pen labels, and needles, and sold it at reduced prices to distributors in the United States.",
       "DOJ and FDA both state the alleged conduct continued after FDA's December 2023 seizure of counterfeit Ozempic and public warning.",
       "DOJ states the maximum penalty is 71 years in prison per defendant, and that an indictment is only an allegation and the defendants are presumed innocent.",
@@ -690,9 +690,9 @@ export const news: NewsStory[] = [
     published: "2026-12-13",
     status: "developing",
     documented: [
-      "FDA's index lists nine letters with the subject 'False & Misleading Claims/Misbranded (Telehealth)', all with a December 8, 2026 posting date and a November 24, 2026 letter date: AgelessRX, DrBrainRX, beyondMD, California Trim Clinic, Vital Step, Levers, OmniRx, PlexusDx, and Goal.MD. We read all nine letters.",
+      "FDA's index lists nine letters with the subject 'False & Misleading Claims/Misbranded (Telehealth)', all with a December 8, 2026 posting date and a November 24, 2026 letter date. We read all nine letters.",
       "All nine name compounded semaglutide and tirzepatide and cite misbranding under sections 502(a) and 502(bb) of the FD&C Act. Recurring claims FDA calls misleading: product labels showing the telehealth firm's logo (implying it is the compounder), 'FDA-approved' applied to compounded products or pharmacies, and 'FDA-registered' pharmacies or facilities.",
-      "Two letters, to DrBrainRX and California Trim Clinic, also name compounded retatrutide. FDA states there are no approved applications on file for retatrutide, and that it is not eligible for the section 503A or 503B compounding exemptions because it is not on the applicable bulks lists, in an approved drug, or on the shortage list.",
+      "Two of the nine letters also name compounded retatrutide. FDA states there are no approved applications on file for retatrutide, and that it is not eligible for the section 503A or 503B compounding exemptions because it is not on the applicable bulks lists, in an approved drug, or on the shortage list.",
       "Several letters state that only outsourcing facilities register with FDA, that registration is not FDA approval, and that outsourcing facilities may not compound GLP-1 products from bulk substances under section 503B.",
       "Each firm was given 15 working days from receipt to respond, identify the entities producing its products, and provide representative labeling.",
     ],
@@ -717,19 +717,19 @@ export const news: NewsStory[] = [
       {
         grade: "primary",
         kind: "FDA warning letter",
-        label: "Siavoshi, Inc. dba DrBrainRX — Warning Letter 736490 (FDA, 2026-11-24)",
+        label: "Warning Letter 736490 (FDA, 2026-11-24)",
         href: "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/siavoshi-inc-dba-drbrainrx-736490-11242026",
       },
       {
         grade: "primary",
         kind: "FDA warning letter",
-        label: "California Trim Clinic — Warning Letter 736487 (FDA, 2026-11-24)",
+        label: "Warning Letter 736487 (FDA, 2026-11-24)",
         href: "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/california-trim-clinic-736487-11242026",
       },
       {
         grade: "primary",
         kind: "FDA warning letter",
-        label: "AgelessRX — Warning Letter 736478 (FDA, 2026-11-24)",
+        label: "Warning Letter 736478 (FDA, 2026-11-24)",
         href: "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/agelessrx-736478-11242026",
       },
     ],

@@ -1,8 +1,7 @@
 # Voice — Peptides.info
 
-The writer behind Peptides.info came up writing conversion copy for a premium
-peptide store (think peptidesciences.com): benefit-first, scannable, confident,
-allergic to filler. That instinct stays — but here it's pointed at *understanding*
+The writer behind Peptides.info came up writing conversion copy for consumer
+brands: benefit-first, scannable, confident, allergic to filler. That instinct stays — but here it's pointed at *understanding*
 instead of *checkout*. We sell nothing. We're bullish on the science and honest
 about the frontier.
 

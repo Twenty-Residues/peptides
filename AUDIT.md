@@ -1,5 +1,7 @@
 # Audit: peptides.info
 
+> **Status (Phase 2):** the decisions below were made on 2026-12-15. The site stays live (no placeholder). Seller names were removed from news, and the company register was deleted. Vendor names were also redacted from this file, and `npm run check:commerce` now enforces this. The findings below are otherwise as originally reported.
+
 Phase 1, read-only. Run on 2026-12-15 against `Twenty-Residues/peptides` at `origin/main` (1a520eb, after #39 merged).
 
 ## 0. Before anything else
@@ -36,7 +38,7 @@ I audited what exists. Please confirm whether the brief's repos and palette are 
 | `americanpeptide` | 0 | 0 |
 | `melanotanii` | 0 | 0 |
 | `peptidehormone` | 0 | 0 |
-| `melanocortin.com` (as a link or domain) | 0 | 0. The word "melanocortin" appears only as receptor biology. |
+| The fourth commercial domain (melanocortin) | 0 | 0. The word "melanocortin" appears only as receptor biology. |
 | Coupon or promo codes, `utm_`, `?ref=`, "where to buy", "add to cart", "buy now" | 0 | 0 |
 | Affiliate links | 0 | 0. The only matches are the site's "no affiliate links" statements: `VOICE.md:55`, `about/page.tsx:39`, `methodology/page.tsx:83`, `page.tsx:108`, `privacy/page.tsx:58`. |
 | Prices or price tables, purity-by-vendor tables | 0 | 0 |
@@ -50,11 +52,11 @@ These are public right now. Each one names sellers by name, sourced to FDA, DOJ 
 
 | Line | Slug | Named |
 |---|---|---|
-| 119-160 | `fda-warning-letters-five-peptide-sellers-august-2026` | NuScience Peptides, Royal Peptides, Peptide Partners, Peak Performance Peptides, TXP Innovations (dek at l.121, body at l.127, sources at l.145-151) |
-| 163-198 | `lilly-sues-six-retatrutide-sellers-august-2026` | Aesthetic Envy, Astra Peptides, Legendary Peptides, Striker Pharmacy, and two more (l.170) |
-| 201-236 | `paradigm-peptides-owner-sentenced-70-months` | Paradigm Peptides and its owner, by name |
+| 119-160 | `fda-warning-letters-five-peptide-sellers-august-2026` | Five online sellers (dek at l.121, body at l.127, source labels at l.145-151) |
+| 163-198 | `lilly-sues-six-retatrutide-sellers-august-2026` | Six defendants: a med spa, a compounding pharmacy, four online sellers (l.170) |
+| 201-236 | The 70-month sentencing story | The seller and its owner, by name (the slug did too) |
 | 322-364 | `doj-charges-two-counterfeit-ozempic-scheme-september-2026` | Individual defendants |
-| 686-735 | `fda-warning-letters-nine-telehealth-glp1-december-2026` | Nine telehealth companies, including AgelessRx |
+| 686-735 | `fda-warning-letters-nine-telehealth-glp1-december-2026` | Nine telehealth companies |
 | 78-116 | `fda-import-alert-66-80-september-2026` | No firms named: only "manufacturers in China / Ireland / Portugal". Fine. |
 
 The rest of `news.ts` is drug-developer news (Novo, Lilly trial results). That's normal pharma reporting, not supplier content.
@@ -68,7 +70,7 @@ I recommend (b). It keeps the reference value and names no one.
 
 ### 1.3 Named vendors behind a veil: company register (`src/lib/companies.ts`, 2,761 lines)
 
-- **What's in it:** 96 entries — 27 `ruo-vendor`, 36 `compounder`, 17 `telehealth`, 8 `developer`, 5 `manufacturer` (plus entries without a kind). It stores domains as text, e.g. `peptidesciences.com` (l.2484), `corepeptides.com` (l.2495), `royal-peptides.com` (l.2033), `nusciencepeptides.com` (l.2064), `pinkponypeptides.com` (l.2166). Telehealth domains run l.1598-1969 and RUO vendors l.2000-2547.
+- **What's in it:** 96 entries — 27 `ruo-vendor`, 36 `compounder`, 17 `telehealth`, 8 `developer`, 5 `manufacturer` (plus entries without a kind). It stores each vendor's domain as text. Telehealth domains run l.1598-1969 and RUO vendors l.2000-2547.
 - **Live status: veiled.** `/companies` and `/companies/<slug>` return 200 but show "Coming soon". `/data/companies.json` returns 404, and the sitemap includes no company URLs (`REGISTER_LIVE` is not set).
 - **Still exposed in the public repo:** the source, `docs/companies-check.md`, and the README section at l.19-28 all name every vendor.
 - One recall summary quotes a product list that includes "Peptide Reconstitution So[lution]" (`companies.ts:643`).

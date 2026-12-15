@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Disclaimer } from "@/components/Disclaimer";
 import { notFound } from "next/navigation";
 import {
   cardData,
@@ -14,9 +15,6 @@ import { editorial, site } from "@/lib/site";
 import { categoriesFor } from "@/lib/categories";
 import { relatedPeptides } from "@/lib/related";
 import { comparisonsFor, pairOf } from "@/lib/comparisons";
-import { companiesFor } from "@/lib/companies";
-import { registerIsPublic } from "@/lib/register-flag";
-import { StatusBadge } from "@/components/CompanyBits";
 import { PeptideCard } from "@/components/PeptideCard";
 import { newsForCompound } from "@/lib/news";
 import { NewsCard } from "@/components/NewsCard";
@@ -116,7 +114,6 @@ export default async function PeptidePage({
   const related = relatedPeptides(p);
   const cats = categoriesFor(p);
   const headToHead = comparisonsFor(p);
-  const onRecord = registerIsPublic() ? companiesFor(p.slug) : [];
   const inTheNews = newsForCompound(p.slug);
 
   // Collect a de-duplicated, numbered reference list across the whole entry.
@@ -283,6 +280,8 @@ export default async function PeptidePage({
       <p className="mt-6 max-w-prose text-lg leading-relaxed text-ink/85">
         {p.summary}
       </p>
+
+      <Disclaimer className="mt-4 max-w-prose rounded-xl border border-line bg-surface px-4 py-3 text-sm text-muted" />
 
       {p.tags.length > 0 && (
         <div className="mt-5 flex flex-wrap gap-2">
@@ -485,41 +484,6 @@ export default async function PeptidePage({
               </li>
             ))}
           </ol>
-        </Section>
-      )}
-
-      {onRecord.length > 0 && (
-        <Section id="companies" title="Companies on record">
-          <p className="mb-4 max-w-prose text-sm text-muted">
-            Companies the public record ties to this peptide: approvals, warning
-            letters, recalls, lawsuits. A status is what the record says, not a
-            rating.
-          </p>
-          <ul className="divide-y divide-line rounded-2xl border border-line bg-surface">
-            {onRecord.slice(0, 8).map((c) => (
-              <li
-                key={c.slug}
-                className="flex flex-wrap items-center justify-between gap-2 px-5 py-3"
-              >
-                <Link
-                  href={`/companies/${c.slug}`}
-                  className="font-medium text-plum underline-offset-4 hover:underline"
-                >
-                  {c.name}
-                </Link>
-                <StatusBadge status={c.status} />
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 text-sm text-muted">
-            <Link
-              href={`/companies/by-peptide?p=${p.slug}`}
-              className="font-medium text-plum-500 underline-offset-4 hover:underline"
-            >
-              All {onRecord.length} companies on record for {p.name}, grouped by
-              status
-            </Link>
-          </p>
         </Section>
       )}
 

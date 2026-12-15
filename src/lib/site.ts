@@ -8,7 +8,6 @@ export const site = {
     "The peptide reference that wants you to understand: every claim tiered by how well it's proven and cited to a fixed record. Bullish on the science, honest about the frontier.",
 };
 
-import { registerIsPublic } from "./register-flag";
 
 export type NavItem = { href: string; label: string };
 
@@ -18,18 +17,15 @@ export const nav: readonly NavItem[] = [
   { href: "/news", label: "News" },
 ];
 
-/** The header once the company register is public: it earns a third slot. */
+/** Primary header navigation. */
 export function primaryNav(): readonly NavItem[] {
-  return registerIsPublic()
-    ? [...nav, { href: "/companies", label: "Companies" }]
-    : nav;
+  return nav;
 }
 
 /** Secondary routes and trust pages — footer only. */
 export const footerNav: readonly NavItem[] = [
   { href: "/map", label: "Therapy map" },
   { href: "/compare", label: "Compare" },
-  { href: "/companies", label: "Companies" },
   { href: "/data", label: "Open data" },
   { href: "/methodology", label: "Methodology" },
   { href: "/about", label: "About" },

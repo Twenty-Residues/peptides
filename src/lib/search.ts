@@ -3,19 +3,13 @@ import { evidenceFloor } from "./evidence";
 import { comparisons } from "./comparisons";
 import { CATEGORY_LABEL, sortedNews } from "./news";
 import { footerNav } from "./site";
-import {
-  KIND_LABEL as COMPANY_KIND_LABEL,
-  STATUS_LABEL as COMPANY_STATUS_LABEL,
-  companies,
-} from "./companies";
-import { registerIsPublic } from "./register-flag";
 
 /**
  * One static index for the whole site. Built on the server at render time
  * and handed to the palette; small enough (a few dozen entries) to ship on
  * every page. No network, no tracking, no third-party search.
  */
-export type SearchKind = "peptide" | "comparison" | "news" | "company" | "page";
+export type SearchKind = "peptide" | "comparison" | "news" | "page";
 
 export type SearchEntry = {
   kind: SearchKind;
@@ -33,7 +27,6 @@ export const KIND_LABEL: Record<SearchKind, string> = {
   peptide: "Peptides",
   comparison: "Head to head",
   news: "News",
-  company: "Companies",
   page: "Pages",
 };
 
@@ -80,28 +73,6 @@ export function buildSearchIndex(): SearchEntry[] {
         .join(" ")
         .toLowerCase(),
     });
-  }
-
-  if (registerIsPublic()) {
-    for (const c of companies) {
-      out.push({
-        kind: "company",
-        title: c.name,
-        sub: c.note,
-        href: `/companies/${c.slug}`,
-        meta: COMPANY_STATUS_LABEL[c.status],
-        keywords: [
-          c.name,
-          ...(c.aka ?? []),
-          ...(c.domains ?? []),
-          COMPANY_KIND_LABEL[c.kind],
-          c.status,
-          ...(c.peptides ?? []),
-        ]
-          .join(" ")
-          .toLowerCase(),
-      });
-    }
   }
 
   const pages: [string, string, string, string][] = [

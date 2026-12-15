@@ -2,6 +2,7 @@ import Link from "next/link";
 import { editorial, footerNav, primaryNav, site } from "@/lib/site";
 import { categories } from "@/lib/categories";
 import { LogoMark, Wordmark } from "./Logo";
+import { Disclaimer } from "./Disclaimer";
 
 export function Footer() {
   return (
@@ -14,11 +15,7 @@ export function Footer() {
               <Wordmark className="text-lg" />
             </p>
             <p className="mt-2 max-w-sm leading-relaxed">{site.tagline}</p>
-            <p className="mt-4 max-w-sm leading-relaxed">
-              A reference for research and education. Nothing here is medical
-              advice or an endorsement to use any substance. Many peptides
-              discussed are not approved for human use.
-            </p>
+            <Disclaimer className="mt-4 max-w-sm" />
           </div>
 
           <div>
