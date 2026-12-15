@@ -117,8 +117,8 @@ export const news: NewsStory[] = [
   },
   {
     slug: "fda-warning-letters-five-peptide-sellers-august-2026",
-    title: "FDA sends warning letters to five online peptide sellers in one day",
-    dek: "Five letters dated August 24, 2026 went to online sellers of research-use peptides. FDA says 'research use only' labels did not change its reading of intended use.",
+    title: "FDA warning letters to five online peptide sellers address 'research use only' labeling",
+    dek: "Five letters dated August 24, 2026 went to online sellers of research-use peptides. FDA explains why it read the products as intended for human use despite 'research use only' labels.",
     category: "enforcement",
     published: "2026-10-03",
     status: "settled",
@@ -161,8 +161,8 @@ export const news: NewsStory[] = [
   },
   {
     slug: "lilly-sues-six-retatrutide-sellers-august-2026",
-    title: "Lilly files six lawsuits over retatrutide sold before approval",
-    dek: "On August 12, 2026 Eli Lilly sued a med spa, a compounding pharmacy, and four online peptide sellers in California and Texas federal courts, and said it has referred more than 200 parties to regulators.",
+    title: "Lilly files six federal lawsuits over retatrutide offered ahead of approval",
+    dek: "On August 12, 2026 Eli Lilly sued a med spa, a compounding pharmacy, and four online peptide sellers in California and Texas federal courts. Lilly says it has also referred more than 200 parties to regulators.",
     category: "litigation",
     published: "2026-10-03",
     status: "developing",
@@ -199,8 +199,8 @@ export const news: NewsStory[] = [
   },
   {
     slug: "peptide-seller-owner-sentenced-70-months",
-    title: "Online peptide seller's owner sentenced to 70 months in federal prison",
-    dek: "The owner of an online peptide and SARMs business pleaded guilty to introducing unapproved new drugs into interstate commerce with intent to defraud. DOJ says the company sold to 54,000 customers and that some products labeled as SARMs were testosterone.",
+    title: "Federal court sentences owner of online peptide and SARMs business in unapproved-drug case",
+    dek: "The owner of an online peptide and SARMs business pleaded guilty to introducing unapproved new drugs into interstate commerce with intent to defraud. DOJ says the business served about 54,000 customers and that lab testing found some products labeled as SARMs were testosterone.",
     category: "enforcement",
     published: "2026-10-03",
     status: "settled",
@@ -320,8 +320,8 @@ export const news: NewsStory[] = [
   },
   {
     slug: "doj-charges-two-counterfeit-ozempic-scheme-september-2026",
-    title: "DOJ indicts two Indian nationals over counterfeit Ozempic sold to U.S. distributors",
-    dek: "An indictment announced September 29, 2026 in the Middle District of Florida alleges the pair bought fake Ozempic from unapproved Chinese suppliers between July 2023 and April 2024. An indictment is an allegation; no verdict has been reached.",
+    title: "Federal indictment alleges counterfeit Ozempic was supplied to U.S. distributors",
+    dek: "An indictment announced September 29, 2026 in the Middle District of Florida alleges two defendants obtained counterfeit Ozempic from unauthorized sources in China between July 2023 and April 2024. An indictment is an allegation; no verdict has been reached.",
     category: "enforcement",
     published: "2026-10-05",
     status: "developing",
