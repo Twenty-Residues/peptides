@@ -80,8 +80,8 @@ export default function MethodologyPage() {
         No conflict of interest
       </h2>
       <p className="mt-3 max-w-prose text-ink/75">
-        We sell nothing — no products, no affiliate links, no commissions on any
-        sale. Nothing in a monograph is written to move a transaction, which is
+        We don&apos;t sell or promote products – no affiliate links, no
+        commissions. Nothing in a monograph is written to move a transaction, which is
         precisely what lets us grade thin evidence as thin.
       </p>
 

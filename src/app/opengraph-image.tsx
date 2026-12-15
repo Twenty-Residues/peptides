@@ -74,7 +74,7 @@ export default async function OpengraphImage() {
               fontFamily: "Inter, Arial, sans-serif",
             }}
           >
-            Every claim tiered and cited to a fixed record. We sell nothing.
+            Every claim tiered and cited to a fixed record.
           </div>
         </div>
 

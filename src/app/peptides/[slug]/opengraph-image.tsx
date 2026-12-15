@@ -39,6 +39,7 @@ export default async function Image({
       ...(p.regulatory
         ? [{ color: BRAND.mist, label: REG[p.regulatory.status] }]
         : []),
+      { color: "#ffc107", label: "Educational reference" },
       { color: BRAND.gold, label: "We sell nothing" },
     ],
   });

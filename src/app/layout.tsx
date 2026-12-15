@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s · Peptides.info",
   },
   description:
-    "Plain-language monographs on research peptides. Every claim carries an evidence tier and a citation to a fixed record. We sell nothing.",
+    "Plain-language monographs on research peptides. Every claim carries an evidence tier and a citation to a fixed record. Independent, educational, and not medical advice.",
   openGraph: {
     title: "Peptides.info",
     description:
