@@ -3,11 +3,10 @@ import { primaryNav, site } from "@/lib/site";
 import { NavLinks } from "./NavLinks";
 import { LogoMark, Wordmark } from "./Logo";
 import { SearchButton, SearchPalette } from "./SearchPalette";
-import { buildSearchIndex } from "@/lib/search";
+import type { SearchEntry } from "@/lib/search";
 
-export function Header() {
+export function Header({ index }: { index: SearchEntry[] }) {
   const items = primaryNav();
-  const index = buildSearchIndex();
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-surface/95 backdrop-blur">
       <a href="#main" className="skip-link">

@@ -854,5 +854,1151 @@
   "vendors": [],
   "offers": [],
   "comparisons": [],
-  "jurisdictions": []
+  "jurisdictions": [
+    {
+      "id": "semaglutide-US",
+      "compound_id": "semaglutide",
+      "region": "US",
+      "status": "prescription",
+      "citation_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256s031,218316s00lbl.pdf",
+      "checked_at": "2026-12-16",
+      "detail": "Wegovy injection and tablets."
+    },
+    {
+      "id": "semaglutide-UK",
+      "compound_id": "semaglutide",
+      "region": "UK",
+      "status": "prescription",
+      "citation_url": "https://www.gov.uk/government/publications/glp-1-medicines-for-weight-loss-and-diabetes-what-you-need-to-know/glp-1-medicines-for-weight-loss-and-diabetes-what-you-need-to-know",
+      "checked_at": "2026-12-16",
+      "detail": "Wegovy, Ozempic and Rybelsus."
+    },
+    {
+      "id": "semaglutide-EU",
+      "compound_id": "semaglutide",
+      "region": "EU",
+      "status": "prescription",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/human/EPAR/wegovy",
+      "checked_at": "2026-12-16",
+      "detail": "Wegovy."
+    },
+    {
+      "id": "semaglutide-AU",
+      "compound_id": "semaglutide",
+      "region": "AU",
+      "status": "prescription",
+      "citation_url": "https://www.ebs.tga.gov.au/servlet/xmlmillr6?dbid=ebs/PublicHTML/pdfStore.nsf&docid=3ecfddabe28ffca0ca258ea6003d12a2&agid=(PrintDetailsPublic)&actionid=1",
+      "checked_at": "2026-12-16",
+      "detail": "Ozempic (ARTG 446290), Schedule 4."
+    },
+    {
+      "id": "semaglutide-CA",
+      "compound_id": "semaglutide",
+      "region": "CA",
+      "status": "prescription",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/info?lang=eng&code=96058",
+      "checked_at": "2026-12-16",
+      "detail": "Ozempic."
+    },
+    {
+      "id": "tirzepatide-US",
+      "compound_id": "tirzepatide",
+      "region": "US",
+      "status": "prescription",
+      "citation_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s044s045lbl.pdf",
+      "checked_at": "2026-12-16",
+      "detail": "Mounjaro injection."
+    },
+    {
+      "id": "tirzepatide-UK",
+      "compound_id": "tirzepatide",
+      "region": "UK",
+      "status": "prescription",
+      "citation_url": "https://www.gov.uk/government/publications/glp-1-medicines-for-weight-loss-and-diabetes-what-you-need-to-know/glp-1-medicines-for-weight-loss-and-diabetes-what-you-need-to-know",
+      "checked_at": "2026-12-16",
+      "detail": "Mounjaro."
+    },
+    {
+      "id": "tirzepatide-EU",
+      "compound_id": "tirzepatide",
+      "region": "EU",
+      "status": "prescription",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/human/EPAR/mounjaro",
+      "checked_at": "2026-12-16",
+      "detail": "Mounjaro injection."
+    },
+    {
+      "id": "tirzepatide-AU",
+      "compound_id": "tirzepatide",
+      "region": "AU",
+      "status": "prescription",
+      "citation_url": "https://www.ebs.tga.gov.au/servlet/xmlmillr6?dbid=ebs/PublicHTML/pdfStore.nsf&docid=2be867ebbb9fc18fca258e89003d3ab8&agid=(PrintDetailsPublic)&actionid=1",
+      "checked_at": "2026-12-16",
+      "detail": "Mounjaro (ARTG 439690), Schedule 4."
+    },
+    {
+      "id": "tirzepatide-CA",
+      "compound_id": "tirzepatide",
+      "region": "CA",
+      "status": "prescription",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/info?lang=eng&code=104067",
+      "checked_at": "2026-12-16",
+      "detail": "Mounjaro KwikPen."
+    },
+    {
+      "id": "retatrutide-US",
+      "compound_id": "retatrutide",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "retatrutide-UK",
+      "compound_id": "retatrutide",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "retatrutide-EU",
+      "compound_id": "retatrutide",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "retatrutide-AU",
+      "compound_id": "retatrutide",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "retatrutide-CA",
+      "compound_id": "retatrutide",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "aod-9604-US",
+      "compound_id": "aod-9604",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "aod-9604-UK",
+      "compound_id": "aod-9604",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "aod-9604-EU",
+      "compound_id": "aod-9604",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "aod-9604-AU",
+      "compound_id": "aod-9604",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "aod-9604-CA",
+      "compound_id": "aod-9604",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "tesamorelin-US",
+      "compound_id": "tesamorelin",
+      "region": "US",
+      "status": "prescription",
+      "citation_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=839334d3-8c1d-4c26-9036-2ab524a6ea75",
+      "checked_at": "2026-12-16",
+      "detail": "Egrifta WR for injection."
+    },
+    {
+      "id": "tesamorelin-UK",
+      "compound_id": "tesamorelin",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "tesamorelin-EU",
+      "compound_id": "tesamorelin",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/human/EPAR/egrifta",
+      "checked_at": "2026-12-16",
+      "detail": "The EMA records a withdrawn application for Egrifta. National status remains unverified."
+    },
+    {
+      "id": "tesamorelin-AU",
+      "compound_id": "tesamorelin",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "tesamorelin-CA",
+      "compound_id": "tesamorelin",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/info?lang=eng&code=92311",
+      "checked_at": "2026-12-16",
+      "detail": "Health Canada lists this Egrifta product as cancelled after marketing."
+    },
+    {
+      "id": "cjc-1295-US",
+      "compound_id": "cjc-1295",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "cjc-1295-UK",
+      "compound_id": "cjc-1295",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "cjc-1295-EU",
+      "compound_id": "cjc-1295",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "cjc-1295-AU",
+      "compound_id": "cjc-1295",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "cjc-1295-CA",
+      "compound_id": "cjc-1295",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ipamorelin-US",
+      "compound_id": "ipamorelin",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ipamorelin-UK",
+      "compound_id": "ipamorelin",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ipamorelin-EU",
+      "compound_id": "ipamorelin",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ipamorelin-AU",
+      "compound_id": "ipamorelin",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ipamorelin-CA",
+      "compound_id": "ipamorelin",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "bpc-157-US",
+      "compound_id": "bpc-157",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "bpc-157-UK",
+      "compound_id": "bpc-157",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "bpc-157-EU",
+      "compound_id": "bpc-157",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "bpc-157-AU",
+      "compound_id": "bpc-157",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "bpc-157-CA",
+      "compound_id": "bpc-157",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "tb-500-US",
+      "compound_id": "tb-500",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "tb-500-UK",
+      "compound_id": "tb-500",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "tb-500-EU",
+      "compound_id": "tb-500",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "tb-500-AU",
+      "compound_id": "tb-500",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "tb-500-CA",
+      "compound_id": "tb-500",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ghk-cu-US",
+      "compound_id": "ghk-cu",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ghk-cu-UK",
+      "compound_id": "ghk-cu",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ghk-cu-EU",
+      "compound_id": "ghk-cu",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ghk-cu-AU",
+      "compound_id": "ghk-cu",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ghk-cu-CA",
+      "compound_id": "ghk-cu",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "kpv-US",
+      "compound_id": "kpv",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "kpv-UK",
+      "compound_id": "kpv",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "kpv-EU",
+      "compound_id": "kpv",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "kpv-AU",
+      "compound_id": "kpv",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "kpv-CA",
+      "compound_id": "kpv",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "mots-c-US",
+      "compound_id": "mots-c",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "mots-c-UK",
+      "compound_id": "mots-c",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "mots-c-EU",
+      "compound_id": "mots-c",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "mots-c-AU",
+      "compound_id": "mots-c",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "mots-c-CA",
+      "compound_id": "mots-c",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "epithalon-US",
+      "compound_id": "epithalon",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "epithalon-UK",
+      "compound_id": "epithalon",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "epithalon-EU",
+      "compound_id": "epithalon",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "epithalon-AU",
+      "compound_id": "epithalon",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "epithalon-CA",
+      "compound_id": "epithalon",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "selank-US",
+      "compound_id": "selank",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "selank-UK",
+      "compound_id": "selank",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "selank-EU",
+      "compound_id": "selank",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "selank-AU",
+      "compound_id": "selank",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "selank-CA",
+      "compound_id": "selank",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "semax-US",
+      "compound_id": "semax",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "semax-UK",
+      "compound_id": "semax",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "semax-EU",
+      "compound_id": "semax",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "semax-AU",
+      "compound_id": "semax",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "semax-CA",
+      "compound_id": "semax",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "thymosin-alpha-1-US",
+      "compound_id": "thymosin-alpha-1",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "thymosin-alpha-1-UK",
+      "compound_id": "thymosin-alpha-1",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "thymosin-alpha-1-EU",
+      "compound_id": "thymosin-alpha-1",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "thymosin-alpha-1-AU",
+      "compound_id": "thymosin-alpha-1",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "thymosin-alpha-1-CA",
+      "compound_id": "thymosin-alpha-1",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "bremelanotide-US",
+      "compound_id": "bremelanotide",
+      "region": "US",
+      "status": "prescription",
+      "citation_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf",
+      "checked_at": "2026-12-16",
+      "detail": "Vyleesi injection."
+    },
+    {
+      "id": "bremelanotide-UK",
+      "compound_id": "bremelanotide",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "bremelanotide-EU",
+      "compound_id": "bremelanotide",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "bremelanotide-AU",
+      "compound_id": "bremelanotide",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "bremelanotide-CA",
+      "compound_id": "bremelanotide",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "melanotan-ii-US",
+      "compound_id": "melanotan-ii",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "melanotan-ii-UK",
+      "compound_id": "melanotan-ii",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "melanotan-ii-EU",
+      "compound_id": "melanotan-ii",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "melanotan-ii-AU",
+      "compound_id": "melanotan-ii",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "melanotan-ii-CA",
+      "compound_id": "melanotan-ii",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "liraglutide-US",
+      "compound_id": "liraglutide",
+      "region": "US",
+      "status": "prescription",
+      "citation_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/206321Orig1s000lbl.pdf",
+      "checked_at": "2026-12-16",
+      "detail": "Saxenda injection."
+    },
+    {
+      "id": "liraglutide-UK",
+      "compound_id": "liraglutide",
+      "region": "UK",
+      "status": "prescription",
+      "citation_url": "https://www.gov.uk/government/publications/glp-1-medicines-for-weight-loss-and-diabetes-what-you-need-to-know/glp-1-medicines-for-weight-loss-and-diabetes-what-you-need-to-know",
+      "checked_at": "2026-12-16",
+      "detail": "The MHRA lists licensed liraglutide medicines. Indications vary by brand."
+    },
+    {
+      "id": "liraglutide-EU",
+      "compound_id": "liraglutide",
+      "region": "EU",
+      "status": "prescription",
+      "citation_url": "https://www.ema.europa.eu/en/documents/overview/saxenda-epar-summary-public_en.pdf",
+      "checked_at": "2026-12-16",
+      "detail": "Saxenda injection."
+    },
+    {
+      "id": "liraglutide-AU",
+      "compound_id": "liraglutide",
+      "region": "AU",
+      "status": "prescription",
+      "citation_url": "https://www.ebs.tga.gov.au/servlet/xmlmillr6?dbid=ebs/PublicHTML/pdfStore.nsf&docid=f860cb852dad8269ca258e260042b955&agid=(PrintDetailsPublic)&actionid=1",
+      "checked_at": "2026-12-16",
+      "detail": "Saxenda (ARTG 225804), Schedule 4."
+    },
+    {
+      "id": "liraglutide-CA",
+      "compound_id": "liraglutide",
+      "region": "CA",
+      "status": "prescription",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/info?lang=eng&code=92226",
+      "checked_at": "2026-12-16",
+      "detail": "Saxenda."
+    },
+    {
+      "id": "cagrilintide-US",
+      "compound_id": "cagrilintide",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "cagrilintide-UK",
+      "compound_id": "cagrilintide",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "cagrilintide-EU",
+      "compound_id": "cagrilintide",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "cagrilintide-AU",
+      "compound_id": "cagrilintide",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "cagrilintide-CA",
+      "compound_id": "cagrilintide",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "sermorelin-US",
+      "compound_id": "sermorelin",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-16",
+      "detail": "The FDA Orange Book lists Geref under discontinued products. Those entries do not establish a current prescription product."
+    },
+    {
+      "id": "sermorelin-UK",
+      "compound_id": "sermorelin",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "sermorelin-EU",
+      "compound_id": "sermorelin",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "sermorelin-AU",
+      "compound_id": "sermorelin",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "sermorelin-CA",
+      "compound_id": "sermorelin",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ghrp-2-US",
+      "compound_id": "ghrp-2",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ghrp-2-UK",
+      "compound_id": "ghrp-2",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ghrp-2-EU",
+      "compound_id": "ghrp-2",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ghrp-2-AU",
+      "compound_id": "ghrp-2",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ghrp-2-CA",
+      "compound_id": "ghrp-2",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ghrp-6-US",
+      "compound_id": "ghrp-6",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ghrp-6-UK",
+      "compound_id": "ghrp-6",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ghrp-6-EU",
+      "compound_id": "ghrp-6",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ghrp-6-AU",
+      "compound_id": "ghrp-6",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ghrp-6-CA",
+      "compound_id": "ghrp-6",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "hexarelin-US",
+      "compound_id": "hexarelin",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "hexarelin-UK",
+      "compound_id": "hexarelin",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "hexarelin-EU",
+      "compound_id": "hexarelin",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "hexarelin-AU",
+      "compound_id": "hexarelin",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "hexarelin-CA",
+      "compound_id": "hexarelin",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "afamelanotide-US",
+      "compound_id": "afamelanotide",
+      "region": "US",
+      "status": "prescription",
+      "citation_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf",
+      "checked_at": "2026-12-16",
+      "detail": "Scenesse implant."
+    },
+    {
+      "id": "afamelanotide-UK",
+      "compound_id": "afamelanotide",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/product/?product=SCENESSE%2016MG%20IMPLANT",
+      "checked_at": "2026-12-16",
+      "detail": "The MHRA indexes the Scenesse implant. UK supply classification remains unverified."
+    },
+    {
+      "id": "afamelanotide-EU",
+      "compound_id": "afamelanotide",
+      "region": "EU",
+      "status": "prescription",
+      "citation_url": "https://www.ema.europa.eu/en/documents/product-information/scenesse-epar-product-information_en.pdf",
+      "checked_at": "2026-12-16",
+      "detail": "Scenesse implant requires a restricted medical prescription."
+    },
+    {
+      "id": "afamelanotide-AU",
+      "compound_id": "afamelanotide",
+      "region": "AU",
+      "status": "prescription",
+      "citation_url": "https://www.ebs.tga.gov.au/servlet/xmlmillr6?dbid=ebs/PublicHTML/pdfStore.nsf&docid=172ab5324392c306ca258ce40042142e&agid=(PrintDetailsPublic)&actionid=1",
+      "checked_at": "2026-12-16",
+      "detail": "Scenesse (ARTG 327947), Schedule 4."
+    },
+    {
+      "id": "afamelanotide-CA",
+      "compound_id": "afamelanotide",
+      "region": "CA",
+      "status": "prescription",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/info?lang=eng&code=107203",
+      "checked_at": "2026-12-16",
+      "detail": "Scenesse."
+    },
+    {
+      "id": "ll-37-US",
+      "compound_id": "ll-37",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ll-37-UK",
+      "compound_id": "ll-37",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ll-37-EU",
+      "compound_id": "ll-37",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ll-37-AU",
+      "compound_id": "ll-37",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ll-37-CA",
+      "compound_id": "ll-37",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "thymosin-beta-4-US",
+      "compound_id": "thymosin-beta-4",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "thymosin-beta-4-UK",
+      "compound_id": "thymosin-beta-4",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "thymosin-beta-4-EU",
+      "compound_id": "thymosin-beta-4",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "thymosin-beta-4-AU",
+      "compound_id": "thymosin-beta-4",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "thymosin-beta-4-CA",
+      "compound_id": "thymosin-beta-4",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "dihexa-US",
+      "compound_id": "dihexa",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "dihexa-UK",
+      "compound_id": "dihexa",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "dihexa-EU",
+      "compound_id": "dihexa",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "dihexa-AU",
+      "compound_id": "dihexa",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "id": "dihexa-CA",
+      "compound_id": "dihexa",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-16"
+    }
+  ]
 }
