@@ -292,6 +292,10 @@ export default async function PeptidePage({
         {p.summary}
       </p>
 
+      <Link href={`/${p.slug}/dosage`} className="mt-4 inline-block font-medium text-plum-500 underline underline-offset-4">
+        {p.name} dosage in research →
+      </Link>
+
       <Disclaimer className="mt-4 max-w-prose rounded-xl border border-line bg-surface px-4 py-3 text-sm text-muted" />
 
       {p.tags.length > 0 && (

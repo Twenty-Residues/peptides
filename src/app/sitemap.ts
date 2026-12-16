@@ -45,6 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes,
     ...monographs,
+    ...peptides.map(p => ({ url: base + "/" + p.slug + "/dosage" })),
     ...headToHead,
     ...stories,
   ];

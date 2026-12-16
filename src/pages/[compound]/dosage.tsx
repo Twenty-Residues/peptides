@@ -1,0 +1,151 @@
+import Head from "next/head";
+import type { InferGetStaticPropsType } from "next";
+import Link from "next/link";
+import { getPeptide, peptides } from "@/lib/peptides";
+import { site } from "@/lib/site";
+import { loadData } from "../../../data/catalog";
+import { amount, studies, coverage, states } from "../../../data/studies";
+import type { Data } from "../../../data/schema";
+
+const tabs = [["human", "Human"], ["animal", "Animal"], ["in_vitro", "In vitro"]] as const;
+const notice = "Research use only (RUO) · Study records, not medical advice.";
+const link = "font-medium text-plum-500 underline decoration-plum-500/35 underline-offset-4 hover:decoration-current";
+const table = "max-lg:block max-lg:[&_caption]:block max-lg:[&_thead]:sr-only max-lg:[&_tbody]:block max-lg:[&_tr]:block max-lg:[&_tbody_th]:block max-lg:[&_tbody_th]:bg-plum-050 w-full text-left text-sm leading-relaxed [&_th]:text-plum [&_th]:font-semibold [&_th]:p-4 [&_td]:p-4 [&_tr]:align-top [&_tbody_tr]:border-t [&_tbody_tr]:border-line [&_thead]:bg-plum-050";
+const frame = "mt-4 overflow-x-auto rounded-xl border border-line bg-surface";
+type Source = Data["sources"][number];
+
+export function getStaticPaths() {
+  return { paths: peptides.map(p => ({ params: { compound: p.slug } })), fallback: false };
+}
+
+export function getStaticProps({ params }: { params: { compound: string } }) {
+  const p = getPeptide(params.compound);
+  if (!p) throw new Error("Unknown compound " + params.compound);
+  const { groups, formulations, sources } = studies(loadData(), p.slug);
+  const { status, note, reference } = coverage(p.slug);
+  const amounts = Object.fromEntries(Object.values(groups).flat().map(r => [r.id, amount(r)]));
+  const ids = new Set([...Object.values(groups).flat().flatMap(r => [r.source_id, r.second_source_id]),
+    ...formulations.map(f => f.source_id)]);
+  return { props: {
+    amounts, p: { name: p.name, slug: p.slug }, groups, formulations, note, reference,
+    state: states[status] + (status === "none" ? " for dosing in this review" : ""),
+    citations: [...sources.values()].filter(s => ids.has(s.id)),
+  } };
+}
+
+function Cell({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <td className="max-lg:grid max-lg:grid-cols-[36%_1fr] max-lg:gap-3 max-lg:border-b max-lg:border-line max-lg:py-3!">
+      <span aria-hidden="true" className="font-medium text-muted lg:hidden">{label}</span>
+      <div>{children}</div>
+    </td>
+  );
+}
+
+function Citation({ source }: { source: Source }) {
+  const url = new URL(source.url);
+  const id = url.pathname.split("/").filter(Boolean).at(-1);
+  const label = source.kind === "label" ? "FDA label · " + source.url.split("/label/")[1]?.slice(0, 4)
+    : url.hostname === "pubmed.ncbi.nlm.nih.gov" ? "PMID " + id : id;
+  return <a className={link} href={source.url} rel="noopener noreferrer">{source.title ?? label}</a>;
+}
+
+export default function DosagePage({ amounts, p, groups, formulations, note, reference, state, citations }:
+  InferGetStaticPropsType<typeof getStaticProps>) {
+  const sources = new Map(citations.map(s => [s.id, s]));
+  const rows = Object.values(groups).flat();
+  const url = site.url + "/" + p.slug + "/dosage";
+  const crumbs = [["Home", "/"], ["Catalog", "/peptides"], [p.name, "/peptides/" + p.slug], ["Dosage", "/" + p.slug + "/dosage"]];
+  const graph = [
+    { "@type": "BreadcrumbList", itemListElement: crumbs.map(([name, path], i) =>
+      ({ "@type": "ListItem", position: i + 1, name, item: site.url + path })) },
+    ...(rows.length ? [{
+      "@type": "Dataset", name: p.name + " research doses and concentrations", description: note, url,
+      creator: { "@type": "Organization", name: site.org },
+      citation: citations.map(s => s.url),
+      variableMeasured: ["Route", "Reported amount or concentration", "Population", "Frequency", "Duration"],
+    }] : []),
+  ];
+  return (
+    <main id="main" className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
+      <Head>
+        <title>{p.name + " dosage in research · Peptides.info"}</title>
+        <meta name="description" content={note} />
+        <link rel="canonical" href={url} />
+        <meta property="og:title" content={p.name + " dosage in research"} />
+        <meta property="og:description" content={note} />
+        <meta property="og:url" content={url} />
+        <link rel="icon" href="/icon.svg" />
+      </Head>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{
+        __html: JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c"),
+      }} />
+      <nav className="flex flex-wrap gap-2 text-sm text-muted" aria-label="Breadcrumb">
+        {crumbs.slice(0, -1).map(([name, path]) => <span key={path}><Link className="hover:underline" href={path}>{name}</Link> /</span>)}
+        <span aria-current="page">Dosage</span>
+      </nav>
+      <header className="mt-8 max-w-3xl">
+        <h1 className="font-serif text-[2rem] break-words leading-tight text-plum sm:text-5xl">{p.name} dosage in research</h1>
+        <p className="mt-5 border-l-4 border-gold pl-3 font-semibold text-plum">{state}</p>
+        <p className="mt-4 text-lg leading-relaxed">{note}</p>
+        <a href={reference.href} className={link + " mt-2 inline-block text-sm"}>{reference.label}</a>
+        <p className="mt-5 text-sm text-muted">{notice} Evidence grades describe research quality. Amounts reflect specific studies or dated labels. They are not starting doses or recommendations.</p>
+      </header>
+      <nav aria-label="Research populations" className="sticky top-0 z-10 mt-8 flex flex-wrap gap-x-5 border-y border-line bg-background py-2 text-sm font-medium text-plum">
+        {tabs.map(([key, label]) => <a className="py-2 hover:underline" href={"#" + key} key={key}>{label} <span className="text-muted">({groups[key].length})</span></a>)}
+        {formulations.length > 0 && <a href="#formulations" className="py-2 hover:underline">Formulations</a>}
+      </nav>
+      {tabs.map(([key, label]) => (
+        <section key={key} id={key} className="mt-9 scroll-mt-28">
+          <h2 className="font-serif text-3xl text-plum">{label} evidence</h2>
+          {key === "human" && <p className="mt-2 text-sm text-muted">Only product labels, randomized trials and meta-analyses qualify for this table.</p>}
+          {groups[key].length === 0 ?
+            <p className="mt-3 text-ink">{p.name} · {label.toLowerCase()} amounts are not verified for this table.</p> :
+            <>
+              {key !== "human" && <p className="mt-2 text-sm text-caution">These findings cannot establish a human dose.</p>}
+              <div className={frame} tabIndex={0} role="region" aria-label={label + " study records"}>
+                <table className={table + " lg:min-w-[960px]"}>
+                  <caption className="caption-bottom p-4 text-left text-xs text-muted">{notice} Duration includes any stated escalation. “Not verified” marks a detail we could not confirm.</caption>
+                  <thead><tr>{["Study and population", "Route", "Amount or range", "Frequency", "Duration", "Evidence and sources", "Confidence and verification"].map(h => <th scope="col" key={h}>{h}</th>)}</tr></thead>
+                  <tbody>{groups[key].map(r => (
+                    <tr key={r.id}>
+                      <th scope="row" className="min-w-52">{r.study}<span className="mt-1 block font-normal text-ink">{r.population}</span></th>
+                      <Cell label="Route">{r.route}</Cell><Cell label="Amount"><strong className="tabular-nums">{amounts[r.id]}</strong></Cell>
+                      <Cell label="Frequency">{r.frequency ?? "Not verified"}</Cell><Cell label="Duration">{r.duration ?? "Not verified"}</Cell>
+                      <Cell label="Evidence"><Link href="/methodology">Tier {r.tier}</Link>
+                        {[r.source_id, r.second_source_id].map(id => id && <div key={id}><Citation source={sources.get(id)!} /></div>)}
+                      </Cell>
+                      <Cell label="Verification">
+                        {r.confidence === "contested" && <strong className="mb-2 block text-caution">Warning · sources disagree</strong>}
+                        <span className="inline-block rounded-md bg-plum-050 px-2 py-1 text-xs font-medium capitalize text-plum">{r.confidence.replace("_", " ")}</span>
+                        <time className="mt-2 block whitespace-nowrap text-xs text-muted">{r.verified_at}</time>
+                      </Cell>
+                    </tr>
+                  ))}</tbody>
+                </table>
+              </div>
+            </>}
+        </section>
+      ))}
+      {formulations.length > 0 && <section id="formulations" className="mt-10 scroll-mt-28">
+        <h2 className="font-serif text-3xl text-plum">Reconstitution by formulation</h2>
+        <p className="mt-2 max-w-prose">These label records apply only to the named products. The two formulations are not interchangeable.</p>
+        <div className={frame} tabIndex={0} role="region" aria-label="Formulation records">
+          <table className={table + " lg:min-w-[760px]"}>
+            <caption className="caption-bottom p-4 text-left text-xs text-muted">{notice}</caption>
+            <thead><tr>{["Formulation", "Vial", "Diluent", "Added volume", "Final strength", "Label arithmetic", "Source"].map(h => <th scope="col" key={h}>{h}</th>)}</tr></thead>
+            <tbody>{formulations.map(f => <tr key={f.id}>
+              <th scope="row">{f.formulation}</th><Cell label="Vial">{f.vial_mg} mg</Cell><Cell label="Diluent">{f.diluent}
+                {formulations.some(other => other.formulation === f.formulation && other.vial_mg === f.vial_mg && other.diluent !== f.diluent) &&
+                  <strong className="block text-caution">Contested diluent · compare labels</strong>}
+              </Cell>
+              <Cell label="Volume">{f.diluent_ml} mL</Cell><Cell label="Strength">{f.resulting_mg_per_ml} mg/mL</Cell><Cell label="Calculation">{f.notes}</Cell>
+              <Cell label="Source"><Citation source={sources.get(f.source_id)!} /></Cell>
+            </tr>)}</tbody>
+          </table>
+        </div>
+      </section>}
+      <footer className="mt-12 border-t border-line pt-6"><Link className={link} href={"/peptides/" + p.slug}>Read the full {p.name} evidence and safety review →</Link></footer>
+    </main>
+  );
+}

@@ -37,6 +37,9 @@ for (const p of peptides) {
 for (const m of comparisonsSrc.matchAll(/href:\s*"([^"]+)"/g))
   note("comparisons", { href: m[1] });
 
+const records = JSON.parse(readFileSync(join(root, "data/records.json"), "utf8"));
+for (const source of records.sources) note(source.id, { href: source.url });
+
 const CONCURRENCY = 4;
 const TIMEOUT_MS = 20_000;
 const UA = "peptides.info link check (+https://peptides.info/about)";

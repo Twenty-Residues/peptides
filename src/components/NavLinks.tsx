@@ -11,7 +11,7 @@ export function NavLinks({
   items: readonly NavItem[];
   className?: string;
 }) {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
   return (
     <>
       {items.map((item) => {
