@@ -80,14 +80,16 @@ export const parseData = object({
   })),
   dose_rows: list(object({
     id, compound_id: id, route: text, dose_low: positive, dose_high: positive, unit: text,
-    basis: choice("per_day", "per_week", "per_kg", "single", "cycle"),
+    basis: choice("per_day", "per_week", "per_kg", "single", "cycle", "concentration"),
+    study: nullable(text), tier: nullable(field<1 | 2 | 3>("tier 1–3", v => [1, 2, 3].includes(v))),
+    second_source_id: nullable(id), model: nullable(choice("animal", "in_vitro")),
     frequency: nullable(text), duration: nullable(text), population: text, source_id: id,
     confidence: choice("unverified", "single_source", "corroborated", "contested"),
     verified_at: nullable(date),
   })),
   reconstitution: list(object({
     id, compound_id: id, vial_mg: positive, diluent: text, diluent_ml: positive,
-    resulting_mg_per_ml: positive, notes: nullable(text), source_id: id,
+    formulation: text, resulting_mg_per_ml: positive, notes: nullable(text), source_id: id,
   })),
   vendors: list(object({
     id, slug, name: text, trust_notes: nullable(text), coa_policy: text, ships_from: text,

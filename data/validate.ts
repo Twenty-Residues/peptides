@@ -1,5 +1,6 @@
 import { editorialPairs, monographs } from "./catalog";
 import { parseData, type Data } from "./schema";
+import { studyGroup } from "./studies";
 import { checkSimilarity } from "./similarity";
 
 // Only routes already published before Tier 1 can await structured review.
@@ -56,8 +57,29 @@ export function validate(input: unknown, now = Date.now()) {
   for (const row of [...data.dose_rows, ...data.reconstitution])
     requireKey(sources, row.source_id, row.id);
   for (const row of data.dose_rows) {
+    const source = requireKey(sources, row.source_id, row.id);
+    const group = studyGroup(source.kind);
+    if (row.model && group !== "animal" && group !== "in_vitro") throw new Error(row.id + ": invalid model");
+    const multi = row.confidence === "contested" || row.confidence === "corroborated";
+    if (multi !== !!row.second_source_id) throw new Error(row.id + ": second_source_id mismatch");
+    if (row.second_source_id) {
+      const other = requireKey(sources, row.second_source_id, row.id);
+      if (other.id === source.id || group !== studyGroup(other.kind))
+        throw new Error(row.id + ": incompatible sources");
+    }
+    if (row.confidence !== "unverified") {
+      if (!group || !row.study || !row.tier || !row.verified_at || Date.parse(row.verified_at) > now)
+        throw new Error(row.id + ": incomplete study metadata");
+      if ((group === "human") === (row.tier === 3)) throw new Error(row.id + ": tier mismatch");
+      if ((row.basis === "concentration") !== (["%", "nM", "μM"].includes(row.unit) || row.unit.endsWith("/mL")))
+        throw new Error(row.id + ": concentration basis mismatch");
+    }
     if (row.basis === "per_day" && !row.frequency) throw new Error(row.id + ": missing frequency");
     if (row.dose_low > row.dose_high) throw new Error(row.id + ": inverted range");
+  }
+  for (const r of data.reconstitution) {
+    if (sources.get(r.source_id)?.kind !== "label")
+      throw new Error(r.id + ": expected formulation label");
   }
   for (const o of data.offers) {
     const vendor = requireKey(vendors, o.vendor_id, o.id);

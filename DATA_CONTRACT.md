@@ -1,6 +1,6 @@
 # peptides.info data contract
 
-Phase 1A • Repository snapshot [f9f3f8b](https://github.com/Twenty-Residues/peptides/tree/f9f3f8b9efa5015d7cdb4a6af4e0b40fbfa3ad9b) • Implementation review
+Phase 1B • Repository snapshot [f9f3f8b](https://github.com/Twenty-Residues/peptides/tree/f9f3f8b9efa5015d7cdb4a6af4e0b40fbfa3ad9b) • Implementation review
 
 **Scope.** Structured research and commerce data can be reviewed in the repository. Publication, affiliate disclosures and tracking remain separate decisions. Sections 1–6 record the pre-migration baseline.
 
@@ -93,13 +93,26 @@ Every structured comparison requires all nine differentiators. **overlap_score**
 - Comparison slugs join member slugs with -vs-. Reordering an existing set fails. The seven pre-1A editorial URLs are explicitly listed in pendingReview. They still receive link, order, uniqueness and similarity checks. They produce a warning until enriched, since verified deltas are unavailable. Remove each exception when its structured record lands. Any new editorial URL without structured data fails.
 - [similarity.ts](data/similarity.ts) compares pages within each template. It uses normalized lowercase Unicode letter/digit tokens, overlapping trigrams and cosine of raw counts. Short bodies use the whole token sequence. Empty bodies fail. Scores above 0.6 fail with both slugs. Monographs include hook, summary, mechanism, sequence note, regulatory detail, claims, safety, FAQs and open questions. Pairs use hook, summary, verdict, differences, FAQs and available differentiators. Shared navigation, bylines and citations are excluded. Add body extractors when new templates ship.
 
+## 1B publication rules
+
+The static Pages Router route at `/[compound]/dosage` keeps research tables in the initial HTML. The existing App Router serves the monographs. Only the selected page’s rows and references enter page props. Native anchors, visible table headers, mobile field labels and dates work without client scripts. The sitemap and monographs link all 28 URLs. A breadcrumb is always present. Dataset markup requires numeric rows. FAQ content and FAQPage markup are intentionally deferred until query data is available.
+
+[studies.ts](data/studies.ts) holds reviewed, source-linked notes. **Established** requires a verified pivotal or label record. **Limited** includes small studies, indirect or incomplete human evidence and trials without sufficient details for a row. **No verified human evidence** concerns administered amounts in this review, including cases where only preclinical results or endogenous levels are available. None of these states establishes approval, safety or efficacy. A human pilot cannot substitute for an eligible randomized trial. The 1B release contains 41 numeric records across 16 entries and 12 evidence reviews without numeric rows. Do not pad these reviews with inferred amounts.
+
+Additional fields and checks:
+
+- Verified dose_rows require study (arm or formulation label), tier (1 or 2 for human, 3 for preclinical), verified_at (calendar date no later than validation) and a classified source. The date records extraction review, separate from medical signoff. Unverified rows stay hidden. Human rows require label, rct or meta_analysis. A preclinical paper covering two models can specify model (animal or in_vitro) on each row. A clinical source cannot override its group.
+- A distinct second_source_id in the same group is mandatory for contested and corroborated results. Corroboration can mean a label and a publication documenting the same trial. It does not imply independent replication. Contested rows show the warning and both records. Unresolvable route conflicts, including the two descriptions in the Dihexa mouse paper, stay in the review text.
+- The unit stays in source form. Micrograms (mcg, µg, μg, microg) normalize to mg for display. The per_kg basis retains its denominator and a separate frequency. The single basis denotes an individual event. Concentration is a separate basis for %, mass per mL, nM or μM. IU remains flagged without a verified substance-specific conversion. A target arm does not imply constant exposure during escalation.
+- Each reconstitution row requires a formulation name and an official label. Different products remain separate. Different diluents for the same named product and vial strength trigger a warning on both records. The label supplies final concentration, since added diluent may differ from final volume.
+- checkCoverage applies the same similarity threshold within dosage pages using review text and variable table contents. The scheduled link check includes structured sources. The research tables carry no vendor links or personalized recommendations.
+
 ## OPEN QUESTIONS
 
-1. Before 1B, how should contested records link both sources, combined weight/time bases be encoded and limited human evidence be displayed? What query data supports selecting five FAQs?
-2. Before 1C, which feeds, currencies, pack sizes, regions and shipping assumptions are comparable? Who refreshes records between builds? Confirm disclosure, analytics, licensing and COA policy before publication.
-3. Before 1D, define the reviewed use-case vocabulary, overlap formula, cost baseline, evidence scale and treatment of missing deltas. Are multi-way records intended for public pages?
-4. Before 1E, determine how to cite inconclusive searches and distinguish formulation and national differences. Confirm geo defaults with static rendering.
-5. Before releasing templates, select a performance test profile and JS measurement method.
+1. Before 1C, which feeds, currencies, pack sizes, regions and shipping assumptions are comparable? Who refreshes records between builds? Confirm disclosure, analytics, licensing and COA policy before publication.
+2. Before 1D, define the reviewed use-case vocabulary, overlap formula, cost baseline, evidence scale and treatment of missing deltas. Are multi-way records intended for public pages?
+3. Before 1E, determine how to cite inconclusive searches and distinguish formulation and national differences. Confirm geo defaults with static rendering.
+4. Field performance needs production traffic. Local checks use a cold Chromium page, a 390 × 844 viewport and the gzipped external scripts actually fetched.
 
 ## Ranked backlog
 

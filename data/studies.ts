@@ -1,0 +1,97 @@
+import { peptides } from "../src/lib/peptides";
+import { checkSimilarity } from "./similarity";
+import type { Data } from "./schema";
+
+type Dose = Data["dose_rows"][number];
+type Source = Data["sources"][number];
+
+export function studyGroup(kind: Source["kind"]) {
+  if (kind === "label" || kind === "rct" || kind === "meta_analysis") return "human";
+  if (kind === "animal" || kind === "in_vitro") return kind;
+  return null;
+}
+
+export function amount(row: Pick<Dose, "dose_low" | "dose_high" | "basis" | "unit">) {
+  const micro = ["mcg", "µg", "μg", "microg"].includes(row.unit);
+  const unit = micro ? "mg" : row.unit;
+  const format = (value: number) => micro ? Number((value / 1000).toPrecision(15)) : value;
+  const span = row.dose_low === row.dose_high ? format(row.dose_low)
+    : format(row.dose_low) + "–" + format(row.dose_high);
+  const basis = { per_day: "/day", per_week: "/week", per_kg: "/kg", single: " per event",
+    cycle: " per cycle", concentration: "" }[row.basis];
+  const flag = unit !== "mg" && row.basis !== "concentration" ? " · mass conversion not verified" : "";
+  return span + " " + unit + basis + flag;
+}
+
+export function studies(data: Data, slug: string) {
+  const sources = new Map(data.sources.map(s => [s.id, s]));
+  const groups = { human: [] as Dose[], animal: [] as Dose[], in_vitro: [] as Dose[] };
+  for (const row of data.dose_rows) {
+    if (row.compound_id !== slug || row.confidence === "unverified") continue;
+    const group = studyGroup(sources.get(row.source_id)?.kind ?? null);
+    if (group) groups[row.model ?? group].push(row);
+  }
+  const formulations = data.reconstitution.filter(r => r.compound_id === slug);
+  return { groups, formulations, sources };
+}
+
+export const states = {
+  established: "Established human evidence",
+  limited: "Limited human evidence",
+  none: "No verified human evidence",
+};
+
+// Review the study design and population, not the number of arms. References
+// resolve against the original monograph so a changed citation breaks the build.
+const reviews: Record<string, [keyof typeof states, string, string]> = {
+  semaglutide: ["established", "33567185", "STEP 1 studied weekly injections alongside lifestyle changes. The oral arm below comes from a different trial. A milligram of the tablet cannot be compared directly with a milligram of the injection."],
+  tirzepatide: ["established", "35658024", "SURMOUNT-1 excluded diabetes and included a 20-week escalation period. The second trial enrolled adults with type 2 diabetes. The study arms below describe targets reached over time."],
+  retatrutide: ["established", "42814954", "The phase 3 obesity trial followed adults without diabetes for 80 weeks. The earlier phase 2 trial used different target arms over 48 weeks. Phase 3 evidence does not confer regulatory approval."],
+  "aod-9604": ["limited", "11146367", "The oral study measured weight gain in obese Zucker rats over 19 days. The human development report cited in the monograph supplies no comparable randomized treatment arm."],
+  tesamorelin: ["established", "022505s020", "The pivotal trials used the original 1 mg vial in adults with HIV-associated lipodystrophy. The SV and WR labels describe distinct formulations. Their vial contents, concentrations and labeled amounts differ."],
+  "cjc-1295": ["limited", "16352683", "The two ascending-dose trials lasted 28 and 49 days. They tracked growth hormone and IGF-1 in healthy adults. The abstract does not map each amount to its corresponding schedule, so the arms remain unlisted."],
+  ipamorelin: ["limited", "25331030", "The phase 2 trial studied recovery after bowel resection. Time to the first tolerated meal did not differ significantly from placebo. The weight-based amount below belongs to that hospital study."],
+  "bpc-157": ["limited", "40131143", "An intravenous pilot monitored blood tests and vital signs in two people. It had no placebo arm and did not test tendon recovery. It cannot establish a human dose for healing injuries."],
+  "tb-500": ["none", "NCT07487363", "A registered cardiovascular study describes research on the fragment. Registration alone provides no completed outcomes. The eye-drop trial of full-length thymosin beta-4 concerns a different molecule."],
+  "ghk-cu": ["limited", "NCT03103906", "The catalog links to a cosmetic study registry. A topical formulation and a measured amount of copper peptide are different quantities. The registry entry alone does not verify an administered mass."],
+  kpv: ["none", "18061177", "The same paper studied a cell reporter and drinking water in a mouse model of colitis. The units describe concentrations in different media. Water intake would be needed to infer the amount each mouse received."],
+  "mots-c": ["none", "29593067", "The human study measured MOTS-c circulating in plasma and its association with insulin sensitivity. That observation does not describe an administered amount. The intervention data below come from mice and cells."],
+  epithalon: ["none", "12937682", "Researchers observed telomerase activity in cultured human fibroblasts. Human cells in culture are in vitro evidence. The abstract does not specify a concentration that can be entered here."],
+  selank: ["limited", "18454096", "The report compared 30 people receiving Selank with 32 receiving medazepam. The abstract describes psychiatric assessments but gives too little information to verify allocation, amount and schedule together."],
+  semax: ["limited", "29798983", "A rehabilitation study followed people after ischemic stroke. Its abstract describes groups by timing of rehabilitation without clearly establishing randomized allocation. The rat hippocampus experiment addresses a separate question."],
+  "thymosin-alpha-1": ["limited", "23327199", "ETASS investigated adjunctive treatment in intensive care. Frequency changed after the fifth day, while the amount per injection stayed constant. The 28-day mortality endpoint extended beyond the treatment period."],
+  bremelanotide: ["established", "210557", "Two 24-week trials enrolled premenopausal women with acquired, generalized hypoactive sexual desire disorder. Both studied use as needed. A single event cannot be expressed as a fixed daily amount."],
+  "melanotan-ii": ["limited", "8637402", "The early phase 1 pilot involved three volunteers and alternated active treatment with saline. The abstract does not establish randomized assignment. A separate toxicity case cannot establish a therapeutic range."],
+  liraglutide: ["established", "26132939", "The weight-management trials included escalation to a daily target. Study 3 selected participants who had already lost weight during a dietary run-in. Its starting population differs from that of the other trials."],
+  cagrilintide: ["limited", "34798060", "The dose-finding trial compared five weekly cagrilintide arms with liraglutide and placebo. The 26 weeks of treatment excluded a further six weeks of observation. These rows concern cagrilintide alone."],
+  sermorelin: ["limited", "18031173", "The cited review discusses both a diagnostic growth hormone challenge and longer-term growth studies in children. A diagnostic response cannot establish a repeated treatment amount. The review is outside the eligible trial designs."],
+  "ghrp-2": ["limited", "7559885", "Researchers compared growth hormone responses in children of short stature after intravenous and intranasal exposure. A short stimulation test cannot establish an ongoing treatment schedule. Randomization remains unverified."],
+  "ghrp-6": ["limited", "7617137", "The sleep experiment tracked overnight hormone secretion and electroencephalograms after repeated intravenous exposures. The abstract mentions placebo but does not establish random assignment. The oral pediatric study used a different route."],
+  hexarelin: ["limited", "11888836", "Six healthy young men underwent 24-hour hormone sampling. The study also included a separate intravenous challenge at the end of sampling. Its abstract does not establish randomized allocation."],
+  afamelanotide: ["established", "26132941", "Two trials studied sunlight exposure in erythropoietic protoporphyria. They used the same implant strength but different numbers of implants and observation periods. The strength is per implant."],
+  "ll-37": ["limited", "34687253", "HEAL LL-37 assessed topical treatment alongside compression for venous leg ulcers. The full study population showed no significant healing benefit over placebo. Concentration alone cannot establish mass applied per wound."],
+  "thymosin-beta-4": ["limited", "26056426", "The phase 2 dry-eye trial evaluated RGN-259 ophthalmic solution over 28 days. The percent strength refers to the full-length peptide in solution. It supplies no amount for the shorter TB-500 fragment."],
+  dihexa: ["none", "34827486", "The mouse study describes both intragastric and intraperitoneal administration in its methods. The route remains unresolved, so the table omits these arms. The study measured spatial learning in an Alzheimer’s disease model."],
+};
+
+export function coverage(slug: string) {
+  const [status, key, note] = reviews[slug] ?? [];
+  const reference = peptides.find(p => p.slug === slug)?.claims.map(c => c.source)
+    .find(s => s?.href.includes("/" + key)) ??
+    peptides.find(p => p.slug === slug)?.regulatory?.source;
+  if (!reference?.href.includes("/" + key)) throw new Error(slug + ": missing coverage citation");
+  return { status, note, reference };
+}
+
+export function checkCoverage(data: Data) {
+  checkSimilarity(peptides.map(({ slug }) => {
+    const { note, status } = coverage(slug);
+    const { groups, formulations } = studies(data, slug);
+    if ((status === "none" && groups.human.length) ||
+        (status === "established" && !groups.human.some(row => row.tier === 1)))
+      throw new Error(slug + ": inconsistent human coverage");
+    const rows = Object.values(groups).flat().map(r =>
+      [r.study, r.population, r.route, amount(r), r.frequency, r.duration].join(" "));
+    return { slug, body: [note, ...rows, ...formulations.map(f => f.notes)].join(" ") };
+  }));
+}
