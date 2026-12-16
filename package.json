@@ -21,7 +21,8 @@
     "lint": "eslint .",
     "check:catalog:ci": "node --experimental-strip-types --no-warnings scripts/check-catalog.mjs",
     "test": "tsx --test src/lib/*.test.ts data/*.test.ts",
-    "data:validate": "tsx scripts/check-data.ts"
+    "data:validate": "tsx scripts/check-data.ts",
+    "prices:refresh": "tsx scripts/refresh-prices.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

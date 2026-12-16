@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 /**
- * Commerce guardrail. Fails the build if anything in the repository reads as
- * a path to purchase: a vendor name or domain, an affiliate or tracking link,
- * sales language, or dosing and preparation instructions.
+ * Keep promotions, tracking parameters and preparation instructions out of
+ * editorial copy. Only the structured comparison surface publishes offers.
  *
  * Peptides.info is a neutral reference. FDA's August 2026 warning letters
  * cited "peptide guides" and "peptide calculators" sold alongside products
@@ -37,7 +36,7 @@ const TEXT = /\.(tsx?|mjs|cjs|js|jsx|json|md|mdx|css|html|svg|txt|ya?ml|xml)$/i;
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /**
- * Vendor rules apply outside the two unpublished commerce collections. Language rules apply only to what the site publishes
+ * Vendor rules apply outside validated records. Language rules apply to published files
  * (src/ and public/), since docs and scripts discuss these words.
  */
 const PUBLISHED = /^(?:src|public)\//;
@@ -87,6 +86,16 @@ const files = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" })
   .split("\n")
   .filter((f) => f && TEXT.test(f) && !SKIP.has(f));
 
+// Permit the neutral term in the matrix and its internal links. Still scan
+// the remainder of each line for calls to purchase and all other rules.
+const MATRIX = "src/pages/prices/[[...compound]].tsx";
+function editorialLine(file, line) {
+  if (file === MATRIX) return line.replace(/\bprices?\b/gi, "");
+  if (file === "src/app/sitemap.ts" || file === "src/app/peptides/[slug]/page.tsx")
+    return line.replaceAll("/prices", "").replace("Compare {p.name} prices per mg", "");
+  return line;
+}
+
 const findings = [];
 for (const f of files) {
   let content = readFileSync(join(root, f), "utf8");
@@ -100,7 +109,7 @@ for (const f of files) {
   lines.forEach((line, i) => {
     const rules = PUBLISHED.test(f) ? [...VENDOR_RULES, ...LANGUAGE_RULES] : VENDOR_RULES;
     for (const [label, re] of rules) {
-      const m = line.match(re);
+      const m = (label === "sales language" ? editorialLine(f, line) : line).match(re);
       if (!m) continue;
       if (ALLOW.some(([af, text]) => af === f && line.includes(text))) continue;
       findings.push(`${f}:${i + 1}  [${label}]  "${m[0]}"`);
@@ -112,7 +121,7 @@ if (findings.length) {
   console.error("\n✗ Commerce check failed:\n");
   for (const x of findings) console.error("  " + x);
   console.error(
-    `\n${findings.length} finding(s). Published content names no vendors and offers no path to purchase.\n` +
+    `\n${findings.length} finding(s). Keep vendor data in reviewed records and promotional copy off the site.\n` +
       "Remove the text, or, if it is a quoted record, add a reviewed exception to ALLOW in scripts/check-commerce.mjs.\n",
   );
   process.exit(1);

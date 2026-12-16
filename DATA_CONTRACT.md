@@ -1,6 +1,6 @@
 # peptides.info data contract
 
-Phase 1B • Repository snapshot [f9f3f8b](https://github.com/Twenty-Residues/peptides/tree/f9f3f8b9efa5015d7cdb4a6af4e0b40fbfa3ad9b) • Implementation review
+Phase 1C draft • Repository snapshot [f9f3f8b](https://github.com/Twenty-Residues/peptides/tree/f9f3f8b9efa5015d7cdb4a6af4e0b40fbfa3ad9b) • Implementation review
 
 **Scope.** Structured research and commerce data can be reviewed in the repository. Publication, affiliate disclosures and tracking remain separate decisions. Sections 1–6 record the pre-migration baseline.
 
@@ -89,7 +89,7 @@ Every structured comparison requires all nine differentiators. **overlap_score**
 
 - Catalog IDs initially equal their slugs. Enrichment rows with that ID must exactly match the editorial name, slug, aliases, class, mechanism, status, review date and reviewer. Renames require an explicit ID and link migration. Existing citation IDs are ref- plus the first 20 hex characters of SHA-256 of the unchanged URL. Use sourceId(url) for enrichment. Search paths and term queries fail the fixed record check. Live availability and scientific accuracy require separate review.
 - [validate.ts](data/validate.ts) checks every relationship, duplicate ID, repeated source URL and slug collision. Compound names, aliases and slug lookups use Unicode NFKC, lower case and collapsed whitespace. Name and slug may coincide on one row. Aliases cannot repeat. Root routes listed above remain reserved.
-- Offer age is elapsed UTC time at validation, including out-of-stock records. More than 10 days warns and sets stale. Exactly 21 days still warns. Beyond 21 days or in the future fails. Only the unpublished vendors and offers arrays are exempt from the vendor word scan. Existing publication checks and disclosures remain in effect. No tracking is emitted.
+- Offer age is elapsed UTC time at validation, including out-of-stock records. More than 10 days warns and sets stale. Exactly 21 days still warns. Beyond 21 days or in the future fails. The vendors and offers arrays receive separate validation. See the 1C rules for disclosure and click data.
 - Comparison slugs join member slugs with -vs-. Reordering an existing set fails. The seven pre-1A editorial URLs are explicitly listed in pendingReview. They still receive link, order, uniqueness and similarity checks. They produce a warning until enriched, since verified deltas are unavailable. Remove each exception when its structured record lands. Any new editorial URL without structured data fails.
 - [similarity.ts](data/similarity.ts) compares pages within each template. It uses normalized lowercase Unicode letter/digit tokens, overlapping trigrams and cosine of raw counts. Short bodies use the whole token sequence. Empty bodies fail. Scores above 0.6 fail with both slugs. Monographs include hook, summary, mechanism, sequence note, regulatory detail, claims, safety, FAQs and open questions. Pairs use hook, summary, verdict, differences, FAQs and available differentiators. Shared navigation, bylines and citations are excluded. Add body extractors when new templates ship.
 
@@ -107,9 +107,28 @@ Additional fields and checks:
 - Each reconstitution row requires a formulation name and an official label. Different products remain separate. Different diluents for the same named product and vial strength trigger a warning on both records. The label supplies final concentration, since added diluent may differ from final volume.
 - checkCoverage applies the same similarity threshold within dosage pages using review text and variable table contents. The scheduled link check includes structured sources. The research tables carry no vendor links or personalized recommendations.
 
+## 1C price matrix
+
+**Publication status.** No verified offers yet. Only the two owner-supplied sources in [feeds.json](data/feeds.json) are eligible. Power Peptides returned HTTP 403 during review. Amino Club's public catalog listed 55 starting prices without a corresponding vial weight, stock status or product certificate URL. Product pages require personal researcher verification. No incomplete or synthetic rows enter the published dataset. The three-vendor coverage target remains open.
+
+### Import and review
+
+1. Obtain a complete vendor-authorized single-vial export as a local JSON object with a single `vendor` object and a non-empty `offers` array using the 1A fields. Use the approved ID `power-peptides` or `amino-club` for vendor.id and each vendor_id. Supply globally unique, stable offer IDs for individual SKUs. A new identity, formulation or vial size requires a new ID. Keep credentials out of product and certificate URLs.
+2. Confirm identity, amount, currency, ship origin, stock, observation time and COA against the supplied records. Omit ambiguous matches, blends, multipacks, variant ranges and starting prices. An offer requires a separate HTTPS COA URL unless the vendor explicitly declares a no-COA policy (`coa_policy` exactly `none`). Missing policy is an error. A generic quality page cannot verify a product. Check product and batch correspondence manually.
+3. Run `npm run prices:refresh -- <vendor-id> <export.json>`. It replaces only that vendor's snapshot, validates the whole result before atomic replacement and never changes the supplied check dates. A failed import leaves the existing snapshot intact. An empty array cannot clear the matrix. Review any removed rows, including out-of-stock listings, before committing. Run `npm run data:validate` and `npm test` before publication.
+4. Keep corrections in [price-overrides.json](data/price-overrides.json). Each patch needs the exact offer id and its own last_checked_at. Only price_cents, in_stock and coa_url may change. Unknown or repeated IDs fail. Overrides apply after import, keep the earlier observation timestamp and never overwrite the raw export. Review and remove a correction once the feed agrees.
+5. `npm run prices:refresh -- amino-club` without a file checks the public starting-price index only. It never changes offers. The reader caches for 24 hours under .next/cache, spaces sequential requests by at least 2.5 seconds per origin, honors Retry-After and backs off on transient errors. Long delays end the run. Access denials do not trigger retries. The Power Peptides adapter accepts local exports only. No automated collection from access-controlled pages.
+
+### Publication and measurement
+
+- /prices and /prices/{compound} return 404 without corresponding offers. Sitemap and monograph links only appear for covered compounds. No vendor requests occur on page load. The Pages Router renders complete HTML on the server and supports both sort orders without JavaScript.
+- Compare single-vial list amounts only within a two-decimal currency. No exchange-rate conversion, additional tax or shipping calculation. Sort using exact ratios of integer cents to decimal vial mass. Round once to two decimals, half up. In either direction put unavailable rows last within each currency. Resolve exact ties by stable offer ID. Evaluate staleness at request time as well as in validation.
+- Vendor links suppress referrers. The optional outbound_click event records vendor ID, compound ID, vial in mg, one-based position in rendered order, numeric price_per_mg and currency. No identity, query string or medical profile is sent as an event property. The link renderer supports sponsored nofollow attribution. Existing public no-commission promises preclude activating affiliates until those disclosures change.
+- The intake tests use synthetic fixtures, including 2, 10 and 20 mg vials. They are excluded from shipped content. No vendor ranking or price claim may be inferred from them.
+
 ## OPEN QUESTIONS
 
-1. Before 1C, which feeds, currencies, pack sizes, regions and shipping assumptions are comparable? Who refreshes records between builds? Confirm disclosure, analytics, licensing and COA policy before publication.
+1. Before publishing 1C, obtain verified per-SKU feeds from the approved sources, confirm reuse rights, shipping and tax treatment, refresh ownership and any additional vendor approvals. Who can supply the third eligible vendor?
 2. Before 1D, define the reviewed use-case vocabulary, overlap formula, cost baseline, evidence scale and treatment of missing deltas. Are multi-way records intended for public pages?
 3. Before 1E, determine how to cite inconclusive searches and distinguish formulation and national differences. Confirm geo defaults with static rendering.
 4. Field performance needs production traffic. Local checks use a cold Chromium page, a 390 × 844 viewport and the gzipped external scripts actually fetched.

@@ -1,0 +1,10 @@
+{
+  "power-peptides": {
+    "host": "powerpeptides.top",
+    "catalog": null
+  },
+  "amino-club": {
+    "host": "aminoclub.com",
+    "catalog": "https://www.aminoclub.com/llms.txt"
+  }
+}
