@@ -1,0 +1,131 @@
+# peptides.info data contract
+
+Phase 1A • Repository snapshot [f9f3f8b](https://github.com/Twenty-Residues/peptides/tree/f9f3f8b9efa5015d7cdb4a6af4e0b40fbfa3ad9b) • Implementation review
+
+**Scope.** Structured research and commerce data can be reviewed in the repository. Publication, affiliate disclosures and tracking remain separate decisions. Sections 1–6 record the pre-migration baseline.
+
+## 1. Current model
+
+Next.js App Router reads hand-maintained TypeScript arrays. There are no database tables, CMS collections, MDX monographs or inbound JSON content feeds in this checkout. Counts below come from loading the catalog and inspecting the comparison records. They describe coverage, not independent verification of the studies.
+
+| Source under `src/lib/` | Stored shape and relationships |
+|---|---|
+| [peptides.ts](src/lib/peptides.ts) | 28 Peptides keyed by slug. Required fields are slug, name, class, hook, summary, tags[], claims[] and reviewed. Optional fields are aka[], mechanism, sequence, regulatory, safety[], faqs[], openQuestions[], reviewedBy, updated, supersededBy and changelog[]. The 40 aka strings are distinct by exact match. |
+| Embedded records | Claim has text, tier (1–4), optional kind (efficacy by default or regulatory), source and supersededBy. Regulatory has status (approved, approved-abroad, research-only, withdrawn), detail and optional source. Sequence has residues, optional note and source. Safety has text and optional source. FAQ has q and a. |
+| Provenance | Source has label and href. Across claims, safety, sequence and regulatory entries, 179 citation occurrences point to 83 distinct literal URLs. Supersession has href and note. Change log entries have date and note. Reviewer has name and credential. No named medical reviewers are populated. |
+| [comparisons.ts](src/lib/comparisons.ts) | Seven records with slug, ordered pair of monograph slugs, hook, summary, verdict, differences[], optional faqs[] and updated. Each difference has aspect, a, b and optional source. Most references resolve by a label fragment via fromCatalog. A direct trial citation also exists. |
+| [news.ts](src/lib/news.ts) | NewsStory has slug, title, optional shortTitle, dek, category, published, optional updated, status, documented[], notEstablished[], wouldChange, openQuestion, compounds[] (slugs), optional newsReflected by slug, sources[] and optional changelog[]. News sources add grade and free-text kind. |
+| [categories.ts](src/lib/categories.ts), [synonyms.ts](src/lib/synonyms.ts) | Categories have slug, label, blurb and tags[]. Search terms map to multiple slugs. A goal such as weight loss cannot serve as a unique alias. |
+
+[dataset.ts](src/lib/dataset.ts) derives CC BY 4.0 downloads. JSON wraps data[] with dataset, version, generated, license, citation, methodology and rows (count). The public interfaces are:
+
+- `/data/claims.json` and `/data/claims.csv` expose 82 rows with peptide, peptide_name, claim, tier, kind, source_label, source_url, updated and page.
+- `/data/peptides.json` exposes slug, name, aka, class, categories, regulatory_status, evidence_floor, human_claims, total_claims, references, sequence, open_questions, updated and page.
+- `/data/news.json` exposes slug, title, category, published, updated, status, compounds, documented, not_established, would_change, open_question, sources (grade, kind, label, url) and page.
+
+## 2. Authorship and rendering
+
+Editors write the narrative, claim tiers, references and dates in the arrays. [Monographs](src/app/peptides/%5Bslug%5D/page.tsx) and [pairs](src/app/compare/%5Bslug%5D/page.tsx) enumerate slugs with generateStaticParams. The templates derive reference numbering and render the authored copy. Snapshot counts and evidence floors are computed. Editorial rechecking moves reviewed, substantive changes move updated, and only the latter affects sitemap modification dates. A medical review requires a named reviewer.
+
+## 3. Numeric evidence
+
+| Existing evidence | Migration constraint |
+|---|---|
+| Claim tiers and derived counts are numbers. Trial outcomes, percentages, participant counts and time spans are prose. Half-life appears in hours and days, sometimes as an approximate range (peptides.ts lines 677 and 780). | Preserve uncertainty and context. A scalar would lose the range. |
+| News reports trial arms in mg alongside outcomes in percent and follow-up in weeks (news.ts lines 415–417 and 514). No structured regimen, formulation or preparation rows exist. | Recheck the fixed record before extracting anything. Follow-up need not equal treatment duration. |
+| No offer amounts, currencies, vial inventory, assay percentages or COA records in the catalog. News includes legal monetary amounts and qualitative purity caveats. | No price or purity backfill is available. A COA link alone establishes no numeric result. |
+
+Seven entries lack Tier 1–2 efficacy claims — bpc-157, tb-500, kpv, epithalon, selank, semax and dihexa. This does **not** establish absence of human studies. For example, the BPC-157 safety text mentions a human pilot. The other 21 entries still require row-level verification.
+
+## 4. Outbound links and tracking
+
+The two templates link directly to fixed references with `rel="noopener noreferrer"`. [Layout](src/app/layout.tsx) mounts Vercel Analytics for page visits. There is no vendor redirect, affiliate tagging, offer feed or outbound_click event. The [homepage](src/app/page.tsx) and [privacy page](src/app/privacy/page.tsx) expressly disavow affiliate links.
+
+[check-commerce.mjs](scripts/check-commerce.mjs) checks tracked text for listed vendor names and domains and storefront patterns, including fixtures and docs. It also scans src/ and public/ for tracking parameters, sales and preparation language and dose instructions. Both npm run build (via check) and [CI](.github/workflows/ci.yml) enforce it. Moving files alone cannot reconcile the conflict.
+
+## 5. Route ownership
+
+| Requested surface | Current owner and consequence |
+|---|---|
+| /compare/{a}-vs-{b} | Direct collision with /compare/[slug] for every existing pair. Extend the current loader and template. Preserve the seven URLs, pair order, canonicals and inbound links. Reject duplicate reversed pairs. |
+| /{compound}/dosage | No current match for the 28 slugs. Monographs live at /peptides/[slug]. Reserve existing root segments (peptides, compare, news, data, map, about, methodology, privacy, terms) and prices. A future /compare/dosage, for example, falls under the existing pair route. |
+| /prices and /prices/{compound} | Unclaimed. Reserve the index before accepting new compound slugs. |
+| Jurisdictions, categories and related links | Extend /peptides/[slug]. Current category links use /peptides?category={slug}. /compare is a grouped index. related.ts returns up to three entries. |
+
+Keep /news/[slug], /news/feed.xml, downloads and metadata routes intact. [sitemap.ts](src/app/sitemap.ts) enumerates content explicitly. Add only published URLs, then check actual HTML links independently of sitemap membership.
+
+## 6. Proposed migration
+
+1. Capture the current URL set, ordered pairs, citation destinations, export rows and editorial dates as regression fixtures. Compare generated exports without the changing generated date.
+2. Use typed JSON with build-time validation for the static catalog. Join by current slug during migration. Keep authored narrative, safety, FAQs, sequences, change history and supersession links in TypeScript. Derive shared fields from one owner and compare outputs before switching reads. No template changes in 1A.
+3. Map name, slug, aka, class and mechanism to their compound counterparts. Carry regulatory detail separately. Preserve editor and medical review semantics. Group identical citation URLs for review while retaining display labels and claim links. Verify source kind, bibliographic fields and identifiers against records. Replace fragile fragment lookups only after confirming identical targets.
+4. Inventory all seven pairs against the new criteria. Retain their prose and citations. Do not infer costs, eligibility, legal status, RUO flags or missing values from tags. Show “not verified” for gaps. Keep proposed vendor data outside the existing public export contract pending licensing review.
+5. Run data:validate through both npm run check and the explicit CI sequence before next build. Keep existing checks. Gate the switch on parity and negative fixtures. Until then the current arrays remain the rollback source.
+
+## 1A implementation contract
+
+Run `npm run data:validate` from the repository root. The same command runs first in `npm run check` (and therefore `npm run build`) and explicitly in CI before Next.js builds. `npm test` exercises negative fixtures with an injected clock. No database, network requests or credentials are required by the validator.
+
+[records.json](data/records.json) holds eight arrays of supplemental records. [schema.ts](data/schema.ts) validates unknown JSON and infers the corresponding TypeScript type. [catalog.ts](data/catalog.ts) joins the arrays with existing content in memory on each run. Empty arrays mean no additional verified records. The migration yields 28 compound identities and 84 distinct citation URLs, including one direct comparison citation. It leaves page reads and public downloads unchanged.
+
+### Field dictionary
+
+Every row requires a table-local unique string **id** (letters, digits, underscore, period, colon or hyphen). Foreign keys refer to those IDs. Slugs use lowercase ASCII letters and digits separated by single hyphens. Text must contain non-whitespace characters. A question mark below permits null or omission, both read as null and displayed as “not verified” where applicable. Other fields are required. Unknown keys fail. Dates use real YYYY-MM-DD calendar dates. Numeric fields must be finite.
+
+| Collection | Fields beyond id |
+|---|---|
+| compounds | slug, name, aliases (text array), class, mechanism_summary? (text), half_life? (source wording including units and range), molecular_weight? (positive number in Da), cas? (text), pubchem_id? (positive integer CID), ruo_only? (boolean), regulatory_state? (catalog status), reviewed_at? (editorial review date), reviewer? (named medical reviewer). |
+| sources | kind? (label, rct, meta_analysis, animal, in_vitro, registry or monograph), title?, authors?, journal? (text), year? (positive integer), url (unique fixed HTTPS record), doi? (text), retrieved_at? (date). A missing kind preserves an unclassified reference. Original labels remain at citation sites. |
+| dose_rows | compound_id, route (text), dose_low and dose_high (positive numbers in the recorded unit, low ≤ high), unit (literal text), basis (per_day, per_week, per_kg, single or cycle), frequency? (text, required for per_day), duration? (text), population (text), source_id, confidence (unverified, single_source, corroborated or contested), verified_at? (date). No automatic unit or basis conversion. |
+| reconstitution | compound_id, vial_mg and diluent_ml (positive numbers), diluent (text), resulting_mg_per_ml (positive recorded concentration), notes? (text), source_id. Source review must establish the final volume before deriving a concentration. |
+| vendors | slug, name, trust_notes? (text), coa_policy (text, only literal none waives the link), ships_from (text), payment_methods (text array), affiliate (boolean), affiliate_tag? (text). |
+| offers | vendor_id, compound_id, vial_mg (positive number), price_cents (nonnegative safe integer), currency (three uppercase letters), in_stock (boolean), coa_url? (required unless policy is none), url (offer page), last_checked_at (UTC timestamp with seconds and optional three-digit milliseconds, ending in Z). Both links require HTTP(S). stale is derived and cannot be supplied. |
+| comparisons | slug, compound_a, compound_b, compound_c?, compound_d? (distinct compound IDs in URL order, D requires C), differentiators (object below), authored_by (text), reviewed_at (date). |
+| jurisdictions | region (US, UK, EU, AU or CA), compound_id, status (unscheduled, prescription, ruo_only, banned or unknown), citation_url (fixed HTTPS record, including for unknown), checked_at (date). One current row per compound and region. |
+
+Every structured comparison requires all nine differentiators. **overlap_score** is numeric from 0 to 100 inclusive. **cost_delta_pct** is a signed percentage change. **mechanism_divergence**, **dose_divergence**, **evidence_delta**, **half_life_delta**, **stacking_notes**, **choose_a_if** and **choose_b_if** require nonblank prose. Missing evidence leaves the comparison pending outside the structured collection. Zero is a measurement and cannot stand for an unknown.
+
+### Validation and migration boundaries
+
+- Catalog IDs initially equal their slugs. Enrichment rows with that ID must exactly match the editorial name, slug, aliases, class, mechanism, status, review date and reviewer. Renames require an explicit ID and link migration. Existing citation IDs are ref- plus the first 20 hex characters of SHA-256 of the unchanged URL. Use sourceId(url) for enrichment. Search paths and term queries fail the fixed record check. Live availability and scientific accuracy require separate review.
+- [validate.ts](data/validate.ts) checks every relationship, duplicate ID, repeated source URL and slug collision. Compound names, aliases and slug lookups use Unicode NFKC, lower case and collapsed whitespace. Name and slug may coincide on one row. Aliases cannot repeat. Root routes listed above remain reserved.
+- Offer age is elapsed UTC time at validation, including out-of-stock records. More than 10 days warns and sets stale. Exactly 21 days still warns. Beyond 21 days or in the future fails. Only the unpublished vendors and offers arrays are exempt from the vendor word scan. Existing publication checks and disclosures remain in effect. No tracking is emitted.
+- Comparison slugs join member slugs with -vs-. Reordering an existing set fails. The seven pre-1A editorial URLs are explicitly listed in pendingReview. They still receive link, order, uniqueness and similarity checks. They produce a warning until enriched, since verified deltas are unavailable. Remove each exception when its structured record lands. Any new editorial URL without structured data fails.
+- [similarity.ts](data/similarity.ts) compares pages within each template. It uses normalized lowercase Unicode letter/digit tokens, overlapping trigrams and cosine of raw counts. Short bodies use the whole token sequence. Empty bodies fail. Scores above 0.6 fail with both slugs. Monographs include hook, summary, mechanism, sequence note, regulatory detail, claims, safety, FAQs and open questions. Pairs use hook, summary, verdict, differences, FAQs and available differentiators. Shared navigation, bylines and citations are excluded. Add body extractors when new templates ship.
+
+## OPEN QUESTIONS
+
+1. Before 1B, how should contested records link both sources, combined weight/time bases be encoded and limited human evidence be displayed? What query data supports selecting five FAQs?
+2. Before 1C, which feeds, currencies, pack sizes, regions and shipping assumptions are comparable? Who refreshes records between builds? Confirm disclosure, analytics, licensing and COA policy before publication.
+3. Before 1D, define the reviewed use-case vocabulary, overlap formula, cost baseline, evidence scale and treatment of missing deltas. Are multi-way records intended for public pages?
+4. Before 1E, determine how to cite inconclusive searches and distinguish formulation and national differences. Confirm geo defaults with static rendering.
+5. Before releasing templates, select a performance test profile and JS measurement method.
+
+## Ranked backlog
+
+Execution follows 1A through 1F, one PR each, at most 15 files per PR. Rank measures priority within that constraint. Impact (I) runs from 1 for a narrow improvement to 5 for a release dependency. Confidence (C) estimates feasibility given current evidence. Effort (E) is relative work in points. Score = I × C ÷ E. These are planning estimates, with phase order breaking ties.
+
+| Rank | Phase | Deliverable and check | I | C | E | Score |
+|---:|:---:|---|---:|---:|---:|---:|
+| 1 | 1A | Resolve policy and schema decisions, document every field and rule | 5 | 0.90 | 2 | 2.25 |
+| 2 | 1A | Freeze URL, citation, date and export parity for 28 entries and seven pairs | 4 | 1.00 | 2 | 2.00 |
+| 3 | 1F | Crawl HTML from home in CI, fail on orphans or depth over four | 5 | 0.95 | 3 | 1.58 |
+| 4 | 1C | Test integer cents and two-decimal cost per mg across 2, 10 and 20 mg fixtures | 3 | 1.00 | 2 | 1.50 |
+| 5 | 1A | Define eight typed collections, migrate verified fields and check keys, aliases and slugs | 5 | 0.90 | 4 | 1.13 |
+| 6 | 1A | Wire validation into CI and build with failing fixtures for missing sources, daily frequency, COAs, cents, nine pair keys and age thresholds | 5 | 0.85 | 4 | 1.06 |
+| 7 | 1F | Connect each entry to three relevant peers, category, offers and pairs, verify breadcrumbs | 4 | 0.75 | 3 | 1.00 |
+| 8 | 1A | Test same-template shingle cosine at and above 0.6, report offending URLs | 4 | 0.70 | 3 | 0.93 |
+| 9 | 1B | Render anchor-linked evidence tables with JS off, dates, confidence and contested citations | 5 | 0.70 | 4 | 0.88 |
+| 10 | 1D | Screen existing and candidate pairs for two shared uses and a documented divergence | 5 | 0.65 | 4 | 0.81 |
+| 11 | 1E | Render cited regional badge and detail with geo selection and US fallback | 3 | 0.80 | 3 | 0.80 |
+| 12 | 1C | Sort available offers first, flag age over 10 days, reject over 21, test approved link attributes and events | 5 | 0.75 | 5 | 0.75 |
+| 13 | 1D | Extend pair pages with sourced numeric differences and reciprocal links | 4 | 0.70 | 4 | 0.70 |
+| 14 | 1F | Verify sitemap and performance budgets, rank next ten compounds by measured gaps | 3 | 0.65 | 3 | 0.65 |
+| 15 | 1B | Verify human and nonhuman coverage, preserve original units and bases, test conversions and source liveness | 5 | 0.60 | 5 | 0.60 |
+| 16 | 1E | Audit US and UK citations for all 28 entries, then EU, AU and CA with check dates | 5 | 0.55 | 5 | 0.55 |
+| 17 | 1B | Review formulation records and conflicts, verify supporting arithmetic before publication | 4 | 0.50 | 4 | 0.50 |
+| 18 | 1B | Validate table markup and five query-backed FAQs per eligible page | 3 | 0.45 | 3 | 0.45 |
+| 19 | 1C | Verify three vendors where available with adapter fixtures, 24-hour cache, throttling, backoff and persistent overrides | 5 | 0.60 | 8 | 0.38 |
+| 20 | 1D | Review 20 eligible pairs for nine fields, specific prose, unique 40–80 word intros and similarity | 5 | 0.55 | 8 | 0.34 |
+
+All future tables require RUO framing and a medical-advice disclaimer. Keep HTML readable without JavaScript. Release budgets are LCP under 2.0 seconds, CLS under 0.05 and gzipped JS under 150 KB. Coverage targets never justify manufacturing evidence.

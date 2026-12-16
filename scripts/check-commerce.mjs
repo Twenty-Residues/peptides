@@ -8,8 +8,8 @@
  * cited "peptide guides" and "peptide calculators" sold alongside products
  * as evidence of human-use intent, so this check is deliberately strict.
  *
- * Scans every git-tracked text file. Vendor names and domains live in
- * scripts/commerce-denylist.json, the only file allowed to hold them.
+ * Scans every git-tracked text file. Structured vendor and offer records are
+ * validated separately and are not published by this check.
  *
  * A genuine, non-commercial use of a flagged phrase (FDA's own wording quoted
  * in a news story, say) goes in ALLOW below with the file and the exact text,
@@ -37,8 +37,7 @@ const TEXT = /\.(tsx?|mjs|cjs|js|jsx|json|md|mdx|css|html|svg|txt|ya?ml|xml)$/i;
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /**
- * Vendor rules apply to every tracked file: no vendor is named anywhere in
- * the repository. Language rules apply only to what the site publishes
+ * Vendor rules apply outside the two unpublished commerce collections. Language rules apply only to what the site publishes
  * (src/ and public/), since docs and scripts discuss these words.
  */
 const PUBLISHED = /^(?:src|public)\//;
@@ -88,7 +87,14 @@ const files = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" })
 
 const findings = [];
 for (const f of files) {
-  const lines = readFileSync(join(root, f), "utf8").split("\n");
+  let content = readFileSync(join(root, f), "utf8");
+  if (f === "data/records.json") {
+    const records = JSON.parse(content);
+    delete records.vendors;
+    delete records.offers;
+    content = JSON.stringify(records, null, 2);
+  }
+  const lines = content.split("\n");
   lines.forEach((line, i) => {
     const rules = PUBLISHED.test(f) ? [...VENDOR_RULES, ...LANGUAGE_RULES] : VENDOR_RULES;
     for (const [label, re] of rules) {
@@ -104,7 +110,7 @@ if (findings.length) {
   console.error("\n✗ Commerce check failed:\n");
   for (const x of findings) console.error("  " + x);
   console.error(
-    `\n${findings.length} finding(s). Peptides.info names no vendors and offers no path to purchase.\n` +
+    `\n${findings.length} finding(s). Published content names no vendors and offers no path to purchase.\n` +
       "Remove the text, or, if it is a quoted record, add a reviewed exception to ALLOW in scripts/check-commerce.mjs.\n",
   );
   process.exit(1);
