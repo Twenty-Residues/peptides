@@ -1,0 +1,72 @@
+import { createHash } from "node:crypto";
+import { peptides, type Peptide, type Source } from "../src/lib/peptides";
+import { comparisons } from "../src/lib/comparisons";
+import records from "./records.json";
+import { parseData, type Data } from "./schema";
+
+function references(p: Peptide) {
+  return [...p.claims, p.sequence, p.regulatory, ...(p.safety ?? [])].map(r => r?.source);
+}
+
+export function sourceId(url: string) {
+  return "ref-" + createHash("sha256").update(url).digest("hex").slice(0, 20);
+}
+
+// Build a normalized view without maintaining a second copy of editorial fields.
+function migrateSources(extra: Data["sources"]) {
+  const refs = [...peptides.flatMap(references),
+    ...comparisons.flatMap(c => c.differences.map(d => d.source))];
+  const migrated = new Map<string, Source>();
+  for (const ref of refs) if (ref) migrated.set(ref.href, ref);
+  const byUrl = new Map(extra.map(s => [s.url, s]));
+  return [...extra, ...Array.from(migrated.keys()).flatMap(url => {
+    const id = sourceId(url);
+    const enriched = byUrl.get(url);
+    if (enriched && enriched.id !== id) throw new Error(url + ": expected " + id);
+    return enriched ? [] : [{
+      id, url, kind: null, title: null, authors: null, journal: null,
+      year: null, doi: null, retrieved_at: null,
+    }];
+  })];
+}
+
+export function loadData(input: unknown = records): Data {
+  const extra = parseData(input, "records");
+  const compounds = peptides.map(p => ({
+    id: p.slug, slug: p.slug, name: p.name, aliases: p.aka ?? [], class: p.class,
+    mechanism_summary: p.mechanism ?? null, regulatory_state: p.regulatory?.status ?? null,
+    reviewed_at: p.reviewed, reviewer: p.reviewedBy?.name ?? null,
+    half_life: null, molecular_weight: null, cas: null, pubchem_id: null, ruo_only: null,
+  }));
+  // Allow enrichment without changing identity, byline or editorial facts.
+  const supplements = new Map(extra.compounds.map(c => [c.id, c]));
+  const known = new Set(compounds.map(c => c.id));
+  const merged = compounds.map(c => {
+    const row = supplements.get(c.id);
+    if (!row) return c;
+    for (const key of ["slug", "name", "class", "aliases", "mechanism_summary",
+      "regulatory_state", "reviewed_at", "reviewer"] as const) {
+      if (JSON.stringify(row[key]) !== JSON.stringify(c[key]))
+        throw new Error(c.id + ": editorial mismatch in " + key);
+    }
+    return row;
+  });
+  if (supplements.size !== extra.compounds.length) throw new Error("duplicate compound id");
+  return parseData({
+    ...extra, compounds: [...merged, ...extra.compounds.filter(c => !known.has(c.id))], sources: migrateSources(extra.sources),
+  }, "data");
+}
+
+export function body(p: Peptide) {
+  return [p.hook, p.summary, p.mechanism, p.sequence?.note, p.regulatory?.detail,
+    ...p.claims.map(c => c.text), ...(p.safety ?? []).map(s => s.text),
+    ...(p.faqs ?? []).flatMap(f => [f.q, f.a]), ...(p.openQuestions ?? [])].join(" ");
+}
+
+export const editorialPairs = comparisons.map(c => ({
+  slug: c.slug, ids: c.pair,
+  body: [c.hook, c.summary, c.verdict, ...c.differences.flatMap(d => [d.aspect, d.a, d.b]),
+    ...(c.faqs ?? []).flatMap(f => [f.q, f.a])].join(" "),
+}));
+
+export const monographs = peptides.map(p => ({ slug: p.slug, body: body(p) }));

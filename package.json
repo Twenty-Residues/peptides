@@ -14,13 +14,14 @@
     "check:review:ci": "node --experimental-strip-types --no-warnings scripts/check-review.mjs",
     "check:supersession": "node --experimental-strip-types --no-warnings scripts/check-supersession.mjs --write",
     "check:supersession:ci": "node --experimental-strip-types --no-warnings scripts/check-supersession.mjs",
-    "check": "npm run check:commerce && npm run check:sources && npm run check:catalog:ci && npm run check:review:ci && npm run check:supersession:ci && npm run check:voice:ci",
+    "check": "npm run data:validate && npm run check:commerce && npm run check:sources && npm run check:catalog:ci && npm run check:review:ci && npm run check:supersession:ci && npm run check:voice:ci",
     "typecheck": "tsc --noEmit",
     "build": "npm run check && next build",
     "start": "next start",
     "lint": "eslint .",
     "check:catalog:ci": "node --experimental-strip-types --no-warnings scripts/check-catalog.mjs",
-    "test": "tsx --test src/lib/*.test.ts"
+    "test": "tsx --test src/lib/*.test.ts data/*.test.ts",
+    "data:validate": "tsx scripts/check-data.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

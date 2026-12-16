@@ -16,7 +16,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Commerce guardrail (no vendors, no path to purchase)
+      - name: Validate structured records and page similarity
+        run: npm run data:validate
+      - name: Commerce guardrail for published content
         run: npm run check:commerce
       - name: Source guardrail (fixed records only)
         run: npm run check:sources
