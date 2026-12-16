@@ -58,10 +58,20 @@ const recordUrl = field<string>("fixed HTTPS record", v =>
   typeof v === "string" && v.startsWith("https://") && URL.canParse(v) &&
   !/([?&]term=|\/search\b)/i.test(v));
 
+const matched = list(object({
+  currency: field<string>("currency code", v => typeof v === "string" && /^[A-Z]{3}$/.test(v)),
+  vial_mg: positive, delta_pct: number,
+}));
+const cost: Parser<number | "Not verified" | ReturnType<typeof matched>> = (v, path) => {
+  if (v === "Not verified") return v;
+  if (Array.isArray(v) && v.length) return matched(v, path);
+  return number(v, path);
+};
+
 const differentiators = object({
   mechanism_divergence: text, dose_divergence: text,
   overlap_score: field<number>("0–100", v => Number.isFinite(v) && v >= 0 && v <= 100),
-  cost_delta_pct: number, evidence_delta: text, half_life_delta: text,
+  cost_delta_pct: cost, evidence_delta: text, half_life_delta: text,
   stacking_notes: text, choose_a_if: text, choose_b_if: text,
 });
 

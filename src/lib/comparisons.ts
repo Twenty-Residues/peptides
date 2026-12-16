@@ -1,3 +1,4 @@
+import { halfLives, reviews, type Review } from "../../data/reviews";
 import { getPeptide, type FAQ, type Peptide, type Source } from "./peptides";
 
 /**
@@ -11,18 +12,13 @@ export type Difference = {
   a: string;
   b: string;
   source?: Source;
+  second?: Source;
 };
 
-export type Comparison = {
+export type Comparison = Review & {
   slug: string;
-  pair: [string, string];
-  /** One line, the tension between the two. */
-  hook: string;
-  /** 2–3 sentences. */
-  summary: string;
-  /** Where the evidence lands. One paragraph, no hedging. */
-  verdict: string;
   differences: Difference[];
+  sources: Source[];
   faqs?: FAQ[];
   updated: string;
 };
@@ -48,21 +44,26 @@ const SURMOUNT_5: Source = {
   href: "https://pubmed.ncbi.nlm.nih.gov/40353578/",
 };
 
-export const comparisons: Comparison[] = [
+const direct: Record<string, Source> = {
+  "40353578": SURMOUNT_5,
+  "9849822": fromCatalog("ipamorelin", "Raun"),
+  "35015037": { label: "Rubino et al., 2022 · STEP 8", href: "https://pubmed.ncbi.nlm.nih.gov/35015037/" },
+  "26811125": { label: "Ferro et al., 2017 · GHSR1a binding", href: "https://pubmed.ncbi.nlm.nih.gov/26811125/" },
+  "42542926": { label: "Biçer et al., 2026 · Achilles tendon repair in rats", href: "https://pubmed.ncbi.nlm.nih.gov/42542926/" },
+  "32342318": { label: "Panikratova et al., 2020 · functional connectivity", href: "https://pubmed.ncbi.nlm.nih.gov/32342318/" },
+  "28702721": { label: "Slominsky et al., 2017 · behavior in rats", href: "https://pubmed.ncbi.nlm.nih.gov/28702721/" },
+};
+
+const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
   {
     slug: "semaglutide-vs-tirzepatide",
-    pair: ["semaglutide", "tirzepatide"],
-    hook: "The only pair in the catalog with a head-to-head trial.",
-    summary:
-      "Both are once-weekly incretin drugs approved for obesity and type 2 diabetes. Tirzepatide adds GIP agonism to GLP-1 and, in the one direct comparison, produced more weight loss. Semaglutide has the cardiovascular-outcomes trial in obesity that tirzepatide still lacks.",
-    verdict:
-      "On weight, the question is settled in tirzepatide's favour: an open-label but randomized 72-week trial put the gap at roughly six and a half percentage points. On what matters beyond the scale, semaglutide is ahead, because SELECT showed a cut in heart attacks, strokes and cardiovascular death in people with obesity and no diabetes, and tirzepatide has no equivalent result yet. Pick by the outcome you care about, not by which is newer.",
     differences: [
       {
         aspect: "Receptors",
         a: "GLP-1 receptor agonist.",
         b: "Dual GIP and GLP-1 receptor agonist.",
         source: fromCatalog("tirzepatide", "Zepbound"),
+        second: fromCatalog("semaglutide", "Wegovy"),
       },
       {
         aspect: "Head-to-head weight loss",
@@ -73,120 +74,119 @@ export const comparisons: Comparison[] = [
       {
         aspect: "Cardiovascular outcomes",
         a: "About 20% fewer major adverse cardiovascular events in obesity without diabetes (SELECT).",
-        b: "No completed cardiovascular-outcomes trial in obesity at the time of review.",
+        b: "SURMOUNT-5 assessed weight as its primary endpoint.",
         source: fromCatalog("semaglutide", "SELECT"),
+        second: SURMOUNT_5,
       },
       {
         aspect: "Approvals",
         a: "Type 2 diabetes, chronic weight management, cardiovascular risk reduction.",
         b: "Type 2 diabetes, chronic weight management, obstructive sleep apnea in obesity.",
         source: fromCatalog("tirzepatide", "Zepbound"),
+        second: fromCatalog("semaglutide", "Wegovy"),
       },
       {
         aspect: "Safety profile",
         a: "Gastrointestinal effects dominate; class boxed warning for thyroid C-cell tumours.",
-        b: "The same gastrointestinal profile and the same class boxed warning.",
+        b: "Gastrointestinal events and a boxed warning for thyroid C-cell tumors.",
         source: fromCatalog("tirzepatide", "Zepbound"),
+        second: fromCatalog("semaglutide", "Wegovy"),
       },
     ],
     faqs: [
       {
         q: "Is tirzepatide just a stronger semaglutide?",
-        a: "Not quite. It is a different molecule acting on two receptors, and it did produce more weight loss in a direct comparison. But semaglutide carries the only cardiovascular-outcomes result in obesity, so the two are ahead on different questions.",
+        a: "Tirzepatide activates two receptors. It produced more weight loss in SURMOUNT-5, which did not compare cardiovascular event rates as its primary outcome.",
       },
       {
         q: "Was the head-to-head trial blinded?",
-        a: "No. SURMOUNT-5 was open-label, which is a real limitation for a weight endpoint. The size of the gap makes it unlikely to be an artefact, but it should be read with that in mind.",
+        a: "No. SURMOUNT-5 randomized participants, but both patients and investigators knew the assigned treatment.",
       },
     ],
-    updated: "2026-10-01",
   },
   {
     slug: "tirzepatide-vs-retatrutide",
-    pair: ["tirzepatide", "retatrutide"],
-    hook: "An approved dual agonist against a triple agonist still in trials.",
-    summary:
-      "Tirzepatide hits GIP and GLP-1 receptors and is approved. Retatrutide adds glucagon-receptor activity and posted larger weight-loss numbers in Phase 2, but it is unapproved and its Phase 3 results were not yet published at review. The two have never been compared directly.",
-    verdict:
-      "Retatrutide's Phase 2 number is bigger, but it comes from a 48-week trial of a few hundred people, against tirzepatide's multiple Phase 3 trials, label, and real-world exposure. Cross-trial comparisons of weight loss are unreliable because populations, durations and dropout differ. The honest reading is that retatrutide is the more promising molecule and tirzepatide is the proven one, and that gap will not close until the triple agonist's pivotal data and label are public.",
     differences: [
       {
         aspect: "Receptors",
         a: "Dual GIP and GLP-1 receptor agonist.",
         b: "Triple GIP, GLP-1 and glucagon receptor agonist.",
         source: fromCatalog("retatrutide", "Structural insights"),
+        second: fromCatalog("tirzepatide", "Zepbound"),
       },
       {
-        aspect: "Best weight-loss result",
+        aspect: "Separate obesity trials",
         a: "Mean 20.9% reduction at 72 weeks on the top dose vs 3.1% on placebo (SURMOUNT-1, Phase 3).",
-        b: "Mean around 24.2% at 48 weeks on the top dose (Phase 2). Different trial, not directly comparable.",
-        source: fromCatalog("retatrutide", "Jastreboff et al., 2023"),
+        b: "Mean 25.0% reduction at 80 weeks in the highest arm versus 3.9% with placebo in TRIUMPH-1 (hybrid treatment estimate).",
+        source: fromCatalog("retatrutide", "TRIUMPH-1"),
+        second: fromCatalog("tirzepatide", "SURMOUNT-1"),
       },
       {
         aspect: "Evidence stage",
         a: "Pivotal Phase 3 program complete and on the label.",
-        b: "Phase 3 program complete; results not yet published at review.",
+        b: "TRIUMPH-1 randomized 2,339 adults and published phase 3 outcomes.",
         source: fromCatalog("retatrutide", "TRIUMPH-1"),
+        second: fromCatalog("tirzepatide", "Zepbound"),
       },
       {
         aspect: "Status",
         a: "FDA-approved (Mounjaro, Zepbound).",
-        b: "Investigational. Filing for approval planned for 2027.",
+        b: "Investigational in the cited trial.",
         source: fromCatalog("retatrutide", "TRIUMPH-1"),
+        second: fromCatalog("tirzepatide", "Zepbound"),
       },
       {
         aspect: "Open safety questions",
         a: "Characterized on the label: gastrointestinal effects, class thyroid warning.",
-        b: "Glucagon-receptor activity puts heart rate and glucose under scrutiny; Phase 3 was designed to answer that.",
-        source: fromCatalog("retatrutide", "Jastreboff et al., 2023"),
+        b: "Gastrointestinal events were the most common adverse events in TRIUMPH-1.",
+        source: fromCatalog("retatrutide", "TRIUMPH-1"),
+        second: fromCatalog("tirzepatide", "Zepbound"),
       },
     ],
     faqs: [
       {
         q: "Does retatrutide beat tirzepatide?",
-        a: "Nobody knows. There is no head-to-head trial, and comparing a Phase 2 number with a Phase 3 number from a different population is the kind of thing this site exists to discourage.",
+        a: "The cited phase 3 studies used different durations and enrolled separate groups. Neither trial randomized people between these two drugs.",
       },
     ],
-    updated: "2026-10-01",
   },
   {
     slug: "cjc-1295-vs-ipamorelin",
-    pair: ["cjc-1295", "ipamorelin"],
-    hook: "Two different receptors, one routinely sold combination.",
-    summary:
-      "CJC-1295 is a long-acting GHRH analog; ipamorelin is a short-acting ghrelin-receptor agonist. They are often paired on the theory that two inputs to the pituitary add up, but that combination has never been tested in a controlled human trial. Each has a small human evidence base of its own.",
-    verdict:
-      "The pairing makes mechanistic sense, and nothing more than that. CJC-1295 has one human PK study showing days of elevated GH and IGF-1. Ipamorelin has a PK study and a Phase 2 trial that found it safe but ineffective for its tested indication. Neither has long-term human safety data, and the combination has none at all. Anyone describing the combination's effects is describing theory.",
     differences: [
       {
         aspect: "Receptor",
         a: "GHRH receptor (a GHRH(1-29) analog).",
         b: "Ghrelin receptor, GHS-R1a.",
         source: fromCatalog("ipamorelin", "Raun"),
+        second: fromCatalog("cjc-1295", "Teichman"),
       },
       {
         aspect: "Duration of action",
         a: "Days. The albumin-binding DAC group gives a half-life of roughly a week.",
         b: "Hours. Terminal half-life about two hours, with a single GH pulse.",
         source: fromCatalog("ipamorelin", "Gobburu"),
+        second: fromCatalog("cjc-1295", "Teichman"),
       },
       {
         aspect: "Human evidence",
-        a: "One PK/PD study in healthy adults.",
+        a: "Two short randomized trials reported together in healthy adults.",
         b: "A PK study in volunteers plus a placebo-controlled Phase 2 trial in post-operative ileus (no benefit, well tolerated).",
         source: fromCatalog("ipamorelin", "Beck"),
+        second: fromCatalog("cjc-1295", "Teichman"),
       },
       {
         aspect: "Hormonal selectivity",
         a: "Sustained GH and IGF-1 elevation; pulsatility preserved in the one study that looked.",
         b: "GH release without a matching cortisol or prolactin rise, shown preclinically.",
         source: fromCatalog("cjc-1295", "Ionescu"),
+        second: fromCatalog("ipamorelin", "Raun"),
       },
       {
         aspect: "The combination",
-        a: "Never tested with ipamorelin in a controlled human trial.",
-        b: "Never tested with CJC-1295 in a controlled human trial.",
+        a: "No ipamorelin arm in the two cited trials.",
+        b: "No CJC-1295 arm in the cited clinical trial.",
         source: fromCatalog("cjc-1295", "Teichman"),
+        second: fromCatalog("ipamorelin", "Beck"),
       },
     ],
     faqs: [
@@ -195,16 +195,9 @@ export const comparisons: Comparison[] = [
         a: "Because GHRH analogs and ghrelin mimetics act on different receptors and, in older physiology work on their natural counterparts, the two signals were additive on GH release. That is a reasonable hypothesis. It has not been tested as a product in people.",
       },
     ],
-    updated: "2026-10-01",
   },
   {
     slug: "bpc-157-vs-tb-500",
-    pair: ["bpc-157", "tb-500"],
-    hook: "The recovery duo: both preclinical, for different reasons.",
-    summary:
-      "BPC-157 is a gastric-derived pentadecapeptide with a large rodent injury literature and almost no human data. TB-500 is a short fragment of thymosin β4 whose cited healing research was mostly done on the full protein. Both are research-only; neither has a completed human efficacy trial.",
-    verdict:
-      "They sit at the same evidence tier for opposite reasons. BPC-157's problem is translation: dozens of rodent studies, largely from one group, and a two-person intravenous safety pilot in humans. TB-500's problem is identity: the healing data belong to a 43-residue protein, and the seven-residue fragment sold under the name has not been tested in people at all. Of the two, BPC-157 at least has human trials now registered. Neither has earned the recovery claims attached to them.",
     differences: [
       {
         aspect: "What it is",
@@ -214,105 +207,102 @@ export const comparisons: Comparison[] = [
       },
       {
         aspect: "Preclinical signal",
-        a: "Faster tendon, muscle and gut-lining healing in rodent injury models.",
-        b: "Cell migration and angiogenesis, shown for the full-length protein, not the fragment.",
-        source: fromCatalog("bpc-157", "Chang"),
+        a: "Investigators reported early changes in tendon histology in rats.",
+        b: "Mechanical strength improved in the arm called TB-500. The abstract also calls it synthetic thymosin beta-4.",
+        source: direct["42542926"],
       },
       {
         aspect: "Human evidence",
-        a: "A two-person intravenous safety pilot; first Phase 2 RCT only recently registered.",
-        b: "None for the fragment. Clinical work on thymosin β4 used the whole protein.",
+        a: "An intravenous safety pilot enrolled two people.",
+        b: "A registered cardiovascular study does not establish efficacy for tendon repair.",
         source: fromCatalog("bpc-157", "Safety of intravenous"),
+        second: fromCatalog("tb-500", "ClinicalTrials.gov"),
       },
       {
         aspect: "Known safety",
-        a: "No long-term human safety data; grey-market supply means identity and purity are not assured.",
-        b: "No human safety data; angiogenesis-promoting activity is a theoretical concern.",
-        source: fromCatalog("tb-500", "Goldstein et al., 2005"),
+        a: "The two-person pilot cannot establish long-term safety.",
+        b: "A registry entry alone cannot establish long-term safety.",
+        source: fromCatalog("tb-500", "ClinicalTrials.gov"),
+        second: fromCatalog("bpc-157", "Safety of intravenous"),
       },
     ],
     faqs: [
       {
         q: "Which has better evidence?",
-        a: "Neither has human efficacy evidence. BPC-157 has far more animal data; TB-500 borrows its data from a different molecule. If you want a tie-breaker, BPC-157 is the one with registered human trials.",
+        a: "The cited tendon experiment used rats. BPC-157 has a small safety pilot and TB-500 has a registered cardiovascular study. Neither establishes human tendon recovery.",
       },
     ],
-    updated: "2026-10-01",
   },
   {
     slug: "tesamorelin-vs-cjc-1295",
-    pair: ["tesamorelin", "cjc-1295"],
-    hook: "Same receptor, one approval between them.",
-    summary:
-      "Both are synthetic GHRH analogs that raise GH and IGF-1 through the same receptor. Tesamorelin went through two Phase 3 trials and is FDA-approved for visceral fat in HIV-associated lipodystrophy. CJC-1295 stopped at a single human PK study and has no approved use.",
-    verdict:
-      "This is the cleanest illustration in the catalog of what an approval adds: tesamorelin's label tells you what happens to glucose, injection sites and fluid balance over months, and that its benefit reverses on stopping. CJC-1295 raises the same hormones for longer and tells you none of that, because nobody has run the trials. A longer half-life is an engineering feature, not evidence.",
     differences: [
       {
         aspect: "Molecule",
         a: "GHRH(1-44) with an N-terminal trans-3-hexenoic acid group.",
         b: "Modified GHRH(1-29) carrying an albumin-binding DAC group.",
         source: fromCatalog("tesamorelin", "Egrifta"),
+        second: fromCatalog("cjc-1295", "Teichman"),
       },
       {
         aspect: "Duration",
         a: "Daily injection.",
         b: "Half-life of roughly a week; GH and IGF-1 stay raised for days after one dose.",
         source: fromCatalog("cjc-1295", "Teichman"),
+        second: fromCatalog("tesamorelin", "Egrifta"),
       },
       {
         aspect: "Human evidence",
         a: "Two Phase 3 randomized trials.",
-        b: "One PK/PD study in healthy adults.",
+        b: "Two short randomized trials reported together in healthy adults.",
         source: fromCatalog("tesamorelin", "Egrifta"),
+        second: fromCatalog("cjc-1295", "Teichman"),
       },
       {
         aspect: "Status",
         a: "FDA-approved for visceral fat reduction in HIV-associated lipodystrophy.",
-        b: "Research-only; never approved anywhere.",
+        b: "Investigational in the cited trials.",
         source: fromCatalog("tesamorelin", "Egrifta"),
+        second: fromCatalog("cjc-1295", "Teichman"),
       },
       {
         aspect: "Known safety",
         a: "Label warns of glucose intolerance, injection-site reactions and fluid retention; contraindicated in active malignancy.",
         b: "Transient injection-site reactions, headache and flushing in a small study; no long-term data.",
         source: fromCatalog("tesamorelin", "Egrifta"),
+        second: fromCatalog("cjc-1295", "Teichman"),
       },
     ],
-    updated: "2026-10-01",
   },
   {
     slug: "selank-vs-semax",
-    pair: ["selank", "semax"],
-    hook: "Two Russian peptides, two different parents, one evidence problem.",
-    summary:
-      "Selank is a tuftsin analog registered in Russia as an anxiolytic; Semax is an ACTH fragment registered there for stroke and cognitive indications. Both carry the same Pro-Gly-Pro stabilizing tail and the same gap: a Western-indexed mechanism literature and clinical claims that rest on Russian studies no one has replicated abroad.",
-    verdict:
-      "They are easy to confuse and should not be. Selank's story is GABA: a positive allosteric effect on GABA-A receptors, and small clinical reports of anxiety relief without sedation. Semax's story is BDNF: raised neurotrophin signalling in animals and in treated stroke patients. Both are prescription drugs in their home market and Tier 4 by our standard, because registration in Russia is a regulatory fact, not independent evidence of efficacy.",
     differences: [
       {
         aspect: "Parent peptide",
         a: "Tuftsin (TKPR), an immune tetrapeptide, plus Pro-Gly-Pro.",
         b: "ACTH(4-7), Met-Glu-His-Phe, plus Pro-Gly-Pro.",
         source: fromCatalog("semax", "Dolotov"),
+        second: fromCatalog("selank", "Zozulia"),
       },
       {
         aspect: "Proposed mechanism",
         a: "Allosteric modulation of GABA-A receptors.",
         b: "Up-regulation of BDNF and its receptor TrkB.",
         source: fromCatalog("selank", "Vyunova"),
+        second: fromCatalog("semax", "Dolotov"),
       },
       {
         aspect: "Clinical use in Russia",
         a: "Anxiety disorders, including generalized anxiety and neurasthenia.",
         b: "Ischemic stroke, cognitive and cerebrovascular indications, given intranasally.",
         source: fromCatalog("semax", "Gusev"),
+        second: fromCatalog("selank", "Zozulia"),
       },
       {
         aspect: "Strongest evidence",
         a: "A small Russian study comparing it with a benzodiazepine (Tier 4).",
         b: "Russian clinical series in stroke rehabilitation (Tier 4); mechanism in rats (Tier 3).",
         source: fromCatalog("selank", "Zozulia"),
+        second: fromCatalog("semax", "Gusev"),
       },
       {
         aspect: "Status",
@@ -327,51 +317,132 @@ export const comparisons: Comparison[] = [
         a: "No. They share a stabilizing tail and a country of origin. The active cores come from different hormones, the proposed mechanisms differ, and they are registered for different conditions.",
       },
     ],
-    updated: "2026-10-01",
   },
   {
     slug: "bremelanotide-vs-melanotan-ii",
-    pair: ["bremelanotide", "melanotan-ii"],
-    hook: "One terminal group apart, and a world of regulatory difference.",
-    summary:
-      "Bremelanotide and melanotan II are near-identical cyclic melanocortin agonists; they differ by a C-terminal acid versus amide. One became an FDA-approved drug for low sexual desire with a label that documents its risks. The other stayed a grey-market tanning peptide with case reports of serious harm.",
-    verdict:
-      "This pair shows what a development program buys. Bremelanotide's side effects are known in frequency and kind, because two Phase 3 trials measured them. Melanotan II's are known from case reports of rhabdomyolysis, priapism and changing moles, which tell you the harms exist but not how often. Structural similarity does not transfer a safety record.",
     differences: [
       {
         aspect: "Structure",
         a: "Cyclic heptapeptide ending in a free acid.",
         b: "The same cyclic heptapeptide ending in an amide.",
         source: fromCatalog("bremelanotide", "Vyleesi"),
+        second: fromCatalog("melanotan-ii", "Dorr"),
       },
       {
         aspect: "Receptor profile",
-        a: "Non-selective, but the therapeutic effect is attributed to central MC4R/MC3R.",
+        a: "Several melanocortin receptors. The mechanism of the clinical effect remains unknown.",
         b: "Broad MC1R/MC3R/MC4R agonist, which is why it tans as well as arouses.",
         source: fromCatalog("melanotan-ii", "Dorr"),
+        second: fromCatalog("bremelanotide", "Vyleesi"),
       },
       {
         aspect: "Status",
         a: "FDA-approved (Vyleesi, 2019) for HSDD in premenopausal women.",
-        b: "No approved use in any jurisdiction.",
+        b: "Investigational in the cited pilot.",
         source: fromCatalog("bremelanotide", "Vyleesi"),
+        second: fromCatalog("melanotan-ii", "Dorr"),
       },
       {
         aspect: "Known safety",
         a: "Transient blood-pressure rise, nausea, focal hyperpigmentation; not for uncontrolled hypertension.",
         b: "Case reports of rhabdomyolysis with renal dysfunction, priapism, and darkening or atypia of moles.",
         source: fromCatalog("melanotan-ii", "MT-II toxicity"),
+        second: fromCatalog("bremelanotide", "Vyleesi"),
       },
     ],
     faqs: [
       {
         q: "Can melanotan II be used for the same purpose as bremelanotide?",
-        a: "It acts on the same receptors and early Phase I work recorded sexual effects, which is how bremelanotide was discovered. But it was never developed, so there is no dose-response, frequency or long-term data, and what is sold under the name is unverified.",
+        a: "The three-person melanotan II pilot recorded spontaneous erections. It did not assess the sexual desire and distress outcomes used in the bremelanotide trials.",
       },
     ],
-    updated: "2026-10-01",
   },
 ];
+
+// The same compound can have different relevant trials for different pairs.
+// Index by the fixed record, never a position in the monograph's claims.
+const studies: Record<string, [string, string, string]> = {
+  "37952131": ["17,604 adults with cardiovascular disease and no diabetes", "SELECT · mean follow-up of 39.8 months", "Major cardiovascular events occurred in 6.5% with semaglutide and 8.0% with placebo."],
+  "33567185": ["1,961 adults without diabetes", "STEP 1 · 68 weeks", "Mean weight change of −14.9% with semaglutide and −2.4% with placebo."],
+  "35658024": ["2,539 adults without diabetes", "SURMOUNT-1 · 72 weeks", "Mean loss reached 20.9% in the highest tirzepatide arm versus 3.1% with placebo."],
+  "42814954": ["2,339 adults with obesity without diabetes", "TRIUMPH-1 · 80 weeks", "The study measured knee pain and sleep apnea severity in the relevant subgroups."],
+  "27295427": ["People with type 2 diabetes at high cardiovascular risk", "LEADER · cardiovascular outcomes", "Fewer primary cardiovascular events with liraglutide than placebo."],
+  "34798060": ["706 adults without diabetes", "Phase 2 · 26 weeks plus follow-up", "Mean weight loss ranged from 6.0% to 10.8% across cagrilintide arms in the trial product analysis."],
+  "18031173": ["Children with suspected growth hormone deficiency", "Review of diagnostic and growth studies", "A normal response can miss a hypothalamic cause of deficiency."],
+  "7559885": ["Children of short stature", "Intravenous stimulation with follow-up testing in selected responders", "All 15 children in the nasal subset had a significant growth hormone response."],
+  "7581965": ["13 children of short stature", "Oral challenge versus intravenous GHRH", "The investigators reported growth hormone release after oral GHRP-6."],
+  "23079545": ["71 adults with pituitary tumors", "Three stimulation tests before surgery", "Specificity was 94.5% against the study’s severe deficiency criterion."],
+  "10469018": ["19 patients with possible pituitary disease", "Comparison with insulin-induced hypoglycemia", "Hexarelin performed poorly as a test of cortisol reserve."],
+  "11888836": ["Six healthy young men", "24-hour hormone profiles", "Growth hormone pulse mass increased while IGF-1 remained unchanged."],
+  "7617137": ["Healthy male controls", "Overnight placebo-controlled sleep recording", "Stage 2 sleep increased while slow-wave sleep was unchanged."],
+  "10496658": ["Healthy men in five groups", "Concentration and response modeling", "A single growth hormone pulse followed infusion."],
+  "9849822": ["Swine", "Growth hormone and adrenal hormone testing", "Ipamorelin differed from GHRP-2 and GHRP-6 on ACTH and cortisol."],
+  "25331030": ["Adults undergoing bowel resection", "Phase 2 · inpatient follow-up", "No significant improvement in time to first tolerated meal."],
+};
+
+const anchors: Record<string, [string, string]> = {
+  "semaglutide-vs-retatrutide": ["37952131", "42814954"],
+  "semaglutide-vs-cagrilintide": ["33567185", "34798060"],
+  "tirzepatide-vs-liraglutide": ["35658024", "27295427"],
+  "tirzepatide-vs-cagrilintide": ["35658024", "34798060"],
+  "sermorelin-vs-ghrp-2": ["18031173", "23079545"],
+  "ghrp-2-vs-ghrp-6": ["7559885", "7581965"],
+  "ipamorelin-vs-ghrp-2": ["9849822", "23079545"],
+  "ipamorelin-vs-ghrp-6": ["25331030", "7617137"],
+  "hexarelin-vs-ghrp-2": ["10469018", "23079545"],
+  "hexarelin-vs-ghrp-6": ["11888836", "7617137"],
+  "hexarelin-vs-ipamorelin": ["11888836", "10496658"],
+};
+
+function trialRows(slug: string, find: (key: string) => Source): Difference[] {
+  if (slug === "semaglutide-vs-liraglutide" || slug === "liraglutide-vs-cagrilintide") {
+    const step = slug === "semaglutide-vs-liraglutide";
+    const source = find(step ? "35015037" : "34798060");
+    return [
+      { aspect: "Trial arm", a: step ? "Weekly semaglutide" : "Daily liraglutide", b: step ? "Daily liraglutide" : "Highest weekly cagrilintide arm", source },
+      { aspect: step ? "Mean weight loss at 68 weeks" : "Mean loss at 26 weeks, trial product analysis",
+        a: step ? "15.8%" : "9.0%", b: step ? "6.4%" : "10.8%", source },
+      step ? { aspect: "GI adverse events", a: "84.1%", b: "82.7%", source }
+        : { aspect: "Role in study", a: "Active comparator", b: "One of five dose-finding arms", source },
+    ];
+  }
+  const [a, b] = anchors[slug];
+  return ["Population", "Study design", "Observation"].map((aspect, i) => ({
+    aspect, a: studies[a][i], b: studies[b][i], source: find(a), second: find(b),
+  }));
+}
+
+export const comparisons: Comparison[] = reviews.map(review => {
+  const slug = review.pair.join("-vs-");
+  const pool = review.pair.flatMap(id => {
+    const p = getPeptide(id);
+    if (!p) throw new Error("Unknown member " + id);
+    return [...p.claims, p.sequence, p.regulatory, ...(p.safety ?? [])].map(x => x?.source);
+  });
+  const find = (key: string) => {
+    const ref = direct[key] ?? pool.find(s => s?.href.includes("/" + key));
+    if (!ref) throw new Error(slug + ": missing source " + key);
+    return ref;
+  };
+  const prior = earlier.find(c => c.slug === slug);
+  const differences = prior?.differences ?? trialRows(slug, find);
+  const sources = new Map(review.records.map(key => {
+    const s = find(key);
+    return [s.href, s];
+  }));
+  for (const id of review.pair) {
+    const life = halfLives[id];
+    if (life) {
+      const ref = find(life.key);
+      sources.set(ref.href, ref);
+    }
+  }
+  for (const d of differences) {
+    for (const s of [d.source, d.second]) if (s) sources.set(s.href, s);
+  }
+  return { ...review, slug, differences, sources: [...sources.values()], updated: "2026-12-16",
+    ...(prior?.faqs ? { faqs: prior.faqs } : {}) };
+});
 
 export function getComparison(slug: string): Comparison | undefined {
   return comparisons.find((c) => c.slug === slug);

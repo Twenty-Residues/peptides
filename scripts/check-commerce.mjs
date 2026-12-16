@@ -91,7 +91,7 @@ const files = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" })
 const MATRIX = "src/pages/prices/[[...compound]].tsx";
 function editorialLine(file, line) {
   if (file === MATRIX) return line.replace(/\bprices?\b/gi, "");
-  if (file === "src/app/sitemap.ts" || file === "src/app/peptides/[slug]/page.tsx")
+  if (file === "src/pages/compare/[slug].tsx" || file === "src/app/sitemap.ts" || file === "src/app/peptides/[slug]/page.tsx")
     return line.replaceAll("/prices", "").replace("Compare {p.name} prices per mg", "");
   return line;
 }

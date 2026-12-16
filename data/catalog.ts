@@ -1,3 +1,5 @@
+import { compare } from "./comparison";
+import { halfLives } from "./reviews";
 import { applyOverrides } from "./ingestion";
 import overrides from "./price-overrides.json";
 import { createHash } from "node:crypto";
@@ -17,7 +19,7 @@ export function sourceId(url: string) {
 // Build a normalized view without maintaining a second copy of editorial fields.
 function migrateSources(extra: Data["sources"]) {
   const refs = [...peptides.flatMap(references),
-    ...comparisons.flatMap(c => c.differences.map(d => d.source))];
+    ...comparisons.flatMap(c => c.sources)];
   const migrated = new Map<string, Source>();
   for (const ref of refs) if (ref) migrated.set(ref.href, ref);
   const byUrl = new Map(extra.map(s => [s.url, s]));
@@ -38,7 +40,7 @@ export function loadData(input: unknown = records, changes: unknown = input === 
     id: p.slug, slug: p.slug, name: p.name, aliases: p.aka ?? [], class: p.class,
     mechanism_summary: p.mechanism ?? null, regulatory_state: p.regulatory?.status ?? null,
     reviewed_at: p.reviewed, reviewer: p.reviewedBy?.name ?? null,
-    half_life: null, molecular_weight: null, cas: null, pubchem_id: null, ruo_only: null,
+    half_life: halfLives[p.slug]?.value ?? null, molecular_weight: null, cas: null, pubchem_id: null, ruo_only: null,
   }));
   // Allow enrichment without changing identity, byline or editorial facts.
   const supplements = new Map(extra.compounds.map(c => [c.id, c]));
@@ -54,10 +56,13 @@ export function loadData(input: unknown = records, changes: unknown = input === 
     return row;
   });
   if (supplements.size !== extra.compounds.length) throw new Error("duplicate compound id");
-  return parseData({
+  const data = parseData({
     ...extra, offers: applyOverrides(extra.offers, changes),
     compounds: [...merged, ...extra.compounds.filter(c => !known.has(c.id))], sources: migrateSources(extra.sources),
   }, "data");
+  const now = Date.now();
+  data.comparisons.push(...comparisons.map(c => compare(data, c, now).record));
+  return data;
 }
 
 export function body(p: Peptide) {
@@ -67,8 +72,8 @@ export function body(p: Peptide) {
 }
 
 export const editorialPairs = comparisons.map(c => ({
-  slug: c.slug, ids: c.pair,
-  body: [c.hook, c.summary, c.verdict, ...c.differences.flatMap(d => [d.aspect, d.a, d.b]),
+  slug: c.slug, ids: c.pair, intro: c.summary,
+  body: [c.hook, c.summary, ...c.differences.flatMap(d => [d.aspect, d.a, d.b]),
     ...(c.faqs ?? []).flatMap(f => [f.q, f.a])].join(" "),
 }));
 

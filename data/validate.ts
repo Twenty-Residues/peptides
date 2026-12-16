@@ -3,12 +3,7 @@ import { parseData, type Data } from "./schema";
 import { studyGroup } from "./studies";
 import { checkSimilarity } from "./similarity";
 
-// Only routes already published before Tier 1 can await structured review.
-const pendingReview = new Set([
-  "semaglutide-vs-tirzepatide", "tirzepatide-vs-retatrutide", "cjc-1295-vs-ipamorelin",
-  "bpc-157-vs-tb-500", "tesamorelin-vs-cjc-1295", "selank-vs-semax",
-  "bremelanotide-vs-melanotan-ii",
-]);
+import { overlap } from "./comparison";
 
 const DAY = 86_400_000;
 
@@ -93,9 +88,13 @@ export function validate(input: unknown, now = Date.now()) {
   const pages = new Map<string, string>();
   const structuredSlugs = new Set<string>();
   for (const c of data.comparisons) unique(structuredSlugs, c.slug, "comparison slug");
+  const intros = new Set<string>();
   for (const pair of editorialPairs) {
+    const words = pair.intro.trim().split(/\s+/).length;
+    if (words < 40 || words > 80) throw new Error(pair.slug + ": expected 40–80 words");
+    unique(intros, normalize(pair.intro), "intro");
     if (pair.ids.join("-vs-") !== pair.slug) throw new Error(pair.slug + ": pair order mismatch");
-    if (!pendingReview.has(pair.slug) && !structuredSlugs.has(pair.slug))
+    if (!structuredSlugs.has(pair.slug))
       throw new Error(pair.slug + ": missing structured differentiators");
     unique(slugs, pair.slug, "slug");
     for (const id of pair.ids) requireKey(compounds, id, pair.slug);
@@ -110,7 +109,16 @@ export function validate(input: unknown, now = Date.now()) {
     const expected = ids.map(id => requireKey(compounds, id, c.id).slug).join("-vs-");
     if (expected !== c.slug) throw new Error(c.id + ": expected slug " + expected);
     const legacy = editorialPairs.find(p => p.slug === c.slug);
-    if (!legacy) {
+    if (legacy) {
+      const d = c.differentiators;
+      if (overlap(ids).score !== d.overlap_score) throw new Error(c.id + ": overlap mismatch");
+      if (d.choose_a_if === d.choose_b_if) throw new Error(c.id + ": identical research questions");
+      for (const copy of [d.mechanism_divergence, d.stacking_notes, d.choose_a_if, d.choose_b_if]) {
+        const sentences = copy.split(/[.!?](?:\s+|$)/).filter(Boolean);
+        if (!/[0-9]|GABA|BDNF|TrkB/.test(copy) || sentences.length > 3)
+          throw new Error(c.id + ": expected 1–3 specific sentences in " + copy);
+      }
+    } else {
       unique(slugs, c.slug, "slug");
       unique(pairs, [...ids].sort().join("/"), "pair");
     }
