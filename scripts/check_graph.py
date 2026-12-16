@@ -1,0 +1,223 @@
+"""Audit the production HTML without browser scripts or external requests."""
+from collections import Counter, deque
+from contextlib import contextmanager
+from html.parser import HTMLParser
+from http.client import HTTPConnection
+import json
+from pathlib import Path
+import socket
+import subprocess
+import sys
+import time
+from urllib.parse import urljoin, urlsplit
+from xml.etree import ElementTree
+
+
+class Page(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.links, self.main, self.related, self.trail = set(), set(), set(), []
+        self.ids, self.canonicals, self.breadcrumbs = set(), [], []
+        self.in_main = self.in_trail = self.current = False
+        self.sections = []
+        self.ld = None
+        self.feed(html)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if a.get("id"):
+            self.ids.add(a["id"])
+        if tag == "main":
+            self.in_main = True
+        if tag == "section":
+            self.sections.append(a.get("id"))
+        if tag == "nav":
+            self.in_trail = a.get("aria-label") == "Breadcrumb"
+        if self.in_trail and a.get("aria-current") == "page":
+            self.current = True
+        if tag == "link" and a.get("rel") == "canonical":
+            self.canonicals.append(a.get("href"))
+        if tag == "script" and a.get("type") == "application/ld+json":
+            self.ld = ""
+        if tag == "a" and a.get("href"):
+            href = a["href"]
+            self.links.add(href)
+            if self.in_main:
+                self.main.add(href)
+            if "related" in self.sections:
+                self.related.add(href)
+            if self.in_trail:
+                self.trail.append(href)
+
+    def handle_data(self, data):
+        if self.ld is not None:
+            self.ld += data
+
+    def handle_endtag(self, tag):
+        if tag == "main":
+            self.in_main = False
+        if tag == "nav":
+            self.in_trail = False
+        if tag == "section":
+            self.sections.pop()
+        if tag == "script" and self.ld is not None:
+            data = json.loads(self.ld)
+            nodes = data if isinstance(data, list) else data.get("@graph", [data])
+            self.breadcrumbs.extend(n["itemListElement"] for n in nodes if n.get("@type") == "BreadcrumbList")
+            self.ld = None
+
+
+def distances(graph):
+    depth = {"/": 0}
+    queue = deque(["/"])
+    while queue:
+        source = queue.popleft()
+        for target in graph.get(source, ()):
+            if target not in depth:
+                depth[target] = depth[source] + 1
+                queue.append(target)
+    return depth
+
+
+@contextmanager
+def production():
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        port = sock.getsockname()[1]
+    server = subprocess.Popen(["node_modules/.bin/next", "start", "-H", "127.0.0.1", "-p", str(port)])
+    try:
+        for _ in range(200):
+            if server.poll() is not None:
+                raise RuntimeError("Production server stopped")
+            try:
+                with socket.create_connection(("127.0.0.1", port), timeout=1):
+                    break
+            except OSError:
+                time.sleep(.1)
+        else:
+            raise RuntimeError("Production server did not start")
+        # Use a fixed loopback connection. Never follow redirects from a page.
+
+        def get(path):
+            conn = HTTPConnection("127.0.0.1", port, timeout=20)
+            try:
+                conn.request("GET", path)
+                response = conn.getresponse()
+                if response.status != 200:
+                    raise RuntimeError(f"{path} returned HTTP {response.status}")
+                return response.read().decode()
+            finally:
+                conn.close()
+        yield get
+    finally:
+        server.terminate()
+        server.wait(timeout=10)
+
+
+def audit(get, inventory, static_pages):
+    origin = inventory["origin"]
+    compounds = inventory["compounds"]
+    pages = set(static_pages)
+    trails, required, categories = {}, {}, {}
+    for p in compounds:
+        slug = p["slug"]
+        path, dose = "/peptides/" + slug, "/" + slug + "/dosage"
+        trails[path] = ["/", "/peptides"]
+        trails[dose] = ["/", "/peptides", path]
+        required[path] = {dose}
+        for name in p["categories"]:
+            category = "/peptides?category=" + name
+            categories.setdefault(category, set()).add(path)
+            required[path].update([category, "/compare#" + name])
+        if p["listed"]:
+            price = "/prices/" + slug
+            trails["/prices"] = ["/"]
+            trails[price] = ["/", "/prices"]
+            required[path].add(price)
+            required[price] = {path}
+            required["/"] = {"/prices"}
+            required.setdefault("/prices", set()).add(price)
+    for pair in inventory["pairs"]:
+        path = "/compare/" + "-vs-".join(pair)
+        trails[path] = ["/", "/compare"]
+        required[path] = {"/peptides/" + slug for slug in pair}
+        for member in required[path]:
+            required[member].add(path)
+    for slug in inventory["news"]:
+        trails["/news/" + slug] = ["/", "/news"]
+    pages.update(trails)
+    issues = []
+    locs = [n.text for n in ElementTree.fromstring(get("/sitemap.xml")).findall(".//{*}loc")]
+    expected = {origin + (path if path != "/" else "") for path in pages}
+    if set(locs) != expected or len(locs) != len(expected):
+        issues.append(f"Sitemap differs from inventory or contains duplicates {sorted(expected ^ set(locs))}")
+
+    graph, docs = {}, {}
+    for path in sorted(pages | categories.keys()):
+        doc = docs[path] = Page(get(path))
+        graph[path] = set()
+        for href in doc.links:
+            target = urlsplit(urljoin(origin + path, href))
+            if target.netloc != urlsplit(origin).netloc or target.scheme not in ("http", "https"):
+                continue
+            dest = target.path or "/"
+            if dest in {"/data/claims.json", "/data/claims.csv", "/data/peptides.json",
+                        "/data/news.json", "/news/feed.xml"}:
+                continue
+            if dest == "/peptides" and target.query.startswith("category="):
+                dest += "?" + target.query
+            if dest not in pages and dest not in categories:
+                issues.append(f"{path} links to unexpected page {href}")
+            elif dest != path:
+                graph[path].add(dest)
+        missing = required.get(path, set()) - doc.main
+        if missing:
+            issues.append(f"{path} missing content links {sorted(missing)}")
+        if path in categories and categories[path] != {h for h in doc.main if h.startswith("/peptides/")}:
+            issues.append(f"{path} has incorrect category members")
+        if path in trails:
+            if doc.canonicals != [origin + path]:
+                issues.append(f"{path} incorrect canonical")
+            if not doc.current or [h for h in doc.trail if "?" not in h] != trails[path]:
+                issues.append(f"{path} missing visible breadcrumb trail")
+            items = doc.breadcrumbs[0] if len(doc.breadcrumbs) == 1 else []
+            actual = [(e.get("position"), e.get("item", "").rstrip("/")) for e in items]
+            urls = [(origin + part).rstrip("/") for part in trails[path] + [path]]
+            if actual != list(enumerate(urls, 1)):
+                issues.append(f"{path} incorrect BreadcrumbList")
+    for p in compounds:
+        path = "/peptides/" + p["slug"]
+        peers = {h for h in docs[path].related if h.startswith("/peptides/")}
+        eligible = {"/peptides/" + slug for slug in p["eligible"]}
+        if len(peers) < 3 or not peers <= eligible or not p["categories"]:
+            issues.append(f"{path} needs a category and at least three relevant peers")
+        for name in p["categories"]:
+            if name not in docs["/compare"].ids:
+                issues.append(f"Missing /compare#{name}")
+
+    depth = distances(graph)
+    orphans = sorted(graph.keys() - depth.keys())
+    deep = sorted((p, depth[p]) for p in depth if depth[p] > 4)
+    counts = Counter(depth[p] for p in pages & depth.keys())
+    print(f"{len(pages)} content URLs, {len(categories)} category filters, {len(orphans)} orphans, "
+          f"maximum depth {max(depth.values())}. Content counts by depth {dict(sorted(counts.items()))}")
+    for path in orphans:
+        issues.append(f"Unreachable from home {path}")
+    for path, distance in deep:
+        issues.append(f"{path} requires {distance} clicks")
+    for issue in issues:
+        print(issue, file=sys.stderr)
+    return not issues
+
+
+if __name__ == "__main__":
+    inventory = json.loads(subprocess.check_output(["node_modules/.bin/tsx", "scripts/content-inventory.ts"]))
+    # Ignore API routes, special pages and images. Dynamic templates are expanded above.
+    static_pages = {"/" + "/".join(p.parent.relative_to("src/app").parts)
+                    for p in Path("src/app").rglob("page.tsx") if "[" not in str(p)}
+    static_pages.update("/" + p.relative_to("src/pages").with_suffix("").as_posix().removesuffix("/index")
+                        for p in Path("src/pages").rglob("*.tsx")
+                        if "[" not in str(p) and not p.name.startswith("_"))
+    with production() as get:
+        sys.exit(0 if audit(get, inventory, static_pages) else 1)

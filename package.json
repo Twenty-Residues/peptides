@@ -10,6 +10,7 @@
     "check:voice": "node scripts/check-voice.mjs --write",
     "check:voice:ci": "node scripts/check-voice.mjs --strict",
     "check:links": "node --experimental-strip-types --no-warnings scripts/check-links.mjs",
+    "check:graph": "python3 -B scripts/test_graph.py && python3 scripts/check_graph.py",
     "check:review": "node --experimental-strip-types --no-warnings scripts/check-review.mjs --write",
     "check:review:ci": "node --experimental-strip-types --no-warnings scripts/check-review.mjs",
     "check:supersession": "node --experimental-strip-types --no-warnings scripts/check-supersession.mjs --write",

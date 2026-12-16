@@ -148,6 +148,14 @@ The December 16, 2026 review covers 28 compounds across five regions. A prescrip
 
 For updates, search the compound and relevant aliases, verify the local product and classification, then update only the rows checked. Store a fixed official record for confirmed classifications and the relevant register or historical record for unresolved ones. The data check enforces all five regions per compound, local citation hosts, product scope and dates. Scheduled link checks include these citations.
 
+## Phase 1F link graph
+
+Run `npm run build` followed by `npm run check:graph` from the repository root with Python 3 available. CI runs the graph check after building. The check starts a local production server, compares sitemap locations with the route and catalog inventory, and parses HTML anchors without executing client code. Only the home page starts at depth zero. Breadth-first traversal counts the fewest clicks to each page. A group of pages linking only to one another still fails. The eight category filters count as separate navigation steps and are checked against catalog membership. Downloads, feeds and external links are outside the content graph.
+
+Monographs show three connections ranked by matching class, selected biological tags, research questions, browse categories and structural families. Regulatory labels and evidence tiers confer no points. Every category link and its comparison anchor must resolve. Each existing pair must link in both directions with both members. Every covered compound must link to its matrix, and the first verified listing activates the matrix link on home. The crawl checks visible and structured breadcrumbs on all dynamic content templates. Missing routes, disconnected pages, paths beyond four clicks and incomplete required links fail CI.
+
+See the [link audit and next ten candidates](docs/tier-1-link-audit.md) for measured coverage and editorial priorities.
+
 ## OPEN QUESTIONS
 
 1. Before publishing 1C, obtain verified per-SKU feeds from the approved sources, confirm reuse rights, shipping and tax treatment, refresh ownership and any additional vendor approvals. Who can supply the third eligible vendor?
