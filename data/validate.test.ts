@@ -94,11 +94,11 @@ test("all nine fields required, reversed pairs rejected", () => {
   const pair = { id: "test", slug: "fixture-a-vs-fixture-b", compound_a: compound_id,
     compound_b: "fixture-b", authored_by: "fixture", reviewed_at: "2026-01-01", differentiators: fields };
   const check = (patch: object) => validate({ ...fixture,
-    comparisons: [{ ...pair, differentiators: { ...fields, ...patch } }] });
+    comparisons: [...base.comparisons, { ...pair, differentiators: { ...fields, ...patch } }] });
   assert.deepEqual(check({}), []);
   for (const key of Object.keys(fields)) assert.throws(() => check({ [key]: undefined }), new RegExp(key));
   assert.throws(() => check({ overlap_score: 101 }), /overlap_score/);
-  assert.throws(() => validate({ ...fixture, comparisons: [pair, { ...pair, id: "reverse",
+  assert.throws(() => validate({ ...fixture, comparisons: [...base.comparisons, pair, { ...pair, id: "reverse",
     compound_a: pair.compound_b, compound_b: pair.compound_a, slug: "fixture-b-vs-fixture-a" }] }), /duplicate pair/);
 });
 

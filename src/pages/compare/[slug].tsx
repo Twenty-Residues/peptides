@@ -1,33 +1,25 @@
-import type { Metadata } from "next";
+import type { GetServerSideProps } from "next";
+import Head from "next/head";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { cardData, snapshot, type Source } from "@/lib/peptides";
-import { comparisons, getComparison, pairOf } from "@/lib/comparisons";
+import { cardData, type Peptide, type CardData } from "@/lib/peptides";
+import { getComparison, pairOf, type Comparison } from "@/lib/comparisons";
+import { loadData } from "../../../data/catalog";
+import { compare } from "../../../data/comparison";
 import { TierBadge } from "@/lib/evidence";
 import { editorial, site } from "@/lib/site";
 import { PeptideCard } from "@/components/PeptideCard";
 
-export function generateStaticParams() {
-  return comparisons.map((c) => ({ slug: c.slug }));
-}
+type Props = ReturnType<typeof compare> & {
+  c: Comparison;
+  members: (CardData & { claims: Peptide["claims"] })[];
+};
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
-  const { slug } = await params;
-  const c = getComparison(slug);
-  if (!c) return {};
-  const [a, b] = pairOf(c);
-  const title = `${a.name} vs ${b.name}`;
-  return {
-    title,
-    description: c.summary,
-    alternates: { canonical: `/compare/${c.slug}` },
-    openGraph: { title: `${title} · ${site.name}`, description: c.summary },
-  };
-}
+export const getServerSideProps: GetServerSideProps<Props> = async ({ params }) => {
+  const c = getComparison(String(params?.slug));
+  if (!c) return { notFound: true };
+  const members = pairOf(c).map(p => ({ ...cardData(p), claims: p.claims }));
+  return { props: { c, members, ...compare(loadData(), c, Date.now()) } };
+};
 
 const REG_LABEL: Record<string, string> = {
   approved: "Approved",
@@ -44,27 +36,17 @@ function fmtDate(iso: string) {
   });
 }
 
-export default async function ComparisonPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  const c = getComparison(slug);
-  if (!c) notFound();
-  const [a, b] = pairOf(c);
-  const sa = snapshot(a);
-  const sb = snapshot(b);
-  const title = `${a.name} vs ${b.name}`;
-
-  const refs: Source[] = [];
-  const seen = new Set<string>();
-  for (const d of c.differences) {
-    if (d.source && !seen.has(d.source.href)) {
-      seen.add(d.source.href);
-      refs.push(d.source);
-    }
-  }
+export default function ComparisonPage({ c, members, record, sides, costs, shared, total }: Props) {
+  const [a, b] = members;
+  const [sa, sb] = sides;
+  const d = record.differentiators;
+  const title = a.name + " vs " + b.name;
+  const refs = c.sources;
+  const table = "w-full table-fixed border-collapse text-left max-sm:[&_tr]:grid max-sm:[&_tr]:grid-cols-2 max-sm:[&_th:first-child]:col-span-2 max-sm:[&_thead_th:first-child]:sr-only max-sm:[&_th]:p-3 max-sm:[&_td]:p-3 max-sm:[&_th]:min-w-0 max-sm:[&_td]:min-w-0 max-sm:[&_tbody_th]:bg-plum-050/60";
+  const caption = <caption className="border-b border-line bg-plum-050 px-5 py-3 text-left text-xs text-muted">
+    Research use only (RUO). Not medical advice.
+  </caption>;
+  const link = "text-plum-500 underline underline-offset-4";
   const refIndex = (href: string) => refs.findIndex((r) => r.href === href) + 1;
 
   const url = `${site.url}/compare/${c.slug}`;
@@ -132,10 +114,18 @@ export default async function ComparisonPage({
   );
 
   return (
-    <main className="mx-auto max-w-4xl px-6 py-12">
+    <main id="main" className="mx-auto max-w-4xl px-5 py-12 [overflow-wrap:anywhere]">
+      <Head>
+        <title>{title + " · " + site.name}</title>
+        <link rel="canonical" href={url} />
+        <meta name="description" content={c.summary} />
+        <meta property="og:title" content={title} />
+        <meta property="og:url" content={url} />
+        <meta property="og:description" content={c.summary} />
+      </Head>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <ol className="flex flex-wrap items-center gap-1.5">
@@ -182,9 +172,19 @@ export default async function ComparisonPage({
         {c.summary}
       </p>
 
-      {/* Snapshot, derived from the two monographs */}
-      <div className="mt-8 overflow-x-auto rounded-2xl border border-line bg-surface shadow-sm">
-        <table className="w-full border-collapse text-left">
+      <aside className="mt-6 border-l-4 border-gold pl-4 text-sm leading-relaxed">
+        <strong>{d.overlap_score}% research overlap</strong> · {shared.length} of {total} distinct
+        research questions appear in both records. This measures topic overlap only.
+        <ul className="mt-2 flex flex-wrap gap-2">{shared.map(use =>
+          <li key={use} className="rounded-full bg-plum-050 px-3 py-1 text-plum">{use}</li>)}</ul>
+      </aside>
+      <h2 className="mt-10 text-2xl text-plum">Mechanism and evidence</h2>
+      <p className="mt-3 max-w-prose leading-relaxed">{d.mechanism_divergence}</p>
+      <p className="mt-3 max-w-prose text-sm text-muted">Study amounts refer to individual human trial arms.
+        Routes, populations and schedules differ. The amounts do not establish equivalent doses.</p>
+      <div tabIndex={0} role="region" aria-label="Study measures" className="mt-8 overflow-x-auto rounded-2xl border border-line bg-surface shadow-sm">
+        <table className={table}>
+            {caption}
           <thead>
             <tr className="border-b border-line">
               <th scope="col" className="py-3 pr-4 pl-5">
@@ -214,7 +214,7 @@ export default async function ComparisonPage({
               </th>
               {[sa, sb].map((s, i) => (
                 <td key={i} className="py-3 pr-4">
-                  {s.floor ? <TierBadge tier={s.floor} /> : "—"}
+                  {s.floor ? <TierBadge tier={s.floor} /> : "Not verified"}
                 </td>
               ))}
             </tr>
@@ -225,26 +225,53 @@ export default async function ComparisonPage({
             )}
             {stat(
               "Status",
-              a.regulatory ? REG_LABEL[a.regulatory.status] : "—",
-              b.regulatory ? REG_LABEL[b.regulatory.status] : "—",
+              a.regulatory ? REG_LABEL[a.regulatory] : "Not verified",
+              b.regulatory ? REG_LABEL[b.regulatory] : "Not verified",
             )}
             {stat(
               "Cited sources",
               String(sa.references),
               String(sb.references),
             )}
+            <tr className="align-top">
+              <th scope="row" className="p-5 text-xs font-medium text-muted uppercase">Half-life</th>
+              {sides.map(s => <td key={s.slug} className="py-4 pr-4">{s.life
+                ? <a className={link} href={s.life.url}>{s.life.value}</a> : "Not verified"}</td>)}
+            </tr>
+            <tr className="align-top text-sm">
+              <th scope="row" className="p-5 text-xs font-medium text-muted uppercase">Human study amounts</th>
+              {sides.map(s => <td key={s.slug} className="py-4 pr-4">
+                {s.doses.length ? <ul className="space-y-3">{s.doses.map((r, i) =>
+                  <li key={i}><a href={r.url} className={link}>{r.study}</a>
+                    <div>{r.text}</div>{r.confidence === "contested" && <strong>Contested</strong>}</li>)}</ul> : "Not verified"}
+                <Link href={"/" + s.slug + "/dosage"} className={link + " mt-3 block"}>Study details →</Link>
+              </td>)}
+            </tr>
+            {costs.map(row => <tr key={row.currency + row.vial_mg}>
+              <th scope="row" className="p-5 text-xs text-muted">{row.vial_mg} mg · {row.currency}/mg</th>
+              <td>{row.a}</td><td>{row.b} ({row.delta_pct > 0 ? "+" : ""}{row.delta_pct}%)</td>
+            </tr>)}
+            {!costs.length && stat("Median cost per mg, matched vials", "Not verified", "Not verified")}
+            {sides.some(s => s.listed) && <tr>
+              <th scope="row" className="p-5 text-xs text-muted">Listings</th>
+              {sides.map(s => <td key={s.slug}>{s.listed
+                ? <Link className={link} href={"/prices/" + s.slug}>View vial costs</Link> : "Not verified"}</td>)}
+            </tr>}
           </tbody>
         </table>
       </div>
-
-      {/* Verdict */}
-      <section className="mt-14">
-        <h2 className="border-b border-line pb-2 text-2xl font-medium text-plum">
-          Where the evidence lands
-        </h2>
-        <p className="mt-5 max-w-prose leading-relaxed text-ink/85">
-          {c.verdict}
-        </p>
+      <p className="mt-3 text-sm text-muted">Cost differences compare {b.name} with {a.name} using median
+        cost per mg for the same vial size and currency. Only available listings checked within ten days count.</p>
+      <section className="mt-12">
+        <h2 className="border-b border-line pb-2 text-2xl text-plum">Which research fits your question?</h2>
+        <div className="mt-5 grid gap-6 sm:grid-cols-2">
+          {members.map((p, i) => <div key={p.slug}>
+            <h3 className="font-serif text-lg font-semibold text-plum">{p.name}</h3>
+            <p className="mt-2 leading-relaxed">{i ? d.choose_b_if : d.choose_a_if}</p>
+          </div>)}
+        </div>
+        <h3 className="mt-6 font-serif text-lg font-semibold text-plum">Combination evidence</h3>
+        <p className="mt-2 max-w-prose leading-relaxed">{d.stacking_notes}</p>
       </section>
 
       {/* Differences */}
@@ -256,8 +283,9 @@ export default async function ComparisonPage({
           Each row cites a fixed record. Numbers from different trials are not
           directly comparable, and the rows say so where that applies.
         </p>
-        <div className="mt-5 overflow-x-auto rounded-2xl border border-line bg-surface shadow-sm">
-          <table className="w-full border-collapse text-left">
+        <div tabIndex={0} role="region" aria-label="Study differences" className="mt-5 overflow-x-auto rounded-2xl border border-line bg-surface shadow-sm">
+          <table className={table}>
+            {caption}
             <thead>
               <tr className="border-b border-line text-xs font-medium tracking-wide text-muted uppercase">
                 <th scope="col" className="py-3 pr-4 pl-5">
@@ -279,15 +307,15 @@ export default async function ComparisonPage({
                     className="min-w-[8rem] py-4 pr-4 pl-5 text-left font-serif text-base font-semibold text-plum"
                   >
                     {d.aspect}
-                    {d.source && (
+                    {[d.source, d.second].map(ref => ref && (
                       <a
-                        href={`#ref-${refIndex(d.source.href)}`}
+                        key={ref.href} href={`#ref-${refIndex(ref.href)}`}
                         className="ml-1.5 font-mono text-xs font-normal text-muted hover:text-plum-500"
-                        aria-label={`Reference ${refIndex(d.source.href)}`}
+                        aria-label={`Reference ${refIndex(ref.href)}`}
                       >
-                        [{refIndex(d.source.href)}]
+                        [{refIndex(ref.href)}]
                       </a>
-                    )}
+                    ))}
                   </th>
                   <td className="min-w-[14rem] py-4 pr-4 text-sm leading-relaxed text-ink/85">
                     {d.a}
@@ -403,7 +431,7 @@ export default async function ComparisonPage({
         <ul className="mt-5 grid gap-4 sm:grid-cols-2">
           {[a, b].map((p) => (
             <li key={p.slug}>
-              <PeptideCard p={cardData(p)} compact />
+              <PeptideCard p={p} compact />
             </li>
           ))}
         </ul>

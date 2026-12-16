@@ -83,15 +83,15 @@ Every row requires a table-local unique string **id** (letters, digits, undersco
 | comparisons | slug, compound_a, compound_b, compound_c?, compound_d? (distinct compound IDs in URL order, D requires C), differentiators (object below), authored_by (text), reviewed_at (date). |
 | jurisdictions | region (US, UK, EU, AU or CA), compound_id, status (unscheduled, prescription, ruo_only, banned or unknown), citation_url (fixed HTTPS record, including for unknown), checked_at (date). One current row per compound and region. |
 
-Every structured comparison requires all nine differentiators. **overlap_score** is numeric from 0 to 100 inclusive. **cost_delta_pct** is a signed percentage change. **mechanism_divergence**, **dose_divergence**, **evidence_delta**, **half_life_delta**, **stacking_notes**, **choose_a_if** and **choose_b_if** require nonblank prose. Missing evidence leaves the comparison pending outside the structured collection. Zero is a measurement and cannot stand for an unknown.
+Every structured comparison requires all nine differentiators. **overlap_score** is numeric from 0 to 100 inclusive. **cost_delta_pct** accepts a signed percentage, a nonempty list of matched vial differences or “Not verified”. **mechanism_divergence**, **dose_divergence**, **evidence_delta**, **half_life_delta**, **stacking_notes**, **choose_a_if** and **choose_b_if** require nonblank prose. Missing measurements use the explicit value “Not verified”. Zero is a measurement and cannot stand for an unknown.
 
 ### Validation and migration boundaries
 
 - Catalog IDs initially equal their slugs. Enrichment rows with that ID must exactly match the editorial name, slug, aliases, class, mechanism, status, review date and reviewer. Renames require an explicit ID and link migration. Existing citation IDs are ref- plus the first 20 hex characters of SHA-256 of the unchanged URL. Use sourceId(url) for enrichment. Search paths and term queries fail the fixed record check. Live availability and scientific accuracy require separate review.
 - [validate.ts](data/validate.ts) checks every relationship, duplicate ID, repeated source URL and slug collision. Compound names, aliases and slug lookups use Unicode NFKC, lower case and collapsed whitespace. Name and slug may coincide on one row. Aliases cannot repeat. Root routes listed above remain reserved.
 - Offer age is elapsed UTC time at validation, including out-of-stock records. More than 10 days warns and sets stale. Exactly 21 days still warns. Beyond 21 days or in the future fails. The vendors and offers arrays receive separate validation. See the 1C rules for disclosure and click data.
-- Comparison slugs join member slugs with -vs-. Reordering an existing set fails. The seven pre-1A editorial URLs are explicitly listed in pendingReview. They still receive link, order, uniqueness and similarity checks. They produce a warning until enriched, since verified deltas are unavailable. Remove each exception when its structured record lands. Any new editorial URL without structured data fails.
-- [similarity.ts](data/similarity.ts) compares pages within each template. It uses normalized lowercase Unicode letter/digit tokens, overlapping trigrams and cosine of raw counts. Short bodies use the whole token sequence. Empty bodies fail. Scores above 0.6 fail with both slugs. Monographs include hook, summary, mechanism, sequence note, regulatory detail, claims, safety, FAQs and open questions. Pairs use hook, summary, verdict, differences, FAQs and available differentiators. Shared navigation, bylines and citations are excluded. Add body extractors when new templates ship.
+- Comparison slugs join member slugs with -vs-. Reordering an existing set fails. All published pairs require structured records.
+- [similarity.ts](data/similarity.ts) compares pages within each template. It uses normalized lowercase Unicode letter/digit tokens, overlapping trigrams and cosine of raw counts. Short bodies use the whole token sequence. Empty bodies fail. Scores above 0.6 fail with both slugs. Monographs include hook, summary, mechanism, sequence note, regulatory detail, claims, safety, FAQs and open questions. Pairs use hook, summary, differences, FAQs and available differentiators. Shared navigation, bylines and citations are excluded. Add body extractors when new templates ship.
 
 ## 1B publication rules
 
@@ -126,12 +126,19 @@ Additional fields and checks:
 - Vendor links suppress referrers. The optional outbound_click event records vendor ID, compound ID, vial in mg, one-based position in rendered order, numeric price_per_mg and currency. No identity, query string or medical profile is sent as an event property. The link renderer supports sponsored nofollow attribution. Existing public no-commission promises preclude activating affiliates until those disclosures change.
 - The intake tests use synthetic fixtures, including 2, 10 and 20 mg vials. They are excluded from shipped content. No vendor ranking or price claim may be inferred from them.
 
+## Phase 1D comparison pages
+
+[Reviews](data/reviews.ts) select 20 ordered pairs, including the seven existing URLs. Each has a distinct research question, a 40–80 word introduction and fixed source records. Shared uses include specific study endpoints and mechanistic questions. They do not imply approved indications, efficacy or identical study populations. The TB-500 tendon study uses ambiguous terminology and the page flags the unresolved molecular identity.
+
+[Comparison data](data/comparison.ts) derives the rounded overlap percentage from the intersection divided by the union of the two topic sets. At least two topics must match. The four-tier scale uses each monograph’s strongest efficacy claim. The study rows preserve route, basis and frequency and exclude unverified and preclinical amounts. Half-lives link to a label or pharmacokinetic study. Missing values on either side suppress the corresponding paired difference.
+
+Each matched cost record contains currency, vial_mg and delta_pct. Compare the median per mg for B against A as 100 × (B − A) / A within each size and currency. Exclude unavailable, future and older-than-ten-day observations. Skip groups with no match or a zero baseline. Round for display after calculating the change. The server checks freshness on each request. Link to each matrix page only when its compound has published offers.
+
 ## OPEN QUESTIONS
 
 1. Before publishing 1C, obtain verified per-SKU feeds from the approved sources, confirm reuse rights, shipping and tax treatment, refresh ownership and any additional vendor approvals. Who can supply the third eligible vendor?
-2. Before 1D, define the reviewed use-case vocabulary, overlap formula, cost baseline, evidence scale and treatment of missing deltas. Are multi-way records intended for public pages?
-3. Before 1E, determine how to cite inconclusive searches and distinguish formulation and national differences. Confirm geo defaults with static rendering.
-4. Field performance needs production traffic. Local checks use a cold Chromium page, a 390 × 844 viewport and the gzipped external scripts actually fetched.
+2. Before 1E, determine how to cite inconclusive searches and distinguish formulation and national differences. Confirm geo defaults with static rendering.
+3. Field performance needs production traffic. Local checks use a cold Chromium page, a 390 × 844 viewport and the gzipped external scripts actually fetched.
 
 ## Ranked backlog
 
