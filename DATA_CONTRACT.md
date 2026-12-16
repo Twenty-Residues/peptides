@@ -81,7 +81,7 @@ Every row requires a table-local unique string **id** (letters, digits, undersco
 | vendors | slug, name, trust_notes? (text), coa_policy (text, only literal none waives the link), ships_from (text), payment_methods (text array), affiliate (boolean), affiliate_tag? (text). |
 | offers | vendor_id, compound_id, vial_mg (positive number), price_cents (nonnegative safe integer), currency (three uppercase letters), in_stock (boolean), coa_url? (required unless policy is none), url (offer page), last_checked_at (UTC timestamp with seconds and optional three-digit milliseconds, ending in Z). Both links require HTTP(S). stale is derived and cannot be supplied. |
 | comparisons | slug, compound_a, compound_b, compound_c?, compound_d? (distinct compound IDs in URL order, D requires C), differentiators (object below), authored_by (text), reviewed_at (date). |
-| jurisdictions | region (US, UK, EU, AU or CA), compound_id, status (unscheduled, prescription, ruo_only, banned or unknown), citation_url (fixed HTTPS record, including for unknown), checked_at (date). One current row per compound and region. |
+| jurisdictions | region (US, UK, EU, AU or CA), compound_id, status (unscheduled, prescription, ruo_only, banned or unknown), citation_url (fixed HTTPS record or regulator database for inconclusive reviews), checked_at (date), detail (product scope or historical context). One current row per compound and region. |
 
 Every structured comparison requires all nine differentiators. **overlap_score** is numeric from 0 to 100 inclusive. **cost_delta_pct** accepts a signed percentage, a nonempty list of matched vial differences or “Not verified”. **mechanism_divergence**, **dose_divergence**, **evidence_delta**, **half_life_delta**, **stacking_notes**, **choose_a_if** and **choose_b_if** require nonblank prose. Missing measurements use the explicit value “Not verified”. Zero is a measurement and cannot stand for an unknown.
 
@@ -134,11 +134,24 @@ Additional fields and checks:
 
 Each matched cost record contains currency, vial_mg and delta_pct. Compare the median per mg for B against A as 100 × (B − A) / A within each size and currency. Exclude unavailable, future and older-than-ten-day observations. Skip groups with no match or a zero baseline. Round for display after calculating the change. The server checks freshness on each request. Link to each matrix page only when its compound has published offers.
 
+## Phase 1E regional medicine status
+
+[Monographs](src/pages/peptides/%5Bslug%5D.tsx) render on the server. A valid region query takes priority over the Vercel country header. GB selects the UK, the 27 member states select the EU, and unsupported or missing countries fall back to the US. A native GET form updates the current page without storing location. All variants share the original canonical and use private, non-cacheable HTML.
+
+The December 16, 2026 review covers 28 compounds across five regions. A prescription entry identifies a specific authorized medicine or family of products. It makes no claim about research material, compounding, import rules or current supply. Unknown means the review could not confirm a current classification. A registry link identifies where the search was performed. A discontinued listing, cancellation or withdrawn application does not by itself establish a prohibition.
+
+- US review used FDA Orange Book ingredient and product files, FDA labels and the DailyMed Egrifta WR record.
+- UK review used the MHRA substance index and MHRA guidance on licensed GLP-1 medicines. The Scenesse index listing alone did not verify its UK supply category.
+- EU review used EMA medicine data and product records for centralized authorizations. National decisions can differ.
+- Australia review used TGA public ARTG searches and the poison schedule in each linked product summary.
+- Canada review joined Health Canada Drug Product Database ingredients, products, status and schedules by drug code and checked individual product records.
+
+For updates, search the compound and relevant aliases, verify the local product and classification, then update only the rows checked. Store a fixed official record for confirmed classifications and the relevant register or historical record for unresolved ones. The data check enforces all five regions per compound, local citation hosts, product scope and dates. Scheduled link checks include these citations.
+
 ## OPEN QUESTIONS
 
 1. Before publishing 1C, obtain verified per-SKU feeds from the approved sources, confirm reuse rights, shipping and tax treatment, refresh ownership and any additional vendor approvals. Who can supply the third eligible vendor?
-2. Before 1E, determine how to cite inconclusive searches and distinguish formulation and national differences. Confirm geo defaults with static rendering.
-3. Field performance needs production traffic. Local checks use a cold Chromium page, a 390 × 844 viewport and the gzipped external scripts actually fetched.
+2. Field performance needs production traffic. Local checks use a cold Chromium page, a 390 × 844 viewport and the gzipped external scripts actually fetched.
 
 ## Ranked backlog
 

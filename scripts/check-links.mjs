@@ -39,6 +39,7 @@ for (const m of comparisonsSrc.matchAll(/href:\s*"([^"]+)"/g))
 
 const records = JSON.parse(readFileSync(join(root, "data/records.json"), "utf8"));
 for (const source of records.sources) note(source.id, { href: source.url });
+for (const row of records.jurisdictions) note(row.id, { href: row.citation_url });
 
 const CONCURRENCY = 4;
 const TIMEOUT_MS = 20_000;

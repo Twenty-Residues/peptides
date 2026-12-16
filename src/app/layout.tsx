@@ -1,3 +1,4 @@
+import { buildSearchIndex } from "@/lib/search";
 import type { Metadata, Viewport } from "next";
 import { Inter, Lora } from "next/font/google";
 import "./globals.css";
@@ -64,7 +65,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
-        <Header />
+        <Header index={buildSearchIndex()} />
         <div id="main" className="flex-1">{children}</div>
         <Footer />
         <Analytics />

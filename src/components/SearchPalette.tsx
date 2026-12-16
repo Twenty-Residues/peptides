@@ -8,7 +8,7 @@ import {
   scoreEntry,
   type SearchEntry,
   type SearchKind,
-} from "@/lib/search";
+} from "@/lib/searchScoring";
 
 const ORDER: SearchKind[] = ["peptide", "comparison", "news", "page"];
 

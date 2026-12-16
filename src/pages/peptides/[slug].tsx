@@ -1,13 +1,16 @@
-import records from "../../../../data/records.json";
-import type { Metadata } from "next";
+import { Header } from "@/components/Header";
+import { buildSearchIndex } from "@/lib/search";
+import Head from "next/head";
+import type { GetServerSideProps, InferGetServerSidePropsType } from "next";
+import { parseData } from "../../../data/schema";
+import { authority, regions, selectRegion, type Entry } from "../../../data/regions";
+import records from "../../../data/records.json";
 import Link from "next/link";
 import { Disclaimer } from "@/components/Disclaimer";
-import { notFound } from "next/navigation";
 import {
   cardData,
   efficacyTiers,
   getPeptide,
-  peptides,
   snapshot,
   type Source,
 } from "@/lib/peptides";
@@ -24,31 +27,9 @@ import { ShareRow } from "@/components/ShareRow";
 import { SupersededBanner } from "@/components/SupersededBanner";
 import { reviewOverdue, todayIso } from "@/lib/review";
 
-export function generateStaticParams() {
-  return peptides.map((p) => ({ slug: p.slug }));
-}
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
-  const { slug } = await params;
-  const p = getPeptide(slug);
-  if (!p) return {};
-  return {
-    title: p.name,
-    description: p.summary,
-    alternates: { canonical: `/peptides/${p.slug}` },
-    openGraph: { title: `${p.name} · Peptides.info`, description: p.summary },
-  };
-}
-
-const REG_LABEL: Record<string, string> = {
-  approved: "Approved",
-  "approved-abroad": "Approved abroad",
-  "research-only": "Research-only",
-  withdrawn: "Withdrawn",
+const labels: Record<Entry["status"], string> = {
+  unknown: "Unknown", prescription: "Prescription", banned: "Banned",
+  ruo_only: "Research use only", unscheduled: "Unscheduled",
 };
 
 function fmtDate(iso: string) {
@@ -103,23 +84,32 @@ const Cite = ({ s, index, className = "" }: { s: Source; index: number; classNam
   </a>
 );
 
-export default async function PeptidePage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  const p = getPeptide(slug);
-  if (!p) notFound();
+const searchIndex = buildSearchIndex();
+const { jurisdictions } = parseData(records, "records");
 
-  const floor = evidenceFloor(efficacyTiers(p));
-  const snap = snapshot(p);
-  const related = relatedPeptides(p);
-  const cats = categoriesFor(p);
-  const headToHead = comparisonsFor(p);
-  const inTheNews = newsForCompound(p.slug);
-  // Static pages: "today" is the build date, so a rebuild refreshes the chip.
-  const overdue = reviewOverdue(p.reviewed, todayIso());
+export const getServerSideProps = (async ({ params, req, query, res }) => {
+  const p = getPeptide(String(params?.slug));
+  if (!p) return { notFound: true };
+  res.setHeader("Cache-Control", "private, no-store");
+  const region = selectRegion(query.region, req.headers["x-vercel-ip-country"]);
+  const entry = jurisdictions.find(r => r.compound_id === p.slug && r.region === region);
+  if (!entry) throw new Error(p.slug + ": missing " + region);
+  const headToHead = comparisonsFor(p).map(c => ({
+    slug: c.slug, hook: c.hook, other: pairOf(c).find(x => x.slug !== p.slug)!.name,
+  }));
+  return { props: {
+    p, searchIndex, headToHead, entry, cats: categoriesFor(p), related: relatedPeptides(p).map(cardData),
+    inTheNews: newsForCompound(p.slug).slice(0, 3),
+    listed: records.offers.some((o: { compound_id: string }) => o.compound_id === p.slug),
+    floor: evidenceFloor(efficacyTiers(p)), snap: snapshot(p),
+    overdue: reviewOverdue(p.reviewed, todayIso()),
+  } };
+}) satisfies GetServerSideProps;
+
+export default function PeptidePage({
+  p, searchIndex, headToHead, entry, cats, related, inTheNews, listed, floor, snap, overdue,
+}: InferGetServerSidePropsType<typeof getServerSideProps>) {
+  const { region, status, detail, citation_url, checked_at } = entry;
 
   // Collect a de-duplicated, numbered reference list across the whole entry.
   const refs: Source[] = [];
@@ -195,7 +185,7 @@ export default async function PeptidePage({
     p.mechanism && { id: "how-it-works", label: "How it works" },
     { id: "evidence", label: "What it's studied for" },
     p.safety?.length && { id: "safety", label: "Safety" },
-    p.regulatory && { id: "regulatory", label: "Status" },
+    { id: "regulatory", label: "Status" },
     p.faqs?.length && { id: "faq", label: "FAQ" },
     p.openQuestions?.length && {
       id: "open-questions",
@@ -205,21 +195,32 @@ export default async function PeptidePage({
   ].filter(Boolean) as { id: string; label: string }[];
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-12">
+    <>
+    <Header index={searchIndex} />
+    <main id="main" className="mx-auto max-w-3xl px-6 py-12">
+      <Head>
+        <title>{p.name + " · " + site.name}</title>
+        <meta name="description" content={p.summary} />
+        <link rel="canonical" href={url} />
+        <meta property="og:title" content={p.name + " · " + site.name} />
+        <meta property="og:description" content={p.summary} />
+        <meta property="og:url" content={url} />
+        <meta property="og:image" content={url + "/opengraph-image"} />
+      </Head>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <ol className="flex flex-wrap items-center gap-1.5">
           <li>
-            <Link href="/" className="hover:text-plum hover:underline">
+            <Link prefetch={false} href="/" className="hover:text-plum hover:underline">
               Home
             </Link>
           </li>
           <li aria-hidden>/</li>
           <li>
-            <Link href="/peptides" className="hover:text-plum hover:underline">
+            <Link prefetch={false} href="/peptides" className="hover:text-plum hover:underline">
               Catalog
             </Link>
           </li>
@@ -227,7 +228,7 @@ export default async function PeptidePage({
             <>
               <li aria-hidden>/</li>
               <li>
-                <Link
+                <Link prefetch={false}
                   href={`/peptides?category=${cats[0].slug}`}
                   className="hover:text-plum hover:underline"
                 >
@@ -275,8 +276,10 @@ export default async function PeptidePage({
             v: floor ? `Tier ${floor} · ${TIERS[floor].short}` : "—",
           },
           {
-            k: "Status",
-            v: p.regulatory ? REG_LABEL[p.regulatory.status] : "—",
+            k: "Medicine status",
+            v: <a href="#regulatory" className="inline-block rounded-full bg-plum-050 px-2.5 py-1 font-sans text-xs font-semibold text-plum hover:underline">
+              {region} · {labels[status]}
+            </a>,
           },
         ].map((s) => (
           <div key={s.k} className="bg-surface px-4 py-3">
@@ -293,12 +296,12 @@ export default async function PeptidePage({
         {p.summary}
       </p>
 
-      <Link href={`/${p.slug}/dosage`} className="mt-4 inline-block font-medium text-plum-500 underline underline-offset-4">
+      <Link prefetch={false} href={`/${p.slug}/dosage`} className="mt-4 inline-block font-medium text-plum-500 underline underline-offset-4">
         {p.name} dosage in research →
       </Link>
 
-      {records.offers.some((o: { compound_id: string }) => o.compound_id === p.slug) && (
-        <Link href={`/prices/${p.slug}`} className="mt-3 block font-medium text-plum-500 underline underline-offset-4">
+      {listed && (
+        <Link prefetch={false} href={`/prices/${p.slug}`} className="mt-3 block font-medium text-plum-500 underline underline-offset-4">
           Compare {p.name} prices per mg →
         </Link>
       )}
@@ -406,27 +409,51 @@ export default async function PeptidePage({
       )}
 
       {/* Regulatory */}
-      {p.regulatory && (
-        <Section id="regulatory" title="Regulatory & legal status">
-          <div className="max-w-prose rounded-2xl border border-line bg-surface p-5 shadow-sm">
-            <span className="inline-block rounded-full bg-plum-050 px-2.5 py-0.5 text-xs font-semibold tracking-wide text-plum-500 uppercase">
-              {REG_LABEL[p.regulatory.status]}
-            </span>
+      <Section id="regulatory" title="Medicine status by region">
+        <div className="rounded-2xl border border-line bg-surface p-5 shadow-sm">
+          <form action={`/peptides/${p.slug}#regulatory`} method="get" className="flex flex-wrap items-center gap-2">
+            <label htmlFor="region" className="mr-2 text-sm font-medium">Region</label>
+            <select key={region} name="region" id="region" defaultValue={region}
+              className="rounded-lg border border-line bg-surface px-3 py-2 text-sm text-plum">
+              {Object.entries(regions).map(([code, title]) =>
+                <option key={code} value={code}>{title}</option>)}
+            </select>
+            <button className="rounded-full bg-plum px-4 py-2 text-sm font-medium text-white" type="submit">Apply</button>
+          </form>
+          <h3 className="mt-5 font-serif text-xl text-plum">{regions[region]} · {labels[status]}</h3>
+          {detail && <p className="mt-2">{detail}</p>}
+          {status === "unknown" && <p className="mt-2 leading-relaxed">
+            We could not verify a current medicine classification for {p.name} in this region.
+            An inconclusive search cannot establish whether a use is permitted or prohibited.
+          </p>}
+          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
+            <a className="text-plum-500 underline underline-offset-4" href={citation_url}>
+              {authority[region]} {detail ? "source" : "database"}
+            </a>
+            <span>Checked <time dateTime={checked_at}>{fmtDate(checked_at)}</time></span>
+          </p>
+          <p className="mt-4 border-t border-line pt-4 text-sm leading-relaxed text-muted">
+            Medicine authorizations cover specific products and uses. They do not extend to research-grade material
+            or establish local availability, possession or import rules.
+            {region === "EU" && " The EMA covers central authorizations. National decisions can differ."}
+          </p>
+          {p.regulatory && <div className="mt-5 border-t border-line pt-4">
+            <h3 className="font-serif text-lg text-plum">Regulatory history across markets</h3>
             <p className="mt-3 leading-relaxed text-ink/85">
               {p.regulatory.detail}
             </p>
             {p.regulatory.source && (
               <Cite s={p.regulatory.source} index={refIndex(p.regulatory.source.href)} className="mt-3" />
             )}
-          </div>
-        </Section>
-      )}
+          </div>}
+        </div>
+      </Section>
 
       {/* In the news */}
       {inTheNews.length > 0 && (
         <Section id="news" title="In the news">
           <div className="grid gap-4">
-            {inTheNews.slice(0, 3).map((n) => (
+            {inTheNews.map((n) => (
               <NewsCard key={n.slug} story={n} />
             ))}
           </div>
@@ -519,17 +546,16 @@ export default async function PeptidePage({
         <Section id="head-to-head" title="Head to head">
           <ul className="grid gap-4 sm:grid-cols-2">
             {headToHead.map((c) => {
-              const other = pairOf(c).find((x) => x.slug !== p.slug)!;
               return (
                 <li key={c.slug}>
-                  <Link
+                  <Link prefetch={false}
                     href={`/compare/${c.slug}`}
                     className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-5 shadow-sm transition hover:-translate-y-px hover:border-plum-500/30 hover:shadow-md"
                   >
                     <span className="font-serif text-lg font-semibold text-plum group-hover:text-plum-500">
                       {p.name}{" "}
                       <span className="font-sans text-sm text-muted">vs</span>{" "}
-                      {other.name}
+                      {c.other}
                     </span>
                     <span className="mt-2 text-sm leading-relaxed text-ink/75">
                       {c.hook}
@@ -547,13 +573,13 @@ export default async function PeptidePage({
           <ul className="grid gap-4 sm:grid-cols-3">
             {related.map((r) => (
               <li key={r.slug}>
-                <PeptideCard p={cardData(r)} compact />
+                <PeptideCard p={r} compact />
               </li>
             ))}
           </ul>
           {cats[0] && (
             <p className="mt-5 text-sm text-muted">
-              <Link
+              <Link prefetch={false}
                 href={`/compare#${cats[0].slug}`}
                 className="font-medium text-plum-500 underline-offset-4 hover:underline"
               >
@@ -612,5 +638,6 @@ export default async function PeptidePage({
         )}
       </div>
     </main>
+    </>
   );
 }

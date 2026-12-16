@@ -118,7 +118,7 @@ export const parseData = object({
   jurisdictions: list(object({
     id, region: choice("US", "UK", "EU", "AU", "CA"), compound_id: id,
     status: choice("unscheduled", "prescription", "ruo_only", "banned", "unknown"),
-    citation_url: recordUrl, checked_at: date,
+    citation_url: recordUrl, checked_at: date, detail: nullable(text),
   })),
 });
 
