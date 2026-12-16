@@ -17,7 +17,7 @@ import {
 import { evidenceFloor, TIERS, TierBadge } from "@/lib/evidence";
 import { editorial, site } from "@/lib/site";
 import { categoriesFor } from "@/lib/categories";
-import { relatedPeptides } from "@/lib/related";
+import { relatedPeptides, sharedTopics } from "@/lib/related";
 import { comparisonsFor, pairOf } from "@/lib/comparisons";
 import { PeptideCard } from "@/components/PeptideCard";
 import { newsForCompound } from "@/lib/news";
@@ -98,7 +98,9 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
     slug: c.slug, hook: c.hook, other: pairOf(c).find(x => x.slug !== p.slug)!.name,
   }));
   return { props: {
-    p, searchIndex, headToHead, entry, cats: categoriesFor(p), related: relatedPeptides(p).map(cardData),
+    p, searchIndex, headToHead, entry, cats: categoriesFor(p), related: relatedPeptides(p).map(q => ({
+      ...cardData(q), topic: sharedTopics(p, q)[0].label,
+    })),
     inTheNews: newsForCompound(p.slug).slice(0, 3),
     listed: records.offers.some((o: { compound_id: string }) => o.compound_id === p.slug),
     floor: evidenceFloor(efficacyTiers(p)), snap: snapshot(p),
@@ -572,21 +574,25 @@ export default function PeptidePage({
         <Section id="related" title="Related entries">
           <ul className="grid gap-4 sm:grid-cols-3">
             {related.map((r) => (
-              <li key={r.slug}>
+              <li key={r.slug} className="flex flex-col gap-2">
+                <span className="text-xs font-medium text-plum-500">{r.topic}</span>
                 <PeptideCard p={r} compact />
               </li>
             ))}
           </ul>
-          {cats[0] && (
-            <p className="mt-5 text-sm text-muted">
-              <Link prefetch={false}
-                href={`/compare#${cats[0].slug}`}
-                className="font-medium text-plum-500 underline-offset-4 hover:underline"
-              >
-                Compare every {cats[0].label.toLowerCase()} peptide side by side
-              </Link>
-            </p>
-          )}
+          <ul className="mt-5 space-y-2 text-sm text-muted">
+            {cats.map(c => (
+              <li key={c.slug} className="flex flex-wrap items-baseline gap-x-4">
+                <Link prefetch={false} href={`/peptides?category=${c.slug}`}
+                  className="font-medium text-plum-500 underline underline-offset-4">
+                  Browse {c.label.toLowerCase()}
+                </Link>
+                <Link prefetch={false} href={`/compare#${c.slug}`} className="hover:underline">
+                  Compare {c.label.toLowerCase()} entries →
+                </Link>
+              </li>
+            ))}
+          </ul>
         </Section>
       )}
 

@@ -90,6 +90,7 @@ const files = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" })
 // the remainder of each line for calls to purchase and all other rules.
 const MATRIX = "src/pages/prices/[[...compound]].tsx";
 function editorialLine(file, line) {
+  if (file === "src/app/page.tsx") return line.replace('href="/prices"', "");
   if (file === MATRIX) return line.replace(/\bprices?\b/gi, "");
   if (file === "src/pages/compare/[slug].tsx" || file === "src/app/sitemap.ts" || file === "src/pages/peptides/[slug].tsx")
     return line.replaceAll("/prices", "").replace("Compare {p.name} prices per mg", "");

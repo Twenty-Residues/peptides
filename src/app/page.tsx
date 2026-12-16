@@ -1,3 +1,4 @@
+import records from "../../data/records.json";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cardData, peptides, snapshot } from "@/lib/peptides";
@@ -219,6 +220,11 @@ export default function Home() {
           </Link>
           .
         </p>
+        {records.offers.length > 0 && (
+          <Link href="/prices" className="mt-3 inline-block font-medium text-plum-500 underline underline-offset-4">
+            Compare vial costs per mg →
+          </Link>
+        )}
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((p) => (
             <li key={p.slug}>

@@ -125,9 +125,13 @@ export default async function StoryPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Link href="/news" className="text-sm font-medium text-plum-500 hover:underline">
-        ← News
-      </Link>
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-muted">
+        <Link href="/" className="hover:underline">Home</Link>
+        <span aria-hidden>/</span>
+        <Link href="/news" className="hover:underline">News</Link>
+        <span aria-hidden>/</span>
+        <span aria-current="page" className="min-w-0 flex-1 truncate text-ink">{s.title}</span>
+      </nav>
 
       <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
         <span className="font-semibold tracking-widest text-plum-500 uppercase">
