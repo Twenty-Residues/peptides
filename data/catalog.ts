@@ -1,3 +1,5 @@
+import { applyOverrides } from "./ingestion";
+import overrides from "./price-overrides.json";
 import { createHash } from "node:crypto";
 import { peptides, type Peptide, type Source } from "../src/lib/peptides";
 import { comparisons } from "../src/lib/comparisons";
@@ -30,7 +32,7 @@ function migrateSources(extra: Data["sources"]) {
   })];
 }
 
-export function loadData(input: unknown = records): Data {
+export function loadData(input: unknown = records, changes: unknown = input === records ? overrides : []): Data {
   const extra = parseData(input, "records");
   const compounds = peptides.map(p => ({
     id: p.slug, slug: p.slug, name: p.name, aliases: p.aka ?? [], class: p.class,
@@ -53,7 +55,8 @@ export function loadData(input: unknown = records): Data {
   });
   if (supplements.size !== extra.compounds.length) throw new Error("duplicate compound id");
   return parseData({
-    ...extra, compounds: [...merged, ...extra.compounds.filter(c => !known.has(c.id))], sources: migrateSources(extra.sources),
+    ...extra, offers: applyOverrides(extra.offers, changes),
+    compounds: [...merged, ...extra.compounds.filter(c => !known.has(c.id))], sources: migrateSources(extra.sources),
   }, "data");
 }
 

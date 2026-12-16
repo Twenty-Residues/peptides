@@ -1,3 +1,4 @@
+import records from "../../data/records.json";
 import type { MetadataRoute } from "next";
 import { peptides } from "@/lib/peptides";
 import { comparisons } from "@/lib/comparisons";
@@ -44,6 +45,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticRoutes,
+    ...(records.offers.length ? [{ url: base + "/prices" }] : []),
+    ...peptides.filter(p => records.offers.some((o: { compound_id: string }) => o.compound_id === p.slug))
+      .map(p => ({ url: base + "/prices/" + p.slug })),
     ...monographs,
     ...peptides.map(p => ({ url: base + "/" + p.slug + "/dosage" })),
     ...headToHead,
