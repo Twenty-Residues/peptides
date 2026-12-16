@@ -145,7 +145,7 @@ export default async function PeptidePage({
       alternateName: p.aka,
       url,
       description: p.summary,
-      lastReviewed: p.updated,
+      lastReviewed: p.reviewed,
       dateModified: p.updated,
       author: { "@type": "Organization", name: editorial.writtenBy },
       ...(p.reviewedBy && {
