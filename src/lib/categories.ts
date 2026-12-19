@@ -7,7 +7,7 @@ import type { Peptide } from "./peptides";
 export type Category = {
   slug: string;
   label: string;
-  /** One line, benefit-first, no overreach. */
+  /** One line stating the evidence position of the group. No overreach. */
   blurb: string;
   tags: readonly string[];
 };
@@ -16,7 +16,7 @@ export const categories: Category[] = [
   {
     slug: "metabolic",
     label: "Weight & metabolism",
-    blurb: "GLP-1 agonists and the fragments that chase them.",
+    blurb: "Approved GLP-1 drugs, late-stage candidates, and the fragments that chase them.",
     tags: ["metabolic"],
   },
   {
@@ -28,37 +28,37 @@ export const categories: Category[] = [
   {
     slug: "repair",
     label: "Repair & recovery",
-    blurb: "The tissue-repair peptides behind the recovery buzz.",
+    blurb: "Repair claims rest mostly on animal data; the human trials are few.",
     tags: ["repair", "anti-inflammatory"],
   },
   {
     slug: "skin",
     label: "Skin",
-    blurb: "Cosmetic peptides with a real dermatology record.",
+    blurb: "The one cosmetic peptide here with controlled human skin trials.",
     tags: ["skin", "cosmetic"],
   },
   {
     slug: "neuro",
     label: "Mind & mood",
-    blurb: "Nootropic and anxiolytic peptides, mostly Russian-clinical.",
+    blurb: "Nootropics and anxiolytics; the clinical data are mostly Russian and unreplicated.",
     tags: ["neuro"],
   },
   {
     slug: "immune",
     label: "Immune",
-    blurb: "Immunomodulators with approvals abroad.",
+    blurb: "Two entries, both tested in people; neither is FDA-approved.",
     tags: ["immune"],
   },
   {
     slug: "longevity",
     label: "Longevity",
-    blurb: "Mitochondrial and telomere peptides at the frontier.",
+    blurb: "Mitochondrial and telomere peptides; the human evidence is associative or unreplicated.",
     tags: ["longevity"],
   },
   {
     slug: "sexual-health",
     label: "Sexual health & pigmentation",
-    blurb: "Melanocortin agonists, one approved and one not.",
+    blurb: "Melanocortin agonists: two FDA-approved, one never approved.",
     tags: ["melanocortin"],
   },
 ];

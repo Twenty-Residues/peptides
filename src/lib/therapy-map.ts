@@ -109,12 +109,12 @@ const LANE_META: Record<
   "research-only": {
     label: "Research-only, not for human use",
     reality:
-      "No approval anywhere. Sold as a research chemical and labeled not for human use. There is no regulated route to it — only a grey market that the label itself disclaims.",
+      "No approval anywhere. Sold as a research chemical and labeled not for human use. There is no regulated route to it — only a gray market that the label itself disclaims.",
   },
   withdrawn: {
-    label: "Approved once, then pulled",
+    label: "Approved once, now discontinued",
     reality:
-      "It held an approval that no longer stands. The record of why it was withdrawn is the part worth reading before anything else.",
+      "It held an approval that no longer stands. Read why it ended first: a commercial discontinuation and a safety withdrawal are different records.",
   },
   unlisted: {
     label: "Status not yet recorded",

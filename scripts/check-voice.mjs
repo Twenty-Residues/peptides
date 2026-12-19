@@ -57,6 +57,10 @@ const BANNED = [
   { re: /\bconsult (your|a) (doctor|physician)\b/i, why: "advice boilerplate" },
   { re: /\bbuyer beware\b/i, why: "fear framing" },
   { re: /\bcures?\b/i, why: "overreach: prefer 'studied for'" },
+  // Voice contract (docs/copy/voice-contract.md): hype register and intensifiers.
+  { re: /\b(buzz|hype|hyped|revolutionary|harness(es|ing)?|journey|wellness)\b/i, why: "hype register" },
+  { re: /\b(actually|literally)\b/i, why: "filler intensifier" },
+  { re: /\b(massive|incredible|huge)\b/i, why: "intensifier as evidence" },
 ];
 // Dosing: numbers with dose units, or protocol verbs. Allowed inside
 // regulatory/safety context is a judgment call, so we flag for review.
@@ -82,7 +86,8 @@ for (const e of entries) {
   // Hook length
   const hw = words(hook);
   if (hw > HOOK_MAX) add(e.slug, "fix", "hook length", `${hw} words (target ~10): “${hook}”`);
-  if (/[.!?].+[.!?]/.test(hook)) add(e.slug, "fix", "hook is two sentences", `“${hook}”`);
+  // Decimal points ("~14.9%") are not sentence ends.
+  if (/[.!?].+[.!?]/.test(hook.replace(/\d\.\d/g, ""))) add(e.slug, "fix", "hook is two sentences", `“${hook}”`);
 
   // Summary sentence count
   const sc = sentences(summary);

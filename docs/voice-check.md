@@ -1,11 +1,11 @@
 # Voice check — catalog copy vs VOICE.md
 
-Generated 2026-12-15 by `node scripts/check-voice.mjs --write`. Re-run after editing `src/lib/peptides.ts`.
+Generated 2026-12-19 by `node scripts/check-voice.mjs --write`. Re-run after editing `src/lib/peptides.ts`.
 
 | Severity | Meaning | Count |
 |---|---|---|
 | **fix** | Breaks a VOICE.md rule outright | 0 |
-| **review** | Judgment calls: dosing-adjacent language, or a figure in a hook | 1 |
+| **review** | Judgment calls: dosing-adjacent language, or a figure in a hook | 9 |
 | **nit** | Typography and polish | 0 |
 
 ## Rules checked
@@ -21,38 +21,70 @@ Generated 2026-12-15 by `node scripts/check-voice.mjs --write`. Re-run after edi
 
 | Entry | Words | Hook |
 |---|---|---|
-| semaglutide | 9 | The molecule that rewrote what weight loss looks like. |
-| tirzepatide | 11 | Two incretin receptors, one injection, up to ~21% body weight gone. |
-| retatrutide | 9 | The triple agonist posting the biggest weight-loss numbers yet. |
-| aod-9604 | 7 | The ‘fat-burning fragment’ the clinic couldn’t confirm. |
-| tesamorelin | 8 | An FDA-approved GHRH analog that targets visceral fat. |
-| cjc-1295 | 9 | One shot, a week of elevated GH and IGF-1. |
-| ipamorelin | 8 | The selective GH pulse without the cortisol baggage. |
-| bpc-157 | 10 | The repair peptide the research world can't stop talking about. |
-| tb-500 | 7 | The migration-and-angiogenesis peptide behind the recovery hype. |
-| ghk-cu | 10 | The copper peptide that actually earned its place in skincare. |
-| kpv | 8 | The three-residue tail of α-MSH that calms inflammation. |
-| mots-c | 8 | An ‘exercise mimetic’ written into your mitochondrial DNA. |
-| epithalon | 9 | The telomerase peptide riding decades of Russian longevity claims. |
-| selank | 10 | A Russian anxiolytic peptide with no sedation on the label. |
-| semax | 10 | A nootropic ACTH fragment used clinically in Russia for stroke. |
-| thymosin-alpha-1 | 8 | An immune-tuning peptide approved across dozens of countries. |
-| bremelanotide | 9 | The FDA-approved libido peptide that skips the vascular route. |
-| melanotan-ii | 9 | The tanning-and-libido peptide that never made it to approval. |
-| liraglutide | 9 | The daily GLP-1 that proved the class before semaglutide. |
-| cagrilintide | 8 | The amylin half of the next weight-loss combination. |
-| sermorelin | 9 | The once-approved GHRH analog that lives on in compounding. |
-| ghrp-2 | 10 | The GH-releasing peptide that became a diagnostic test in Japan. |
-| ghrp-6 | 8 | The unnatural peptide that led researchers to ghrelin. |
-| hexarelin | 12 | The potent secretagogue with a heart story that never left the lab. |
-| afamelanotide | 11 | The tanning peptide that became an orphan drug for light intolerance. |
-| ll-37 | 11 | Your own antimicrobial peptide, now tested on wounds that won’t close. |
-| thymosin-beta-4 | 10 | The full-length protein the recovery fragment borrows its name from. |
-| dihexa | 9 | A nootropic whose key mechanism paper has been retracted. |
+| semaglutide | 11 | FDA-approved for four indications; ~14.9% mean weight loss in STEP 1. |
+| tirzepatide | 11 | Dual GIP/GLP-1 agonist: ~20.9% mean weight loss on the top dose. |
+| retatrutide | 11 | Phase 3 top dose: 25.0% mean weight loss; approved nowhere yet. |
+| aod-9604 | 10 | Lipolysis in animals; company-run human trials failed to beat placebo. |
+| tesamorelin | 11 | FDA-approved for visceral fat in HIV lipodystrophy; benefit reverses on stopping. |
+| cjc-1295 | 12 | GH and IGF-1 raised for days in humans; no long-term safety data. |
+| ipamorelin | 9 | Selective in animals; its only placebo-controlled efficacy trial missed. |
+| bpc-157 | 11 | Rodent studies, mostly from one lab; no completed human efficacy trial. |
+| tb-500 | 11 | A seven-residue fragment; most cited healing data used the full protein. |
+| ghk-cu | 11 | Small ~12-week topical trials: denser skin, fewer fine lines than vehicle. |
+| kpv | 10 | A three-residue α-MSH fragment; mouse colitis data, no human trials. |
+| mots-c | 10 | Exercise-like effects in mice; human data so far are correlational. |
+| epithalon | 12 | Telomerase in a dish; lifespan claims come mostly from one Russian group. |
+| selank | 12 | Registered in Russia for anxiety; the trial data are small and unreplicated. |
+| semax | 12 | Used in Russian stroke care; the efficacy data are Russian and unreplicated. |
+| thymosin-alpha-1 | 12 | Approved in dozens of countries, not the US; no pivotal trial cited. |
+| bremelanotide | 12 | FDA-approved for a desire disorder in premenopausal women; acts centrally, not vascularly. |
+| melanotan-ii | 12 | Never approved; early Phase I data and case reports of serious harm. |
+| liraglutide | 11 | 8.0% mean weight loss in SCALE; fewer cardiovascular events in LEADER. |
+| cagrilintide | 11 | Unapproved amylin analog; 20.4% mean loss with semaglutide in Phase 3. |
+| sermorelin | 11 | Approved for children, discontinued in 2008; adult anti-aging use is unstudied. |
+| ghrp-2 | 12 | A diagnostic GH test in Japan; never approved as a treatment anywhere. |
+| ghrp-6 | 11 | Raises GH and cortisol in people; never developed as a drug. |
+| hexarelin | 12 | Potent GH release in people; heart claims rest on isolated rat hearts. |
+| afamelanotide | 12 | FDA-approved for a rare porphyria; online ‘melanotan I’ lacks that safety record. |
+| ll-37 | 12 | Human antimicrobial peptide; its Phase 2b leg-ulcer trial missed the primary endpoint. |
+| thymosin-beta-4 | 11 | The protein behind ‘TB-500’; its Phase 3 dry-eye trials matched placebo. |
+| dihexa | 11 | Rodent data only; its key mechanism paper was retracted in 2025. |
 
 ## Worklist by entry
 
+### cagrilintide
+
+- [ ] **review** · numeric claim in hook — “Unapproved amylin analog; 20.4% mean loss with semaglutide in Phase 3.” — confirm a human-tier claim below carries the figure, or soften.
+
+### dihexa
+
+- [ ] **review** · numeric claim in hook — “Rodent data only; its key mechanism paper was retracted in 2025.” — confirm a human-tier claim below carries the figure, or soften.
+
+### ghk-cu
+
+- [ ] **review** · numeric claim in hook — “Small ~12-week topical trials: denser skin, fewer fine lines than vehicle.” — confirm a human-tier claim below carries the figure, or soften.
+
+### liraglutide
+
+- [ ] **review** · numeric claim in hook — “8.0% mean weight loss in SCALE; fewer cardiovascular events in LEADER.” — confirm a human-tier claim below carries the figure, or soften.
+
+### retatrutide
+
+- [ ] **review** · numeric claim in hook — “Phase 3 top dose: 25.0% mean weight loss; approved nowhere yet.” — confirm a human-tier claim below carries the figure, or soften.
+
+### semaglutide
+
+- [ ] **review** · numeric claim in hook — “FDA-approved for four indications; ~14.9% mean weight loss in STEP 1.” — confirm a human-tier claim below carries the figure, or soften.
+
+### sermorelin
+
+- [ ] **review** · numeric claim in hook — “Approved for children, discontinued in 2008; adult anti-aging use is unstudied.” — confirm a human-tier claim below carries the figure, or soften.
+
+### thymosin-beta-4
+
+- [ ] **review** · numeric claim in hook — “The protein behind ‘TB-500’; its Phase 3 dry-eye trials matched placebo.” — confirm a human-tier claim below carries the figure, or soften.
+
 ### tirzepatide
 
-- [ ] **review** · numeric claim in hook — “Two incretin receptors, one injection, up to ~21% body weight gone.” — confirm a human-tier claim below carries the figure, or soften.
+- [ ] **review** · numeric claim in hook — “Dual GIP/GLP-1 agonist: ~20.9% mean weight loss on the top dose.” — confirm a human-tier claim below carries the figure, or soften.
 

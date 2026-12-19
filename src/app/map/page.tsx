@@ -3,6 +3,7 @@ import Link from "next/link";
 import { peptides } from "@/lib/peptides";
 import { site } from "@/lib/site";
 import { TierBadge } from "@/lib/evidence";
+import { REG_SHORT } from "@/lib/copy";
 import {
   therapyGoals,
   accessLanes,
@@ -12,15 +13,8 @@ import {
 export const metadata: Metadata = {
   title: "Peptide therapy map",
   description:
-    "Start from what you want to do. The peptide therapy map shows which peptides are studied for each goal, how strong that evidence is, and what obtaining each one legally actually means — no clinics to sell you, no lead forms.",
+    "Start from what you want to do. The peptide therapy map shows which peptides are studied for each goal, how strong that evidence is, and what obtaining each one legally means — no clinics to sell you, no lead forms.",
   alternates: { canonical: "/map" },
-};
-
-const REG_SHORT: Record<string, string> = {
-  approved: "FDA-approved",
-  "approved-abroad": "Approved abroad",
-  "research-only": "Research-only",
-  withdrawn: "Withdrawn",
 };
 
 /** A compact, linked row used by both the goal panels and the access lanes. */
@@ -76,13 +70,12 @@ export default function TherapyMapPage() {
           The therapy map
         </p>
         <h1 className="mt-3 text-4xl font-medium text-plum sm:text-5xl">
-          Start from what you want to do.
+          Start with what you want to do.
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-ink/85">
           Search &ldquo;peptide therapy near me&rdquo; and you get a directory
           of clinics paying to be found. This is the other map: every goal
-          people reach for peptides to meet, the peptides actually studied for
-          it, how strong that evidence is, and — the part the directories skip —
+          people reach for peptides to meet, the peptides studied for it, how strong that evidence is, and — the part the directories skip —
           what obtaining each one legally means. No products, no clinic referrals.
         </p>
       </header>
@@ -155,13 +148,22 @@ export default function TherapyMapPage() {
       {/* Access lanes — the honest "near me" answer */}
       <section id="access" className="mt-16 scroll-mt-24">
         <h2 className="text-2xl font-medium text-plum">
-          Can you actually get it?
+          Can you get it?
         </h2>
         <p className="mt-2 max-w-prose text-ink/75">
           &ldquo;Near me&rdquo; is the wrong axis. The one that decides whether a
-          peptide is a prescription, an import, or a grey-market research vial is
+          peptide is a prescription, an import, or a gray-market research vial is
           its regulatory status. Here is the whole catalog sorted by what
           obtaining it legally entails.
+        </p>
+        <p className="mt-3 max-w-prose text-ink/75">
+          <span className="font-semibold text-plum">What it costs.</span>{" "}
+          We don&apos;t quote costs, and that is deliberate. For an approved
+          drug the figure depends on the product, the pharmacy and the
+          insurer, so any number we printed would be wrong for most readers.
+          For a research-only vial it is a seller&apos;s figure for contents
+          we cannot verify. A cost sitting beside a tier
+          badge would read as part of the evidence. It is not.
         </p>
         <div className="mt-6 space-y-4">
           {lanes.map((lane) => (
@@ -211,7 +213,7 @@ export default function TherapyMapPage() {
               a: "A straight answer names the molecule and whether it is approved, approved only abroad, or a research chemical. A vague one sells a category.",
             },
             {
-              q: "What does the human evidence actually show?",
+              q: "What does the human evidence show?",
               a: "Ask for the trial, not the testimonial. Much of the recovery and longevity field is still animal and in-vitro work, and an honest provider will say so.",
             },
             {

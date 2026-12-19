@@ -18,15 +18,15 @@ export default function AboutPage() {
       <p className="mt-4 max-w-prose text-lg leading-relaxed text-ink/85">
         {site.name} is a plain-language reference for peptides. We read the
         literature so you don&apos;t have to, and we grade every claim by how
-        well it&apos;s actually proven, from regulatory-grade trials down to
-        early signals on the frontier.
+        well it&apos;s proven, from regulatory-grade trials down to early
+        signals.
       </p>
 
       <h2 className="mt-12 text-2xl font-medium text-plum">Why we exist</h2>
       <p className="mt-3 max-w-prose leading-relaxed text-ink/75">
-        Peptide information online is split between hype and fear — vendor copy
-        that oversells, and scare pieces that flatten everything into &quot;buyer
-        beware.&quot; Neither helps a curious, capable adult understand what a
+        Peptide information online splits two ways: vendor copy that
+        oversells, and scare pieces that flatten every compound into the same
+        warning. Neither helps a curious, capable adult understand what a
         molecule is, how it works, and whether the evidence backs the claims.
         That gap is the whole reason for this site.
       </p>
@@ -57,9 +57,9 @@ export default function AboutPage() {
           backbone of the whole reference.
         </li>
         <li>
-          <span className="font-semibold text-plum">The frontier is exciting,
-          not scary.</span> Where evidence is early, we say so plainly and frame
-          it as open territory worth watching.
+          <span className="font-semibold text-plum">Early evidence stays
+          labeled early.</span> Where evidence is thin, we say so plainly. A
+          Tier 4 claim stays Tier 4, however often it is repeated.
         </li>
       </ul>
 

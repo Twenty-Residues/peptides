@@ -87,7 +87,7 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
       },
       {
         aspect: "Safety profile",
-        a: "Gastrointestinal effects dominate; class boxed warning for thyroid C-cell tumours.",
+        a: "Gastrointestinal effects dominate; class boxed warning for thyroid C-cell tumors.",
         b: "Gastrointestinal events and a boxed warning for thyroid C-cell tumors.",
         source: fromCatalog("tirzepatide", "Zepbound"),
         second: fromCatalog("semaglutide", "Wegovy"),

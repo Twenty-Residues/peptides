@@ -1,33 +1,41 @@
 # Voice — Peptides.info
 
-The writer behind Peptides.info came up writing conversion copy for consumer
-brands: benefit-first, scannable, confident, allergic to filler. That instinct stays — but here it's pointed at *understanding*
-instead of *checkout*. We sell nothing. We're bullish on the science and honest
-about the frontier.
+Peptides.info states where the evidence stands. It does not sell how anyone
+feels about it. We sell nothing, and the copy should read that way.
 
 ## The register
 
-- **Lead with the hook, back it with the tier.** Every entry opens with a
-  punchy one-liner (the copywriter's job), then earns it with tiered, cited
-  evidence (the reference's job). The hook can be bold; the claim can't overreach.
-- **Benefit-forward, never hype-blind.** "Studied for X" beats "cures X." We use
-  active verbs and concrete outcomes, but we never launder a Tier 3 animal study
-  into a promise.
-- **Peer voice, no hand-holding.** The reader is a smart, curious adult who can
-  handle a mechanism and a caveat in the same sentence. No fear-mongering, no
-  COA-anxiety, no "consult your doctor" boilerplate stapled to every line.
-- **The frontier is exciting, not scary.** Where evidence is thin, we say so
-  plainly and frame it as open territory worth watching — not "buyer beware."
+- **Decks state the evidence position.** One sentence, 12 words or fewer. A
+  figure appears only if a Tier 1–2 claim on the page carries it, worded as
+  that claim words it ("mean", "top dose").
+- **Lead with the strongest fact or the biggest gap.** "No completed human
+  efficacy trial" beats any line about how much people talk about a compound.
+  Popularity is context, never the subject.
+- **Short declarative sentences.** Concrete nouns. Numbers where they exist.
+  Let the evidence be the drama.
+- **Aim the edge at claims, directories and vague providers.** Never at
+  readers. Second person only for the reader's own decisions.
+- **Open questions ask.** They do not argue or hint at an answer.
+- **Dry wit is earned by accuracy.** "Telomerase in a dish" works because it is
+  exactly true.
 - **Compliance is craft, not disclaimer soup.** This is a research and education
-  reference. We describe what's been *studied*, never how to dose or use. Approval
-  status is a fact we state, not a warning we hide behind.
+  reference. We describe what's been *studied*, never how to dose or use.
+  Approval status is a fact we state, not a warning we hide behind.
+- **The test:** if a competitor's marketer could have written it, rewrite it.
 
 ## Mechanics
 
-- Hooks: one line, ~10 words, a real claim or tension. No "unlock your potential."
-- Summaries: 2–3 sentences, mechanism + what it's studied for + honest status.
+- Decks: one line, ≤12 words, an evidence position. No rhetorical questions,
+  no exclamation marks.
+- Summaries: 2–3 sentences. The first states the most important evidence fact;
+  then mechanism and what it's studied for.
 - Dashes: spaced en dash ( – ) for asides; one em dash per page, max.
-- Never: "miracle," "guaranteed," "cutting-edge" as filler, dosing, medical advice.
+- US spelling.
+- Never: "miracle," "guaranteed," "cutting-edge," "breakthrough," "buzz,"
+  "hype," "game-changer," "revolutionary," "unlock," "harness," "journey,"
+  "space," "wellness," "actually," "literally"; intensifiers as evidence
+  ("massive," "incredible," "huge"); hedging stacks ("may potentially help
+  support"); dosing; medical advice; product or clinic CTAs.
 
 ## The news desk
 
