@@ -303,7 +303,7 @@ export const news: NewsStory[] = [
     wouldChange:
       "A ruling on a motion to dismiss, a settlement, a default judgment, or any docket document characterizing the products' contents.",
     openQuestion:
-      "A drugmaker is suing to stop sales of a molecule it has not yet proven safe enough to sell itself. Who is that protecting, and does the answer change if the grey-market product turns out to be real retatrutide?",
+      "A drugmaker is suing to stop sales of a molecule it has not yet proven safe enough to sell itself. Who is that protecting, and does the answer change if the gray-market product turns out to be real retatrutide?",
     compounds: ["retatrutide"],
     sources: [
       {
@@ -341,7 +341,7 @@ export const news: NewsStory[] = [
     wouldChange:
       "The sentencing memorandum or plea agreement, which would list the specific products and lab results, or an appeal.",
     openQuestion:
-      "The decisive evidence in this case was that products were not what the label said. Every argument about peptides, for or against, assumes the vial contains the peptide. How often is that assumption actually checked, and by whom?",
+      "The decisive evidence in this case was that products were not what the label said. Every argument about peptides, for or against, assumes the vial contains the peptide. How often is that assumption checked, and by whom?",
     compounds: [],
     sources: [
       {
@@ -476,7 +476,7 @@ export const news: NewsStory[] = [
     wouldChange:
       "The indictment itself or later filings (lab analysis of seized pens, a plea agreement, a superseding indictment naming co-conspirators), or a verdict.",
     openQuestion:
-      "The alleged fakes copied the packaging of an approved drug. When a counterfeit and a grey-market copy both depend on trusting an unverified label, where does one category end and the other begin?",
+      "The alleged fakes copied the packaging of an approved drug. When a counterfeit and a gray-market copy both depend on trusting an unverified label, where does one category end and the other begin?",
     compounds: ["semaglutide"],
     newsReflected: {
       semaglutide: "A counterfeit-supply case, not a finding about the approved product; the entry's status and evidence are unchanged.",

@@ -1,13 +1,7 @@
 import Link from "next/link";
 import type { CardData } from "@/lib/peptides";
 import { TierBadge } from "@/lib/evidence";
-
-const REG_SHORT: Record<string, string> = {
-  approved: "FDA-approved",
-  "approved-abroad": "Approved abroad",
-  "research-only": "Research-only",
-  withdrawn: "Withdrawn",
-};
+import { REG_SHORT, statusGloss } from "@/lib/copy";
 
 export function PeptideCard({
   p,
@@ -16,6 +10,7 @@ export function PeptideCard({
   p: CardData;
   compact?: boolean;
 }) {
+  const gloss = statusGloss(p.floor, p.regulatory);
   return (
     <Link
       href={`/peptides/${p.slug}`}
@@ -34,19 +29,18 @@ export function PeptideCard({
       {!compact && (
         <p className="mt-2 text-sm leading-relaxed text-ink/70">{p.summary}</p>
       )}
-      <p className="mt-auto pt-4 text-xs text-muted">
-        {p.humanClaims > 0
-          ? `${p.humanClaims} of ${p.totalClaims} claims human-tested`
-          : "No human data yet"}
-        {" · "}
-        {p.references} {p.references === 1 ? "reference" : "references"}
-        {p.regulatory && (
-          <>
-            {" · "}
-            {REG_SHORT[p.regulatory]}
-          </>
-        )}
-      </p>
+      <div className="mt-auto pt-4 text-xs text-muted">
+        <p>
+          {p.regulatory && (
+            <>
+              Status: <span className="font-medium text-ink/75">{REG_SHORT[p.regulatory]}</span>
+              {" · "}
+            </>
+          )}
+          {p.references} {p.references === 1 ? "reference" : "references"}
+        </p>
+        {gloss && <p className="mt-1 leading-snug">{gloss}</p>}
+      </div>
     </Link>
   );
 }

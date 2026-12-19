@@ -99,7 +99,7 @@ export type Peptide = {
   name: string;
   aka?: string[];
   class: string;
-  /** One-line copywriter hook — bold but never overreaching. */
+  /** One-line deck: the evidence position, not the sentiment (≤12 words). */
   hook: string;
   /** 2–3 sentence honest summary: mechanism + what it's studied for + status. */
   summary: string;
@@ -205,9 +205,9 @@ export const peptides: Peptide[] = [
     name: "Semaglutide",
     aka: ["Ozempic", "Wegovy", "Rybelsus"],
     class: "GLP-1 receptor agonist",
-    hook: "The molecule that rewrote what weight loss looks like.",
+    hook: "FDA-approved for four indications; ~14.9% mean weight loss in STEP 1.",
     summary:
-      "A long-acting GLP-1 analog that turns down appetite and slows gastric emptying. It is FDA-approved for type 2 diabetes, chronic weight management, cardiovascular risk reduction and a form of fatty-liver disease (MASH), and it carries some of the largest randomized outcome data of any peptide in this catalog.",
+      "FDA-approved for type 2 diabetes, chronic weight management, cardiovascular risk reduction and a form of fatty liver disease (MASH), with some of the largest randomized outcome data of any peptide in this catalog. A long-acting GLP-1 analog, it turns down appetite and slows gastric emptying.",
     mechanism:
       "Semaglutide mimics GLP-1, a gut hormone released after eating. It boosts glucose-dependent insulin release, slows how fast the stomach empties, and acts on appetite centers in the hypothalamus – so you feel full sooner and stay full longer. A fatty-acid chain lets it bind albumin in the blood, stretching its action to about a week per dose.",
     sequence: {
@@ -289,9 +289,9 @@ export const peptides: Peptide[] = [
     name: "Tirzepatide",
     aka: ["Mounjaro", "Zepbound"],
     class: "GIP / GLP-1 dual receptor agonist",
-    hook: "Two incretin receptors, one injection, up to ~21% body weight gone.",
+    hook: "Dual GIP/GLP-1 agonist: ~20.9% mean weight loss on the top dose.",
     summary:
-      "A once-weekly dual agonist that hits both the GIP and GLP-1 receptors. In its pivotal obesity trial it drove weight loss rivaling bariatric surgery, and it is FDA-approved for type 2 diabetes, obesity, obstructive sleep apnea, and cardiovascular risk reduction in type 2 diabetes.",
+      "In its pivotal obesity trial, SURMOUNT-1, the top dose produced ~20.9% mean body-weight loss at 72 weeks. A once-weekly agonist at both the GIP and GLP-1 receptors, it is FDA-approved for type 2 diabetes, obesity, obstructive sleep apnea, and cardiovascular risk reduction in type 2 diabetes.",
     mechanism:
       "Tirzepatide activates two gut-hormone receptors at once – GIP and GLP-1 – which together improve insulin response, blunt appetite, and slow gastric emptying. Adding GIP to the GLP-1 effect appears to amplify the metabolic response. A C20 fatty-acid chain gives it a ~5-day half-life.",
     sequence: {
@@ -328,7 +328,7 @@ export const peptides: Peptide[] = [
       },
     ],
     openQuestions: [
-      "SURMOUNT-1 reported ~21% mean loss, a figure long associated with bariatric surgery. Surgery has 30 years of follow-up. What is the comparison worth until the drug does too?",
+      "SURMOUNT-1 reported ~21% mean loss, a figure long associated with bariatric surgery, which has 30 years of follow-up. How many years of drug follow-up would make the comparison fair?",
       "Dual agonism beat single agonism on weight, and the head-to-head data cannot yet say why. Is GIP adding efficacy, tolerability, or both?",
       "The sleep-apnea approval rests on weight loss improving apnea. Is that a new indication, or the same one measured differently?",
     ],
@@ -370,9 +370,9 @@ export const peptides: Peptide[] = [
     name: "Retatrutide",
     aka: ["LY3437943"],
     class: "GIP / GLP-1 / glucagon triple agonist",
-    hook: "The triple agonist posting the biggest weight-loss numbers yet.",
+    hook: "Phase 3 top dose: 25.0% mean weight loss; approved nowhere yet.",
     summary:
-      "An investigational once-weekly peptide that activates three metabolic receptors at once. Its Phase 3 obesity trial is now published, but it is not yet approved – this is late-stage clinical evidence, not a settled therapy.",
+      "Its first Phase 3 obesity trial is published and it is not approved anywhere: this is late-stage clinical evidence, not a settled therapy. The investigational once-weekly peptide activates three metabolic receptors at once.",
     mechanism:
       "Retatrutide adds glucagon-receptor activity to the GIP + GLP-1 combination. The glucagon arm is thought to raise energy expenditure on top of the appetite and insulin effects of the other two – a three-receptor bet on bigger metabolic swings.",
     sequence: {
@@ -411,7 +411,7 @@ export const peptides: Peptide[] = [
     openQuestions: [
       "Phase 3 reported surgery-level loss and a dropout rate that rises with dose. Is the right dose the one that produces the most loss, or the one most people stay on?",
       "The glucagon receptor is the new piece. Glucagon raises energy expenditure and also blood glucose. What does that trade-off look like beyond 80 weeks?",
-      "This molecule is sold grey-market before any approval exists. Does that pressure speed regulatory review, slow it, or change nothing?",
+      "This molecule is sold gray-market before any approval exists. Does that pressure speed regulatory review, slow it, or change nothing?",
     ],
     tags: ["metabolic", "GLP-1", "GIP", "glucagon", "investigational"],
     claims: [
@@ -474,9 +474,9 @@ export const peptides: Peptide[] = [
     name: "AOD-9604",
     aka: ["hGH fragment 176-191"],
     class: "Growth-hormone fragment",
-    hook: "The ‘fat-burning fragment’ the clinic couldn’t confirm.",
+    hook: "Lipolysis in animals; company-run human trials failed to beat placebo.",
     summary:
-      "A synthetic fragment of human growth hormone marketed for lipolysis. It showed fat-metabolism activity in preclinical work, but company-run human weight-loss trials failed to beat placebo – a clean example of a great story meeting hard endpoints.",
+      "Company-run human weight-loss trials failed to beat placebo, after preclinical work showed fat-metabolism activity. The synthetic fragment of human growth hormone is still marketed for lipolysis on the animal result.",
     mechanism:
       "AOD-9604 copies the tail end of growth hormone (residues 176–191) that is linked to fat breakdown, without the parts that drive growth or affect blood sugar and IGF-1. In animals it nudged fat metabolism; in people that signal did not translate into meaningful weight loss.",
     sequence: {
@@ -512,7 +512,7 @@ export const peptides: Peptide[] = [
       },
     ],
     openQuestions: [
-      "The preclinical lipolysis signal was real and the human weight-loss trials failed, a pattern that applies to most Tier 3 entries here. Was the hypothesis wrong, or the trials?",
+      "The preclinical lipolysis signal was real and the human weight-loss trials failed. Was the hypothesis wrong, or the trials?",
       "It is sold today on animal data that its own developer's human trials did not confirm. What should that pattern tell a reader about any peptide with only preclinical evidence?",
     ],
     tags: ["metabolic", "GH-fragment", "investigational"],
@@ -536,7 +536,7 @@ export const peptides: Peptide[] = [
     ],
     updated: DEC_REVIEW,
     reviewed: BACKFILL_REVIEWED,
-    changelog: [...VERIFIED_LOG, { date: "2026-10-01", note: "Added FAQs." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register); no new published human trial since the last review." }],
+    changelog: [...VERIFIED_LOG, { date: "2026-10-01", note: "Added FAQs." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." }],
   },
 
   // ── GH secretagogues / GHRH ───────────────────────────────────────────────
@@ -545,9 +545,9 @@ export const peptides: Peptide[] = [
     name: "Tesamorelin",
     aka: ["Egrifta", "Egrifta SV"],
     class: "GHRH analog",
-    hook: "An FDA-approved GHRH analog that targets visceral fat.",
+    hook: "FDA-approved for visceral fat in HIV lipodystrophy; benefit reverses on stopping.",
     summary:
-      "A stabilized growth-hormone-releasing-hormone analog that raises the body's own GH pulses. It is FDA-approved to reduce excess visceral abdominal fat in adults with HIV-associated lipodystrophy, backed by controlled trials – the best-evidenced GH-axis peptide here.",
+      "FDA-approved to reduce excess visceral abdominal fat in adults with HIV-associated lipodystrophy, on controlled trials – the best-evidenced GH-axis peptide here. A stabilized analog of growth hormone-releasing hormone (GHRH), it raises the body’s own GH pulses.",
     mechanism:
       "Tesamorelin is a protected copy of GHRH, the hormone that tells the pituitary to release growth hormone. An added acyl cap on the N-terminus shields it from rapid breakdown, so it drives natural GH pulses rather than replacing GH directly. More GH in turn mobilizes visceral fat.",
     sequence: {
@@ -615,9 +615,9 @@ export const peptides: Peptide[] = [
     name: "CJC-1295",
     aka: ["CJC-1295 with DAC"],
     class: "Long-acting GHRH analog",
-    hook: "One shot, a week of elevated GH and IGF-1.",
+    hook: "GH and IGF-1 raised for days in humans; no long-term safety data.",
     summary:
-      "A GHRH analog engineered to bind albumin (via a Drug Affinity Complex, or DAC), stretching its action from minutes to days. A human PK study showed sustained GH and IGF-1 elevation; it remains investigational and is not approved for human use. Note the DAC-free version is a different, short-acting molecule.",
+      "A human PK study showed sustained GH and IGF-1 elevation; it remains investigational and is not approved for human use. It is a GHRH analog engineered to bind albumin (via a Drug Affinity Complex, or DAC), stretching its action from minutes to days. The DAC-free version is a different, short-acting molecule.",
     mechanism:
       "CJC-1295 is a modified GHRH(1-29) fragment. The DAC – an albumin-binding chemical group – latches onto a blood protein so the peptide circulates for days instead of minutes, producing a long, low 'bleed' of growth-hormone release. Remove the DAC and you get 'modified GRF 1-29', which acts for only about half an hour.",
     sequence: {
@@ -660,7 +660,7 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "There are no long-term human safety data. Sustained elevation of GH and IGF-1 is the same exposure that raises theoretical concerns around glucose handling and tumour growth with any GH-axis therapy.",
+        text: "There are no long-term human safety data. Sustained elevation of GH and IGF-1 is the same exposure that raises theoretical concerns around glucose handling and tumor growth with any GH-axis therapy.",
         source: {
           label: "Teichman et al., 2006 (J Clin Endocrinol Metab)",
           href: "https://pubmed.ncbi.nlm.nih.gov/16352683/",
@@ -699,16 +699,16 @@ export const peptides: Peptide[] = [
         date: "2026-10-01",
         note: "Added safety section citing the human PK studies.",
       },
-      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register); no new published human trial since the last review." },
+      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
     ],
   },
   {
     slug: "ipamorelin",
     name: "Ipamorelin",
     class: "Ghrelin-receptor / GH secretagogue",
-    hook: "The selective GH pulse without the cortisol baggage.",
+    hook: "Selective in animals; its only placebo-controlled efficacy trial missed.",
     summary:
-      "A pentapeptide ghrelin-receptor agonist that triggers growth-hormone release with little effect on cortisol or prolactin – the selectivity that made it a research favorite. It works by a different mechanism than the GHRH analogs. Human data are modest but real: a PK study in volunteers and one placebo-controlled surgical trial that found it safe but no better than placebo.",
+      "Human data are modest but real: a PK study in volunteers and one placebo-controlled surgical trial that found it well tolerated but no better than placebo. A pentapeptide ghrelin-receptor agonist, it triggers growth hormone release with little effect on cortisol or prolactin in preclinical work – the selectivity that made it a research favorite. It works by a different mechanism than the GHRH analogs.",
     mechanism:
       "Ipamorelin acts on the ghrelin receptor (GHS-R1a), the same 'hunger hormone' receptor that stimulates growth-hormone secretion – a distinct route from GHRH analogs like tesamorelin. Its appeal in early studies was selectivity: a clean GH pulse without a matching rise in cortisol or prolactin.",
     sequence: {
@@ -810,7 +810,7 @@ export const peptides: Peptide[] = [
         date: "2026-10-01",
         note: "Added the human PK study and the Phase 2 ileus RCT as Tier 2 claims; added safety and FAQs.",
       },
-      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register); no new published human trial since the last review." },
+      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
     ],
   },
 
@@ -820,11 +820,11 @@ export const peptides: Peptide[] = [
     name: "BPC-157",
     aka: ["Body Protection Compound-157"],
     class: "Synthetic pentadecapeptide (gastric-derived)",
-    hook: "The repair peptide the research world can't stop talking about.",
+    hook: "Rodent studies, mostly from one lab; no completed human efficacy trial.",
     summary:
-      "A synthetic 15-amino-acid peptide described as a partial sequence of a protein from gastric juice, studied widely in animal models for tendon, muscle, and gut-lining repair. The preclinical signal is broad but comes largely from one research group – controlled human data is the missing piece.",
+      "No completed placebo-controlled human efficacy trial exists. The healing evidence is from animal models of tendon, muscle, and gut-lining repair, and it comes largely from one research group. BPC-157 is a synthetic 15-amino-acid peptide described as a partial sequence of a protein from gastric juice.",
     mechanism:
-      "In animal work, BPC-157 appears to promote healing by encouraging new blood-vessel growth and modulating growth-factor and nitric-oxide signaling at injury sites. The parent 'Body Protection Compound' protein is not well characterized in protein databases, so the peptide is best described as a synthetic fragment.",
+      "In animal work, BPC-157 appears to promote healing by encouraging new blood vessel growth and modulating growth factor and nitric oxide signaling at injury sites. The parent 'Body Protection Compound' protein is not well characterized in protein databases, so the peptide is best described as a synthetic fragment.",
     sequence: {
       residues: "GEPPPGKPADDAGLV",
       note: "A 15-residue synthetic peptide (note the three consecutive prolines). No UniProt entry exists for the isolated peptide, so the sequence is secondary-sourced – not letter-verified against a primary database.",
@@ -840,7 +840,7 @@ export const peptides: Peptide[] = [
     },
     safety: [
       {
-        text: "No long-term human safety data exist; the only human exposure of note is a two-person intravenous safety pilot. Because supply is grey-market, identity and purity are not assured.",
+        text: "No long-term human safety data exist; the only human exposure of note is a two-person intravenous safety pilot. Because supply is gray-market, identity and purity are not assured.",
         source: {
           label: "Safety of intravenous BPC-157 in humans (PubMed)",
           href: "https://pubmed.ncbi.nlm.nih.gov/40131143/",
@@ -855,7 +855,7 @@ export const peptides: Peptide[] = [
     ],
     openQuestions: [
       "Fifteen years of rodent studies, mostly from one laboratory. Is that a warning sign, or just what happens when nobody else is funded to look?",
-      "Why has the best-selling repair peptide in the space never been given to injured humans in a controlled trial? The protocol would be cheap. Who benefits from not running it?",
+      "No controlled trial in injured people has reported results. What has stood in the way: cost, regulation, or the lack of a sponsor with something to gain?",
       "A Phase 2 hamstring trial is now registered. If it misses, does the community update? If it hits, do the skeptics?",
     ],
     tags: ["repair", "gut", "investigational"],
@@ -888,16 +888,16 @@ export const peptides: Peptide[] = [
     ],
     updated: DEC_REVIEW,
     reviewed: BACKFILL_REVIEWED,
-    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorisation (EMA register); added the registered rotator-cuff Phase 1 trial. No new published human trial." }],
+    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the registered rotator-cuff Phase 1 trial. No new published human trial." }],
   },
   {
     slug: "tb-500",
     name: "TB-500",
     aka: ["Thymosin β4 fragment"],
     class: "Synthetic actin-binding fragment of thymosin β4",
-    hook: "The migration-and-angiogenesis peptide behind the recovery hype.",
+    hook: "A seven-residue fragment; most cited healing data used the full protein.",
     summary:
-      "A short synthetic peptide (Ac-LKKTETQ) taken from the actin-binding motif of thymosin β4. Most of the cited healing research actually used the full 43-amino-acid thymosin β4 protein – not this fragment – a distinction the recovery marketing tends to blur.",
+      "No human trial has tested the fragment itself for recovery or injury, and most of the cited healing research used the full 43-amino-acid thymosin β4 protein instead. TB-500 is a short synthetic peptide (Ac-LKKTETQ) copied from that protein’s actin-binding motif, a distinction the recovery marketing tends to blur.",
     mechanism:
       "The LKKTET motif in thymosin β4 binds actin and is linked to cell migration, new blood-vessel formation, and wound repair. TB-500 isolates that motif as a small peptide, but it is chemically distinct from the full protein and behaves differently in the body.",
     sequence: {
@@ -971,7 +971,7 @@ export const peptides: Peptide[] = [
         date: "2026-10-01",
         note: "Cited the no-human-trial claim to the 2012 thymosin β4 review, whose trial list covers only the full protein.",
       },
-      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorisation (EMA register); added the first registered trial of the fragment (NCT07487363, no results). Removed a sequence-identity statement from the evidence claims (it stays under Sequence), so the evidence badge reflects the preclinical record." },
+      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the first registered trial of the fragment (NCT07487363, no results). Removed a sequence-identity statement from the evidence claims (it stays under Sequence), so the evidence badge reflects the preclinical record." },
     ],
   },
   {
@@ -979,9 +979,9 @@ export const peptides: Peptide[] = [
     name: "GHK-Cu",
     aka: ["Copper tripeptide-1"],
     class: "Copper-binding tripeptide",
-    hook: "The copper peptide that actually earned its place in skincare.",
+    hook: "Small ~12-week topical trials: denser skin, fewer fine lines than vehicle.",
     summary:
-      "A naturally occurring tripeptide (Gly-His-Lys) that chelates copper and upregulates collagen, elastin, and repair signaling. It has the strongest human (topical) evidence of the 'cosmeceutical peptide' group – though those trials are small and short – plus a deep preclinical tissue-remodeling literature.",
+      "It has the strongest human (topical) evidence of the ‘cosmeceutical peptide’ group, though those trials are small and short. The naturally occurring tripeptide (Gly-His-Lys) chelates copper and upregulates collagen, elastin, and repair signaling, with a deep preclinical tissue-remodeling literature behind it.",
     mechanism:
       "GHK grabs a copper(II) ion to form the active GHK-Cu complex, first isolated from human plasma in the 1970s. In skin and cell studies this complex switches on genes for collagen, elastin, and wound repair, and helps remodel damaged tissue.",
     sequence: {
@@ -1041,16 +1041,16 @@ export const peptides: Peptide[] = [
     ],
     updated: DEC_REVIEW,
     reviewed: BACKFILL_REVIEWED,
-    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register); no new published human trial since the last review." }],
+    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." }],
   },
   {
     slug: "kpv",
     name: "KPV",
     aka: ["α-MSH (11-13)"],
     class: "Anti-inflammatory tripeptide",
-    hook: "The three-residue tail of α-MSH that calms inflammation.",
+    hook: "A three-residue α-MSH fragment; mouse colitis data, no human trials.",
     summary:
-      "A tripeptide from the tail end of alpha-MSH, studied for anti-inflammatory activity in the gut and skin. Its mechanism appears to run largely independent of melanocortin receptors; the preclinical data are real, but human trials are absent.",
+      "Human trials are absent; the anti-inflammatory evidence for the gut and skin is preclinical. KPV is a tripeptide from the tail end of alpha-MSH, and its mechanism appears to run largely independent of melanocortin receptors.",
     mechanism:
       "Despite coming from α-MSH, KPV's anti-inflammatory effect looks receptor-independent: it is taken into cells by the PepT1 transporter and dampens NF-κB and related inflammatory signaling from the inside, rather than acting as a melanocortin-receptor agonist.",
     sequence: {
@@ -1064,7 +1064,7 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "Not approved for human use anywhere; research-only. Low production cost has driven grey-market availability well ahead of any clinical validation.",
+        "Not approved for human use anywhere; research-only. Low production cost has driven gray-market availability well ahead of any clinical validation.",
       source: {
         label: "Dalmasso et al., 2008 (Gastroenterology)",
         href: "https://pubmed.ncbi.nlm.nih.gov/18061177/",
@@ -1124,7 +1124,7 @@ export const peptides: Peptide[] = [
         date: "2026-10-01",
         note: "Added safety section; cited the no-human-trials claim to the Endocrine Reviews overview.",
       },
-      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register); no new published human trial since the last review." },
+      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
     ],
   },
 
@@ -1133,9 +1133,9 @@ export const peptides: Peptide[] = [
     slug: "mots-c",
     name: "MOTS-c",
     class: "Mitochondrial-derived peptide",
-    hook: "An ‘exercise mimetic’ written into your mitochondrial DNA.",
+    hook: "Exercise-like effects in mice; human data so far are correlational.",
     summary:
-      "A 16-amino-acid peptide encoded within mitochondrial DNA that activates AMPK and improves insulin sensitivity – the closest thing to a molecular echo of exercise. The mechanism work is elegant and Western peer-reviewed; human data is early and mostly associative.",
+      "Human data are early and mostly associative; the mechanism work is Western and peer-reviewed. MOTS-c is a 16-amino-acid peptide encoded within mitochondrial DNA that activates AMPK and improves insulin sensitivity in mice, which is why it is called an exercise mimetic.",
     mechanism:
       "MOTS-c is encoded inside the mitochondrial 12S rRNA gene. It activates AMPK – a master energy sensor – shifting cells toward glucose use and metabolic stress resistance, which is why it is described as an 'exercise mimetic'. Most administered-peptide data is from mice; human work is correlational.",
     sequence: {
@@ -1228,7 +1228,7 @@ export const peptides: Peptide[] = [
         date: "2026-10-01",
         note: "Added safety and FAQs; added the 2021 healthspan study.",
       },
-      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorisation (EMA register); added the registered Phase 2a trial (NCT07505745, no results)." },
+      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the registered Phase 2a trial (NCT07505745, no results)." },
     ],
   },
   {
@@ -1236,9 +1236,9 @@ export const peptides: Peptide[] = [
     name: "Epithalon",
     aka: ["Epitalon", "AEDG"],
     class: "Pineal tetrapeptide",
-    hook: "The telomerase peptide riding decades of Russian longevity claims.",
+    hook: "Telomerase in a dish; lifespan claims come mostly from one Russian group.",
     summary:
-      "A four-amino-acid peptide reported to activate telomerase and modulate melatonin rhythms. There is a published in-vitro telomerase result, but the lifespan and clinical-longevity claims come almost entirely from older, mostly single-group Russian studies – genuine frontier territory.",
+      "The lifespan and clinical longevity claims come almost entirely from older, mostly single-group Russian studies; the published telomerase result is in vitro. Epithalon is a four-amino-acid peptide reported to activate telomerase and modulate melatonin rhythms.",
     mechanism:
       "Epithalon (Ala-Glu-Asp-Gly) is a synthetic version of a pineal-gland extract. In cultured human cells it has been reported to switch on telomerase, the enzyme that maintains chromosome-protecting telomeres – the basis of the longevity narrative, which remains far from established in people.",
     sequence: {
@@ -1273,7 +1273,7 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "Telomerase activation is a double-edged mechanism: the same enzyme that lengthens telomeres is reactivated in most cancers. Rodent studies from the originating group report fewer tumours, not more, but the question is unresolved in people.",
+        text: "Telomerase activation is a double-edged mechanism: the same enzyme that lengthens telomeres is reactivated in most cancers. Rodent studies from the originating group report fewer tumors, not more, but the question is unresolved in people.",
         source: {
           label: "Araj et al., 2025 (Int J Mol Sci)",
           href: "https://pubmed.ncbi.nlm.nih.gov/40141333/",
@@ -1311,7 +1311,7 @@ export const peptides: Peptide[] = [
         date: "2026-10-01",
         note: "Added safety section; cited the longevity claim to the originating group's review.",
       },
-      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register); no new published human trial since the last review." },
+      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
     ],
   },
 
@@ -1320,9 +1320,9 @@ export const peptides: Peptide[] = [
     slug: "selank",
     name: "Selank",
     class: "Tuftsin-derived heptapeptide",
-    hook: "A Russian anxiolytic peptide with no sedation on the label.",
+    hook: "Registered in Russia for anxiety; the trial data are small and unreplicated.",
     summary:
-      "A synthetic analog of the immunopeptide tuftsin, developed in Russia as an anxiolytic and studied for anxiety and cognition. It is a registered prescription drug in its home market; rigorous international trial data is scarce.",
+      "A registered prescription drug in Russia, its home market; rigorous international trial data are scarce. Selank is a synthetic analog of the immunopeptide tuftsin, developed in Russia as an anxiolytic and studied for anxiety and cognition.",
     mechanism:
       "Selank extends the natural tetrapeptide tuftsin with a Pro-Gly-Pro tail that makes it more stable. It is reported to influence GABA/serotonin signaling and enkephalin turnover, producing anxiety relief without the sedation associated with benzodiazepines – chiefly in Russian studies.",
     sequence: {
@@ -1389,16 +1389,16 @@ export const peptides: Peptide[] = [
     changelog: [
       ...VERIFIED_LOG,
       { date: "2026-10-01", note: "Added safety section." },
-      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register). The Russian registration was not re-verified: the Russian state register was unreachable from our checks." },
+      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register). The Russian registration was not re-verified: the Russian state register was unreachable from our checks." },
     ],
   },
   {
     slug: "semax",
     name: "Semax",
     class: "ACTH (4-10) analog",
-    hook: "A nootropic ACTH fragment used clinically in Russia for stroke.",
+    hook: "Used in Russian stroke care; the efficacy data are Russian and unreplicated.",
     summary:
-      "A short peptide derived from ACTH, studied for neuroprotection and cognition and used clinically in Russia (including in stroke). It modulates BDNF and dopamine signaling; the mechanism work is Western-indexed, but the clinical efficacy data is overwhelmingly Russian and unreplicated abroad.",
+      "The clinical efficacy data are overwhelmingly Russian and unreplicated abroad, though it is used clinically in Russia, including in stroke. Semax is a short peptide derived from ACTH and studied for neuroprotection and cognition; the mechanism work on BDNF and dopamine signaling is Western-indexed.",
     mechanism:
       "Semax is ACTH(4-7) with a Pro-Gly-Pro tail that removes the hormone activity and adds stability. In animal work it raises BDNF and TrkB signaling – pathways tied to neuron survival and plasticity – the mechanistic basis for its nootropic and neuroprotective reputation.",
     sequence: {
@@ -1480,7 +1480,7 @@ export const peptides: Peptide[] = [
         date: "2026-10-01",
         note: "Added safety section; cited the Russian stroke data.",
       },
-      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register). The Russian registration was not re-verified: the Russian state register was unreachable from our checks." },
+      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register). The Russian registration was not re-verified: the Russian state register was unreachable from our checks." },
     ],
   },
 
@@ -1490,11 +1490,11 @@ export const peptides: Peptide[] = [
     name: "Thymosin alpha-1",
     aka: ["Thymalfasin", "Zadaxin"],
     class: "Immunomodulatory peptide",
-    hook: "An immune-tuning peptide approved across dozens of countries.",
+    hook: "Approved in dozens of countries, not the US; no pivotal trial cited.",
     summary:
-      "A 28-amino-acid peptide that boosts T-helper and NK-cell responses. Approved in dozens of countries (not the US) for chronic hepatitis and as a vaccine adjuvant, with randomized trial data in viral hepatitis and severe sepsis – the best-replicated of the immune/longevity group.",
+      "Approved in dozens of countries (not the US) for chronic hepatitis and as a vaccine adjuvant, with randomized trial data in viral hepatitis and severe sepsis – the best-replicated of the immune and longevity group. The 28-amino-acid peptide boosts T-helper and NK-cell responses.",
     mechanism:
-      "Thymosin alpha-1 is the acetylated N-terminal fragment of prothymosin alpha. It nudges the immune system toward a Th1 (antiviral) response and enhances T-cell and natural-killer-cell activity, partly through Toll-like-receptor signaling – useful where immunity is blunted, as in chronic infection.",
+      "Thymosin alpha-1 is the acetylated N-terminal fragment of prothymosin alpha. It nudges the immune system toward a Th1 (antiviral) response and enhances T-cell and natural-killer-cell activity, partly through Toll-like receptor signaling – useful where immunity is blunted, as in chronic infection.",
     sequence: {
       residues: "Ac-SDAAVDTSSEITTKDLKEKKEVVEEAEN",
       note: "The acetylated N-terminal 28 residues of prothymosin alpha; the N-acetylation is required for activity.",
@@ -1552,7 +1552,7 @@ export const peptides: Peptide[] = [
     ],
     updated: DEC_REVIEW,
     reviewed: BACKFILL_REVIEWED,
-    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA); no centralised EU authorisation (EMA register). Approvals in other countries were not individually re-verified." }],
+    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA); no centralized EU authorization (EMA register). Approvals in other countries were not individually re-verified." }],
   },
 
   // ── Melanocortin ──────────────────────────────────────────────────────────
@@ -1561,9 +1561,9 @@ export const peptides: Peptide[] = [
     name: "Bremelanotide",
     aka: ["PT-141", "Vyleesi"],
     class: "Melanocortin receptor agonist",
-    hook: "The FDA-approved libido peptide that skips the vascular route.",
+    hook: "FDA-approved for a desire disorder in premenopausal women; acts centrally, not vascularly.",
     summary:
-      "A cyclic melanocortin-receptor agonist that acts centrally on sexual desire rather than on blood flow. It is FDA-approved (Vyleesi, 2019) for acquired hypoactive sexual desire disorder in premenopausal women, based on two Phase 3 trials. Structurally it is the near-twin of melanotan II – differing by a C-terminal acid.",
+      "FDA-approved (Vyleesi, 2019) for acquired hypoactive sexual desire disorder (HSDD) in premenopausal women, based on two Phase 3 trials. A cyclic melanocortin receptor agonist, it acts centrally on sexual desire rather than on blood flow. Structurally it is the near-twin of melanotan II, differing by a C-terminal acid.",
     mechanism:
       "Bremelanotide is a non-selective melanocortin agonist, but its therapeutic effect is attributed to central MC4R/MC3R activity in brain circuits governing sexual desire – a fundamentally different route from blood-flow drugs like the PDE5 inhibitors.",
     sequence: {
@@ -1599,7 +1599,7 @@ export const peptides: Peptide[] = [
       },
     ],
     openQuestions: [
-      "FDA-approved for desire in premenopausal women; its near-twin melanotan II is sold grey-market for the same effect. What does a C-terminal acid buy a molecule besides a label?",
+      "FDA-approved for desire in premenopausal women; its near-twin melanotan II is sold gray-market for the same effect. What does a C-terminal acid buy a molecule besides a label?",
       "The effect size in RECONNECT was modest and the nausea rate was not. How should a reader weigh a real but small benefit against a common but transient side effect?",
     ],
     tags: ["melanocortin", "sexual-health", "approved"],
@@ -1630,9 +1630,9 @@ export const peptides: Peptide[] = [
     name: "Melanotan II",
     aka: ["MT-II"],
     class: "Melanocortin receptor agonist",
-    hook: "The tanning-and-libido peptide that never made it to approval.",
+    hook: "Never approved; early Phase I data and case reports of serious harm.",
     summary:
-      "A broad-spectrum melanocortin agonist studied for pigmentation and sexual function. Its mechanism is well characterized, but it has no regulatory approval and carries documented safety concerns from unregulated use – a frontier compound with real caveats.",
+      "It has no regulatory approval and carries documented safety concerns from unregulated use. Melanotan II is a broad-spectrum melanocortin agonist studied for pigmentation and sexual function, and its mechanism is well characterized.",
     mechanism:
       "Melanotan II is a potent full agonist across MC1R, MC3R, MC4R, and MC5R. MC1R activation drives melanin production (tanning); MC3R/MC4R activity affects appetite and sexual response. That receptor breadth – especially MC1R – is what separates it from the central-MC4R-weighted bremelanotide.",
     sequence: {
@@ -1646,7 +1646,7 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "No regulatory approval for human use in any major jurisdiction; sold only as an unlicensed grey-market injectable. Only early Phase I and small pigmentation studies have been published; a Phase 2 vitiligo trial registered in 2026 is recruiting and has no results.",
+        "No regulatory approval for human use in any major jurisdiction; sold only as an unlicensed gray-market injectable. Only early Phase I and small pigmentation studies have been published; a Phase 2 vitiligo trial registered in 2026 is recruiting and has no results.",
       source: {
         label: "Dorr et al., 1996 (Life Sci, Phase I)",
         href: "https://pubmed.ncbi.nlm.nih.gov/8637402/",
@@ -1668,7 +1668,7 @@ export const peptides: Peptide[] = [
       },
     ],
     openQuestions: [
-      "Rhabdomyolysis and renal dysfunction have been reported after injection, and the case reports cannot separate the molecule from unregulated product. Which one is the reader actually warned about?",
+      "Rhabdomyolysis and renal dysfunction have been reported after injection, and the case reports cannot separate the molecule from unregulated product. Which one is the reader being warned about?",
       "It never reached approval; its analogs did. What does that history say about the molecule, and what does it say about the development path?",
     ],
     tags: ["melanocortin", "pigmentation", "frontier", "investigational"],
@@ -1709,7 +1709,7 @@ export const peptides: Peptide[] = [
     ],
     updated: DEC_REVIEW,
     reviewed: BACKFILL_REVIEWED,
-    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorisation (EMA register); added the registered Phase 2 vitiligo trial (NCT07437560, no results)." }],
+    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the registered Phase 2 vitiligo trial (NCT07437560, no results)." }],
   },
   // ── Added 2026-10-01: a deliberate widening, one batch per browse gap ──
   {
@@ -1717,9 +1717,9 @@ export const peptides: Peptide[] = [
     name: "Liraglutide",
     aka: ["Saxenda", "Victoza"],
     class: "GLP-1 receptor agonist",
-    hook: "The daily GLP-1 that proved the class before semaglutide.",
+    hook: "8.0% mean weight loss in SCALE; fewer cardiovascular events in LEADER.",
     summary:
-      "A once-daily acylated GLP-1 analog, FDA-approved for type 2 diabetes (2010) and chronic weight management (2014). It delivers less weight loss than its weekly successors but carries a completed cardiovascular-outcomes trial and a long safety record. Now largely a generic-era benchmark.",
+      "FDA-approved for type 2 diabetes (2010) and chronic weight management (2014), with a completed cardiovascular outcomes trial and a long safety record. It delivers less weight loss than its weekly successors. The once-daily acylated GLP-1 analog is now largely a generic-era benchmark.",
     mechanism:
       "Liraglutide is native GLP-1 with a fatty-acid chain attached, so it binds albumin and survives about a day instead of minutes. It slows gastric emptying, raises glucose-dependent insulin release, and acts on appetite circuits in the brain – the same mechanism semaglutide later stretched to a weekly schedule.",
     sequence: {
@@ -1809,9 +1809,9 @@ export const peptides: Peptide[] = [
     name: "Cagrilintide",
     aka: ["NN9838", "CagriSema (with semaglutide)"],
     class: "Long-acting amylin analog",
-    hook: "The amylin half of the next weight-loss combination.",
+    hook: "Unapproved amylin analog; 20.4% mean loss with semaglutide in Phase 3.",
     summary:
-      "A once-weekly, lipidated analog of amylin, the pancreatic satiety hormone. Alone it produced weight loss comparable to liraglutide in Phase 2; paired with semaglutide as CagriSema it reached the low twenties in Phase 3. It is not approved in any form.",
+      "It is not approved in any form. Paired with semaglutide as CagriSema it produced 20.4% mean weight loss in Phase 3; alone it produced weight loss comparable to liraglutide in Phase 2. Cagrilintide is a once-weekly, lipidated analog of amylin, the pancreatic satiety hormone.",
     mechanism:
       "Amylin is co-released with insulin and signals fullness through the brainstem, slowing gastric emptying and suppressing glucagon. Cagrilintide is a stabilized, fatty-acid-linked version built to last a week. Its appeal is additivity: amylin and GLP-1 act on different receptors, so the combination can outdo either alone.",
     sequence: {
@@ -1902,9 +1902,9 @@ export const peptides: Peptide[] = [
     name: "Sermorelin",
     aka: ["GHRH(1-29)", "Geref"],
     class: "GHRH analog",
-    hook: "The once-approved GHRH analog that lives on in compounding.",
+    hook: "Approved for children, discontinued in 2008; adult anti-aging use is unstudied.",
     summary:
-      "The shortest fragment of growth-hormone-releasing hormone that keeps full activity. It was an FDA-approved diagnostic and pediatric treatment (Geref) until the manufacturer discontinued it in 2008, and it is now widely compounded for adult use that was never on the label. The pediatric evidence is real; the adult anti-aging use is not studied.",
+      "The pediatric evidence is real; the adult anti-aging use is not studied. Sermorelin, the shortest fragment of growth hormone-releasing hormone that keeps full activity, was an FDA-approved diagnostic and pediatric treatment (Geref) until the manufacturer discontinued it in 2008. It is now widely compounded for adult use that was never on the label.",
     mechanism:
       "Sermorelin is the first 29 residues of native GHRH(1-44). It binds the GHRH receptor on pituitary somatotrophs and triggers a physiological pulse of growth hormone, subject to the body's own feedback – which is the argument made for it over injecting GH directly.",
     sequence: {
@@ -1984,11 +1984,11 @@ export const peptides: Peptide[] = [
     name: "GHRP-2",
     aka: ["Pralmorelin", "KP-102"],
     class: "Ghrelin-receptor / GH secretagogue",
-    hook: "The GH-releasing peptide that became a diagnostic test in Japan.",
+    hook: "A diagnostic GH test in Japan; never approved as a treatment anywhere.",
     summary:
-      "A synthetic hexapeptide from the growth-hormone-releasing-peptide family that acts on the ghrelin receptor. It produces a strong GH pulse in children and adults, strong enough that Japan uses it as a stimulation test for GH deficiency. It has never been approved as a treatment anywhere.",
+      "Japan uses it as a stimulation test for GH deficiency; it has never been approved as a treatment anywhere. The synthetic hexapeptide, from the growth hormone-releasing peptide family, acts on the ghrelin receptor and produces a strong GH pulse in children and adults.",
     mechanism:
-      "GHRP-2 is a ghrelin-receptor (GHS-R1a) agonist that acts directly on pituitary somatotrophs and on the hypothalamus. Given with GHRH the two signals are synergistic, which is the physiological basis for the secretagogue-plus-GHRH combinations now sold in grey markets.",
+      "GHRP-2 is a ghrelin-receptor (GHS-R1a) agonist that acts directly on pituitary somatotrophs and on the hypothalamus. Given with GHRH the two signals are synergistic, which is the physiological basis for the secretagogue-plus-GHRH combinations now sold in gray markets.",
     sequence: {
       residues: "D-Ala-D-2-Nal-Ala-Trp-D-Phe-Lys-NH₂",
       note: "A hexapeptide with three D-amino acids and a naphthylalanine, so no one-letter form applies.",
@@ -2055,15 +2055,15 @@ export const peptides: Peptide[] = [
     ],
     updated: DEC_REVIEW,
     reviewed: BACKFILL_REVIEWED,
-    changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: Japan's PMDA still lists pralmorelin as a diagnostic agent (label revised July 2025); no US approval or EU authorisation." }],
+    changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: Japan's PMDA still lists pralmorelin as a diagnostic agent (label revised July 2025); no US approval or EU authorization." }],
   },
   {
     slug: "ghrp-6",
     name: "GHRP-6",
     class: "Ghrelin-receptor / GH secretagogue",
-    hook: "The unnatural peptide that led researchers to ghrelin.",
+    hook: "Raises GH and cortisol in people; never developed as a drug.",
     summary:
-      "The original growth-hormone-releasing peptide, a synthetic hexapeptide designed in the 1980s before anyone knew what receptor it hit. The hunt for that receptor produced ghrelin. It releases GH in people by every route tested, raises cortisol as well, and was never developed as a drug.",
+      "It releases GH in people by every route tested, raises cortisol as well, and was never developed as a drug. The original growth hormone-releasing peptide, a synthetic hexapeptide, was designed in the 1980s before anyone knew what receptor it hit. The hunt for that receptor produced ghrelin.",
     mechanism:
       "GHRP-6 is a ghrelin-receptor (GHS-R1a) agonist. It was built by trial and error from enkephalin fragments; its receptor was cloned in 1996 and the natural ligand, ghrelin, was found in 1999. It stimulates GH directly at the pituitary and through the hypothalamus, and in people it also stimulates ACTH and cortisol and provokes hunger.",
     sequence: {
@@ -2077,7 +2077,7 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "Never approved in any jurisdiction. A research tool with a short human-study record in the 1990s, now sold in grey markets.",
+        "Never approved in any jurisdiction. A research tool with a short human-study record in the 1990s, now sold in gray markets.",
       source: {
         label: "Bowers, 2001 (J Clin Endocrinol Metab review)",
         href: "https://pubmed.ncbi.nlm.nih.gov/11297568/",
@@ -2138,16 +2138,16 @@ export const peptides: Peptide[] = [
     ],
     updated: DEC_REVIEW,
     reviewed: BACKFILL_REVIEWED,
-    changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register); no new published human trial since the last review." }],
+    changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." }],
   },
   {
     slug: "hexarelin",
     name: "Hexarelin",
     aka: ["Examorelin"],
     class: "Ghrelin-receptor / GH secretagogue",
-    hook: "The potent secretagogue with a heart story that never left the lab.",
+    hook: "Potent GH release in people; heart claims rest on isolated rat hearts.",
     summary:
-      "A methylated analog of GHRP-6 and one of the strongest peptide GH secretagogues tested in people. Human studies mapped its GH, prolactin and cortisol effects in detail in the 1990s and early 2000s. The cardioprotective claims that circulate rest on isolated rat hearts.",
+      "The cardioprotective claims that circulate rest on isolated rat hearts. Human studies in the 1990s and early 2000s mapped its GH, prolactin and cortisol effects in detail. A methylated analog of GHRP-6, it is one of the strongest peptide GH secretagogues tested in people.",
     mechanism:
       "Hexarelin is GHRP-6 with a methyl group on the tryptophan, making it more stable and more potent. It acts at the ghrelin receptor to release GH, and in people also drives ACTH and cortisol, apparently through vasopressin. A separate cardiac binding site (CD36) is proposed to explain its effects on heart tissue in animals.",
     sequence: {
@@ -2222,16 +2222,16 @@ export const peptides: Peptide[] = [
     ],
     updated: DEC_REVIEW,
     reviewed: BACKFILL_REVIEWED,
-    changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register); no new published human trial since the last review." }],
+    changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." }],
   },
   {
     slug: "afamelanotide",
     name: "Afamelanotide",
     aka: ["Scenesse", "Melanotan I", "[Nle4, D-Phe7]-α-MSH"],
     class: "Melanocortin receptor agonist",
-    hook: "The tanning peptide that became an orphan drug for light intolerance.",
+    hook: "FDA-approved for a rare porphyria; online ‘melanotan I’ lacks that safety record.",
     summary:
-      "A stabilized α-MSH analog that darkens skin through MC1R. It is FDA-approved (Scenesse, 2019) as an implant for erythropoietic protoporphyria, a rare disorder where sunlight causes severe pain. It is the molecule grey-market 'melanotan I' claims to be.",
+      "FDA-approved (Scenesse, 2019) as an implant for erythropoietic protoporphyria, a rare disorder where sunlight causes severe pain. The stabilized α-MSH analog darkens skin through MC1R. It is the molecule gray-market ‘melanotan I’ claims to be.",
     mechanism:
       "Two substitutions make α-MSH resistant to breakdown and more potent at the melanocortin-1 receptor on melanocytes. The result is eumelanin production without UV exposure. In protoporphyria the extra pigment and the receptor's antioxidant effects raise the threshold for phototoxic reactions.",
     sequence: {
@@ -2278,7 +2278,7 @@ export const peptides: Peptide[] = [
       },
     ],
     openQuestions: [
-      "An orphan drug for a rare porphyria, and the molecule 'melanotan I' claims to be. If the approved implant is the real thing, what exactly is in the grey-market vial?",
+      "An orphan drug for a rare porphyria, and the molecule 'melanotan I' claims to be. If the approved implant is the real thing, what exactly is in the gray-market vial?",
       "Approved on pain-free sunlight exposure. Does a tanning effect in healthy people count as evidence of anything, or is it an off-target use of a rare-disease drug?",
     ],
     tags: ["melanocortin", "pigmentation", "approved"],
@@ -2313,9 +2313,9 @@ export const peptides: Peptide[] = [
     name: "LL-37",
     aka: ["Cathelicidin", "hCAP18 (37-residue fragment)"],
     class: "Human antimicrobial peptide",
-    hook: "Your own antimicrobial peptide, now tested on wounds that won’t close.",
+    hook: "Human antimicrobial peptide; its Phase 2b leg-ulcer trial missed the primary endpoint.",
     summary:
-      "The only human cathelicidin, a 37-residue peptide cut from the hCAP18 precursor in skin, airways and immune cells. It kills microbes, recruits immune cells and promotes vessel growth. As a topical drug it has been through a Phase 2b trial in venous leg ulcers that missed its primary endpoint and a small diabetic-foot trial that did not.",
+      "As a topical drug it has been through a Phase 2b trial in venous leg ulcers that missed its primary endpoint and a small diabetic foot trial in which it increased granulation tissue versus placebo cream. LL-37 is the only human cathelicidin, a 37-residue peptide cut from the hCAP18 precursor in skin, airways and immune cells. It kills microbes, recruits immune cells and promotes vessel growth.",
     mechanism:
       "LL-37 is an amphipathic helix that disrupts bacterial membranes directly and, at lower concentrations, signals to host cells: it is chemotactic for neutrophils and monocytes, drives angiogenesis and keratinocyte migration, and modulates inflammation in both directions depending on context. That breadth is why it is studied for wounds, infection and, experimentally, cancer.",
     sequence: {
@@ -2369,7 +2369,7 @@ export const peptides: Peptide[] = [
       },
     ],
     openQuestions: [
-      "The Phase 2b venous-ulcer trial missed its primary endpoint and a post-hoc subgroup looked promising. Post-hoc subgroups are where both hype and real signal live. How does a reader tell them apart?",
+      "The Phase 2b venous-ulcer trial missed its primary endpoint and a post-hoc subgroup looked promising. Post-hoc subgroups are where both overreach and real signal live. How does a reader tell them apart?",
       "Your body makes LL-37. Does that make topical dosing lower-risk, or does the body's own tight regulation of it suggest more is not better?",
     ],
     tags: ["immune", "repair", "anti-inflammatory", "investigational"],
@@ -2401,16 +2401,16 @@ export const peptides: Peptide[] = [
     ],
     updated: DEC_REVIEW,
     reviewed: BACKFILL_REVIEWED,
-    changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorisation (EMA register). The topical program's later Phase 2 trial (NCT05608187) is listed as terminated." }],
+    changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register). The topical program's later Phase 2 trial (NCT05608187) is listed as terminated." }],
   },
   {
     slug: "thymosin-beta-4",
     name: "Thymosin β4",
     aka: ["Tβ4", "RGN-259 (eye drops)", "Timbetasin"],
     class: "Actin-sequestering regenerative peptide",
-    hook: "The full-length protein the recovery fragment borrows its name from.",
+    hook: "The protein behind ‘TB-500’; its Phase 3 dry-eye trials matched placebo.",
     summary:
-      "A 43-residue peptide found in nearly every human cell, where it holds actin monomers in reserve and, when released at injury, drives cell migration and repair. It has been through controlled eye trials and is in Phase 3 for dry eye and neurotrophic keratopathy. The grey-market 'TB-500' is a seven-residue fragment of it, not this molecule.",
+      "Its Phase 3 dry-eye trials did not separate from placebo on their primary endpoints, and the neurotrophic keratopathy Phase 3 had posted no results at this review. Thymosin β4 is a 43-residue peptide found in nearly every human cell, where it holds actin monomers in reserve and, when released at injury, drives cell migration and repair. The gray-market ‘TB-500’ is a seven-residue fragment of it, not this molecule.",
     mechanism:
       "Thymosin β4 binds G-actin, controlling the pool available to build the cytoskeleton. After injury it is released by platelets and immune cells, promotes migration of keratinocytes, endothelial and progenitor cells, reduces inflammation and myofibroblast scarring, and supports new vessel growth. The eye is the organ where that biology has come closest to a drug.",
     sequence: {
@@ -2453,11 +2453,11 @@ export const peptides: Peptide[] = [
       },
       {
         q: "Did the dry-eye trial succeed?",
-        a: "Partly. The Phase 2 trial missed both primary endpoints but improved several secondary measures, which was enough to justify Phase 3. Until those read out, the honest status is promising and unproven.",
+        a: "No. The Phase 2 trial missed both primary endpoints but improved several secondary measures, which was enough to justify Phase 3. ARISE-3, the Phase 3 trial in 699 adults, then matched placebo on both primary endpoints.",
       },
     ],
     openQuestions: [
-      "The dry-eye Phase 3 trials of this full-length protein, the one grey-market ‘TB-500’ is named after, did not beat placebo on their primary endpoints. If the eye drops could not show a benefit, what should anyone expect from systemic injection of a fragment?",
+      "The dry-eye Phase 3 trials of this full-length protein, the one gray-market ‘TB-500’ is named after, did not beat placebo on their primary endpoints. What, if anything, does that say about injecting a seven-residue fragment of it?",
       "Missed both primary endpoints but improved secondaries in a 72-patient Phase 2. Is that a signal, noise, or a trial designed around the wrong endpoints?",
     ],
     tags: ["repair", "angiogenesis", "investigational"],
@@ -2499,11 +2499,11 @@ export const peptides: Peptide[] = [
     name: "Dihexa",
     aka: ["PNB-0408", "N-hexanoic-Tyr-Ile-(6)-aminohexanoic amide"],
     class: "Angiotensin IV analog",
-    hook: "A nootropic whose key mechanism paper has been retracted.",
+    hook: "Rodent data only; its key mechanism paper was retracted in 2025.",
     summary:
-      "An orally active, brain-penetrant analog of angiotensin IV developed as a cognitive enhancer. It reversed drug-induced memory deficits in rats and improved an Alzheimer's mouse model, but the paper tying it to the HGF/c-Met growth pathway was retracted in 2025 and the original rat study carries a journal Notice of Concern. There are no human data.",
+      "There are no human data. It reversed drug-induced memory deficits in rats and improved an Alzheimer’s mouse model, but the paper tying it to the HGF/c-Met growth pathway was retracted in 2025 and the original rat study carries a journal Notice of Concern. Dihexa is an orally active, brain-penetrant analog of angiotensin IV developed as a cognitive enhancer.",
     mechanism:
-      "Dihexa is built from the three-residue core of angiotensin IV, capped and stabilized so it survives digestion and crosses the blood-brain barrier. Its developers attributed its synapse-building effect to activation of hepatocyte growth factor and its receptor c-Met; that specific claim now rests on a retracted paper. Independent work in mice points instead at PI3K/AKT signalling and reduced neuroinflammation.",
+      "Dihexa is built from the three-residue core of angiotensin IV, capped and stabilized so it survives digestion and crosses the blood-brain barrier. Its developers attributed its synapse-building effect to activation of hepatocyte growth factor and its receptor c-Met; that specific claim now rests on a retracted paper. Independent work in mice points instead at PI3K/AKT signaling and reduced neuroinflammation.",
     sequence: {
       residues: "N-hexanoic-Tyr-Ile-(6)-aminohexanoic amide",
       note: "A capped tripeptide-like molecule: hexanoyl N-terminus, Tyr-Ile, and a 6-aminohexanoic amide C-terminus.",
@@ -2515,7 +2515,7 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "Never approved or entered human trials in any jurisdiction. Preclinical only, and sold in grey markets on the strength of rodent data.",
+        "Never approved or entered human trials in any jurisdiction. Preclinical only, and sold in gray markets on the strength of rodent data.",
       source: {
         label: "McCoy et al., 2013 (J Pharmacol Exp Ther)",
         href: "https://pubmed.ncbi.nlm.nih.gov/23055539/",
@@ -2531,7 +2531,7 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "The originating group's foundational rat study was the subject of a 2021 journal Notice of Concern, which weakens the preclinical base the grey market relies on.",
+        text: "The originating group's foundational rat study was the subject of a 2021 journal Notice of Concern, which weakens the preclinical base the gray market relies on.",
         source: {
           label:
             "Notice of Concern on McCoy et al., 2013 (J Pharmacol Exp Ther)",
@@ -2551,7 +2551,7 @@ export const peptides: Peptide[] = [
     ],
     openQuestions: [
       "The key mechanism paper was retracted in 2025 and the original rat study is under a Notice of Concern. An independent group still reported effects in an Alzheimer's mouse model. Does that result survive the retraction, or depend on what was retracted?",
-      "A compound with no human data and a retracted mechanism is sold as a nootropic. What does anyone taking it actually get: the molecule, or the story?",
+      "A compound with no human data and a retracted mechanism paper is sold as a nootropic. Once the retracted paper is set aside, what part of the claim is left standing?",
     ],
     tags: ["neuro", "nootropic", "frontier", "investigational"],
     claims: [
@@ -2564,7 +2564,7 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "Restored spatial learning and reduced neuroinflammation in APP/PS1 Alzheimer's-model mice via PI3K/AKT signalling (independent group).",
+        text: "Restored spatial learning and reduced neuroinflammation in APP/PS1 Alzheimer's-model mice via PI3K/AKT signaling (independent group).",
         tier: 3,
         source: {
           label: "Sun et al., 2021 (Brain Sci)",
@@ -2583,7 +2583,7 @@ export const peptides: Peptide[] = [
     ],
     updated: DEC_REVIEW,
     reviewed: BACKFILL_REVIEWED,
-    changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorisation (EMA register); no new published human trial since the last review." }],
+    changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." }],
   },
 ];
 

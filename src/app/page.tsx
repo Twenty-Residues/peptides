@@ -38,8 +38,7 @@ export default function Home() {
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink/80">
           Plain-language monographs on {peptides.length} research peptides. Each
           claim carries an evidence tier and a citation to a fixed record, so
-          you can see exactly where the science is settled and where the
-          frontier begins.
+          you can see where the evidence is settled and where it stops.
         </p>
 
         {/* Real search — submits to the catalog */}
@@ -110,7 +109,7 @@ export default function Home() {
             },
             {
               k: `${totalClaims} claims, each tiered`,
-              v: "Tier 1 is an approval or pivotal trial. Tier 4 is the frontier. Nothing gets promoted.",
+              v: "Tier 1 is an approval or pivotal trial. Tier 4 is an early signal. Nothing gets promoted.",
             },
             {
               k: `${totalRefs} fixed-record citations`,
@@ -138,17 +137,17 @@ export default function Home() {
             Therapy map →
           </Link>
         </div>
-        <p className="mt-2 text-ink/70">
-          Start from what you want to understand, not from a chemical name. Or
-          open the{" "}
-          <Link
-            href="/map"
-            className="font-medium text-plum-500 underline-offset-4 hover:underline"
-          >
-            therapy map
-          </Link>{" "}
-          — each goal with its evidence and the honest access reality.
+        <p className="mt-2 max-w-prose text-ink/70">
+          Start with the question, not the chemical name. The therapy map lays
+          out every goal with its evidence and what getting each peptide
+          legally involves.
         </p>
+        <Link
+          href="/map"
+          className="mt-4 inline-block rounded-full bg-plum px-5 py-2 text-sm font-semibold text-surface transition-colors hover:bg-plum-600"
+        >
+          Open the therapy map
+        </Link>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {categories.map((c) => {
             const n = peptides.filter((p) => inCategory(p, c)).length;
@@ -201,7 +200,7 @@ export default function Home() {
       {/* Featured */}
       <section className="mx-auto max-w-5xl px-6 pt-16">
         <div className="flex items-baseline justify-between">
-          <h2 className="text-2xl font-medium text-plum">Start here</h2>
+          <h2 className="text-2xl font-medium text-plum">Start with these six</h2>
           <Link
             href="/peptides"
             className="text-sm font-semibold text-plum-500 underline-offset-4 hover:underline"
@@ -210,8 +209,8 @@ export default function Home() {
           </Link>
         </div>
         <p className="mt-2 text-ink/70">
-          Six entries that show the range, from FDA-approved to the frontier. Or
-          see{" "}
+          They span the range, from FDA-approved to no completed human efficacy
+          trial. Or see{" "}
           <Link
             href="/compare"
             className="font-medium text-plum-500 underline-offset-4 hover:underline"

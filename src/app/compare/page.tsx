@@ -141,7 +141,7 @@ export default function ComparePage() {
       <section id="head-to-head" className="mt-12 scroll-mt-24">
         <h2 className="text-2xl font-medium text-plum">Head to head</h2>
         <p className="mt-1 max-w-prose text-sm text-muted">
-          The pairs people actually weigh against each other, with every point
+          The pairs people weigh against each other, with every point
           of difference cited.
         </p>
         <ul className="mt-4 grid gap-4 sm:grid-cols-2">

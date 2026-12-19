@@ -26,6 +26,13 @@ import { ProposeQuestion } from "@/components/ProposeQuestion";
 import { ShareRow } from "@/components/ShareRow";
 import { SupersededBanner } from "@/components/SupersededBanner";
 import { reviewOverdue, todayIso } from "@/lib/review";
+import {
+  CORRECTION_LINES,
+  DISCLAIMER_LEADS,
+  OPEN_QUESTION_CODAS,
+  pick,
+  statusGloss,
+} from "@/lib/copy";
 
 const labels: Record<Entry["status"], string> = {
   unknown: "Unknown", prescription: "Prescription", banned: "Banned",
@@ -112,6 +119,14 @@ export default function PeptidePage({
   p, searchIndex, headToHead, entry, cats, related, inTheNews, listed, floor, snap, overdue,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const { region, status, detail, citation_url, checked_at } = entry;
+  const gloss = statusGloss(floor, p.regulatory?.status ?? null);
+  const correction = pick(p.slug, CORRECTION_LINES);
+  const disclaimer = (
+    <div className="mt-8 max-w-prose rounded-xl border border-line bg-surface px-4 py-3 text-sm text-muted">
+      <p className="font-medium text-ink/75">{pick(p.slug, DISCLAIMER_LEADS)}</p>
+      <Disclaimer className="mt-1" />
+    </div>
+  );
 
   // Collect a de-duplicated, numbered reference list across the whole entry.
   const refs: Source[] = [];
@@ -187,7 +202,7 @@ export default function PeptidePage({
     p.mechanism && { id: "how-it-works", label: "How it works" },
     { id: "evidence", label: "What it's studied for" },
     p.safety?.length && { id: "safety", label: "Safety" },
-    { id: "regulatory", label: "Status" },
+    { id: "regulatory", label: "Regulatory status" },
     p.faqs?.length && { id: "faq", label: "FAQ" },
     p.openQuestions?.length && {
       id: "open-questions",
@@ -270,7 +285,7 @@ export default function PeptidePage({
         {[
           { k: "Cited sources", v: String(snap.references) },
           {
-            k: "Human-tested claims",
+            k: "Claims with human data",
             v: `${snap.humanClaims} of ${snap.totalClaims}`,
           },
           {
@@ -278,7 +293,7 @@ export default function PeptidePage({
             v: floor ? `Tier ${floor} · ${TIERS[floor].short}` : "—",
           },
           {
-            k: "Medicine status",
+            k: "Regulatory status",
             v: <a href="#regulatory" className="inline-block rounded-full bg-plum-050 px-2.5 py-1 font-sans text-xs font-semibold text-plum hover:underline">
               {region} · {labels[status]}
             </a>,
@@ -293,7 +308,18 @@ export default function PeptidePage({
         ))}
       </dl>
 
-      {/* Summary */}
+      <p className="mt-2 max-w-prose text-xs leading-relaxed text-muted">
+        Counts describe the claims on this page, not the size or quality of
+        the research behind them. Compare entries by tier, not by count.
+      </p>
+      {gloss && (
+        <p className="mt-1 max-w-prose text-xs leading-relaxed text-muted">
+          <span className="font-semibold text-ink/75">Badge vs. status:</span>{" "}
+          {gloss} The badge grades the evidence; the status is the legal record.
+        </p>
+      )}
+
+      {/* Summary: the lead evidence fact comes first */}
       <p className="mt-6 max-w-prose text-lg leading-relaxed text-ink/85">
         {p.summary}
       </p>
@@ -307,8 +333,6 @@ export default function PeptidePage({
           Compare {p.name} prices per mg →
         </Link>
       )}
-
-      <Disclaimer className="mt-4 max-w-prose rounded-xl border border-line bg-surface px-4 py-3 text-sm text-muted" />
 
       {p.tags.length > 0 && (
         <div className="mt-5 flex flex-wrap gap-2">
@@ -364,6 +388,9 @@ export default function PeptidePage({
         </Section>
       )}
 
+      {/* Standard disclaimer, verbatim, below the first section */}
+      {disclaimer}
+
       {/* Evidence matrix */}
       {p.supersededBy && (
         <SupersededBanner s={p.supersededBy} scope="entry" className="mt-14" />
@@ -371,7 +398,8 @@ export default function PeptidePage({
       <Section id="evidence" title="What it's studied for">
         <p className="mb-5 max-w-prose text-sm text-muted">
           One claim per card, each with its own tier and source. Tiers 1 and 2
-          are human data. Tiers 3 and 4 are not yet.
+          are human clinical data. Tier 3 is animal and cell work; Tier 4 is
+          early signals and theory.
         </p>
         <ul className="space-y-4">
           {p.claims
@@ -411,7 +439,7 @@ export default function PeptidePage({
       )}
 
       {/* Regulatory */}
-      <Section id="regulatory" title="Medicine status by region">
+      <Section id="regulatory" title="Regulatory status by region">
         <div className="rounded-2xl border border-line bg-surface p-5 shadow-sm">
           <form action={`/peptides/${p.slug}#regulatory`} method="get" className="flex flex-wrap items-center gap-2">
             <label htmlFor="region" className="mr-2 text-sm font-medium">Region</label>
@@ -514,8 +542,7 @@ export default function PeptidePage({
               ))}
             </ol>
             <p className="mt-5 text-sm text-surface/70">
-              We don&apos;t answer these. Take them to wherever you argue about
-              peptides, and send us the strongest case from either side.
+              We don&apos;t answer these. {pick(p.slug, OPEN_QUESTION_CODAS)}
             </p>
           </div>
           <ProposeQuestion subject={p.name} />
@@ -619,14 +646,14 @@ export default function PeptidePage({
           )}
         </p>
         <p className="mt-3">
-          Spot an error or a better source?{" "}
+          {correction.before}{" "}
           <a
             href={`mailto:${editorial.contact}?subject=${encodeURIComponent(`Correction: ${p.name}`)}`}
             className="font-medium text-plum-500 underline-offset-4 hover:underline"
           >
             Report a correction
           </a>
-          . Every change is logged below.
+          {correction.after}
         </p>
         {p.changelog && p.changelog.length > 0 && (
           <details className="mt-2">
