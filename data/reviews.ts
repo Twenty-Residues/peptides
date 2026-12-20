@@ -233,6 +233,7 @@ export const reviews: Review[] = [
   },
   {
     pair: ["selank", "semax"],
+    updated: "2026-12-20",
     hook: "A shared brain imaging experiment and two different clinical questions.",
     summary: "Researchers studied both peptides in a brain imaging experiment involving healthy participants. The separate clinical reports diverge sharply. Selank investigators measured anxiety symptoms against an active comparator, while Semax investigators followed functional recovery after ischemic stroke. A change in resting brain connectivity does not establish improvement in either clinical setting.",
     mechanism: "Selank researchers investigated GABA receptor modulation. Semax researchers measured BDNF and TrkB signaling in rat hippocampus.",

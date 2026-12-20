@@ -236,17 +236,18 @@ export const news: NewsStory[] = [
       "Pain was measured with the WOMAC pain score (0 to 10, higher is worse). In TRIUMPH-4, the difference from placebo was −1.83 and −1.61 points on the two doses tested (hybrid-treatment estimand), or −1.70 and −1.38 with intention-to-treat. Placebo groups improved by about 2 points.",
       "In TRIUMPH-1-OA, the differences from placebo were −1.35, −1.61, and −1.77 points across the three doses (hybrid-treatment estimand), or −0.96, −1.41, and −1.64 with intention-to-treat.",
       "In TRIUMPH-4, body weight fell 20.0% and 23.7% on retatrutide versus 4.6% on placebo. In both trials serious adverse events were more common with retatrutide than with placebo, and the most common adverse events were gastrointestinal.",
+      "In TRIUMPH-4, 14 of 147 participants in the 9 mg group and 16 of 148 in the 12 mg group had a serious adverse event, compared with 3 of 149 on placebo. Safety follow-up extended to 72 weeks. One participant died in each active group and none in the placebo group. These counts do not establish causation.",
       "The trials were funded by Eli Lilly (NCT05931367 and NCT05929066).",
     ],
     notEstablished: [
       "The TRIUMPH-1 knee group is the same 574 participants already reported in the September TRIUMPH-1 paper. TRIUMPH-4 is the new trial.",
       "Pain scores improved, but the abstract reports nothing about joint structure, cartilage, or need for knee replacement. Less pain is not evidence that the disease changed course.",
       "The trials do not separate pain relief from weight loss from any direct effect of the drug on the joint.",
-      "The abstract says serious adverse events were more common on retatrutide but gives no numbers. Without them, the size of that trade-off cannot be judged here.",
+      "The TRIUMPH-4 safety table covers 444 of the 445 randomized participants. Its counts do not describe the TRIUMPH-1 knee subgroup.",
       "Retatrutide is not approved anywhere. Nothing here describes products sold outside these trials.",
     ],
     wouldChange:
-      "The full serious-adverse-event tables, imaging or joint-replacement outcomes over a longer follow-up, or a trial that compares retatrutide with equal weight loss by another route.",
+      "Arm-specific safety results for the TRIUMPH-1 knee subgroup, imaging or joint-replacement outcomes over a longer follow-up, or a trial that compares retatrutide with equal weight loss by another route.",
     openQuestion:
       "Placebo groups also improved by about two points. How much of the drug's benefit on a 10-point pain scale would a patient notice, and how should that weigh against the serious-adverse-event signal?",
     compounds: ["retatrutide"],

@@ -54,3 +54,10 @@ test("RECONNECT story identifies the uncontrolled extension and attrition", () =
   assert.ok(story.sources.some(s => s.href.endsWith("/31599847/")));
   assert.match(story.documented.join(" "), /52-week open-label.*684.*272.*no placebo group/);
 });
+
+test("the knee story uses the monograph's TRIUMPH-4 safety counts and registry", () => {
+  const story = news.find(n => n.slug.startsWith("retatrutide-knee-"))!;
+  const row = getPeptide("retatrutide")!.safety!.find(r => r.source?.href.endsWith("NCT05931367"))!;
+  assert.ok(story.documented.includes(row.text));
+  assert.ok(story.sources.some(s => s.href === row.source!.href));
+});

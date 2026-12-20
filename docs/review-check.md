@@ -12,9 +12,6 @@ Named medical reviewer: 0 / 28 entries.
 | epithalon | 2026-12-15 | 5 | 2026-12-15 | ok | pending |
 | kpv | 2026-12-15 | 5 | 2026-12-15 | ok | pending |
 | mots-c | 2026-12-15 | 5 | 2026-12-15 | ok | pending |
-| selank | 2026-12-15 | 5 | 2026-12-15 | ok | pending |
-| semax | 2026-12-15 | 5 | 2026-12-15 | ok | pending |
-| sermorelin | 2026-12-15 | 5 | 2026-12-15 | ok | pending |
 | afamelanotide | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
 | aod-9604 | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
 | bpc-157 | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
@@ -30,7 +27,10 @@ Named medical reviewer: 0 / 28 entries.
 | ll-37 | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
 | melanotan-ii | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
 | retatrutide | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
+| selank | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
 | semaglutide | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
+| semax | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
+| sermorelin | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
 | tb-500 | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
 | tesamorelin | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
 | thymosin-alpha-1 | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
