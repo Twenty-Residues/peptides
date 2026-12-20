@@ -32,6 +32,7 @@ export const researchUses: Record<string, readonly string[]> = {
 };
 
 export type Review = {
+  updated?: string;
   pair: [string, string];
   hook: string;
   summary: string;
@@ -215,13 +216,14 @@ export const reviews: Review[] = [
   },
   {
     pair: ["bpc-157", "tb-500"],
+    updated: "2026-12-20",
     hook: "An Achilles tendon experiment leaves a molecular identity question.",
     summary: "A rat study compared BPC-157 with material the authors called synthetic thymosin beta-4 or TB-500. That wording matters because the catalog distinguishes a seven-residue fragment from the full protein. The report describes tendon strength and collagen organization, but its abstract alone cannot settle which molecular form the researchers tested.",
     mechanism: "The BPC-157 injury model examines matrix repair. Attribution of the same pathway to a 7-residue fragment requires confirmation of the tested material.",
     combination: "The 32-rat Achilles experiment included a combined arm and reported no additive effect. It provides no human combination safety data.",
     focusA: "The BPC-157 safety pilot monitored 2 people and did not measure tendon strength.",
     focusB: "The TB-500 question turns on whether the test material was the 7-residue fragment or the full 43-residue protein.",
-    records: ["42542926", "40131143", "NCT07487363", "22074294"],
+    records: ["42542926", "40131143", "NCT07487363", "38382158"],
   },
   {
     pair: ["selank", "semax"],
