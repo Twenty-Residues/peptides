@@ -653,11 +653,11 @@ export const peptides: Peptide[] = [
     name: "AOD-9604",
     aka: ["hGH fragment 176-191"],
     class: "Growth-hormone fragment",
-    hook: "Lipolysis in animals; company-run human trials failed to beat placebo.",
+    hook: "Treated rats gained weight more slowly than controls.",
     summary:
-      "Company-run human weight-loss trials failed to beat placebo, after preclinical work showed fat-metabolism activity. The synthetic fragment of human growth hormone is still marketed for lipolysis on the animal result.",
+      "Obese rats gained less weight with AOD-9604 than controls over 19 days. A later human report summarized safety across six studies. It does not establish how much weight people lost compared with placebo.",
     mechanism:
-      "AOD-9604 copies the tail end of growth hormone (residues 176–191) that is linked to fat breakdown, without the parts that drive growth or affect blood sugar and IGF-1. In animals it nudged fat metabolism; in people that signal did not translate into meaningful weight loss.",
+      "AOD-9604 resembles part of human growth hormone. Researchers measured increased fat breakdown in adipose tissue from treated rats. That observation cannot predict weight loss in people.",
     sequence: {
       residues: "YLRIVQCRSVEGSCGF",
       note: "The hGH 176–191 fragment with an added N-terminal tyrosine. Secondary-sourced – not letter-verified against a primary sequence database.",
@@ -665,57 +665,68 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "Never approved as a drug. The obesity program failed its larger placebo-controlled trial and was discontinued in the late 2000s; it later appeared as a cosmetic/food-additive ingredient.",
+        "AOD-9604 remains investigational in the US. FDA has raised concerns about impurities in compounded products.",
       source: {
-        label: "AOD-9604 Metabolic – review (PubMed)",
-        href: "https://pubmed.ncbi.nlm.nih.gov/15134286/",
+        label: "FDA – Compounding safety risks for bulk drug substances",
+        href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
       },
     },
     safety: [
       {
-        text: "Reported as well-tolerated in trials; the defining limitation was lack of efficacy on hard endpoints, not toxicity. No long-term human safety data exist.",
+        text: "In a 24-week oral trial, researchers randomized 502 adults with obesity. Across all groups, including placebo, 18 participants reported at least one serious adverse event. The authors reported similar distributions across groups and attributed no serious event or withdrawal to AOD-9604.",
         source: {
-          label: "AOD-9604 Metabolic – review (PubMed)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/15134286/",
+          label: "Stier et al., 2013 (six human safety studies)",
+          href: "https://doi.org/10.4021/jem157w",
+        },
+      },
+      {
+        text: "FDA identified serious events with uncertain causality. It also flagged possible immune reactions and peptide impurities in compounded products. The oral study cannot establish injection safety.",
+        source: {
+          label: "FDA – Compounding safety risks for bulk drug substances",
+          href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
+        },
+      },
+      {
+        text: "At 24 weeks, changes in glucose before a glucose challenge did not differ significantly between groups. That result cannot establish compatibility with diabetes medicines. The report does not resolve longer-term risks or effects on sexual function, fertility, pregnancy or breastfeeding.",
+        source: {
+          label: "Stier et al., 2013 (six human safety studies)",
+          href: "https://doi.org/10.4021/jem157w",
         },
       },
     ],
     faqs: [
       {
-        q: "Does AOD-9604 burn fat?",
-        a: "In animals it shifted fat metabolism. In the company-run human obesity trials it did not produce significant weight loss against placebo, which is why the drug program was shelved. The preclinical signal is real; the human result is negative.",
+        q: "Does the human safety report show weight loss?",
+        a: "The authors describe randomized treatment groups and safety findings. They do not provide the weight comparison needed to judge benefit.",
       },
       {
-        q: "Does AOD-9604 affect blood sugar or IGF-1 like growth hormone does?",
-        a: "No. The fragment keeps the lipolytic region of growth hormone and drops the parts responsible for growth, IGF-1 release, and insulin resistance. That selectivity was the whole design rationale.",
+        q: "Did the study rule out changes in blood sugar?",
+        a: "No. Group averages over 24 weeks cannot exclude individual changes or later effects.",
       },
     ],
     openQuestions: [
-      "The preclinical lipolysis signal was real and the human weight-loss trials failed. Was the hypothesis wrong, or the trials?",
-      "It is sold today on animal data that its own developer's human trials did not confirm. What should that pattern tell a reader about any peptide with only preclinical evidence?",
+      "What were the weight changes and all-cause withdrawals in each randomized group?",
+      "How did glucose outcomes vary with other medicines?",
     ],
     tags: ["metabolic", "GH-fragment", "investigational"],
     claims: [
       {
-        text: "Stimulated lipolysis and inhibited lipogenesis in preclinical models without affecting IGF-1 or blood glucose.",
+        text: "Obese Zucker rats gained less weight and showed increased fat breakdown in adipose tissue over 19 days.",
         tier: 3,
         source: {
           label: "Ng et al., 2000 (Horm Res)",
           href: "https://pubmed.ncbi.nlm.nih.gov/11146367/",
         },
       },
-      {
-        text: "Did not produce statistically significant weight loss versus placebo in human obesity trials.",
-        tier: 2,
-        source: {
-          label: "AOD-9604 Metabolic – review (PubMed)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/15134286/",
-        },
-      },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
-    changelog: [...VERIFIED_LOG, { date: "2026-10-01", note: "Added FAQs." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." }],
+    updated: HEALTH_REVIEW,
+    reviewed: HEALTH_REVIEW,
+    changelog: [
+      ...VERIFIED_LOG,
+      { date: "2026-10-01", note: "Added FAQs." },
+      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
+      { date: HEALTH_REVIEW, note: "Removed an unsupported human weight-loss conclusion and added the later oral safety report and FDA assessment." },
+    ],
   },
 
   // ── GH secretagogues / GHRH ───────────────────────────────────────────────
@@ -945,11 +956,11 @@ export const peptides: Peptide[] = [
     slug: "ipamorelin",
     name: "Ipamorelin",
     class: "Ghrelin-receptor / GH secretagogue",
-    hook: "Selective in animals; its only placebo-controlled efficacy trial missed.",
+    hook: "Ipamorelin showed no clear benefit for bowel recovery after surgery.",
     summary:
-      "Human data are modest but real: a PK study in volunteers and one placebo-controlled surgical trial that found it well tolerated but no better than placebo. A pentapeptide ghrelin-receptor agonist, it triggers growth hormone release with little effect on cortisol or prolactin in preclinical work – the selectivity that made it a research favorite. It works by a different mechanism than the GHRH analogs.",
+      "In a randomized trial after bowel resection, patients on ipamorelin did not tolerate a solid meal significantly sooner than those on placebo. A separate volunteer study measured a brief growth hormone (GH) response.",
     mechanism:
-      "Ipamorelin acts on the ghrelin receptor (GHS-R1a), the same 'hunger hormone' receptor that stimulates growth-hormone secretion – a distinct route from GHRH analogs like tesamorelin. Its appeal in early studies was selectivity: a clean GH pulse without a matching rise in cortisol or prolactin.",
+      "Ipamorelin activates the ghrelin receptor. In pigs it stimulated GH with less effect on ACTH and cortisol than GHRP-2 or GHRP-6. Human safety cannot be inferred from that comparison.",
     sequence: {
       residues: "Aib-His-D-2-Nal-D-Phe-Lys-NH₂",
       note: "A pentapeptide with non-natural residues (Aib, D-2-naphthylalanine, D-Phe), so it has no valid one-letter representation – shown in three-letter form.",
@@ -961,46 +972,67 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "Not approved; investigational. Explored for post-operative ileus but never reached approval; no long-term human safety data.",
+        "Ipamorelin remains investigational in the US. FDA flags limited safety information for several injection routes.",
       source: {
-        label: "Raun et al., 1998 (Eur J Endocrinol)",
-        href: "https://pubmed.ncbi.nlm.nih.gov/9849822/",
+        label: "FDA – Compounding safety risks for bulk drug substances",
+        href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
       },
     },
     safety: [
       {
-        text: "Seven days of twice-daily intravenous ipamorelin was well tolerated in a placebo-controlled surgical trial: adverse-event rates were no higher than placebo in post-operative patients.",
+        text: "The trial enrolled 117 adults and included 114 in the safety analysis. IV treatment lasted up to seven days or until discharge. Adverse events occurred in 87.5% on ipamorelin and 94.8% on placebo. These totals include events regardless of cause.",
         source: {
           label: "Beck et al., 2014 (Int J Colorectal Dis)",
           href: "https://pubmed.ncbi.nlm.nih.gov/25331030/",
         },
       },
       {
-        text: "The selectivity claim – GH release without a matching cortisol or prolactin rise – rests on preclinical work and has not been formally characterized in people over time. No long-term human safety data exist.",
+        text: "FDA cites serious events including death during IV research on gastric motility. Its summary does not identify a trial number or establish that ipamorelin caused the death. Overall event rates cannot rule out serious harm.",
         source: {
-          label: "Raun et al., 1998 (Eur J Endocrinol)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/9849822/",
+          label: "FDA – Compounding safety risks for bulk drug substances",
+          href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
+        },
+      },
+      {
+        text: "A completed postoperative study lists 117 participants. The registry has no posted results.",
+        source: {
+          label: "ClinicalTrials.gov – NCT00672074",
+          href: "https://clinicaltrials.gov/study/NCT00672074",
+        },
+      },
+      {
+        text: "A separate completed postoperative trial lists 320 participants. It also has no posted results. Neither registry establishes safety with repeated outpatient exposure.",
+        source: {
+          label: "ClinicalTrials.gov – NCT01280344",
+          href: "https://clinicaltrials.gov/study/NCT01280344",
+        },
+      },
+      {
+        text: "The volunteer study measured GH after ipamorelin alone. It cannot establish the effects of combining it with CJC-1295 or predict sexual function, fertility, pregnancy outcomes or transfer into milk.",
+        source: {
+          label: "Gobburu et al., 1999 (Pharm Res)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/10496658/",
         },
       },
     ],
     faqs: [
       {
-        q: "Has ipamorelin ever been tested in people?",
-        a: "Yes, more than most research peptides. A human PK study mapped its GH response, and a Phase 2 placebo-controlled trial tested it for post-surgical gut recovery. It was well tolerated but did not beat placebo, and the program did not continue.",
+        q: "Does ipamorelin spare other hormones in people?",
+        a: "The selectivity comparison measured adrenal hormones in pigs. A GH pulse in human volunteers cannot confirm the same pattern in people.",
       },
       {
-        q: "How is ipamorelin different from CJC-1295 or tesamorelin?",
-        a: "Different receptor. Ipamorelin mimics ghrelin at the GHS-R1a receptor; CJC-1295 and tesamorelin are GHRH analogs. They are often paired on the theory that the two signals add, but that combination has not been tested in a controlled human trial.",
+        q: "Has the combination with CJC-1295 been tested in these trials?",
+        a: "No. The postoperative studies compared ipamorelin with placebo. Separate studies of CJC-1295 cannot quantify joint effects.",
       },
     ],
     openQuestions: [
-      "Selectivity, GH without cortisol, is the whole pitch, and the only placebo-controlled efficacy trial missed its endpoint. Does a clean mechanism count for anything when the outcome trial does not?",
-      "The half-life is about two hours. What does a two-hour GH pulse do over months that a longer one would not, and has anyone measured it?",
+      "How did serious events differ between treatment groups in the larger trial?",
+      "What happens to glucose regulation during longer exposure?",
     ],
     tags: ["GH-axis", "secretagogue", "investigational"],
     claims: [
       {
-        text: "Selective GH release with little effect on ACTH, cortisol, or prolactin in preclinical models.",
+        text: "In pigs, ipamorelin stimulated GH without the ACTH and cortisol increases seen with GHRP-2 and GHRP-6.",
         tier: 3,
         source: {
           label: "Raun et al., 1998 (Eur J Endocrinol)",
@@ -1024,7 +1056,7 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "Did not shorten time to first tolerated meal versus placebo in a Phase 2 trial of postoperative ileus after bowel resection (n=114).",
+        text: "Did not significantly shorten time to first tolerated meal versus placebo in a Phase 2 trial of postoperative ileus after bowel resection (n=114).",
         tier: 2,
         source: {
           label: "Beck et al., 2014 (Int J Colorectal Dis)",
@@ -1041,8 +1073,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
+    updated: HEALTH_REVIEW,
+    reviewed: HEALTH_REVIEW,
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -1050,6 +1082,7 @@ export const peptides: Peptide[] = [
         note: "Added the human PK study and the Phase 2 ileus RCT as Tier 2 claims; added safety and FAQs.",
       },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
+      { date: HEALTH_REVIEW, note: "Added both postoperative registrations and separated overall event rates from FDA reports of serious events." },
     ],
   },
 
@@ -1059,9 +1092,9 @@ export const peptides: Peptide[] = [
     name: "BPC-157",
     aka: ["Body Protection Compound-157"],
     class: "Synthetic pentadecapeptide (gastric-derived)",
-    hook: "Rodent studies, mostly from one lab; no completed human efficacy trial.",
+    hook: "Small uncontrolled studies cannot establish whether BPC-157 speeds injury recovery.",
     summary:
-      "No completed placebo-controlled human efficacy trial exists. The healing evidence is from animal models of tendon, muscle, and gut-lining repair, and it comes largely from one research group. BPC-157 is a synthetic 15-amino-acid peptide described as a partial sequence of a protein from gastric juice.",
+      "A systematic review found three small human studies and rated the evidence very low certainty. Two examined knee pain or bladder symptoms. The third monitored short-term safety in two volunteers.",
     mechanism:
       "In animal work, BPC-157 appears to promote healing by encouraging new blood vessel growth and modulating growth factor and nitric oxide signaling at injury sites. The parent 'Body Protection Compound' protein is not well characterized in protein databases, so the peptide is best described as a synthetic fragment.",
     sequence: {
@@ -1071,31 +1104,55 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "Not approved for human use in any major jurisdiction. A Phase 2 trial for acute hamstring injury and a Phase 1 trial after rotator-cuff repair are registered; neither has results yet.",
+        "BPC-157 remains investigational. A placebo-controlled hamstring injury trial is recruiting and has no posted results.",
       source: {
-        label: "Safety of intravenous BPC-157 in humans (PubMed)",
-        href: "https://pubmed.ncbi.nlm.nih.gov/40131143/",
+        label: "ClinicalTrials.gov – hamstring injury (NCT07437547)",
+        href: "https://clinicaltrials.gov/study/NCT07437547",
       },
     },
     safety: [
       {
-        text: "No long-term human safety data exist; the only human exposure of note is a two-person intravenous safety pilot. Because supply is gray-market, identity and purity are not assured.",
+        text: "The review included retrospective reports on knee injections (16 people) and bladder treatment for interstitial cystitis (12), plus an IV pilot (2). Bladder symptoms do not measure sexual function. These studies cannot establish effects on fertility, pregnancy or breastfeeding.",
+        source: {
+          label: "Poolton et al., 2026 (systematic review)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42885452/",
+        },
+      },
+      {
+        text: "Of 17 patients, 16 answered a follow-up call. Twelve received BPC-157 alone and four also received thymosin β4. The study had no untreated group. It cannot isolate the effect of each peptide or estimate interaction rates.",
+        source: {
+          label: "Lee and Padgett, 2021 (knee pain)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/34324435/",
+        },
+      },
+      {
+        text: "The IV pilot monitored two people. Blood tests and vital signs over a short interval cannot exclude uncommon or delayed harm. The results cannot establish safety for joint or bladder treatment.",
         source: {
           label: "Safety of intravenous BPC-157 in humans (PubMed)",
           href: "https://pubmed.ncbi.nlm.nih.gov/40131143/",
         },
       },
+      {
+        text: "FDA flags possible immune reactions and uncertainty about peptide impurities in compounded BPC-157.",
+        source: {
+          label: "FDA – Compounding safety risks for bulk drug substances",
+          href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
+        },
+      },
     ],
     faqs: [
       {
-        q: "Does BPC-157 heal injuries in people?",
-        a: "That hasn't been shown. The healing evidence is from rodent and in-vitro studies, mostly from a single research group. No completed placebo-controlled human efficacy trial exists yet.",
+        q: "Does less pain mean an injury healed?",
+        a: "The knee survey recorded reports of pain relief. It did not measure tendon strength or verify healing against a control group.",
+      },
+      {
+        q: "What can the hamstring study tell us?",
+        a: "The registry describes a planned comparison with placebo. No results appear in the record yet.",
       },
     ],
     openQuestions: [
-      "Fifteen years of rodent studies, mostly from one laboratory. Is that a warning sign, or just what happens when nobody else is funded to look?",
-      "No controlled trial in injured people has reported results. What has stood in the way: cost, regulation, or the lack of a sponsor with something to gain?",
-      "A Phase 2 hamstring trial is now registered. If it misses, does the community update? If it hits, do the skeptics?",
+      "How does recovery after a hamstring injury compare with placebo?",
+      "How often do adverse events occur after follow-up ends?",
     ],
     tags: ["repair", "gut", "investigational"],
     claims: [
@@ -1108,26 +1165,38 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "No completed placebo-controlled human efficacy trial; the first Phase 2 RCT is only recently registered.",
+        text: "The rotator cuff repair study has not started recruiting and has no posted results.",
         tier: 4,
         source: {
-          label: "Safety of intravenous BPC-157 in humans (PubMed)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/40131143/",
+          label: "ClinicalTrials.gov – rotator cuff repair",
+          href: "https://clinicaltrials.gov/study/NCT07803250",
         },
       },
       {
-        text: "No approved human indication in any major regulatory jurisdiction.",
+        text: "The registered Phase 2 hamstring trial has no posted results.",
+        tier: 4,
+        source: {
+          label: "ClinicalTrials.gov – hamstring injury (NCT07437547)",
+          href: "https://clinicaltrials.gov/study/NCT07437547",
+        },
+      },
+      {
+        text: "FDA has flagged potential safety risks with compounded BPC-157.",
         tier: 1,
         kind: "regulatory",
         source: {
-          label: "Safety of intravenous BPC-157 in humans (PubMed)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/40131143/",
+          label: "FDA – Compounding safety risks for bulk drug substances",
+          href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
         },
       },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
-    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the registered rotator-cuff Phase 1 trial. No new published human trial." }],
+    updated: HEALTH_REVIEW,
+    reviewed: HEALTH_REVIEW,
+    changelog: [
+      ...VERIFIED_LOG,
+      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the registered rotator-cuff Phase 1 trial. No new published human trial." },
+      { date: HEALTH_REVIEW, note: "Added knee and bladder reports, mixed exposure in the knee survey and the hamstring registry." },
+    ],
   },
   {
     slug: "tb-500",
@@ -2022,9 +2091,9 @@ export const peptides: Peptide[] = [
     name: "Melanotan II",
     aka: ["MT-II"],
     class: "Melanocortin receptor agonist",
-    hook: "Never approved; early Phase I data and case reports of serious harm.",
+    hook: "Small studies recorded erections and case reports describe serious harm.",
     summary:
-      "It has no regulatory approval and carries documented safety concerns from unregulated use. Melanotan II is a broad-spectrum melanocortin agonist studied for pigmentation and sexual function, and its mechanism is well characterized.",
+      "A three-man pigmentation pilot recorded spontaneous erections. A separate crossover study measured erections and desire in ten men with erectile dysfunction. Neither establishes long-term benefit or safety.",
     mechanism:
       "Melanotan II is a potent full agonist across MC1R, MC3R, MC4R, and MC5R. MC1R activation drives melanin production (tanning); MC3R/MC4R activity affects appetite and sexual response. Bremelanotide also activates several melanocortin receptors.",
     sequence: {
@@ -2038,30 +2107,69 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "No regulatory approval for human use in any major jurisdiction; sold only as an unlicensed gray-market injectable. Only early Phase I and small pigmentation studies have been published; a Phase 2 vitiligo trial registered in 2026 is recruiting and has no results.",
+        "Melanotan II remains investigational. A study with narrowband UVB phototherapy for vitiligo is recruiting and has no posted results.",
       source: {
-        label: "Dorr et al., 1996 (Life Sci, Phase I)",
-        href: "https://pubmed.ncbi.nlm.nih.gov/8637402/",
+        label: "ClinicalTrials.gov – Melanotan II Phase 2 (NCT07437560)",
+        href: "https://clinicaltrials.gov/study/NCT07437560",
       },
     },
     safety: [
       {
-        text: "Documented adverse events from unregulated use include rhabdomyolysis with renal dysfunction, priapism, and darkening or atypia of moles, with case reports of melanoma. These are case-report grade – real signals, not established frequencies – compounded by contamination risk from unlicensed supply.",
+        text: "A case report describes priapism after a melanotan II overdose. A prolonged, painful erection is a medical emergency.",
         source: {
-          label: "Case report: MT-II toxicity and rhabdomyolysis (PubMed)",
+          label: "Devlin et al., 2013 (priapism case report)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/23537392/",
+        },
+      },
+      {
+        text: "In another report after a melanotan injection, erectile function had not returned at four weeks. The report cannot predict eventual recovery or how often this happens.",
+        source: {
+          label: "Dreyer et al., 2019 (ischemic priapism)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/30796078/",
+        },
+      },
+      {
+        text: "A separate case involved rhabdomyolysis (muscle breakdown) and kidney dysfunction after injection.",
+        source: {
+          label: "Nelson et al., 2012 (MT-II toxicity)",
           href: "https://pubmed.ncbi.nlm.nih.gov/23121206/",
+        },
+      },
+      {
+        text: "Doctors diagnosed melanoma in a woman who used melanotan II and sunbeds. UV exposure complicates attribution. A case report cannot establish that melanotan II caused the melanoma or estimate its frequency.",
+        source: {
+          label: "Hjuler and Lorentzen, 2014 (melanoma case report)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/24355990/",
+        },
+      },
+      {
+        text: "Participants reported severe nausea after four of 19 active injections in the crossover study. Short-term responses cannot establish safety with erectile dysfunction medicines or effects on fertility.",
+        source: {
+          label: "Wessells et al., 2000 (crossover study)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/11018622/",
+        },
+      },
+      {
+        text: "The vitiligo trial excludes pregnancy and breastfeeding. Registration alone cannot establish the safety of combining melanotan II with phototherapy or resolve reproductive risks.",
+        source: {
+          label: "ClinicalTrials.gov – Melanotan II Phase 2 (NCT07437560)",
+          href: "https://clinicaltrials.gov/study/NCT07437560",
         },
       },
     ],
     faqs: [
       {
-        q: "Is Melanotan II safe for tanning?",
-        a: "It is unapproved, and case reports link it to serious harms – rhabdomyolysis, priapism, and changes to moles including melanoma. Dermatologists caution against it.",
+        q: "Do spontaneous erections establish a change in desire?",
+        a: "No. The pigmentation pilot recorded erections. A separate study asked ten men about desire. Its short observation period cannot show whether improvements last.",
+      },
+      {
+        q: "Is melanotan II safe for tanning?",
+        a: "The small studies cannot establish long-term skin safety. Sunbed exposure also complicates interpretation of melanoma reports.",
       },
     ],
     openQuestions: [
-      "Rhabdomyolysis and renal dysfunction have been reported after injection, and the case reports cannot separate the molecule from unregulated product. Which one is the reader being warned about?",
-      "It never reached approval; its analogs did. What does that history say about the molecule, and what does it say about the development path?",
+      "How often does erectile function recover after ischemic priapism?",
+      "How does cumulative UV exposure affect long-term skin outcomes?",
     ],
     tags: ["melanocortin", "pigmentation", "frontier", "investigational"],
     claims: [
@@ -2074,7 +2182,7 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "A broad-spectrum α-MSH analog and potent agonist at MC1R/MC3R/MC4R, driving pigmentation and sexual response (early human Phase I).",
+        text: "The pilot recorded spontaneous erections. Two of three volunteers showed increased pigmentation at follow-up.",
         tier: 2,
         source: {
           label: "Dorr et al., 1996 (Life Sci, Phase I)",
@@ -2082,10 +2190,18 @@ export const peptides: Peptide[] = [
         },
       },
       {
+        text: "In ten men with erectile dysfunction, participants reported erections after 12 of 19 melanotan II injections versus 1 of 21 placebo injections. They also reported greater sexual desire with melanotan II.",
+        tier: 2,
+        source: {
+          label: "Wessells et al., 2000 (crossover study)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/11018622/",
+        },
+      },
+      {
         text: "Systemic toxicity including rhabdomyolysis and renal dysfunction has been reported after injection.",
         tier: 2,
         source: {
-          label: "Case report: MT-II toxicity and rhabdomyolysis (PubMed)",
+          label: "Nelson et al., 2012 (MT-II toxicity)",
           href: "https://pubmed.ncbi.nlm.nih.gov/23121206/",
         },
       },
@@ -2099,9 +2215,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
-    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the registered Phase 2 vitiligo trial (NCT07437560, no results)." }],
+    updated: HEALTH_REVIEW,
+    reviewed: HEALTH_REVIEW,
+    changelog: [
+      ...VERIFIED_LOG,
+      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the registered Phase 2 vitiligo trial (NCT07437560, no results)." },
+      { date: HEALTH_REVIEW, note: "Separated the pigmentation pilot from the erectile dysfunction study and linked each serious event to its case report." },
+    ],
   },
   // ── Added 2026-10-01: a deliberate widening, one batch per browse gap ──
   {
@@ -2446,11 +2566,11 @@ export const peptides: Peptide[] = [
     name: "GHRP-2",
     aka: ["Pralmorelin", "KP-102"],
     class: "Ghrelin-receptor / GH secretagogue",
-    hook: "A diagnostic GH test in Japan; never approved as a treatment anywhere.",
+    hook: "Small pediatric studies tracked growth during repeated GHRP-2 exposure.",
     summary:
-      "Japan uses it as a stimulation test for GH deficiency; it has never been approved as a treatment anywhere. The synthetic hexapeptide, from the growth hormone-releasing peptide family, acts on the ghrelin receptor and produces a strong GH pulse in children and adults.",
+      "GHRP-2 stimulates growth hormone (GH) release. Japan uses it to test for GH deficiency. Small studies also followed children during repeated treatment, leaving long-term adult safety uncertain.",
     mechanism:
-      "GHRP-2 is a ghrelin-receptor (GHS-R1a) agonist that acts directly on pituitary somatotrophs and on the hypothalamus. Given with GHRH the two signals are synergistic, which is the physiological basis for the secretagogue-plus-GHRH combinations now sold in gray markets.",
+      "GHRP-2 activates the ghrelin receptor. In a pediatric challenge, combining it with growth hormone-releasing hormone (GHRH) increased GH release more than either stimulus alone.",
     sequence: {
       residues: "D-Ala-D-2-Nal-Ala-Trp-D-Phe-Lys-NH₂",
       note: "A hexapeptide with three D-amino acids and a naphthylalanine, so no one-letter form applies.",
@@ -2470,22 +2590,36 @@ export const peptides: Peptide[] = [
     },
     safety: [
       {
-        text: "Single diagnostic doses have been well tolerated in children and adults, including intranasally. Nothing is known about long-term or repeated use, and secretagogues of this family also stimulate ACTH and cortisol.",
+        text: "FDA lists reports of infection, pancreatitis, increased insulin requirements and deaths in critically ill participants. Causality remains uncertain. A higher insulin requirement alone cannot establish a drug interaction. FDA also flags possible immune reactions to compounded nasal and injectable products.",
         source: {
-          label: "Pihoker et al., 1995 (J Clin Endocrinol Metab)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/7559885/",
+          label: "FDA – Compounding safety risks for bulk drug substances",
+          href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
+        },
+      },
+      {
+        text: "Six prepubertal children with GH deficiency received subcutaneous GHRP-2 for six months and then GHRP-2 with GHRH for two months. Researchers observed no toxicity. The last two months cannot isolate the effects of GHRP-2.",
+        source: {
+          label: "Mericq et al., 1998 (repeated exposure)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/9661608/",
+        },
+      },
+      {
+        text: "Fifteen children participated for six months and six continued for 18 to 24 months. Growth accelerated, but height and GH measurements cannot establish effects on puberty, adult sexual function or fertility. These data do not address pregnancy or breastfeeding.",
+        source: {
+          label: "Pihoker et al., 1997 (intranasal study)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/9390009/",
         },
       },
     ],
     faqs: [
       {
-        q: "Is GHRP-2 approved?",
-        a: "Only as a one-off diagnostic test in Japan. There is no approved therapeutic use of GHRP-2 anywhere, and the diagnostic record says nothing about what repeated dosing does.",
+        q: "What does a diagnostic test establish?",
+        a: "A stimulation test measures how much GH the pituitary releases. Its use in Japan does not establish the safety of repeated treatment in adults.",
       },
     ],
     openQuestions: [
-      "Strong enough to serve as a diagnostic test in Japan, never approved as a treatment anywhere. Is that because the GH pulse does not translate into outcomes, or because nobody ran the outcome trial?",
-      "Intranasal doses worked in children in controlled studies. Why did that route go nowhere?",
+      "How often do glucose changes occur outside critical illness?",
+      "How does pubertal development compare with that of untreated children?",
     ],
     tags: ["GH-axis", "secretagogue", "approved-abroad"],
     claims: [
@@ -2515,19 +2649,23 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
-    changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: Japan's PMDA still lists pralmorelin as a diagnostic agent (label revised July 2025); no US approval or EU authorization." }],
+    updated: HEALTH_REVIEW,
+    reviewed: HEALTH_REVIEW,
+    changelog: [
+      { date: "2026-10-01", note: "Entry added." },
+      { date: DEC_REVIEW, note: "Re-checked: Japan's PMDA still lists pralmorelin as a diagnostic agent (label revised July 2025); no US approval or EU authorization." },
+      { date: HEALTH_REVIEW, note: "Added two pediatric follow-up studies, the GHRH combination period and FDA safety signals." },
+    ],
   },
   {
     slug: "ghrp-6",
     name: "GHRP-6",
     class: "Ghrelin-receptor / GH secretagogue",
-    hook: "Raises GH and cortisol in people; never developed as a drug.",
+    hook: "GHRP-6 raised growth hormone and cortisol overnight in healthy men.",
     summary:
-      "It releases GH in people by every route tested, raises cortisol as well, and was never developed as a drug. The original growth hormone-releasing peptide, a synthetic hexapeptide, was designed in the 1980s before anyone knew what receptor it hit. The hunt for that receptor produced ghrelin.",
+      "In a placebo-controlled sleep study, GHRP-6 increased stage 2 sleep and several hormones. Overnight sampling cannot show whether these changes persist or improve health.",
     mechanism:
-      "GHRP-6 is a ghrelin-receptor (GHS-R1a) agonist. It was built by trial and error from enkephalin fragments; its receptor was cloned in 1996 and the natural ligand, ghrelin, was found in 1999. It stimulates GH directly at the pituitary and through the hypothalamus, and in people it also stimulates ACTH and cortisol and provokes hunger.",
+      "GHRP-6 activates the ghrelin receptor. This pathway influences growth hormone (GH) release and appetite. Increased hunger could affect food intake, but the sleep study did not measure long-term weight changes.",
     sequence: {
       residues: "His-D-Trp-Ala-Trp-D-Phe-Lys-NH₂",
       note: "A hexapeptide with two D-amino acids, so no one-letter form applies.",
@@ -2547,29 +2685,36 @@ export const peptides: Peptide[] = [
     },
     safety: [
       {
-        text: "In healthy men it raised ACTH and cortisol overnight alongside GH, the opposite of GHRH, which blunts cortisol. That is the clearest difference from ipamorelin, and the reason 'selective' secretagogues were developed.",
+        text: "Healthy men had higher overnight GH, ACTH and cortisol after IV GHRP-6 than after placebo. The experiment cannot quantify lasting changes in adrenal function.",
         source: {
           label: "Frieboes et al., 1995 (Neuroendocrinology)",
           href: "https://pubmed.ncbi.nlm.nih.gov/7617137/",
         },
       },
       {
-        text: "No long-term human safety data exist. The hunger-promoting effect of ghrelin-receptor agonists is well documented and is a feature, not a side effect, of the mechanism.",
+        text: "FDA flags reduced insulin sensitivity and higher blood glucose as potential risks. The review does not quantify the risk or establish an interaction with diabetes medicines. Aggregates and impurities in compounded products may trigger immune reactions.",
         source: {
-          label: "Bowers, 2001 (J Clin Endocrinol Metab review)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/11297568/",
+          label: "FDA – Compounding safety risks for bulk drug substances",
+          href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
+        },
+      },
+      {
+        text: "Of 13 children of short stature, seven took part in a comparison of oral GHRP-6 with IV growth hormone-releasing hormone. Researchers also studied GHRP-6 with arginine. Acute challenges cannot establish long-term combination safety. Hormone responses do not measure sexual desire or fertility and provide no pregnancy or lactation data.",
+        source: {
+          label: "Bellone et al., 1995 (Eur J Endocrinol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/7581965/",
         },
       },
     ],
     faqs: [
       {
         q: "How does GHRP-6 differ from ipamorelin?",
-        a: "Same receptor, different selectivity. GHRP-6 raises cortisol and prolactin along with GH in human studies; ipamorelin was engineered to avoid that, at least in preclinical work. GHRP-6 is also the stronger appetite stimulant.",
+        a: "GHRP-6 increased cortisol in a human sleep study. The often-cited selectivity comparison with ipamorelin involved pigs. These studies cannot rank safety in people.",
       },
     ],
     openQuestions: [
-      "It led to the discovery of ghrelin and was never developed as a drug. Does a molecule's scientific importance say anything about its therapeutic value?",
-      "It raises cortisol along with GH, and the sleep-study data do not settle what that means. Is the cortisol a side effect, or part of the effect?",
+      "How does insulin sensitivity change with repeated exposure?",
+      "How long do changes in appetite and cortisol persist?",
     ],
     tags: ["GH-axis", "secretagogue", "investigational"],
     claims: [
@@ -2598,20 +2743,24 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
-    changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." }],
+    updated: HEALTH_REVIEW,
+    reviewed: HEALTH_REVIEW,
+    changelog: [
+      { date: "2026-10-01", note: "Entry added." },
+      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
+      { date: HEALTH_REVIEW, note: "Added the FDA glucose signal and distinguished an overnight hormone study from longer-term metabolic outcomes." },
+    ],
   },
   {
     slug: "hexarelin",
     name: "Hexarelin",
     aka: ["Examorelin"],
     class: "Ghrelin-receptor / GH secretagogue",
-    hook: "Potent GH release in people; heart claims rest on isolated rat hearts.",
+    hook: "Hexarelin briefly increased cardiac output during bypass surgery.",
     summary:
-      "The cardioprotective claims that circulate rest on isolated rat hearts. Human studies in the 1990s and early 2000s mapped its GH, prolactin and cortisol effects in detail. A methylated analog of GHRP-6, it is one of the strongest peptide GH secretagogues tested in people.",
+      "A study in 24 men found that the heart pumped more blood after IV hexarelin during coronary bypass surgery. The study did not establish whether hexarelin prevents heart attacks or improves survival.",
     mechanism:
-      "Hexarelin is GHRP-6 with a methyl group on the tryptophan, making it more stable and more potent. It acts at the ghrelin receptor to release GH, and in people also drives ACTH and cortisol, apparently through vasopressin. A separate cardiac binding site (CD36) is proposed to explain its effects on heart tissue in animals.",
+      "Hexarelin activates the ghrelin receptor and stimulates growth hormone (GH) release. During surgery, GH itself did not reproduce the immediate change in cardiac output.",
     sequence: {
       residues: "His-D-2-Me-Trp-Ala-Trp-D-Phe-Lys-NH₂",
       note: "GHRP-6 with 2-methyl-D-tryptophan in position 2. Three-letter form; no one-letter equivalent.",
@@ -2631,32 +2780,40 @@ export const peptides: Peptide[] = [
     },
     safety: [
       {
-        text: "Single doses in healthy volunteers raise ACTH and cortisol as well as GH and prolactin, and produce a small acute rise in appetite. Repeated daily injections blunted the GH response within a day, an early sign of tachyphylaxis.",
+        text: "Mean arterial pressure increased under anesthesia. Heart rate was similar to placebo. Growth hormone and GH-releasing hormone were separate comparators. The study cannot settle arrhythmia risk or interactions with cardiovascular medicines.",
+        source: {
+          label: "Broglio et al., 2002 (coronary bypass surgery)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/12144941/",
+        },
+      },
+      {
+        text: "In six healthy men, subcutaneous exposure increased 24-hour GH secretion. A separate IV challenge also raised prolactin, ACTH and cortisol after a day without hexarelin. The one-day study cannot establish tolerance, changes in libido or erections, fertility, pregnancy safety or milk transfer.",
         source: {
           label: "Maccario et al., 2002 (Eur J Endocrinol)",
           href: "https://pubmed.ncbi.nlm.nih.gov/11888836/",
         },
       },
-      {
-        text: "No long-term human safety data exist. The cardiac effects reported in animals have not been examined in people.",
-        source: {
-          label: "Torsello et al., 2001 (Endocrine)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/11322492/",
-        },
-      },
     ],
     faqs: [
       {
-        q: "Is hexarelin good for the heart?",
-        a: "In isolated rat hearts it protected against damage from calcium deprivation, independently of GH. No human study has tested a cardiac outcome. That is a hypothesis with a mechanism, not a benefit.",
+        q: "Does hexarelin protect the heart?",
+        a: "Researchers measured pumping function during surgery. An isolated rat heart experiment examined tissue injury under different conditions. Neither study measured prevention of heart attacks in people.",
       },
     ],
     openQuestions: [
-      "One of the strongest GH secretagogues tested in people, and the heart-protection claim rests on isolated rat hearts. Why did the human program stop, and what did it find before it did?",
-      "Desensitization with repeated dosing was reported in the 1990s. Does a secretagogue that fades after weeks have any long-term use case?",
+      "Do the changes in cardiac output persist after surgery?",
+      "How does repeated exposure affect heart rhythm?",
     ],
     tags: ["GH-axis", "secretagogue", "investigational"],
     claims: [
+      {
+        text: "During coronary bypass surgery, cardiac output and left ventricular ejection fraction increased within 10 minutes of IV hexarelin and remained higher for up to 90 minutes.",
+        tier: 2,
+        source: {
+          label: "Broglio et al., 2002 (coronary bypass surgery)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/12144941/",
+        },
+      },
       {
         text: "Two or three daily injections raised 24-hour GH secretion in healthy men without changing IGF-1, prolactin, ACTH or cortisol over one day.",
         tier: 2,
@@ -2682,9 +2839,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
-    changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." }],
+    updated: HEALTH_REVIEW,
+    reviewed: HEALTH_REVIEW,
+    changelog: [
+      { date: "2026-10-01", note: "Entry added." },
+      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
+      { date: HEALTH_REVIEW, note: "Corrected the animal-only description of cardiac research and distinguished short-term physiology from clinical outcomes." },
+    ],
   },
   {
     slug: "afamelanotide",
@@ -2753,7 +2914,7 @@ export const peptides: Peptide[] = [
     faqs: [
       {
         q: "Is afamelanotide the same as melanotan II?",
-        a: "No. Afamelanotide is a linear peptide and melanotan II is cyclic. The Scenesse trials measured sunlight tolerance. They cannot establish effects on sexual desire or erectile function.",
+        a: "No. Afamelanotide is a linear peptide and melanotan II is cyclic. The Scenesse trials measured sunlight tolerance. A separate melanotan II study measured erections and desire in ten men. Its findings cannot transfer to afamelanotide.",
       },
       {
         q: "Does the implant evidence apply to products sold as melanotan I?",
@@ -2902,9 +3063,9 @@ export const peptides: Peptide[] = [
     name: "Thymosin β4",
     aka: ["Tβ4", "RGN-259 (eye drops)", "Timbetasin"],
     class: "Actin-sequestering regenerative peptide",
-    hook: "The protein behind ‘TB-500’; its Phase 3 dry-eye trials matched placebo.",
+    hook: "Dry-eye trials and short IV studies answer different safety questions.",
     summary:
-      "Its Phase 3 dry-eye trials did not separate from placebo on their primary endpoints, and the neurotrophic keratopathy Phase 3 had posted no results at this review. Thymosin β4 is a 43-residue peptide found in nearly every human cell, where it holds actin monomers in reserve and, when released at injury, drives cell migration and repair. The gray-market ‘TB-500’ is a seven-residue fragment of it, not this molecule.",
+      "A phase 2 dry-eye trial missed both primary endpoints. In ARISE-3, the eye drop and placebo groups reported similar changes in discomfort. A separate IV study in healthy volunteers tracked short-term safety.",
     mechanism:
       "Thymosin β4 binds G-actin, controlling the pool available to build the cytoskeleton. After injury it is released by platelets and immune cells, promotes migration of keratinocytes, endothelial and progenitor cells, reduces inflammation and myofibroblast scarring, and supports new vessel growth. The eye is the organ where that biology has come closest to a drug.",
     sequence: {
@@ -2918,41 +3079,62 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "Not approved in any jurisdiction. The ophthalmic formulation (RGN-259) has completed Phase 3 trials in dry eye, which did not separate from placebo on their primary endpoints, and in neurotrophic keratopathy, whose results were not posted at this review.",
+        "RGN-259 eye drops remain investigational. The ARISE-3 dry-eye study has posted results.",
       source: {
-        label: "Sosne, 2018 (Expert Opin Biol Ther)",
-        href: "https://pubmed.ncbi.nlm.nih.gov/30063853/",
+        label: "ClinicalTrials.gov – ARISE-3 (NCT03937882), posted results",
+        href: "https://clinicaltrials.gov/study/NCT03937882",
       },
     },
     safety: [
       {
-        text: "In the controlled dry-eye trial, safety measures including visual acuity, intraocular pressure and corneal sensitivity showed no concern. Those are local, short-course data; systemic use in people has no safety record.",
+        text: "Researchers reported no adverse events in a 28-day study of eye drops in 72 participants. This local exposure cannot establish systemic safety or interactions with other medicines.",
         source: {
           label: "Sosne & Ousler, 2015 (Clin Ophthalmol, Phase 2)",
           href: "https://pubmed.ncbi.nlm.nih.gov/26056426/",
         },
       },
       {
-        text: "Its angiogenic and migratory activity is the basis of a theoretical tumor-promotion concern that has not been resolved either way in humans.",
+        text: "A placebo-controlled study in 40 healthy volunteers examined single IV exposure followed by 14 days of repeat exposure. Researchers reported mild or moderate events and no serious adverse events. This sample cannot exclude rare or delayed harm or establish effects on sexual function, fertility, pregnancy or breastfeeding.",
+        source: {
+          label: "Ruff et al., 2010 (IV safety study)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/20536472/",
+        },
+      },
+      {
+        text: "The role of thymosin β4 in cell migration and blood vessel growth raises a theoretical concern about tumor growth. These mechanisms alone do not demonstrate a cancer risk in people.",
         source: {
           label: "Goldstein et al., 2012 (Expert Opin Biol Ther)",
           href: "https://pubmed.ncbi.nlm.nih.gov/22074294/",
+        },
+      },
+      {
+        text: "The separate RGN-259 trial in neurotrophic keratopathy is complete. Its registry has no posted results.",
+        source: {
+          label: "ClinicalTrials.gov – neurotrophic keratopathy",
+          href: "https://clinicaltrials.gov/study/NCT05555589",
+        },
+      },
+      {
+        text: "The registered cardiovascular study of TB-500 concerns a seven-residue fragment and has no posted results. Findings for the full-length peptide cannot establish the fragment’s safety.",
+        source: {
+          label: "ClinicalTrials.gov – TB-500 Phase 1/2 (NCT07487363)",
+          href: "https://clinicaltrials.gov/study/NCT07487363",
         },
       },
     ],
     faqs: [
       {
         q: "Is thymosin β4 the same as TB-500?",
-        a: "No. Thymosin β4 is the whole 43-residue protein studied in the eye trials. TB-500 is a synthetic seven-residue fragment. Its registered cardiovascular study has no posted results. The eye trials cannot establish how the fragment performs.",
+        a: "No. Thymosin β4 contains 43 residues. The TB-500 study concerns a seven-residue fragment. Its registration does not establish clinical benefit.",
       },
       {
-        q: "Did the dry-eye trial succeed?",
-        a: "No. The Phase 2 trial missed both primary endpoints but improved several secondary measures, which was enough to justify Phase 3. ARISE-3, the Phase 3 trial in 699 adults, then matched placebo on both primary endpoints.",
+        q: "Did the dry-eye studies show benefit?",
+        a: "The phase 2 study found improvements on some secondary measures. ARISE-3 reported similar average changes in both groups. Similar averages alone do not prove equivalence.",
       },
     ],
     openQuestions: [
-      "The dry-eye Phase 3 trials of this full-length protein, the one gray-market ‘TB-500’ is named after, did not beat placebo on their primary endpoints. What, if anything, does that say about injecting a seven-residue fragment of it?",
-      "Missed both primary endpoints but improved secondaries in a 72-patient Phase 2. Is that a signal, noise, or a trial designed around the wrong endpoints?",
+      "How does longer systemic exposure affect safety?",
+      "Which changes in corneal staining correspond to relief that patients notice?",
     ],
     tags: ["repair", "angiogenesis", "investigational"],
     claims: [
@@ -2973,7 +3155,7 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "In ARISE-3, a Phase 3 RCT of 699 adults with dry eye, RGN-259 drops for 14 days matched placebo on both primary endpoints: inferior corneal staining changed −0.41 vs −0.46 and ocular discomfort −0.4 vs −0.4 (posted results).",
+        text: "ARISE-3 enrolled 700 people and reported primary outcomes for 699. Mean changes with RGN-259 versus placebo were −0.41 versus −0.46 for inferior corneal staining and −0.4 versus −0.4 for ocular discomfort.",
         tier: 2,
         source: {
           label: "ClinicalTrials.gov – ARISE-3 (NCT03937882), posted results",
@@ -2981,12 +3163,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: C1A_REVIEW,
-    reviewed: C1A_REVIEW,
+    updated: HEALTH_REVIEW,
+    reviewed: HEALTH_REVIEW,
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Replaced the “Phase 3 ongoing” claim with ARISE-3’s posted Phase 3 results (no difference from placebo) and noted the completed neurotrophic keratopathy Phase 3 (NCT05555589, no results posted)." },
       { date: C1A_REVIEW, note: "Corrected the FAQ to distinguish TB-500 trial registration from published outcomes." },
+      { date: HEALTH_REVIEW, note: "Added the IV volunteer study and distinguished ARISE-3 enrollment from primary outcome counts." },
     ],
   },
   {

@@ -130,13 +130,14 @@ export const reviews: Review[] = [
   },
   {
     pair: ["cjc-1295", "ipamorelin"],
+    updated: "2026-12-20",
     hook: "One growth hormone pulse versus several days of elevation.",
     summary: "CJC-1295 raised average growth hormone levels for at least six days in healthy adults. The ipamorelin infusion study recorded a single episode of growth hormone release. These studies tell us how long each signal lasted under different conditions. Neither measured a change in muscle strength or recovery from injury.",
     mechanism: "CJC-1295 mimics growth hormone releasing hormone at the GHRH receptor. Ipamorelin activates the ghrelin receptor, GHSR1a.",
     combination: "The two CJC-1295 trials lasted 28 and 49 days. Neither included an ipamorelin combination arm.",
     focusA: "CJC-1295 raised mean IGF-1 concentrations for 9 to 11 days after a single exposure.",
     focusB: "The ipamorelin infusion study measured a terminal half-life of 2 hours across five exposure levels.",
-    records: ["16352683", "10496658", "9849822", "25331030", "26811125"],
+    records: ["16352683", "10496658", "9849822", "25331030", "certain-bulk-drug-substances-use-compounding", "26811125"],
   },
   {
     pair: ["tesamorelin", "cjc-1295"],
@@ -226,9 +227,9 @@ export const reviews: Review[] = [
     summary: "A rat study compared BPC-157 with material the authors called synthetic thymosin beta-4 or TB-500. That wording matters because the catalog distinguishes a seven-residue fragment from the full protein. The report describes tendon strength and collagen organization, but its abstract alone cannot settle which molecular form the researchers tested.",
     mechanism: "The BPC-157 injury model examines matrix repair. Attribution of the same pathway to a 7-residue fragment requires confirmation of the tested material.",
     combination: "The 32-rat Achilles experiment included a combined arm and reported no additive effect. It provides no human combination safety data.",
-    focusA: "The BPC-157 safety pilot monitored 2 people and did not measure tendon strength.",
+    focusA: "The review found knee, bladder and IV reports. Four knee patients also received thymosin β4. The report cannot establish the safety of combining BPC-157 with the TB-500 fragment.",
     focusB: "The TB-500 question turns on whether the test material was the 7-residue fragment or the full 43-residue protein.",
-    records: ["42542926", "40131143", "NCT07487363", "38382158"],
+    records: ["42542926", "40131143", "42885452", "34324435", "NCT07487363", "38382158"],
   },
   {
     pair: ["selank", "semax"],
@@ -248,8 +249,8 @@ export const reviews: Review[] = [
     mechanism: "The bremelanotide label links MC1R signaling to pigmentation and leaves the mechanism of improved desire unresolved. Melanotan II researchers measured skin color directly.",
     combination: "Neither of the two 24-week bremelanotide trials tested added melanotan II. Shared melanocortin activity leaves combined adverse effects uncertain.",
     focusA: "The two randomized trials measured desire and distress over 24 weeks. Adverse reactions led 18% on bremelanotide and 2% on placebo to stop.",
-    focusB: "In the melanotan II pilot, 2 of the 3 volunteers had increased pigmentation at follow-up.",
-    records: ["210557", "8637402", "23121206"],
+    focusB: "A separate crossover trial measured desire and erections in 10 men with erectile dysfunction. That study cannot establish effects on distress in women with HSDD.",
+    records: ["210557", "8637402", "23121206", "23537392", "24355990", "11018622"],
   },
 ];
 

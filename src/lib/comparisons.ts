@@ -170,14 +170,14 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
       {
         aspect: "Human evidence",
         a: "Two short randomized trials reported together in healthy adults.",
-        b: "A PK study in volunteers plus a placebo-controlled Phase 2 trial in post-operative ileus (no benefit, well tolerated).",
+        b: "A postoperative trial found no significant improvement in time to the first tolerated meal. FDA separately flags serious events including death in IV research. Causality remains uncertain.",
         source: fromCatalog("ipamorelin", "Beck"),
         second: fromCatalog("cjc-1295", "Teichman"),
       },
       {
         aspect: "Hormonal selectivity",
         a: "Sustained GH and IGF-1 elevation; pulsatility preserved in the one study that looked.",
-        b: "GH release without a matching cortisol or prolactin rise, shown preclinically.",
+        b: "In pigs, GH rose without the ACTH and cortisol increases seen with GHRP-2 and GHRP-6.",
         source: fromCatalog("cjc-1295", "Ionescu"),
         second: fromCatalog("ipamorelin", "Raun"),
       },
@@ -213,9 +213,9 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
       },
       {
         aspect: "Human evidence",
-        a: "An intravenous safety pilot enrolled two people.",
+        a: "A review identified 16 knee patients, 12 bladder patients and two IV volunteers. Certainty was very low.",
         b: "A registered cardiovascular study does not establish efficacy for tendon repair.",
-        source: fromCatalog("bpc-157", "Safety of intravenous"),
+        source: fromCatalog("bpc-157", "Poolton"),
         second: fromCatalog("tb-500", "ClinicalTrials.gov"),
       },
       {
@@ -352,7 +352,7 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
       {
         aspect: "Known safety",
         a: "Blood pressure can rise temporarily. Contraindications include uncontrolled hypertension and known cardiovascular disease.",
-        b: "Case reports of rhabdomyolysis with renal dysfunction, priapism, and darkening or atypia of moles.",
+        b: "Separate reports describe muscle breakdown with kidney dysfunction, priapism and melanoma with sunbed exposure. They cannot establish frequency or melanoma causation.",
         source: fromCatalog("melanotan-ii", "MT-II toxicity"),
         second: fromCatalog("bremelanotide", "Vyleesi"),
       },
@@ -360,7 +360,7 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
     faqs: [
       {
         q: "Can melanotan II be used for the same purpose as bremelanotide?",
-        a: "The three-person melanotan II pilot recorded spontaneous erections. It did not assess the sexual desire and distress outcomes used in the bremelanotide trials.",
+        a: "The pigmentation pilot recorded spontaneous erections. A separate crossover study assessed desire in ten men. Neither tested treatment of acquired, generalized HSDD in premenopausal women.",
       },
     ],
   },
@@ -377,7 +377,7 @@ const studies: Record<string, [string, string, string]> = {
   "34798060": ["706 adults without diabetes", "Phase 2 · 26 weeks plus follow-up", "Mean weight loss ranged from 6.0% to 10.8% across cagrilintide arms in the trial product analysis."],
   "18031173": ["Children with suspected growth hormone deficiency", "Review of diagnostic and growth studies", "A normal response can miss a hypothalamic cause of deficiency."],
   "7559885": ["Children of short stature", "Intravenous stimulation with follow-up testing in selected responders", "All 15 children in the nasal subset had a significant growth hormone response."],
-  "7581965": ["13 children of short stature", "Oral challenge versus intravenous GHRH", "The investigators reported growth hormone release after oral GHRP-6."],
+  "7581965": ["Seven of 13 children of short stature", "Oral challenge versus intravenous GHRH", "The investigators reported growth hormone release after oral GHRP-6."],
   "23079545": ["71 adults with pituitary tumors", "Three stimulation tests before surgery", "Specificity was 94.5% against the study’s severe deficiency criterion."],
   "10469018": ["19 patients with possible pituitary disease", "Comparison with insulin-induced hypoglycemia", "Hexarelin performed poorly as a test of cortisol reserve."],
   "11888836": ["Six healthy young men", "24-hour hormone profiles", "Growth hormone pulse mass increased while IGF-1 remained unchanged."],
