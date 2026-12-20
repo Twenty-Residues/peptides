@@ -207,9 +207,9 @@ export const peptides: Peptide[] = [
     name: "Semaglutide",
     aka: ["Ozempic", "Wegovy", "Rybelsus"],
     class: "GLP-1 receptor agonist",
-    hook: "FDA-approved for four indications; ~14.9% mean weight loss in STEP 1.",
+    hook: "STEP 1 reported ~14.9% mean weight loss over 68 weeks.",
     summary:
-      "FDA-approved for type 2 diabetes, chronic weight management, cardiovascular risk reduction and a form of fatty liver disease (MASH), with some of the largest randomized outcome data of any peptide in this catalog. A long-acting GLP-1 analog, it turns down appetite and slows gastric emptying.",
+      "Semaglutide reduced weight in STEP 1 and major cardiovascular events in SELECT. It activates the GLP-1 receptor. US indications for diabetes, weight management, cardiovascular risk, kidney disease and liver disease vary by product.",
     mechanism:
       "Semaglutide mimics GLP-1, a gut hormone released after eating. It boosts glucose-dependent insulin release, slows how fast the stomach empties, and acts on appetite centers in the hypothalamus – so you feel full sooner and stay full longer. A fatty-acid chain lets it bind albumin in the blood, stretching its action to about a week per dose.",
     sequence: {
@@ -217,14 +217,14 @@ export const peptides: Peptide[] = [
         "GLP-1(7-37) backbone with Aib8, Arg34, and a C18 di-acid on Lys26",
       note: "A modified analog of human GLP-1, not a natural sequence: Aib at position 8 resists DPP-4, and the acylation on Lys26 binds albumin for a ~1-week half-life. Not cleanly representable as plain one-letter code.",
       source: {
-        label: "FDA label – Ozempic (accessdata)",
-        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/209637lbl.pdf",
+        label: "FDA label – Ozempic injection, 2026 (accessdata)",
+        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/209637Orig1s039lbl.pdf",
       },
     },
     regulatory: {
       status: "approved",
       detail:
-        "FDA-approved: Ozempic injection (type 2 diabetes, 2017); oral semaglutide for type 2 diabetes (2019 as Rybelsus, now labeled Ozempic tablets; cardiovascular risk reduction added 2025, a higher maintenance dose in 2026); Wegovy injection (chronic weight management, 2021; cardiovascular risk reduction, 2024; noncirrhotic MASH with F2–F3 fibrosis under accelerated approval, 2025; a higher dose, 2026); and Wegovy tablets (chronic weight management, 2025).",
+        "Wegovy injection and tablets have US indications for weight management and for reducing major cardiovascular events in adults with established cardiovascular disease and overweight or obesity. Wegovy injection also has accelerated approval for adults with noncirrhotic metabolic dysfunction-associated steatohepatitis (MASH) and F2–F3 fibrosis.",
       source: {
         label: "FDA label – Wegovy injection and tablets, 2026 (accessdata)",
         href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256s031,218316s00lbl.pdf",
@@ -232,27 +232,103 @@ export const peptides: Peptide[] = [
     },
     safety: [
       {
-        text: "Most common effects are gastrointestinal – nausea, vomiting, diarrhea – usually easing over time. The label carries a boxed warning for thyroid C-cell tumors (seen in rodents) and contraindicates use with a personal or family history of medullary thyroid carcinoma or MEN 2.",
+        text: "The boxed warning concerns thyroid C-cell tumors in rodents. The relevance to humans remains uncertain. Contraindications include a personal or family history of medullary thyroid carcinoma, multiple endocrine neoplasia type 2 (MEN 2) and prior serious hypersensitivity to semaglutide or the product ingredients.",
         source: {
-          label: "FDA label – Wegovy (accessdata)",
-          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/215256s000lbl.pdf",
+          label: "FDA label – Wegovy injection and tablets, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256s031,218316s00lbl.pdf",
+        },
+      },
+      {
+        text: "Nausea, vomiting and diarrhea are common. Severe digestive symptoms can cause dehydration and acute kidney injury. The Wegovy label also warns about pancreatitis and gallbladder disease and advises against use in severe gastroparesis.",
+        source: {
+          label: "FDA label – Wegovy injection and tablets, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256s031,218316s00lbl.pdf",
+        },
+      },
+      {
+        text: "Delayed stomach emptying can affect oral medicines. Rare reports describe stomach contents entering the lungs during general anesthesia or deep sedation despite fasting. Insulin and sulfonylureas can increase the risk of low blood sugar with semaglutide.",
+        source: {
+          label: "FDA label – Ozempic injection, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/209637Orig1s039lbl.pdf",
+        },
+      },
+      {
+        text: "In a drug interaction study, levothyroxine exposure rose 33% when taken with Ozempic tablets. This finding concerns the oral formulation.",
+        source: {
+          label: "FDA label – Ozempic tablets, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/213051s032s035lbl.pdf",
+        },
+      },
+      {
+        text: "In a two-year trial of adults with type 2 diabetes at high cardiovascular risk, diabetic retinopathy complications occurred in 3.0% with injected semaglutide and 1.8% with placebo. The difference was larger in people with existing retinopathy.",
+        source: {
+          label: "FDA label – Ozempic injection, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/209637Orig1s039lbl.pdf",
+        },
+      },
+      {
+        text: "The December 2026 Ozempic tablet label also describes reports of a rare optic nerve injury (NAION) with GLP-1 medicines. It can cause sudden, painless vision loss in one eye. The label calls for prompt eye evaluation if suspected.",
+        source: {
+          label: "FDA label – Ozempic tablets, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/213051s032s035lbl.pdf",
+        },
+      },
+      {
+        text: "For weight or cardiovascular risk reduction, the Wegovy label advises stopping at least two months before a planned pregnancy or when pregnancy is recognized. For MASH, the label permits use during pregnancy only when the potential benefit justifies fetal risk. Its highlights apply the two-month interval to MASH when risk outweighs benefit.",
+        source: {
+          label: "FDA label – Wegovy injection and tablets, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256s031,218316s00lbl.pdf",
+        },
+      },
+      {
+        text: "Ozempic injection labeling specifies at least two months between stopping and a planned pregnancy. During pregnancy, it weighs potential benefit against fetal risk and the risks of poorly controlled diabetes.",
+        source: {
+          label: "FDA label – Ozempic injection, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/209637Orig1s039lbl.pdf",
+        },
+      },
+      {
+        text: "Ozempic tablets carry the same two-month pregnancy planning precaution. The label advises against breastfeeding during treatment because of possible infant exposure to the absorption enhancer SNAC.",
+        source: {
+          label: "FDA label – Ozempic tablets, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/213051s032s035lbl.pdf",
+        },
+      },
+      {
+        text: "Wegovy labeling advises against breastfeeding during tablet treatment because of SNAC. This precaution is specific to the tablets.",
+        source: {
+          label: "FDA label – Wegovy injection and tablets, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256s031,218316s00lbl.pdf",
+        },
+      },
+      {
+        text: "In a study of eight women using injected semaglutide, researchers detected no semaglutide in the milk samples collected. The study cannot establish long-term infant outcomes.",
+        source: {
+          label: "Diab et al., 2024 (human milk study)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/39275201/",
+        },
+      },
+      {
+        text: "A 24-week open-label trial included 25 men with obesity, type 2 diabetes and functional hypogonadism. Sperm morphology improved from baseline with semaglutide. Only the testosterone group had a significant increase in erectile function questionnaire scores. The study did not establish improved chances of conception.",
+        source: {
+          label: "Gregorič et al., 2025 (semen and sexual function study)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/39511836/",
         },
       },
     ],
     faqs: [
       {
-        q: "Is semaglutide the same as Ozempic and Wegovy?",
-        a: "Yes – those are brand names for semaglutide at different doses and indications. Ozempic (an injection, and tablets formerly sold as Rybelsus) is for type 2 diabetes; Wegovy (an injection or tablets) is for weight management, and the injection is also approved for cardiovascular risk reduction and MASH.",
+        q: "Which Ozempic product has a kidney indication?",
+        a: "The US indication for reducing kidney disease progression and cardiovascular death in adults with type 2 diabetes and chronic kidney disease applies to Ozempic injection. Both formulations treat type 2 diabetes. The cardiovascular indication for Ozempic injection covers adults with type 2 diabetes and established cardiovascular disease. For Ozempic tablets, it covers adults with type 2 diabetes at high cardiovascular risk.",
       },
       {
-        q: "Does the weight come back if you stop?",
-        a: "Trials show much of the lost weight tends to return after stopping, because the appetite effects depend on continued dosing. It is studied as an ongoing therapy, not a short course.",
+        q: "What happened after treatment stopped in STEP 1?",
+        a: "A year after semaglutide and the structured lifestyle intervention ended, extension participants who had received semaglutide had regained about two-thirds of their prior weight loss on average.",
       },
     ],
     openQuestions: [
-      "SELECT showed fewer cardiovascular events in people without diabetes, and the trial was not designed to separate the weight loss from the molecule. How much of the benefit is each?",
-      "Most of the weight returns after stopping. Is that a failure of the drug, or confirmation that obesity behaves like other chronic conditions that need ongoing treatment?",
-      "Trial exposure is measured in years; population use will be measured in decades. What would a 20-year signal look like, and who is positioned to see it first?",
+      "How much of the cardiovascular benefit in SELECT can weight change explain?",
+      "Which factors predict weight maintenance after treatment ends?",
     ],
     tags: ["metabolic", "GLP-1", "approved"],
     claims: [
@@ -265,7 +341,7 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "Cut major adverse cardiovascular events by ~20% in patients with cardiovascular disease and obesity but not diabetes (SELECT).",
+        text: "Cut major adverse cardiovascular events by ~20% in adults with established cardiovascular disease and overweight or obesity without diabetes (SELECT).",
         tier: 1,
         source: {
           label: "Lincoff et al., 2023 (NEJM, SELECT)",
@@ -273,7 +349,24 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "FDA-approved as Ozempic tablets (oral semaglutide, formerly Rybelsus) for type 2 diabetes, including a higher maintenance dose approved in December 2026 on the PIONEER PLUS trial.",
+        text: "In the STEP 1 extension, participants regained about two-thirds of their previous weight loss on average in the year after semaglutide and lifestyle support ended.",
+        tier: 2,
+        source: {
+          label: "Wilding et al., 2022 (STEP 1 extension)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/35441470/",
+        },
+      },
+      {
+        text: "Ozempic injection has US approval to reduce sustained loss of kidney function, end-stage kidney disease and cardiovascular death in adults with type 2 diabetes and chronic kidney disease.",
+        tier: 1,
+        kind: "regulatory",
+        source: {
+          label: "FDA label – Ozempic injection, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/209637Orig1s039lbl.pdf",
+        },
+      },
+      {
+        text: "Ozempic tablets (oral semaglutide, formerly Rybelsus) have US indications for type 2 diabetes and for reducing major cardiovascular events in adults with type 2 diabetes at high cardiovascular risk.",
         tier: 1,
         kind: "regulatory",
         source: {
@@ -282,9 +375,12 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
-    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added the MASH accelerated approval (Aug 2025), the oral cardiovascular indication (Oct 2025), Wegovy tablets (Dec 2025), a higher Wegovy injection dose (Mar 2026) and a higher Ozempic tablet dose (Dec 2026)." }],
+    updated: HEALTH_REVIEW,
+    reviewed: HEALTH_REVIEW,
+    changelog: [
+      ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added the MASH accelerated approval (Aug 2025), the oral cardiovascular indication (Oct 2025), Wegovy tablets (Dec 2025), a higher Wegovy injection dose (Mar 2026) and a higher Ozempic tablet dose (Dec 2026)." },
+      { date: HEALTH_REVIEW, note: "Separated oral and injectable indications, pregnancy and lactation data. Added eye warnings, oral drug interactions, reproductive endpoints and withdrawal follow-up." },
+    ],
   },
   {
     slug: "tirzepatide",
@@ -293,7 +389,7 @@ export const peptides: Peptide[] = [
     class: "GIP / GLP-1 dual receptor agonist",
     hook: "Dual GIP/GLP-1 agonist: ~20.9% mean weight loss on the top dose.",
     summary:
-      "In its pivotal obesity trial, SURMOUNT-1, the top dose produced ~20.9% mean body-weight loss at 72 weeks. A once-weekly agonist at both the GIP and GLP-1 receptors, it is FDA-approved for type 2 diabetes, obesity, obstructive sleep apnea, and cardiovascular risk reduction in type 2 diabetes.",
+      "In SURMOUNT-1, the highest dose of tirzepatide produced about 20.9% mean weight loss over 72 weeks. Tirzepatide activates GIP and GLP-1 receptors. US approvals cover diabetes and cardiovascular risk reduction under Mounjaro, and weight management and obstructive sleep apnea under Zepbound.",
     mechanism:
       "Tirzepatide activates two gut-hormone receptors at once – GIP and GLP-1 – which together improve insulin response, blunt appetite, and slow gastric emptying. Adding GIP to the GLP-1 effect appears to amplify the metabolic response. A C20 fatty-acid chain gives it a ~5-day half-life.",
     sequence: {
@@ -301,14 +397,14 @@ export const peptides: Peptide[] = [
         "39-residue GIP-based backbone with Aib at positions 2 and 13, a C20 di-acid on Lys20, and a C-terminal amide",
       note: "A synthetic dual agonist containing non-natural residues and acylation – not representable as plain one-letter code.",
       source: {
-        label: "FDA label – Mounjaro (accessdata)",
-        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/215866s000lbl.pdf",
+        label: "FDA label – Mounjaro, 2026 (accessdata)",
+        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s044s045lbl.pdf",
       },
     },
     regulatory: {
       status: "approved",
       detail:
-        "FDA-approved: Mounjaro (type 2 diabetes, 2022; extended to children 10 and older in 2025; cardiovascular risk reduction in type 2 diabetes at high risk, 2026) and Zepbound (chronic weight management, 2023; moderate-to-severe obstructive sleep apnea in obesity, 2024).",
+        "Mounjaro is FDA-approved for type 2 diabetes from age 10 and for reducing major cardiovascular events in adults with type 2 diabetes at high risk for those events. Zepbound has separate indications for weight management and moderate-to-severe obstructive sleep apnea in adults with obesity.",
       source: {
         label: "FDA label – Mounjaro, 2026 (accessdata)",
         href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s044s045lbl.pdf",
@@ -316,23 +412,82 @@ export const peptides: Peptide[] = [
     },
     safety: [
       {
-        text: "Dose-related gastrointestinal effects (nausea, diarrhea, constipation) predominate. It carries the same class boxed warning for thyroid C-cell tumors and the same MTC/MEN 2 contraindication as GLP-1 agonists.",
+        text: "Tirzepatide can reduce the effectiveness of oral hormonal contraceptives by slowing stomach emptying. The Zepbound label advises switching to a nonoral method or adding a barrier method for four weeks after starting and for four weeks after each dose increase. The label does not expect this effect with nonoral hormonal contraception.",
         source: {
-          label: "FDA label – Zepbound (accessdata)",
-          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/217806s000lbl.pdf",
+          label: "FDA label – Zepbound, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806Orig1s041correctedlbl.pdf",
+        },
+      },
+      {
+        text: "Mounjaro carries the same four-week contraception precautions. Delayed absorption also matters for oral medicines with a narrow therapeutic range, such as warfarin. Insulin and sulfonylureas increase the risk of low blood sugar with tirzepatide.",
+        source: {
+          label: "FDA label – Mounjaro, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s044s045lbl.pdf",
+        },
+      },
+      {
+        text: "The boxed warning concerns thyroid C-cell tumors in rats. Human risk is uncertain. Contraindications include a personal or family history of medullary thyroid carcinoma, multiple endocrine neoplasia type 2 (MEN 2) and serious hypersensitivity to tirzepatide or product ingredients.",
+        source: {
+          label: "FDA label – Zepbound, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806Orig1s041correctedlbl.pdf",
+        },
+      },
+      {
+        text: "Common effects include nausea, diarrhea and constipation. Severe digestive symptoms can lead to dehydration and kidney injury. Zepbound labeling warns of gallbladder disease and pancreatitis and advises against use in severe gastroparesis.",
+        source: {
+          label: "FDA label – Zepbound, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806Orig1s041correctedlbl.pdf",
+        },
+      },
+      {
+        text: "Rare reports describe aspiration of stomach contents under general anesthesia or deep sedation despite fasting. In people with diabetes, rapid improvement in blood sugar can temporarily worsen diabetic retinopathy.",
+        source: {
+          label: "FDA label – Mounjaro, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s044s045lbl.pdf",
+        },
+      },
+      {
+        text: "The Zepbound label advises discontinuation when pregnancy is recognized. Human pregnancy data are insufficient to estimate risk. Animal studies identified potential fetal harm.",
+        source: {
+          label: "FDA label – Zepbound, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806Orig1s041correctedlbl.pdf",
+        },
+      },
+      {
+        text: "For type 2 diabetes, the Mounjaro label weighs potential benefit against fetal risk. Poorly controlled diabetes also poses risks during pregnancy.",
+        source: {
+          label: "FDA label – Mounjaro, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s044s045lbl.pdf",
+        },
+      },
+      {
+        text: "After one exposure in 11 lactating women, tirzepatide was undetectable in 164 of 171 milk samples and low in the rest. The study did not measure effects on breastfed infants or milk production.",
+        source: {
+          label: "FDA label – Zepbound, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806Orig1s041correctedlbl.pdf",
+        },
+      },
+      {
+        text: "In a matched records study of men with type 2 diabetes, the combined outcome of an erectile dysfunction diagnosis or a PDE5 inhibitor prescription was less frequent with tirzepatide than with three comparator drugs. This association cannot establish a treatment effect on erections, sexual desire or fertility.",
+        source: {
+          label: "Cowart et al., 2025 (observational study)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/40614622/",
         },
       },
     ],
     faqs: [
       {
-        q: "How is tirzepatide different from semaglutide?",
-        a: "Semaglutide activates one receptor (GLP-1); tirzepatide activates two (GIP and GLP-1). In trials the dual mechanism has produced larger average weight loss.",
+        q: "How does tirzepatide differ from semaglutide?",
+        a: "Tirzepatide activates both GIP and GLP-1 receptors. Semaglutide activates GLP-1 receptors. The oral contraception warning in the tirzepatide labels is specific to that medicine.",
+      },
+      {
+        q: "What happens to weight after withdrawal?",
+        a: "In SURMOUNT-4, participants switched to placebo regained weight on average over the next 52 weeks. Those continuing tirzepatide lost additional weight.",
       },
     ],
     openQuestions: [
-      "SURMOUNT-1 reported ~21% mean loss, a figure long associated with bariatric surgery, which has 30 years of follow-up. How many years of drug follow-up would make the comparison fair?",
-      "Dual agonism beat single agonism on weight, and the head-to-head data cannot yet say why. Is GIP adding efficacy, tolerability, or both?",
-      "The sleep-apnea approval rests on weight loss improving apnea. Is that a new indication, or the same one measured differently?",
+      "How do cardiovascular outcomes differ across the populations studied for diabetes, obesity and sleep apnea?",
+      "How much of the change in sleep apnea persists after weight stabilizes?",
     ],
     tags: ["metabolic", "GLP-1", "GIP", "approved"],
     claims: [
@@ -345,12 +500,20 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "FDA-approved for type 2 diabetes, chronic weight management, and obstructive sleep apnea in obesity.",
+        text: "After a 36-week lead-in, SURMOUNT-4 participants switched to placebo regained weight over 52 weeks while those continuing tirzepatide lost additional weight.",
+        tier: 1,
+        source: {
+          label: "Aronne et al., 2024 (SURMOUNT-4)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/38078870/",
+        },
+      },
+      {
+        text: "Zepbound has US approval for chronic weight management and for moderate-to-severe obstructive sleep apnea in adults with obesity.",
         tier: 1,
         kind: "regulatory",
         source: {
-          label: "FDA label – Zepbound (accessdata)",
-          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/217806s000lbl.pdf",
+          label: "FDA label – Zepbound, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806Orig1s041correctedlbl.pdf",
         },
       },
       {
@@ -363,9 +526,12 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
-    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added pediatric type 2 diabetes (Dec 2025) and the cardiovascular risk-reduction indication from SURPASS-CVOT (Aug 2026)." }],
+    updated: HEALTH_REVIEW,
+    reviewed: HEALTH_REVIEW,
+    changelog: [
+      ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added pediatric type 2 diabetes (Dec 2025) and the cardiovascular risk-reduction indication from SURPASS-CVOT (Aug 2026)." },
+      { date: HEALTH_REVIEW, note: "Added oral contraception precautions, pregnancy and milk data, interaction warnings and the limits of observational sexual health findings. Distinguished maintenance from initial weight loss." },
+    ],
   },
   {
     slug: "retatrutide",
@@ -560,7 +726,7 @@ export const peptides: Peptide[] = [
     class: "GHRH analog",
     hook: "FDA-approved for visceral fat in HIV lipodystrophy; benefit reverses on stopping.",
     summary:
-      "FDA-approved to reduce excess visceral abdominal fat in adults with HIV-associated lipodystrophy, on controlled trials – the best-evidenced GH-axis peptide here. A stabilized analog of growth hormone-releasing hormone (GHRH), it raises the body’s own GH pulses.",
+      "Tesamorelin reduced excess visceral abdominal fat in trials of adults with HIV-associated lipodystrophy. It stimulates growth hormone release. The FDA indication is specific to this condition and excludes general weight management.",
     mechanism:
       "Tesamorelin is a protected copy of GHRH, the hormone that tells the pituitary to release growth hormone. An added acyl cap on the N-terminus shields it from rapid breakdown, so it drives natural GH pulses rather than replacing GH directly. More GH in turn mobilizes visceral fat.",
     sequence: {
@@ -568,14 +734,14 @@ export const peptides: Peptide[] = [
         "Human GHRH(1-44) with an N-terminal trans-3-hexenoyl cap and C-terminal amide",
       note: "The acyl cap protects against DPP-4 cleavage and is the load-bearing structural feature.",
       source: {
-        label: "FDA label – Egrifta SV (accessdata)",
-        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/022505s012s013lbl.pdf",
+        label: "FDA label – Egrifta SV, 2024 (accessdata)",
+        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/022505s018lbl.pdf",
       },
     },
     regulatory: {
       status: "approved",
       detail:
-        "FDA-approved (2010) to reduce excess visceral abdominal fat in adults with HIV-associated lipodystrophy. Marketed as Egrifta SV and, since 2025, as Egrifta WR, a new multiple-dose formulation.",
+        "FDA approved tesamorelin in 2010 for excess abdominal fat in adults with HIV-associated lipodystrophy. Egrifta SV and Egrifta WR differ in strength, preparation and storage. The WR label says they cannot be substituted for one another.",
       source: {
         label: "FDA label – Egrifta WR, 2025 (accessdata)",
         href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf",
@@ -583,22 +749,68 @@ export const peptides: Peptide[] = [
     },
     safety: [
       {
-        text: "The label warns of glucose intolerance and diabetes, injection-site reactions, and possible fluid retention; it is contraindicated in active malignancy and pregnancy. Visceral-fat benefit reverses if the drug is stopped.",
+        text: "Pregnancy is a contraindication. Reducing visceral fat offers no benefit during pregnancy and could harm the fetus. Other contraindications include disruption of the hypothalamic-pituitary axis, active malignancy and hypersensitivity to tesamorelin or product ingredients.",
         source: {
-          label: "FDA label – Egrifta SV (accessdata)",
-          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/022505s012s013lbl.pdf",
+          label: "FDA label – Egrifta WR, 2025 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf",
+        },
+      },
+      {
+        text: "Tesamorelin raises insulin-like growth factor 1 (IGF-1). The effects of sustained elevations are unknown. The label calls for IGF-1 monitoring and cautions about possible recurrence in people with a history of cancer. Long-term cardiovascular safety remains unestablished.",
+        source: {
+          label: "FDA label – Egrifta WR, 2025 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf",
+        },
+      },
+      {
+        text: "Egrifta SV labeling describes glucose intolerance or diabetes, injection-site reactions and fluid retention that can cause joint pain or carpal tunnel symptoms. It also warns of possible progression of diabetic retinopathy in people with diabetes.",
+        source: {
+          label: "FDA label – Egrifta SV, 2024 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/022505s018lbl.pdf",
+        },
+      },
+      {
+        text: "Growth hormone can change how the liver clears some medicines through cytochrome P450 enzymes. The WR label flags possible interactions with sex steroids, anticonvulsants and cyclosporine. A study in healthy volunteers found no significant change in simvastatin exposure.",
+        source: {
+          label: "FDA label – Egrifta WR, 2025 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf",
+        },
+      },
+      {
+        text: "Tesamorelin can affect conversion of cortisone to cortisol. The SV label warns that people with adrenal insufficiency may need changes to glucocorticoid replacement.",
+        source: {
+          label: "FDA label – Egrifta SV, 2024 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/022505s018lbl.pdf",
+        },
+      },
+      {
+        text: "The Egrifta WR label advises against breastfeeding during treatment. It cites possible HIV transmission, viral resistance and infant drug effects. There are no data on tesamorelin levels in human milk, effects on infants or milk production.",
+        source: {
+          label: "FDA label – Egrifta WR, 2025 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf",
+        },
+      },
+      {
+        text: "Separate guidance from the American Academy of Pediatrics supports shared feeding decisions for people with HIV on treatment with sustained viral suppression. That guidance does not establish the safety of tesamorelin during breastfeeding.",
+        source: {
+          label: "Abuogi et al., 2024 (AAP clinical report on HIV and infant feeding)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/38766700/",
         },
       },
     ],
     faqs: [
       {
-        q: "Is tesamorelin a growth hormone?",
-        a: "No – it prompts your own pituitary to release growth hormone, rather than being GH itself. That is why it is described as a GHRH analog.",
+        q: "Is tesamorelin growth hormone?",
+        a: "Tesamorelin signals the pituitary gland to release growth hormone. The pivotal trials measured visceral fat on scans. They do not establish improvements in sexual function or fertility.",
+      },
+      {
+        q: "Can the two Egrifta formulations be substituted?",
+        a: "No. Egrifta WR and SV have different formulation requirements. The pivotal trials used an earlier formulation.",
       },
     ],
     openQuestions: [
-      "Approved for visceral fat in HIV lipodystrophy, with the benefit reversing on discontinuation. Is a drug you cannot stop a treatment, a maintenance therapy, or something else?",
-      "The mechanism is not HIV-specific. Why has no one run the pivotal trial in people without HIV, and what would it cost to find out?",
+      "How do sustained IGF-1 elevations relate to outcomes beyond the controlled trials?",
+      "How does cardiovascular risk change over several years in people whose visceral fat decreases?",
     ],
     tags: ["GH-axis", "GHRH", "approved"],
     claims: [
@@ -606,22 +818,25 @@ export const peptides: Peptide[] = [
         text: "FDA-approved to reduce visceral adipose tissue in HIV-associated lipodystrophy, based on two Phase 3 randomized trials.",
         tier: 1,
         source: {
-          label: "FDA label – Egrifta SV (accessdata)",
-          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/022505s012s013lbl.pdf",
+          label: "FDA label – Egrifta SV, 2024 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/022505s018lbl.pdf",
         },
       },
       {
-        text: "Visceral-fat reduction reverses after discontinuation, so benefit depends on continued use.",
+        text: "Visceral fat increased during the extension in participants who switched from tesamorelin to placebo after 26 weeks.",
         tier: 1,
         source: {
-          label: "FDA label – Egrifta SV (accessdata)",
-          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/022505s012s013lbl.pdf",
+          label: "FDA label – Egrifta SV, 2024 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/022505s018lbl.pdf",
         },
       },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
-    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added the Egrifta WR formulation (Mar 2025); indication unchanged." }],
+    updated: HEALTH_REVIEW,
+    reviewed: HEALTH_REVIEW,
+    changelog: [
+      ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added the Egrifta WR formulation (Mar 2025); indication unchanged." },
+      { date: HEALTH_REVIEW, note: "Distinguished WR and SV. Added pituitary and pregnancy contraindications, interaction evidence, lactation limits and uncertainty about prolonged IGF-1 elevation and cardiovascular outcomes." },
+    ],
   },
   {
     slug: "cjc-1295",
@@ -2380,38 +2595,59 @@ export const peptides: Peptide[] = [
     name: "Afamelanotide",
     aka: ["Scenesse", "Melanotan I", "[Nle4, D-Phe7]-α-MSH"],
     class: "Melanocortin receptor agonist",
-    hook: "FDA-approved for a rare porphyria; online ‘melanotan I’ lacks that safety record.",
+    hook: "The approved implant increased pain-free sunlight exposure in erythropoietic protoporphyria.",
     summary:
-      "FDA-approved (Scenesse, 2019) as an implant for erythropoietic protoporphyria, a rare disorder where sunlight causes severe pain. The stabilized α-MSH analog darkens skin through MC1R. It is the molecule gray-market ‘melanotan I’ claims to be.",
+      "In two randomized trials, adults with erythropoietic protoporphyria spent more time in direct sunlight without pain with the Scenesse implant than with placebo. Afamelanotide stimulates pigment production through the melanocortin-1 receptor.",
     mechanism:
-      "Two substitutions make α-MSH resistant to breakdown and more potent at the melanocortin-1 receptor on melanocytes. The result is eumelanin production without UV exposure. In protoporphyria the extra pigment and the receptor's antioxidant effects raise the threshold for phototoxic reactions.",
+      "Afamelanotide is a synthetic analog of alpha-melanocyte-stimulating hormone. It stimulates melanocytes to produce eumelanin without ultraviolet exposure. This pigment helps shield skin from light.",
     sequence: {
       residues: "Ac-Ser-Tyr-Ser-Nle-Glu-His-D-Phe-Arg-Trp-Gly-Lys-Pro-Val-NH₂",
       note: "α-MSH with Met4→Nle and Phe7→D-Phe; linear, 13 residues.",
       source: {
-        label: "FDA label – Scenesse (accessdata)",
-        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf",
+        label: "FDA label – Scenesse, 2024 (accessdata)",
+        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/210797s007lbl.pdf",
       },
     },
     regulatory: {
       status: "approved",
       detail:
-        "FDA-approved (Scenesse, 2019) as a subcutaneous implant to increase pain-free light exposure in adults with erythropoietic protoporphyria; approved by the EMA in 2014.",
+        "FDA approved Scenesse in 2019 as a subcutaneous implant to increase pain-free light exposure in adults with a history of phototoxic reactions from erythropoietic protoporphyria. This indication does not cover cosmetic tanning.",
       source: {
-        label: "FDA label – Scenesse (accessdata)",
-        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf",
+        label: "FDA label – Scenesse, 2024 (accessdata)",
+        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/210797s007lbl.pdf",
       },
     },
     safety: [
       {
-        text: "The label lists implant-site reactions, nausea, headache and skin hyperpigmentation, and recommends full-body skin examination because the drug darkens existing moles and may make skin cancers harder to spot.",
+        text: "Since approval, patients have experienced serious allergic reactions to Scenesse, including anaphylaxis. A previous severe reaction to afamelanotide or an implant ingredient is a contraindication. Spontaneous reports cannot establish how often these reactions occur.",
         source: {
-          label: "FDA label – Scenesse (accessdata)",
-          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf",
+          label: "FDA label – Scenesse, 2024 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/210797s007lbl.pdf",
         },
       },
       {
-        text: "In the two pivotal trials adverse events were mostly mild and serious events were not judged drug-related. The approved product is a controlled-release implant; injectable 'melanotan I' sold online has none of that safety record.",
+        text: "Implant-site reactions, nausea and headache occurred in trials. Scenesse can darken existing moles and freckles. The label recommends a full-body skin examination twice yearly to monitor existing and new pigmented lesions.",
+        source: {
+          label: "FDA label – Scenesse, 2024 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/210797s007lbl.pdf",
+        },
+      },
+      {
+        text: "The label reports no human pregnancy data to assess risk and no data on milk transfer, breastfed infants or milk production. Researchers saw no impaired fertility in rats. Human fertility effects remain uncertain.",
+        source: {
+          label: "FDA label – Scenesse, 2024 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/210797s007lbl.pdf",
+        },
+      },
+      {
+        text: "The label reports that researchers conducted no drug interaction studies with afamelanotide. It leaves the safety of combining the implant with other medicines unresolved.",
+        source: {
+          label: "FDA label – Scenesse, 2024 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/210797s007lbl.pdf",
+        },
+      },
+      {
+        text: "The US and European randomized trials followed participants for 180 and 270 days, respectively. Most adverse events were mild. Those trials alone cannot quantify rare reactions or skin changes over many years.",
         source: {
           label: "Langendonk et al., 2015 (NEJM)",
           href: "https://pubmed.ncbi.nlm.nih.gov/26132941/",
@@ -2421,21 +2657,21 @@ export const peptides: Peptide[] = [
     faqs: [
       {
         q: "Is afamelanotide the same as melanotan II?",
-        a: "No. Afamelanotide is a linear α-MSH analog selective enough for MC1R to be approved as a drug. Melanotan II is a cyclic, broad-spectrum agonist that also hits MC4R, which is why it affects libido, and it was never approved.",
+        a: "No. Afamelanotide is a linear peptide and melanotan II is cyclic. The Scenesse trials measured sunlight tolerance. They cannot establish effects on sexual desire or erectile function.",
       },
       {
-        q: "Can it be used for cosmetic tanning?",
-        a: "It is approved only for erythropoietic protoporphyria and supplied as an implant through specialist centers. Cosmetic use is off-label and the online 'melanotan I' market is unregulated.",
+        q: "Does the implant evidence apply to products sold as melanotan I?",
+        a: "The studies tested a specific controlled-release implant. A shared name cannot establish the identity, release characteristics or safety of another product.",
       },
     ],
     openQuestions: [
-      "An orphan drug for a rare porphyria, and the molecule 'melanotan I' claims to be. If the approved implant is the real thing, what exactly is in the gray-market vial?",
-      "Approved on pain-free sunlight exposure. Does a tanning effect in healthy people count as evidence of anything, or is it an off-target use of a rare-disease drug?",
+      "How often do serious reactions occur during longer follow-up of implant recipients?",
+      "Which changes in pigmented lesions persist after treatment ends?",
     ],
     tags: ["melanocortin", "pigmentation", "approved"],
     claims: [
       {
-        text: "Increased pain-free sunlight exposure and reduced phototoxic reactions versus placebo in two randomized trials in erythropoietic protoporphyria.",
+        text: "Both randomized trials found longer pain-free sunlight exposure with afamelanotide than with placebo. The European trial also found fewer phototoxic reactions.",
         tier: 1,
         source: {
           label: "Langendonk et al., 2015 (NEJM)",
@@ -2447,16 +2683,17 @@ export const peptides: Peptide[] = [
         tier: 1,
         kind: "regulatory",
         source: {
-          label: "FDA label – Scenesse (accessdata)",
-          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf",
+          label: "FDA label – Scenesse, 2024 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/210797s007lbl.pdf",
         },
       },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
+    updated: HEALTH_REVIEW,
+    reviewed: HEALTH_REVIEW,
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "US regulatory status re-checked against Drugs@FDA; no change to the indication." },
+      { date: HEALTH_REVIEW, note: "Added the postmarketing anaphylaxis warning and severe hypersensitivity contraindication, skin monitoring, reproductive evidence limits and the absence of interaction studies." },
     ],
   },
   {

@@ -23,11 +23,11 @@ const structures: Readonly<Partial<Record<string, Structure>>> = {
       residues: "GLP-1(7-37) backbone with Aib8, Arg34, and a C18 di-acid on Lys26",
       note: "A modified analog of human GLP-1, not a natural sequence: Aib at position 8 resists DPP-4, and the acylation on Lys26 binds albumin for a ~1-week half-life. Not cleanly representable as plain one-letter code.",
       source: {
-        label: "FDA label – Ozempic (accessdata)",
-        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/209637lbl.pdf",
+        label: "FDA label – Ozempic injection, 2026 (accessdata)",
+        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/209637Orig1s039lbl.pdf",
       },
     },
-    locator: "Ozempic label · §11, p. 11",
+    locator: "Ozempic label · §11, p. 13",
     caption: "GLP-1 positions 8 and 34 are modified. A spacer connects Lys26 to a C18 fatty diacid.",
     diagram: {
       kind: "backbone", numbering: "GLP-1 numbering", first: 7, last: 37,
@@ -40,11 +40,11 @@ const structures: Readonly<Partial<Record<string, Structure>>> = {
       residues: "39-residue GIP-based backbone with Aib at positions 2 and 13, a C20 di-acid on Lys20, and a C-terminal amide",
       note: "A synthetic dual agonist containing non-natural residues and acylation – not representable as plain one-letter code.",
       source: {
-        label: "FDA label – Mounjaro (accessdata)",
-        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/215866s000lbl.pdf",
+        label: "FDA label – Mounjaro, 2026 (accessdata)",
+        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s044s045lbl.pdf",
       },
     },
-    locator: "Mounjaro label · §11, p. 9",
+    locator: "Mounjaro label · §11, p. 12",
     caption: "The 39-residue chain includes Aib at positions 2 and 13. A linker connects Lys20 to a C20 fatty diacid. The C-terminus is amidated.",
     diagram: {
       kind: "backbone", numbering: "GIP-based analog · 39 residues", first: 1, last: 39,
@@ -57,11 +57,11 @@ const structures: Readonly<Partial<Record<string, Structure>>> = {
       residues: "Human GHRH(1-44) with an N-terminal trans-3-hexenoyl cap and C-terminal amide",
       note: "The acyl cap protects against DPP-4 cleavage and is the load-bearing structural feature.",
       source: {
-        label: "FDA label – Egrifta SV (accessdata)",
-        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/022505s012s013lbl.pdf",
+        label: "FDA label – Egrifta SV, 2024 (accessdata)",
+        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/022505s018lbl.pdf",
       },
     },
-    locator: "Egrifta SV label · §11, p. 9",
+    locator: "Egrifta SV label · §11, p. 7",
     caption: "A hexenoyl cap attaches to the first tyrosine of the 44-residue chain. The other end is amidated.",
     diagram: {
       kind: "termini", core: "Human GRF · 44 residues", cap: "Hexenoyl", end: "Amide",

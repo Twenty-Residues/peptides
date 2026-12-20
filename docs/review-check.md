@@ -8,7 +8,6 @@ Named medical reviewer: 0 / 28 entries.
 
 | Entry | Reviewed | Age (days) | Updated | Status | Medical reviewer |
 |---|---|---|---|---|---|
-| afamelanotide | 2026-12-15 | 5 | 2026-12-15 | ok | pending |
 | aod-9604 | 2026-12-15 | 5 | 2026-12-15 | ok | pending |
 | bpc-157 | 2026-12-15 | 5 | 2026-12-15 | ok | pending |
 | dihexa | 2026-12-15 | 5 | 2026-12-15 | ok | pending |
@@ -22,17 +21,18 @@ Named medical reviewer: 0 / 28 entries.
 | melanotan-ii | 2026-12-15 | 5 | 2026-12-15 | ok | pending |
 | mots-c | 2026-12-15 | 5 | 2026-12-15 | ok | pending |
 | selank | 2026-12-15 | 5 | 2026-12-15 | ok | pending |
-| semaglutide | 2026-12-15 | 5 | 2026-12-15 | ok | pending |
 | semax | 2026-12-15 | 5 | 2026-12-15 | ok | pending |
 | sermorelin | 2026-12-15 | 5 | 2026-12-15 | ok | pending |
-| tesamorelin | 2026-12-15 | 5 | 2026-12-15 | ok | pending |
-| tirzepatide | 2026-12-15 | 5 | 2026-12-15 | ok | pending |
+| afamelanotide | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
 | bremelanotide | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
 | cagrilintide | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
 | cjc-1295 | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
 | ghk-cu | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
 | ll-37 | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
 | retatrutide | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
+| semaglutide | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
 | tb-500 | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
+| tesamorelin | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
 | thymosin-alpha-1 | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
 | thymosin-beta-4 | 2026-12-20 | 0 | 2026-12-20 | ok | pending |
+| tirzepatide | 2026-12-20 | 0 | 2026-12-20 | ok | pending |

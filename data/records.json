@@ -14,10 +14,10 @@
       "retrieved_at": "2026-12-16"
     },
     {
-      "id": "ref-d802ef9bc0656848b431",
-      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/217806s000lbl.pdf",
+      "id": "ref-a4836867c35f23cbba7a",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806Orig1s041correctedlbl.pdf",
       "kind": "label",
-      "retrieved_at": "2026-12-16"
+      "retrieved_at": "2026-12-20"
     },
     {
       "id": "ref-605e62fe01ed3a11fef1",
@@ -50,10 +50,10 @@
       "retrieved_at": "2026-12-16"
     },
     {
-      "id": "ref-b192080957db7d3d920d",
-      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/022505s012s013lbl.pdf",
+      "id": "ref-f29684d6eb508d3309b2",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/022505s018lbl.pdf",
       "kind": "label",
-      "retrieved_at": "2026-12-16"
+      "retrieved_at": "2026-12-20"
     },
     {
       "id": "ref-20d71182347f4fdf59c0",
@@ -74,10 +74,10 @@
       "retrieved_at": "2026-12-16"
     },
     {
-      "id": "ref-5d9ee29532b958e62717",
-      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf",
+      "id": "ref-aad23118508618acf12f",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/210797s007lbl.pdf",
       "kind": "label",
-      "retrieved_at": "2026-12-16"
+      "retrieved_at": "2026-12-20"
     },
     {
       "id": "ref-1127dac7f624507ed99b",
@@ -195,7 +195,7 @@
     {
       "id": "tirzepatide-5",
       "compound_id": "tirzepatide",
-      "source_id": "ref-d802ef9bc0656848b431",
+      "source_id": "ref-a4836867c35f23cbba7a",
       "study": "SURMOUNT-1",
       "population": "Adults with obesity or overweight and a related condition, without type 2 diabetes",
       "dose_low": 5,
@@ -213,7 +213,7 @@
     {
       "id": "tirzepatide-6",
       "compound_id": "tirzepatide",
-      "source_id": "ref-d802ef9bc0656848b431",
+      "source_id": "ref-a4836867c35f23cbba7a",
       "study": "SURMOUNT-1",
       "population": "Adults with obesity or overweight and a related condition, without type 2 diabetes",
       "dose_low": 10,
@@ -231,7 +231,7 @@
     {
       "id": "tirzepatide-7",
       "compound_id": "tirzepatide",
-      "source_id": "ref-d802ef9bc0656848b431",
+      "source_id": "ref-a4836867c35f23cbba7a",
       "study": "SURMOUNT-1",
       "population": "Adults with obesity or overweight and a related condition, without type 2 diabetes",
       "dose_low": 15,
@@ -249,7 +249,7 @@
     {
       "id": "tirzepatide-8",
       "compound_id": "tirzepatide",
-      "source_id": "ref-d802ef9bc0656848b431",
+      "source_id": "ref-a4836867c35f23cbba7a",
       "study": "SURMOUNT-2",
       "population": "Adults with type 2 diabetes and BMI ≥27",
       "dose_low": 10,
@@ -266,7 +266,7 @@
     {
       "id": "tirzepatide-9",
       "compound_id": "tirzepatide",
-      "source_id": "ref-d802ef9bc0656848b431",
+      "source_id": "ref-a4836867c35f23cbba7a",
       "study": "SURMOUNT-2",
       "population": "Adults with type 2 diabetes and BMI ≥27",
       "dose_low": 15,
@@ -436,7 +436,7 @@
     {
       "id": "tesamorelin-19",
       "compound_id": "tesamorelin",
-      "source_id": "ref-b192080957db7d3d920d",
+      "source_id": "ref-f29684d6eb508d3309b2",
       "study": "Egrifta SV · label",
       "population": "Adults with HIV-associated lipodystrophy and excess abdominal fat",
       "dose_low": 1.4,
@@ -555,7 +555,7 @@
     {
       "id": "afamelanotide-26",
       "compound_id": "afamelanotide",
-      "source_id": "ref-5d9ee29532b958e62717",
+      "source_id": "ref-aad23118508618acf12f",
       "study": "CUV039",
       "population": "Adults with erythropoietic protoporphyria",
       "dose_low": 16,
@@ -572,7 +572,7 @@
     {
       "id": "afamelanotide-27",
       "compound_id": "afamelanotide",
-      "source_id": "ref-5d9ee29532b958e62717",
+      "source_id": "ref-aad23118508618acf12f",
       "study": "CUV029",
       "population": "Adults with erythropoietic protoporphyria",
       "dose_low": 16,
@@ -836,7 +836,7 @@
       "diluent": "Sterile Water for Injection",
       "diluent_ml": 0.5,
       "resulting_mg_per_ml": 4,
-      "source_id": "ref-b192080957db7d3d920d",
+      "source_id": "ref-f29684d6eb508d3309b2",
       "notes": "2 mg in 0.5 mL equals 4 mg/mL."
     },
     {
@@ -861,7 +861,7 @@
       "region": "US",
       "status": "prescription",
       "citation_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256s031,218316s00lbl.pdf",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-20",
       "detail": "Wegovy injection and tablets."
     },
     {
@@ -906,7 +906,7 @@
       "region": "US",
       "status": "prescription",
       "citation_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s044s045lbl.pdf",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-20",
       "detail": "Mounjaro injection."
     },
     {
@@ -1031,7 +1031,7 @@
       "region": "US",
       "status": "prescription",
       "citation_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=839334d3-8c1d-4c26-9036-2ab524a6ea75",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-20",
       "detail": "Egrifta WR for injection."
     },
     {
@@ -1840,8 +1840,8 @@
       "compound_id": "afamelanotide",
       "region": "US",
       "status": "prescription",
-      "citation_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210797s000lbl.pdf",
-      "checked_at": "2026-12-16",
+      "citation_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/210797s007lbl.pdf",
+      "checked_at": "2026-12-20",
       "detail": "Scenesse implant."
     },
     {

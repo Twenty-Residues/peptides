@@ -21,7 +21,7 @@ Generated 2026-12-20 by `node scripts/check-voice.mjs --write`. Re-run after edi
 
 | Entry | Words | Hook |
 |---|---|---|
-| semaglutide | 11 | FDA-approved for four indications; ~14.9% mean weight loss in STEP 1. |
+| semaglutide | 10 | STEP 1 reported ~14.9% mean weight loss over 68 weeks. |
 | tirzepatide | 11 | Dual GIP/GLP-1 agonist: ~20.9% mean weight loss on the top dose. |
 | retatrutide | 11 | Phase 3 reported 25.0% mean weight loss at the top dose. |
 | aod-9604 | 10 | Lipolysis in animals; company-run human trials failed to beat placebo. |
@@ -45,7 +45,7 @@ Generated 2026-12-20 by `node scripts/check-voice.mjs --write`. Re-run after edi
 | ghrp-2 | 12 | A diagnostic GH test in Japan; never approved as a treatment anywhere. |
 | ghrp-6 | 11 | Raises GH and cortisol in people; never developed as a drug. |
 | hexarelin | 12 | Potent GH release in people; heart claims rest on isolated rat hearts. |
-| afamelanotide | 12 | FDA-approved for a rare porphyria; online ‘melanotan I’ lacks that safety record. |
+| afamelanotide | 10 | The approved implant increased pain-free sunlight exposure in erythropoietic protoporphyria. |
 | ll-37 | 11 | Topical LL-37 showed no overall healing advantage in venous leg ulcers. |
 | thymosin-beta-4 | 11 | The protein behind ‘TB-500’; its Phase 3 dry-eye trials matched placebo. |
 | dihexa | 11 | Rodent data only; its key mechanism paper was retracted in 2025. |
@@ -70,7 +70,7 @@ Generated 2026-12-20 by `node scripts/check-voice.mjs --write`. Re-run after edi
 
 ### semaglutide
 
-- [ ] **review** · numeric claim in hook — “FDA-approved for four indications; ~14.9% mean weight loss in STEP 1.” — confirm a human-tier claim below carries the figure, or soften.
+- [ ] **review** · numeric claim in hook — “STEP 1 reported ~14.9% mean weight loss over 68 weeks.” — confirm a human-tier claim below carries the figure, or soften.
 
 ### sermorelin
 
