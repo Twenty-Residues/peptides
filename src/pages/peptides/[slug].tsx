@@ -16,6 +16,7 @@ import {
   type Source,
 } from "@/lib/peptides";
 import { evidenceFloor, TIERS, TierBadge } from "@/lib/evidence";
+import { sequenceStrip } from "@/lib/sequence-strip";
 import { editorial, site } from "@/lib/site";
 import { categoriesFor } from "@/lib/categories";
 import { relatedPeptides, sharedTopics } from "@/lib/related";
@@ -103,6 +104,7 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
   const region = selectRegion(query.region, req.headers["x-vercel-ip-country"]);
   const entry = jurisdictions.find(r => r.compound_id === p.slug && r.region === region);
   if (!entry) throw new Error(p.slug + ": missing " + region);
+  const floor = evidenceFloor(efficacyTiers(p));
   const headToHead = comparisonsFor(p).map(c => ({
     slug: c.slug, hook: c.hook, other: pairOf(c).find(x => x.slug !== p.slug)!.name,
   }));
@@ -112,14 +114,15 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
     })),
     inTheNews: newsForCompound(p.slug).slice(0, 3),
     listed: records.offers.some((o: { compound_id: string }) => o.compound_id === p.slug),
-    floor: evidenceFloor(efficacyTiers(p)), snap: snapshot(p),
+    floor, snap: snapshot(p),
+    strip: p.sequence ? sequenceStrip(p.sequence.residues, floor) : null,
     overdue: reviewOverdue(p.reviewed, todayIso()),
     dose: doseLink(coverage(p.slug).status),
   } };
 }) satisfies GetServerSideProps;
 
 export default function PeptidePage({
-  p, searchIndex, headToHead, entry, cats, related, inTheNews, listed, floor, snap, overdue, dose,
+  p, searchIndex, headToHead, entry, cats, related, inTheNews, listed, floor, strip, snap, overdue, dose,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const { region, status, detail, citation_url, checked_at } = entry;
   const gloss = statusGloss(floor, p.regulatory?.status ?? null);
@@ -373,8 +376,11 @@ export default function PeptidePage({
           </p>
           {p.sequence && (
             <p className="mt-4 text-sm text-muted">
+              {strip && (
+                <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: strip }} />
+              )}
               Sequence:{" "}
-              <code className="rounded bg-plum-050 px-1.5 py-0.5 font-mono text-plum">
+              <code className="rounded bg-plum-050 px-1.5 py-0.5 font-mono wrap-anywhere text-plum">
                 {p.sequence.residues}
               </code>
               {p.sequence.note && (
