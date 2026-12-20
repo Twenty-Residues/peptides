@@ -68,10 +68,10 @@
       "retrieved_at": "2026-12-20"
     },
     {
-      "id": "ref-53b4fa37921113502c96",
-      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/206321Orig1s000lbl.pdf",
+      "id": "ref-8e1ca6b9b83396c7fd04",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/206321Orig1s024lbl.pdf",
       "kind": "label",
-      "retrieved_at": "2026-12-16"
+      "retrieved_at": "2026-12-20"
     },
     {
       "id": "ref-aad23118508618acf12f",
@@ -504,7 +504,7 @@
     {
       "id": "liraglutide-23",
       "compound_id": "liraglutide",
-      "source_id": "ref-53b4fa37921113502c96",
+      "source_id": "ref-8e1ca6b9b83396c7fd04",
       "study": "Saxenda · Study 1",
       "population": "Adults with obesity or overweight and a related condition, without type 2 diabetes",
       "dose_low": 3,
@@ -516,12 +516,12 @@
       "duration": "56 weeks including escalation",
       "tier": 1,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-20"
     },
     {
       "id": "liraglutide-24",
       "compound_id": "liraglutide",
-      "source_id": "ref-53b4fa37921113502c96",
+      "source_id": "ref-8e1ca6b9b83396c7fd04",
       "study": "Saxenda · Study 2",
       "population": "Adults with overweight or obesity and type 2 diabetes",
       "dose_low": 3,
@@ -533,12 +533,12 @@
       "duration": "56 weeks including escalation",
       "tier": 1,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-20"
     },
     {
       "id": "liraglutide-25",
       "compound_id": "liraglutide",
-      "source_id": "ref-53b4fa37921113502c96",
+      "source_id": "ref-8e1ca6b9b83396c7fd04",
       "study": "Saxenda · Study 3",
       "population": "Adults with obesity or overweight and a related condition, without type 2 diabetes · after dietary run-in",
       "dose_low": 3,
@@ -550,7 +550,7 @@
       "duration": "56 weeks including escalation",
       "tier": 1,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-20"
     },
     {
       "id": "afamelanotide-26",
@@ -1594,8 +1594,8 @@
       "compound_id": "liraglutide",
       "region": "US",
       "status": "prescription",
-      "citation_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/206321Orig1s000lbl.pdf",
-      "checked_at": "2026-12-16",
+      "citation_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/206321Orig1s024lbl.pdf",
+      "checked_at": "2026-12-20",
       "detail": "Saxenda injection."
     },
     {

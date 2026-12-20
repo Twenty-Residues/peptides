@@ -1903,7 +1903,7 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "Slower stomach emptying can change absorption of oral medicines. The label advises against combining Vyleesi with oral naltrexone for alcohol or opioid dependence because reduced naltrexone exposure can compromise treatment.",
+        text: "Vyleesi can slow stomach emptying. The label advises avoiding it with oral drugs that need a minimum concentration to work, such as some antibiotics. A delay can also matter when rapid pain relief is important, as with oral indomethacin. The label advises against combining Vyleesi with oral naltrexone for alcohol or opioid dependence because reduced naltrexone exposure can compromise treatment.",
         source: {
           label: "FDA label – Vyleesi (October 2026)",
           href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf",
@@ -1918,6 +1918,27 @@ export const peptides: Peptide[] = [
       },
       {
         text: "In 10 lactating women after a single dose, estimated infant exposure through milk was 0.132% of the maternal dose adjusted for body weight. Researchers did not assess effects on infants. Data on milk production are unavailable.",
+        source: {
+          label: "FDA label – Vyleesi (October 2026)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf",
+        },
+      },
+      {
+        text: "Across two 24-week RECONNECT trials, researchers randomized 1,267 premenopausal women with HSDD. Study withdrawal for any reason reached 41.9% with bremelanotide versus 16.0% with placebo in the first trial and 43.8% versus 28.4% in the second.",
+        source: {
+          label: "Kingsberg et al., 2019 (RECONNECT trials)",
+          href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6819021/",
+        },
+      },
+      {
+        text: "Only women who finished the trials without a serious adverse event could join the 52-week open-label extension. Of 856 eligible women, 684 enrolled and 272 completed it. Everyone received bremelanotide. Adverse events and withdrawal of consent were common reasons for leaving.",
+        source: {
+          label: "Simon et al., 2019 (RECONNECT extension)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/31599847/",
+        },
+      },
+      {
+        text: "One participant developed acute hepatitis during an uncontrolled extension. Investigators could not rule out a role for Vyleesi. A single case cannot establish causation.",
         source: {
           label: "FDA label – Vyleesi (October 2026)",
           href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf",
@@ -1941,6 +1962,10 @@ export const peptides: Peptide[] = [
         a: "The desire questions asked about the frequency and intensity of interest. A separate question asked how often low desire bothered participants. Neither score counts sexual activity or orgasms.",
       },
       {
+        q: "Did improvements last beyond 24 weeks?",
+        a: "Women in the 52-week extension reported higher desire and less distress than at baseline. Only 272 of 684 entrants finished. Without a continuing placebo group, the study cannot tell how much of the change came from treatment.",
+      },
+      {
         q: "What about erectile dysfunction in men?",
         a: "Early studies examined erectile responses in men. Evidence remains limited, and FDA has not approved Vyleesi for erectile dysfunction.",
       },
@@ -1955,7 +1980,7 @@ export const peptides: Peptide[] = [
     ],
     openQuestions: [
       "How closely do changes in desire scores track the improvements participants consider meaningful?",
-      "What happens to distress and tolerability beyond the 24-week placebo-controlled trials?",
+      "How would distress and adverse effects compare with placebo over a full year, including among women who stop early?",
     ],
     tags: ["melanocortin", "sexual-health", "approved"],
     claims: [
@@ -1989,7 +2014,7 @@ export const peptides: Peptide[] = [
     reviewed: HEALTH_REVIEW,
     changelog: [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA; no change to the indication." },
-      { date: HEALTH_REVIEW, note: "Updated to the October 2026 label. Clarified the indication, unknown mechanism, RECONNECT endpoints, adverse reactions, pregnancy and lactation data." },
+      { date: HEALTH_REVIEW, note: "Updated to the October 2026 label. Clarified the indication, unknown mechanism, RECONNECT endpoints, adverse reactions, pregnancy and lactation data. Added extension eligibility, withdrawals, hepatitis and oral medicine precautions." },
     ],
   },
   {
@@ -2084,38 +2109,108 @@ export const peptides: Peptide[] = [
     name: "Liraglutide",
     aka: ["Saxenda", "Victoza"],
     class: "GLP-1 receptor agonist",
-    hook: "8.0% mean weight loss in SCALE; fewer cardiovascular events in LEADER.",
+    hook: "LEADER found fewer major cardiovascular events in high-risk patients with diabetes.",
     summary:
-      "FDA-approved for type 2 diabetes (2010) and chronic weight management (2014), with a completed cardiovascular outcomes trial and a long safety record. It delivers less weight loss than its weekly successors. The once-daily acylated GLP-1 analog is now largely a generic-era benchmark.",
+      "Adults without diabetes lost 8.0% of their starting weight on average with liraglutide versus 2.6% with placebo over 56 weeks in SCALE. LEADER studied a different group. It found fewer major cardiovascular events in people with type 2 diabetes at high cardiovascular risk.",
     mechanism:
-      "Liraglutide is native GLP-1 with a fatty-acid chain attached, so it binds albumin and survives about a day instead of minutes. It slows gastric emptying, raises glucose-dependent insulin release, and acts on appetite circuits in the brain – the same mechanism semaglutide later stretched to a weekly schedule.",
+      "Liraglutide activates GLP-1 receptors. It increases insulin release when glucose rises, slows stomach emptying and reduces appetite. A fatty acid chain helps it bind to albumin, giving it a half-life of about 13 hours.",
     sequence: {
       residues: "HAEGTFTSDVSSYLEGQAAKEFIAWLVRGRG",
       note: "GLP-1(7-37) with Lys34→Arg and a C16 palmitoyl chain on Lys26 via a γ-glutamyl spacer.",
       source: {
-        label: "FDA label – Saxenda (accessdata)",
-        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/206321Orig1s000lbl.pdf",
+        label: "FDA label – Saxenda (February 2026)",
+        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/206321Orig1s024lbl.pdf",
       },
     },
     regulatory: {
       status: "approved",
       detail:
-        "FDA-approved as Victoza for type 2 diabetes (2010) and as Saxenda for chronic weight management (2014). Generic liraglutide is now available.",
+        "In the US, Saxenda supports weight loss and long-term weight maintenance alongside diet and physical activity. Its indications cover adults with obesity, adults with overweight and a weight-related condition, and adolescents aged 12 or older with obesity who weigh more than 60 kg.",
       source: {
-        label: "FDA label – Saxenda (accessdata)",
-        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/206321Orig1s000lbl.pdf",
+        label: "FDA label – Saxenda (February 2026)",
+        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/206321Orig1s024lbl.pdf",
       },
     },
     safety: [
       {
-        text: "Nausea, diarrhea and constipation lead the adverse-event list and fade for most people. The label carries the class boxed warning for thyroid C-cell tumors seen in rodents, and contraindicates use with a personal or family history of medullary thyroid carcinoma or MEN 2.",
+        text: "Saxenda carries a boxed warning for thyroid C-cell tumors in rodents. Human risk remains uncertain. Contraindications include a personal or family history of medullary thyroid carcinoma, multiple endocrine neoplasia type 2 (MEN 2) and prior serious hypersensitivity to liraglutide or other ingredients.",
         source: {
-          label: "FDA label – Saxenda (accessdata)",
-          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/206321Orig1s000lbl.pdf",
+          label: "FDA label – Saxenda (February 2026)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/206321Orig1s024lbl.pdf",
         },
       },
       {
-        text: "In the LEADER outcomes trial, serious adverse events were no more frequent than placebo over a median of nearly four years, the longest controlled exposure for any GLP-1 agonist at the time.",
+        text: "Nausea, diarrhea and constipation are common. Severe gastrointestinal reactions can occur. Fluid loss from vomiting or diarrhea can lead to acute kidney injury. The label advises against Saxenda in severe gastroparesis.",
+        source: {
+          label: "FDA label – Saxenda (February 2026)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/206321Orig1s024lbl.pdf",
+        },
+      },
+      {
+        text: "Other warnings include acute pancreatitis, gallstones, gallbladder inflammation and increased resting heart rate. Rare reports describe stomach contents entering the lungs during general anesthesia or deep sedation despite fasting. Liraglutide slows stomach emptying.",
+        source: {
+          label: "FDA label – Saxenda (February 2026)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/206321Orig1s024lbl.pdf",
+        },
+      },
+      {
+        text: "Insulin and medicines that stimulate insulin release, such as sulfonylureas, increase the risk of low blood sugar with Saxenda. The label advises against combining Saxenda with another liraglutide product or another GLP-1 receptor agonist.",
+        source: {
+          label: "FDA label – Saxenda (February 2026)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/206321Orig1s024lbl.pdf",
+        },
+      },
+      {
+        text: "In a study of a combined oral contraceptive, both hormones reached peak levels 1.5 hours later with liraglutide. Overall exposure stayed the same for ethinylestradiol and rose 18% for levonorgestrel. Blood levels alone cannot establish contraceptive failure rates.",
+        source: {
+          label: "FDA label – Saxenda (February 2026)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/206321Orig1s024lbl.pdf",
+        },
+      },
+      {
+        text: "The Saxenda label advises stopping when pregnancy is recognized. Weight loss offers no benefit during pregnancy and may harm the fetus. Animal studies found developmental harm.",
+        source: {
+          label: "FDA label – Saxenda (February 2026)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/206321Orig1s024lbl.pdf",
+        },
+      },
+      {
+        text: "For type 2 diabetes, the Victoza label limits use during pregnancy to situations where potential benefit justifies potential fetal risk. Poorly controlled diabetes also carries risks for the pregnancy. Human data cannot establish the risk from liraglutide.",
+        source: {
+          label: "US label – Victoza (DailyMed)",
+          href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4",
+        },
+      },
+      {
+        text: "The label provides no human data on liraglutide in milk, effects on breastfed infants or milk production. Studies found liraglutide in rat milk.",
+        source: {
+          label: "US label – Victoza (DailyMed)",
+          href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4",
+        },
+      },
+      {
+        text: "In a 26-week randomized trial of 72 women with polycystic ovary syndrome (PCOS), menstrual bleeding patterns improved more with liraglutide than with placebo. Researchers also assessed hormones and ovarian structure. These findings cannot establish effects on sexual desire, fertility, live birth or pregnancy safety.",
+        source: {
+          label: "Nylander et al., 2017 (ovarian function in PCOS)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/28479118/",
+        },
+      },
+      {
+        text: "Across the 56-week adult weight trials, 27% stopped Saxenda and 35% stopped placebo for any reason. Adverse reactions accounted for treatment withdrawal in about 10% of the Saxenda group and 4% of the placebo group.",
+        source: {
+          label: "FDA label – Saxenda (February 2026)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/206321Orig1s024lbl.pdf",
+        },
+      },
+      {
+        text: "In the 160-week SCALE study of adults with prediabetes, 1,128 of 2,254 participants finished. Withdrawals reached 47% with liraglutide and 55% with placebo. Researchers did not follow participants after withdrawal, limiting conclusions about later outcomes.",
+        source: {
+          label: "le Roux et al., 2017 (SCALE, 160 weeks)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/28237263/",
+        },
+      },
+      {
+        text: "LEADER followed 9,340 people with type 2 diabetes at high cardiovascular risk for a median of 3.8 years. Among participants who stopped liraglutide because of adverse events, gastrointestinal problems were the most common reason. These results alone cannot establish long-term safety in people without diabetes.",
         source: {
           label: "Marso et al., 2016 (NEJM, LEADER)",
           href: "https://pubmed.ncbi.nlm.nih.gov/27295427/",
@@ -2124,17 +2219,17 @@ export const peptides: Peptide[] = [
     ],
     faqs: [
       {
-        q: "Why choose liraglutide over semaglutide?",
-        a: "Usually cost or availability: it is older and generic. On weight loss it is clearly weaker. On cardiovascular protection in type 2 diabetes it has its own positive outcomes trial, so it is not a lesser drug on every axis.",
+        q: "How do Saxenda and Victoza differ?",
+        a: "Both contain liraglutide. Saxenda targets weight management. Victoza targets blood glucose in type 2 diabetes and reduces the risk of major cardiovascular events in adults with type 2 diabetes and established cardiovascular disease.",
       },
       {
-        q: "Is the daily injection a disadvantage?",
-        a: "For adherence, yes, compared with weekly agents. Pharmacologically the daily schedule just reflects a shorter half-life; the receptor and the effects are the same.",
+        q: "Does more regular bleeding mean fertility improved?",
+        a: "Bleeding patterns and hormone measurements alone cannot show whether someone ovulated, conceived or had a live birth. The 26-week PCOS study cannot answer those questions.",
       },
     ],
     openQuestions: [
-      "Less weight loss than its successors, more years of safety data. For a reader comparing GLP-1s, which number should carry more weight?",
-      "Now a generic-era benchmark. Does going generic change how the newer trials that used it as the comparator should be read?",
+      "How do weight and glucose levels change after people leave long-term treatment?",
+      "How do changes in ovarian function relate to pregnancy and live birth rates in people with PCOS?",
     ],
     tags: ["metabolic", "GLP-1", "approved"],
     claims: [
@@ -2155,20 +2250,21 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "FDA-approved for type 2 diabetes and for chronic weight management.",
+        text: "FDA approved Victoza for glycemic control in type 2 diabetes from age 10 and for cardiovascular risk reduction in adults with type 2 diabetes and established cardiovascular disease.",
         tier: 1,
         kind: "regulatory",
         source: {
-          label: "FDA label – Saxenda (accessdata)",
-          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/206321Orig1s000lbl.pdf",
+          label: "US label – Victoza (DailyMed)",
+          href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4",
         },
       },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
+    updated: HEALTH_REVIEW,
+    reviewed: HEALTH_REVIEW,
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA; no change to the indications." },
+      { date: HEALTH_REVIEW, note: "Separated Saxenda and Victoza indications and pregnancy guidance. Added interaction studies, PCOS outcomes, trial withdrawals and limits of follow-up." },
     ],
   },
   {
