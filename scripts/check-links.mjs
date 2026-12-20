@@ -18,6 +18,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const { peptides } = await import(
   pathToFileURL(join(root, "src/lib/peptides.ts")).href
 );
+const { reviewedStructure } = await import(
+  pathToFileURL(join(root, "src/lib/structures.ts")).href
+);
 // comparisons.ts imports the catalog at runtime, which Node's type stripping
 // cannot resolve without extensions; its few literal records are scanned instead.
 const comparisonsSrc = readFileSync(
@@ -33,6 +36,7 @@ for (const p of peptides) {
   note(p.slug, p.regulatory?.source);
   for (const s of p.safety ?? []) note(p.slug, s.source);
   note(p.slug, p.sequence?.source);
+  if (p.sequence) note(p.slug, reviewedStructure(p.slug, p.sequence)?.diagramSource);
 }
 for (const m of comparisonsSrc.matchAll(/href:\s*"([^"]+)"/g))
   note("comparisons", { href: m[1] });

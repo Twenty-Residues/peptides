@@ -1,12 +1,13 @@
 import type { Sequence } from "./peptides";
 
-// B2 has a single source per diagram. Its locator covers the entire graphic
-// and caption. Pin the reviewed text so an editorial change requires rechecking.
+// Pin the reviewed text so an editorial change requires rechecking.
 export type Diagram =
   | { kind: "backbone"; numbering: string; first: number; last: number;
-      sites: readonly [number, number]; change: "Modified" | "Aib"; attachment: number;
+      sites: readonly [number, number]; changes: readonly ["Modified", "Modified"] | readonly ["Aib", "Aib" | "αMeL"]; attachment: number;
       connector: string; lipid: string; end?: string }
   | { kind: "termini"; core: string; cap: string; end: string }
+  | { kind: "bridged"; core: string; bridge: readonly [number, number]; lipid: string; linker: string }
+  | { kind: "extended"; core: string; extension: string; group: string }
   | { kind: "ring"; end: "Free acid" | "Amide" };
 
 type Structure = {
@@ -30,7 +31,7 @@ const structures: Readonly<Partial<Record<string, Structure>>> = {
     caption: "GLP-1 positions 8 and 34 are modified. A spacer connects Lys26 to a C18 fatty diacid.",
     diagram: {
       kind: "backbone", numbering: "GLP-1 numbering", first: 7, last: 37,
-      sites: [8, 34], change: "Modified", attachment: 26,
+      sites: [8, 34], changes: ["Modified", "Modified"], attachment: 26,
       connector: "Spacer", lipid: "C18 fatty diacid",
     },
   },
@@ -47,7 +48,7 @@ const structures: Readonly<Partial<Record<string, Structure>>> = {
     caption: "The 39-residue chain includes Aib at positions 2 and 13. A linker connects Lys20 to a C20 fatty diacid. The C-terminus is amidated.",
     diagram: {
       kind: "backbone", numbering: "GIP-based analog · 39 residues", first: 1, last: 39,
-      sites: [2, 13], change: "Aib", attachment: 20,
+      sites: [2, 13], changes: ["Aib", "Aib"], attachment: 20,
       connector: "Linker", lipid: "C20 fatty diacid", end: "Amide",
     },
   },
@@ -71,8 +72,8 @@ const structures: Readonly<Partial<Record<string, Structure>>> = {
       residues: "Ac-Nle-cyclo(Asp-His-D-Phe-Arg-Trp-Lys)-OH",
       note: "A cyclic lactam heptapeptide with N-acetylation, non-natural Nle, and a D-Phe. It differs from melanotan II only by a C-terminal free acid (vs amide).",
       source: {
-        label: "FDA label – Vyleesi (accessdata)",
-        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf",
+        label: "FDA label – Vyleesi (October 2026)",
+        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf",
       },
     },
     locator: "Vyleesi label · §11, p. 8",
@@ -94,6 +95,55 @@ const structures: Readonly<Partial<Record<string, Structure>>> = {
     caption: "Six of seven residues form the ring. Acetylated Nle sits outside it. The C-terminus is an amide.",
     diagram: {
       kind: "ring", end: "Amide",
+    },
+  },
+  "retatrutide": {
+    basedOn: {
+      residues: "39-residue peptide with Aib at position 2, α-methylleucine at position 13 and a fatty diacid linked to Lys17",
+      note: "Figure 1g identifies selected modifications. The full sequence has not been independently verified letter by letter.",
+      source: {
+        label: "Li et al., 2024",
+        href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11255275/#Fig1",
+      },
+    },
+    locator: "Li et al., 2024 · Fig. 1g",
+    caption: "The 39-residue chain contains Aib at position 2 and α-methylleucine (αMeL) at position 13. A linker connects Lys17 to a fatty diacid.",
+    diagram: {
+      kind: "backbone", numbering: "Retatrutide · 39 residues", first: 1, last: 39,
+      sites: [2, 13], changes: ["Aib", "αMeL"], attachment: 17,
+      connector: "Linker", lipid: "Fatty diacid",
+    },
+  },
+  "cagrilintide": {
+    basedOn: {
+      residues: "37-residue amylin analog with a Cys2–Cys7 disulfide bridge, an N-terminal lipid and a C-terminal amide",
+      note: "The diagram shows selected features from Figure 1a. The full sequence has not been independently verified letter by letter.",
+      source: {
+        label: "Cao et al., 2025",
+        href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11982234/#Fig1",
+      },
+    },
+    locator: "Cao et al., 2025 · Fig. 1a and text",
+    caption: "A disulfide bridge joins Cys2 and Cys7. A γ-glutamyl linker connects the N-terminus to a C20 fatty diacid. The 37-residue chain ends in an amide.",
+    diagram: {
+      kind: "bridged", core: "Amylin analog · 37 residues", bridge: [2, 7],
+      lipid: "C20 fatty diacid", linker: "γGlu linker",
+    },
+  },
+  "cjc-1295": {
+    basedOn: {
+      residues: "GRF(1–29) core with four substitutions and an added C-terminal lysine derivative carrying the albumin-binding group",
+      note: "This structure represents CJC-1295 with DAC. The cited abstract does not identify the four substitution sites.",
+      source: {
+        label: "Jetté et al., 2005",
+        href: "https://pubmed.ncbi.nlm.nih.gov/15817669/",
+      },
+    },
+    locator: "Jetté et al., 2005 · Abstract",
+    caption: "The GRF(1–29) core has four substitutions. An added lysine derivative at the C-terminus carries the albumin-binding group. This schematic shows CJC-1295 with DAC.",
+    diagram: {
+      kind: "extended", core: "GRF(1–29)", extension: "Lys derivative",
+      group: "Albumin-binding group",
     },
   },
 };

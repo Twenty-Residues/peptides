@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { getPeptide } from "./peptides";
 import { cardTitle, news } from "./news";
 import { headlineSize } from "./og-headline";
 
@@ -29,4 +30,21 @@ test("OG headline steps 62 → 50 → 42 at 90 and 140 characters", () => {
   assert.equal(headlineSize("x".repeat(140)), 50);
   assert.equal(headlineSize("x".repeat(141)), 42);
   for (const n of news) assert.ok(cardTitle(n).length <= 140, `${n.slug}: card headline over 140 chars`);
+});
+
+test("bremelanotide coverage cites the current label alongside the primary records", () => {
+  const entry = getPeptide("bremelanotide")!;
+  const label = entry.regulatory!.source!.href;
+  assert.match(label, /210557s005lbl\.pdf$/);
+  assert.equal(entry.sequence?.source?.href, label);
+  for (const slug of [
+    "vyleesi-bremelanotide-lactation-label-2026",
+    "bremelanotide-reconnect-desire-distress-sexual-events",
+    "fda-warning-letters-five-peptide-sellers-august-2026",
+  ]) {
+    const story = news.find(n => n.slug === slug)!;
+    assert.ok(story.compounds.includes(entry.slug));
+    assert.ok(story.newsReflected?.bremelanotide);
+    assert.ok(story.sources.some(s => s.grade === "primary" && s.href === label));
+  }
 });

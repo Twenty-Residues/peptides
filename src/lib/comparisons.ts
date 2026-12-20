@@ -117,7 +117,7 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
       {
         aspect: "Separate obesity trials",
         a: "Mean 20.9% reduction at 72 weeks on the top dose vs 3.1% on placebo (SURMOUNT-1, Phase 3).",
-        b: "Mean 25.0% reduction at 80 weeks in the highest arm versus 3.9% with placebo in TRIUMPH-1 (hybrid treatment estimate).",
+        b: "Mean 25.0% reduction at 80 weeks in the highest arm versus 3.9% with placebo in TRIUMPH-1 (treatment-regimen estimate).",
         source: fromCatalog("retatrutide", "TRIUMPH-1"),
         second: fromCatalog("tirzepatide", "SURMOUNT-1"),
       },
@@ -331,20 +331,20 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
       {
         aspect: "Receptor profile",
         a: "Several melanocortin receptors. The mechanism of the clinical effect remains unknown.",
-        b: "Broad MC1R/MC3R/MC4R agonist, which is why it tans as well as arouses.",
+        b: "The pilot recorded pigmentation and spontaneous erections in three men.",
         source: fromCatalog("melanotan-ii", "Dorr"),
         second: fromCatalog("bremelanotide", "Vyleesi"),
       },
       {
         aspect: "Status",
-        a: "FDA-approved (Vyleesi, 2019) for HSDD in premenopausal women.",
+        a: "FDA-approved (Vyleesi, 2019) for acquired, generalized HSDD in premenopausal women.",
         b: "Investigational in the cited pilot.",
         source: fromCatalog("bremelanotide", "Vyleesi"),
         second: fromCatalog("melanotan-ii", "Dorr"),
       },
       {
         aspect: "Known safety",
-        a: "Transient blood-pressure rise, nausea, focal hyperpigmentation; not for uncontrolled hypertension.",
+        a: "Blood pressure can rise temporarily. Contraindications include uncontrolled hypertension and known cardiovascular disease.",
         b: "Case reports of rhabdomyolysis with renal dysfunction, priapism, and darkening or atypia of moles.",
         source: fromCatalog("melanotan-ii", "MT-II toxicity"),
         second: fromCatalog("bremelanotide", "Vyleesi"),

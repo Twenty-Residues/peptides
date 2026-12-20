@@ -5,11 +5,18 @@ import { structureSchematic } from "./structure-schematic";
 import { reviewedStructure } from "./structures";
 import { parseSequence } from "./sequence";
 
+const structuralSources = new Map([
+  ["retatrutide", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11255275/#Fig1"],
+  ["cagrilintide", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11982234/#Fig1"],
+  ["cjc-1295", "https://pubmed.ncbi.nlm.nih.gov/15817669/"],
+]);
+
 const supported = [
+  ...structuralSources.keys(),
   "semaglutide", "tirzepatide", "tesamorelin", "bremelanotide", "melanotan-ii",
 ];
 
-test("only the five reviewed prose records get a sourced schematic", () => {
+test("only the eight reviewed prose records get a sourced schematic", () => {
   const shown: string[] = [];
   for (const { slug, sequence } of peptides) {
     if (!sequence) continue;
@@ -17,7 +24,8 @@ test("only the five reviewed prose records get a sourced schematic", () => {
     if (!html) continue;
     shown.push(slug);
     assert.equal(parseSequence(sequence.residues).kind, "prose");
-    assert.ok(sequence.source && html.includes(`href="${sequence.source.href}"`));
+    const href = structuralSources.get(slug) ?? sequence.source?.href;
+    assert.ok(href && html.includes(`href="${href}"`));
     assert.match(html, /<svg aria-hidden="true"/);
     assert.match(html, /<\/svg>.*Structure schematic/);
     assert.doesNotMatch(html, /<script|<foreignObject/);
@@ -62,4 +70,29 @@ test("terminal annotations preserve the free acid versus amide distinction", () 
     assert.match(html, /Acetyl.*Nle.*Asp.*His.*D-Phe.*Arg.*Trp.*Lys/);
     assert.ok(html.includes(slug === "bremelanotide" ? ">Free acid<" : ">Amide<"));
   }
+});
+
+test("retatrutide keeps the two distinct modifications and Lys17 attachment", () => {
+  const sequence = getPeptide("retatrutide")!.sequence!;
+  assert.match(sequence.residues, /Aib at position 2.*α-methylleucine at position 13.*Lys17/);
+  assert.doesNotMatch(sequence.residues, /Aib substitutions|C20/);
+  const html = structureSchematic("retatrutide", sequence)!;
+  assert.match(html, /Aib2<.*αMeL13<.*Lys17<.*Fatty diacid/);
+  assert.doesNotMatch(html, /Aib13|C20|Lys20/);
+  assert.match(html, /Li et al., 2024 · Fig. 1g/);
+});
+
+test("cagrilintide shows a local disulfide bridge and N-terminal lipidation", () => {
+  const html = structureSchematic("cagrilintide", getPeptide("cagrilintide")!.sequence!)!;
+  assert.match(html, /37 residues.*Disulfide bridge.*Cys2.*Cys7.*Amide/);
+  assert.match(html, /N-terminus.*γGlu linker.*C20 fatty diacid/);
+  assert.match(html, /Cao et al., 2025 · Fig. 1a/);
+});
+
+test("CJC-1295 distinguishes the GRF core from its DAC addition", () => {
+  const html = structureSchematic("cjc-1295", getPeptide("cjc-1295")!.sequence!)!;
+  assert.match(html, /with DAC.*Modified core.*C-terminal addition.*GRF\(1–29\).*Lys derivative/);
+  assert.match(html, /4 substitutions.*Albumin-binding group/);
+  assert.match(html, /Jetté et al., 2005 · Abstract/);
+  assert.doesNotMatch(html, /29 residues|D-Ala2|Gln8|Ala15|Leu27/);
 });
