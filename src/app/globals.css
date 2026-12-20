@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "../../scripts/sequence-previews.ts";
 
 /*
  * Deep plum + gold on a soft gray canvas.
@@ -150,4 +151,18 @@ html {
 }
 .menu-toggle:not([open]) .icon-close {
   display: none;
+}
+
+/* The build supplies content only for cards with a complete linear sequence. */
+a.group[href^="/peptides/"] > .mt-auto {
+  container-type: inline-size;
+}
+
+a.group[href^="/peptides/"] > .mt-auto::before {
+  display: block;
+  height: 29px;
+  margin-bottom: 0.75rem;
+  background-position: left center;
+  background-size: contain;
+  background-repeat: no-repeat;
 }
