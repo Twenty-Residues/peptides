@@ -182,6 +182,7 @@ export function cardData(p: Peptide): CardData {
 /** Date of the sourced-review pass that verified every entry below. */
 const REVIEWED = "2026-09-19";
 /** December 2026 status review: Drugs@FDA, PubMed and ClinicalTrials.gov re-checked. */
+const C1A_REVIEW = "2026-12-20";
 const HEALTH_REVIEW = "2026-12-20";
 const DEC_REVIEW = "2026-12-15";
 /**
@@ -644,7 +645,7 @@ export const peptides: Peptide[] = [
       status: "research-only",
       detail: "CJC-1295 has no FDA-approved indication. FDA flags potential immune reactions, peptide impurities and difficulties verifying the active ingredient in compounded products.",
       source: {
-        label: "FDA – Potential safety risks in compounding, CJC-1295",
+        label: "FDA – Compounding safety risks for bulk drug substances",
         href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
       },
     },
@@ -669,7 +670,7 @@ export const peptides: Peptide[] = [
       {
         text: "FDA separately identified serious events associated with CJC-1295, including increased heart rate and widespread blood vessel dilation. Its summary gives no event rate.",
         source: {
-          label: "FDA – Potential safety risks in compounding, CJC-1295",
+          label: "FDA – Compounding safety risks for bulk drug substances",
           href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
         },
       },
@@ -708,7 +709,7 @@ export const peptides: Peptide[] = [
         tier: 1,
         kind: "regulatory",
         source: {
-          label: "FDA – Potential safety risks in compounding, CJC-1295",
+          label: "FDA – Compounding safety risks for bulk drug substances",
           href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
         },
       },
@@ -918,76 +919,75 @@ export const peptides: Peptide[] = [
     name: "TB-500",
     aka: ["Thymosin β4 fragment"],
     class: "Synthetic actin-binding fragment of thymosin β4",
-    hook: "A seven-residue fragment; most cited healing data used the full protein.",
+    hook: "A cardiovascular study has yet to report results for this fragment.",
     summary:
-      "No human trial has tested the fragment itself for recovery or injury, and most of the cited healing research used the full 43-amino-acid thymosin β4 protein instead. TB-500 is a short synthetic peptide (Ac-LKKTETQ) copied from that protein’s actin-binding motif, a distinction the recovery marketing tends to blur.",
+      "The registered TB-500 study examines safety and cardiovascular markers in adults with stable atherosclerotic disease. It has no posted results and does not test injury recovery. TB-500 is a seven-residue fragment of thymosin β4.",
     mechanism:
-      "The LKKTET motif in thymosin β4 binds actin and is linked to cell migration, new blood-vessel formation, and wound repair. TB-500 isolates that motif as a small peptide, but it is chemically distinct from the full protein and behaves differently in the body.",
+      "TB-500 copies part of the actin-binding region of thymosin β4. Researchers distinguish the acetylated fragment from the full protein, the unacetylated sequence and the smaller peptides formed as TB-500 breaks down.",
     sequence: {
       residues: "Ac-LKKTETQ",
-      note: "A synthetic ~7-residue N-acetylated fragment of thymosin β4 (full protein: 43 residues, UniProt P62328). TB-500 and native thymosin β4 are not interchangeable.",
+      note: "The acetyl group caps the seven-residue sequence LKKTETQ. The parent protein contains 43 residues.",
       source: {
-        label: "UniProt – thymosin β4 (P62328)",
-        href: "https://www.uniprot.org/uniprotkb/P62328/entry",
+        label: "Rahaman et al., 2024 (TB-500 and metabolites)",
+        href: "https://pubmed.ncbi.nlm.nih.gov/38382158/",
       },
     },
     regulatory: {
       status: "research-only",
       detail:
-        "Not approved for human use. (Full-length thymosin β4 has been studied clinically for eye conditions, but that is the whole protein, not the TB-500 fragment.)",
+        "TB-500 is investigational in the US. FDA discusses the LKKTETQ fragment separately from full-length thymosin β4 in its review of compounding risks.",
       source: {
-        label: "UniProt – thymosin β4 (P62328)",
-        href: "https://www.uniprot.org/uniprotkb/P62328/entry",
+        label: "FDA – Compounding safety risks for bulk drug substances",
+        href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
       },
     },
     safety: [
       {
-        text: "No human safety data exist for the fragment. Its angiogenesis-promoting activity is a theoretical concern that has not been characterized in people.",
+        text: "FDA flags potential immune reactions to compounded thymosin β4 fragments because peptides can aggregate or contain impurities. Its review identifies no human exposure data for products containing the fragment.",
         source: {
-          label: "Goldstein et al., 2005 (Ann N Y Acad Sci)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/16110805/",
+          label: "FDA – Compounding safety risks for bulk drug substances",
+          href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
+        },
+      },
+      {
+        text: "The cardiovascular trial tracks adverse events over 12 weeks on stable background therapy. It excludes pregnancy and breastfeeding. With no results posted, the record cannot establish interactions, reproductive effects or long-term safety.",
+        source: {
+          label: "ClinicalTrials.gov – TB-500 Phase 1/2 (NCT07487363)",
+          href: "https://clinicaltrials.gov/study/NCT07487363",
         },
       },
     ],
     faqs: [
       {
         q: "Is TB-500 the same as thymosin β4?",
-        a: "No. TB-500 is a small synthetic fragment (Ac-LKKTETQ); thymosin β4 is the full 43-amino-acid protein. Most healing studies used the full protein, so their results don't automatically apply to TB-500.",
+        a: "No. Studies of the full 43-residue protein cannot establish how its acetylated seven-residue fragment affects healing or safety in people.",
       },
     ],
     openQuestions: [
-      "Most cited 'TB-500' research used full-length thymosin β4, a 43-residue protein, not this seven-residue fragment, and nobody has published the test. Does the fragment keep the activity?",
-      "If the fragment turns out to be inert, what explains the volume of positive user reports? If it turns out to be active, why did no company develop it?",
+      "How do adverse event rates compare between the TB-500 and placebo groups?",
+      "How do the effects of the intact fragment and its breakdown products differ in human tissue?",
     ],
-    tags: ["repair", "angiogenesis", "investigational"],
+    tags: ["repair", "investigational"],
     claims: [
       {
-        text: "The first registered randomized trial of the fragment itself, a Phase 1/2 study of cardiovascular biomarkers in stable atherosclerotic disease, was posted in 2026 and is recruiting. It has no results and does not test recovery or injury.",
+        text: "In a fibroblast wound-healing assay, only a breakdown product (Ac-LKKTE) showed significant activity compared with the control. The intact TB-500 fragment did not.",
+        tier: 3,
+        source: {
+          label: "Rahaman et al., 2024 (TB-500 and metabolites)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/38382158/",
+        },
+      },
+      {
+        text: "A registered phase 1/2 trial in stable atherosclerotic cardiovascular disease is recruiting. Its endpoints do not measure tendon or muscle repair.",
         tier: 4,
         source: {
           label: "ClinicalTrials.gov – TB-500 Phase 1/2 (NCT07487363)",
           href: "https://clinicaltrials.gov/study/NCT07487363",
         },
       },
-      {
-        text: "Full-length thymosin β4 promotes cell migration and angiogenesis in vitro and in animal wound models.",
-        tier: 3,
-        source: {
-          label: "Goldstein et al., 2005 (Ann N Y Acad Sci)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/16110805/",
-        },
-      },
-      {
-        text: "No human clinical trial has tested the TB-500 fragment itself for recovery or injury.",
-        tier: 4,
-        source: {
-          label: "Goldstein et al., 2012 (Expert Opin Biol Ther)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/22074294/",
-        },
-      },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
+    updated: C1A_REVIEW,
+    reviewed: C1A_REVIEW,
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -995,6 +995,7 @@ export const peptides: Peptide[] = [
         note: "Cited the no-human-trial claim to the 2012 thymosin β4 review, whose trial list covers only the full protein.",
       },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the first registered trial of the fragment (NCT07487363, no results). Removed a sequence-identity statement from the evidence claims (it stays under Sequence), so the evidence badge reflects the preclinical record." },
+      { date: C1A_REVIEW, note: "Removed two citations to an unrelated fungal identification paper. Separated the acetylated fragment from its metabolites and the full protein." },
     ],
   },
   {
@@ -1002,11 +1003,11 @@ export const peptides: Peptide[] = [
     name: "GHK-Cu",
     aka: ["Copper tripeptide-1"],
     class: "Copper-binding tripeptide",
-    hook: "Small ~12-week topical trials: denser skin, fewer fine lines than vehicle.",
+    hook: "After laser resurfacing, wrinkle scores showed no advantage with GHK-Cu.",
     summary:
-      "It has the strongest human (topical) evidence of the ‘cosmeceutical peptide’ group, though those trials are small and short. The naturally occurring tripeptide (Gly-His-Lys) chelates copper and upregulates collagen, elastin, and repair signaling, with a deep preclinical tissue-remodeling literature behind it.",
+      "In a small randomized study after laser resurfacing, participants using GHK-Cu reported higher satisfaction. Objective assessments found no significant difference in wrinkles or overall skin quality between groups. GHK-Cu is a copper-binding tripeptide.",
     mechanism:
-      "GHK grabs a copper(II) ion to form the active GHK-Cu complex, first isolated from human plasma in the 1970s. In skin and cell studies this complex switches on genes for collagen, elastin, and wound repair, and helps remodel damaged tissue.",
+      "The amino acids glycine, histidine and lysine form GHK, which binds copper. Researchers have studied the resulting complex in cell and tissue models of collagen production and repair.",
     sequence: {
       residues: "GHK",
       note: "The active species is the 1:1 GHK–Cu²⁺ chelate, not the bare peptide.",
@@ -1018,35 +1019,57 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "Used as a cosmetic ingredient, where efficacy claims are unregulated; it has no drug approval for anti-aging. Injectable 'research' GHK-Cu is research-only.",
+        "GHK-Cu appears in cosmetic formulations. FDA addresses injectable GHK-Cu separately in its review of substances proposed for compounding.",
       source: {
-        label: "Pickart & Margolina, 2018 (review, PMC)",
-        href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6073405/",
+        label: "FDA – Compounding safety risks for bulk drug substances",
+        href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
       },
     },
     safety: [
       {
-        text: "Topical use is generally well tolerated. The honest caveat is on evidence, not toxicity: the anti-aging trials are few, small, short, and often industry-linked.",
+        text: "Thirteen participants completed the post-laser study. Redness did not resolve significantly faster with GHK-Cu. Twelve weeks of skin assessments cannot establish long-term safety.",
         source: {
-          label: "Pickart & Margolina, 2018 (review, PMC)",
-          href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6073405/",
+          label: "Miller et al., 2006 (randomized post-laser skin study)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/16847171/",
+        },
+      },
+      {
+        text: "A separate wound study requires pregnancy testing and contraception for participants who could become pregnant. It restricts other topical products at the wound site. The protocol cannot establish pregnancy or breastfeeding safety, fertility effects or drug interactions.",
+        source: {
+          label: "ClinicalTrials.gov – topical GHK-Cu wound study (NCT07437586)",
+          href: "https://clinicaltrials.gov/study/NCT07437586",
+        },
+      },
+      {
+        text: "FDA identifies limited human data for injectable GHK-Cu and a potential for immune reactions related to aggregation or peptide impurities. Topical studies cannot quantify those risks.",
+        source: {
+          label: "FDA – Compounding safety risks for bulk drug substances",
+          href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
         },
       },
     ],
     faqs: [
       {
-        q: "Does GHK-Cu really work on skin?",
-        a: "There is real controlled human evidence for topical use – better than most 'peptide' skincare – but the trials are small and short-term, so treat it as promising rather than proven.",
+        q: "Did the study show that GHK-Cu reduced wrinkles?",
+        a: "Both groups improved after laser resurfacing. At 12 weeks, the researchers found no significant difference in wrinkle improvement between the skin care regimens. Participants rated the regimen containing GHK-Cu more favorably.",
       },
     ],
     openQuestions: [
-      "The topical evidence is the strongest in the cosmeceutical group, the trials are small and short, and the marketing uses the result both ways. Is a 12-week fine-line result a skincare claim or a tissue-remodeling claim?",
-      "GHK-Cu is on FDA's compounding review list, and injectable use has no human trial behind it. Should topical evidence carry any weight for a different route?",
+      "How would the same formulations compare without laser resurfacing?",
+      "How closely do participants’ skin ratings track changes measured by blinded assessors?",
     ],
     tags: ["skin", "repair", "cosmetic", "investigational"],
     claims: [
       {
-        text: "Upregulates collagen, elastin, and repair/remodeling gene programs across cell and tissue models.",
+        text: "After laser resurfacing, the randomized study found higher patient satisfaction with GHK-Cu but no significant advantage in objective wrinkle or skin quality assessments at 12 weeks.",
+        tier: 2,
+        source: {
+          label: "Miller et al., 2006 (randomized post-laser skin study)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/16847171/",
+        },
+      },
+      {
+        text: "Cell and tissue studies link GHK-Cu to collagen production and tissue remodeling.",
         tier: 3,
         source: {
           label: "Pickart & Margolina, 2018 (review, PMC)",
@@ -1054,17 +1077,20 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "Topical GHK-Cu improved skin density and reduced fine lines vs vehicle over ~12 weeks in small controlled studies.",
-        tier: 2,
+        text: "A registered study compares GHK-Cu gel with vehicle gel on acute wounds. Its primary outcome is time to skin closure. No results are posted.",
+        tier: 4,
         source: {
-          label: "ClinicalTrials.gov – cosmetic GHK study (NCT03103906)",
-          href: "https://clinicaltrials.gov/study/NCT03103906",
+          label: "ClinicalTrials.gov – topical GHK-Cu wound study (NCT07437586)",
+          href: "https://clinicaltrials.gov/study/NCT07437586",
         },
       },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
-    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." }],
+    updated: C1A_REVIEW,
+    reviewed: C1A_REVIEW,
+    changelog: [
+      ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
+      { date: C1A_REVIEW, note: "Removed a skin density claim tied to a moisturizer registry that did not identify GHK-Cu. Separated measured outcomes from satisfaction after laser resurfacing." },
+    ],
   },
   {
     slug: "kpv",
@@ -1513,11 +1539,11 @@ export const peptides: Peptide[] = [
     name: "Thymosin alpha-1",
     aka: ["Thymalfasin", "Zadaxin"],
     class: "Immunomodulatory peptide",
-    hook: "Approved in dozens of countries, not the US; no pivotal trial cited.",
+    hook: "The phase 3 sepsis trial found no clear survival benefit.",
     summary:
-      "Approved in dozens of countries (not the US) for chronic hepatitis and as a vaccine adjuvant, with randomized trial data in viral hepatitis and severe sepsis – the best-replicated of the immune and longevity group. The 28-amino-acid peptide boosts T-helper and NK-cell responses.",
+      "In TESTS, adults with sepsis who received thymosin alpha-1 or placebo had similar mortality at 28 days. The trial tested this immune peptide alongside usual care. Separate studies examined chronic viral hepatitis.",
     mechanism:
-      "Thymosin alpha-1 is the acetylated N-terminal fragment of prothymosin alpha. It nudges the immune system toward a Th1 (antiviral) response and enhances T-cell and natural-killer-cell activity, partly through Toll-like receptor signaling – useful where immunity is blunted, as in chronic infection.",
+      "Thymosin alpha-1 is an acetylated fragment of prothymosin alpha. Researchers have studied its effects on immune cells. A change in an immune marker alone cannot establish whether more patients survive.",
     sequence: {
       residues: "Ac-SDAAVDTSSEITTKDLKEKKEVVEEAEN",
       note: "The acetylated N-terminal 28 residues of prothymosin alpha; the N-acetylation is required for activity.",
@@ -1529,7 +1555,7 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "approved-abroad",
       detail:
-        "Approved in dozens of countries (as Zadaxin / thymalfasin) for chronic hepatitis B/C and as a vaccine adjuvant. Not FDA-approved in the United States.",
+        "Thymosin alpha-1 (thymalfasin) has been marketed abroad as Zadaxin. It has no FDA-approved indication in the US. The sepsis trials do not establish regulatory status.",
       source: {
         label: "Naylor, 1999 (Expert Opin Investig Drugs)",
         href: "https://pubmed.ncbi.nlm.nih.gov/15992078/",
@@ -1537,45 +1563,78 @@ export const peptides: Peptide[] = [
     },
     safety: [
       {
-        text: "Generally well tolerated in trials. The clinical evidence base is real but heterogeneous, with some studies limited by design quality – read meta-analyses with that caveat.",
+        text: "In TESTS, 26.8% of patients receiving thymosin alpha-1 and 29.3% receiving placebo had serious adverse events. The difference was not statistically significant. These data concern short treatment in intensive care and cannot establish long-term safety.",
         source: {
-          label: "Wu et al., 2013 (ETASS, Critical Care)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/23327199/",
+          label: "Wu et al., 2025 (BMJ, corrected TESTS trial)",
+          href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11780596/",
+        },
+      },
+      {
+        text: "TESTS excluded pregnant or breastfeeding patients, transplant recipients and people taking certain immunosuppressive treatments. The trial cannot establish safety in these groups or interactions with those treatments.",
+        source: {
+          label: "Wu et al., 2025 (BMJ, corrected TESTS trial)",
+          href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11780596/",
+        },
+      },
+      {
+        text: "The BMJ corrected the survival analyses to include updated follow-up for nine participants. The correction also addressed errors in lymphocyte counts.",
+        source: {
+          label: "BMJ correction to TESTS, May 2025",
+          href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12123687/",
         },
       },
     ],
     faqs: [
       {
-        q: "Is thymosin alpha-1 FDA-approved?",
-        a: "No – it is approved in many other countries (as Zadaxin) but not in the United States, where it remains investigational.",
+        q: "Why do the sepsis trials sound different?",
+        a: "In ETASS, the statistical conclusion depended on the analysis. The larger placebo-controlled TESTS trial found no clear reduction in deaths at 28 days.",
+      },
+      {
+        q: "Did the sepsis trial assess fertility or sexual function?",
+        a: "Researchers measured 28-day mortality and immune markers. Neither outcome establishes an effect on fertility or sexual function.",
       },
     ],
     openQuestions: [
-      "Approved in dozens of countries and not in the US. Is that a verdict on the evidence, or on who filed and where?",
-      "The sepsis trial improved 28-day outcomes. Sepsis trials are notorious for failing to replicate. What would it take for this one to be believed?",
+      "Which immune markers, if any, predict a difference in survival in an independent trial?",
+      "How do adverse events vary with the duration of exposure outside intensive care?",
     ],
     tags: ["immune", "antiviral", "approved-abroad"],
     claims: [
       {
-        text: "Studied in chronic viral hepatitis, alone and combined with interferon.",
+        text: "In the phase 3 TESTS trial, 127 of 542 adults with sepsis (23.4%) died within 28 days with thymosin alpha-1 versus 132 of 547 (24.1%) with placebo. The corrected hazard ratio was 0.97 (95% CI 0.76 to 1.24). The trial found no clear mortality benefit.",
+        tier: 1,
+        source: {
+          label: "Wu et al., 2025 (BMJ, corrected TESTS trial)",
+          href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11780596/",
+        },
+      },
+      {
+        text: "In ETASS, 28-day mortality was 26.0% with thymosin alpha-1 versus 35.0% with usual care. Statistical significance varied by analysis. The unstratified comparison gave P = 0.062 and the log-rank test gave P = 0.049.",
+        tier: 2,
+        source: {
+          label: "Wu et al., 2013 (Critical Care, ETASS)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/23327199/",
+        },
+        supersededBy: {
+          href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11780596/",
+          note: "The larger phase 3 TESTS trial found no clear reduction in 28-day mortality.",
+        },
+      },
+      {
+        text: "Researchers studied thymosin alpha-1 alone and with interferon in chronic viral hepatitis.",
         tier: 2,
         source: {
           label: "Naylor, 1999 (Expert Opin Investig Drugs)",
           href: "https://pubmed.ncbi.nlm.nih.gov/15992078/",
         },
       },
-      {
-        text: "Improved immune measures and 28-day outcomes in severe sepsis in a multicenter randomized trial (ETASS).",
-        tier: 2,
-        source: {
-          label: "Wu et al., 2013 (ETASS, Critical Care)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/23327199/",
-        },
-      },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
-    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA); no centralized EU authorization (EMA register). Approvals in other countries were not individually re-verified." }],
+    updated: C1A_REVIEW,
+    reviewed: C1A_REVIEW,
+    changelog: [
+      ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA); no centralized EU authorization (EMA register). Approvals in other countries were not individually re-verified." },
+      { date: C1A_REVIEW, note: "Revised the ETASS survival claim and added the corrected TESTS trial. The phase 3 evidence grade describes the trial design, not a demonstrated benefit." },
+    ],
   },
 
   // ── Melanocortin ──────────────────────────────────────────────────────────
@@ -2405,9 +2464,9 @@ export const peptides: Peptide[] = [
     name: "LL-37",
     aka: ["Cathelicidin", "hCAP18 (37-residue fragment)"],
     class: "Human antimicrobial peptide",
-    hook: "Human antimicrobial peptide; its Phase 2b leg-ulcer trial missed the primary endpoint.",
+    hook: "Topical LL-37 showed no overall healing advantage in venous leg ulcers.",
     summary:
-      "As a topical drug it has been through a Phase 2b trial in venous leg ulcers that missed its primary endpoint and a small diabetic foot trial in which it increased granulation tissue versus placebo cream. LL-37 is the only human cathelicidin, a 37-residue peptide cut from the hCAP18 precursor in skin, airways and immune cells. It kills microbes, recruits immune cells and promotes vessel growth.",
+      "In 148 patients with venous leg ulcers, topical LL-37 alongside compression showed no significant overall healing advantage over placebo with compression. A smaller diabetic foot study measured granulation tissue, a different outcome. LL-37 is an antimicrobial peptide produced by human cells.",
     mechanism:
       "LL-37 is an amphipathic helix that disrupts bacterial membranes directly and, at lower concentrations, signals to host cells: it is chemotactic for neutrophils and monocytes, drives angiogenesis and keratinocyte migration, and modulates inflammation in both directions depending on context. That breadth is why it is studied for wounds, infection and, experimentally, cancer.",
     sequence: {
@@ -2421,48 +2480,55 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "Not approved in any jurisdiction. A topical formulation has reached Phase 2b; intratumoral injection has been in Phase 1.",
+        "LL-37 remains investigational in the US. The HEAL trial evaluated a topical formulation for venous leg ulcers.",
       source: {
-        label: "Mahlapuu et al., 2021 (Wound Repair Regen, Phase 2b)",
+        label: "Mahlapuu et al., 2021 (HEAL LL-37, phase 2b)",
         href: "https://pubmed.ncbi.nlm.nih.gov/34687253/",
       },
     },
     safety: [
       {
-        text: "Topical LL-37 was tolerated across a 148-patient placebo-controlled trial without a safety signal that stopped development.",
+        text: "Investigators reported that patients tolerated topical LL-37 at both strengths studied alongside compression. This finding cannot establish long-term safety or predict effects after systemic exposure.",
         source: {
-          label: "Mahlapuu et al., 2021 (Wound Repair Regen, Phase 2b)",
+          label: "Mahlapuu et al., 2021 (HEAL LL-37, phase 2b)",
           href: "https://pubmed.ncbi.nlm.nih.gov/34687253/",
         },
       },
       {
-        text: "A Phase 1 intratumoral program in melanoma produced a detailed case report of widespread blistering skin toxicity, a reminder that an immune-activating peptide can activate immunity where you did not intend.",
+        text: "A patient with melanoma developed multiple skin lesions, including a blistering lesion, after injections into tumors. A single case cannot determine frequency or establish causation.",
         source: {
           label: "Dolkar et al., 2018 (J Cutan Pathol)",
           href: "https://pubmed.ncbi.nlm.nih.gov/29665030/",
         },
       },
       {
-        text: "Excess LL-37 is implicated in rosacea and psoriasis, so systemic or high-dose use carries a plausible pro-inflammatory risk. No systemic human safety data exist.",
+        text: "FDA flags potential immune reactions to compounded LL-37. It also cites nonclinical signals of harm to male reproduction and promotion of tumors in some tissues. Human risk remains uncertain.",
         source: {
-          label: "Dürr et al., 2006 (Biochim Biophys Acta review)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/16716248/",
+          label: "FDA – Compounding safety risks for bulk drug substances",
+          href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
+        },
+      },
+      {
+        text: "Researchers observed effects on sperm in laboratory tests of LL-37 alone and with nonoxynol-9. These experiments cannot establish infertility, contraceptive efficacy or clinical drug interactions in people.",
+        source: {
+          label: "Xu et al., 2026 (laboratory sperm study)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42246964/",
         },
       },
     ],
     faqs: [
       {
         q: "Did LL-37 work for leg ulcers?",
-        a: "Not on the trial's primary endpoint. Across all 148 patients healing was no better than placebo. A post-hoc look at the largest wounds found an effect, which is a reason to run another trial, not a result.",
+        a: "The trial found no significant overall difference. Researchers identified a possible benefit in larger ulcers after examining the data. A separate trial would need to test that finding prospectively.",
       },
       {
-        q: "Is injectable LL-37 sold online the same thing?",
-        a: "Chemically it may be. The human data are for a topical cream on chronic wounds and for intratumoral injection in a trial setting. Systemic injection has no human evidence at all.",
+        q: "What do the sperm studies tell us about reproductive health?",
+        a: "Direct exposure of sperm in a laboratory differs from treatment of a skin wound. These findings do not answer questions about sexual function, pregnancy outcomes or breastfeeding.",
       },
     ],
     openQuestions: [
-      "The Phase 2b venous-ulcer trial missed its primary endpoint and a post-hoc subgroup looked promising. Post-hoc subgroups are where both overreach and real signal live. How does a reader tell them apart?",
-      "Your body makes LL-37. Does that make topical dosing lower-risk, or does the body's own tight regulation of it suggest more is not better?",
+      "Would a trial focused on larger ulcers reproduce the subgroup finding?",
+      "How does exposure outside the treated area differ between topical and intratumoral studies?",
     ],
     tags: ["immune", "repair", "anti-inflammatory", "investigational"],
     claims: [
@@ -2470,7 +2536,7 @@ export const peptides: Peptide[] = [
         text: "Did not improve healing of hard-to-heal venous leg ulcers versus placebo in the full population of a Phase 2b RCT; a post-hoc subgroup with large wounds improved.",
         tier: 2,
         source: {
-          label: "Mahlapuu et al., 2021 (Wound Repair Regen, Phase 2b)",
+          label: "Mahlapuu et al., 2021 (HEAL LL-37, phase 2b)",
           href: "https://pubmed.ncbi.nlm.nih.gov/34687253/",
         },
       },
@@ -2491,9 +2557,12 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
-    changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register). The topical program's later Phase 2 trial (NCT05608187) is listed as terminated." }],
+    updated: C1A_REVIEW,
+    reviewed: C1A_REVIEW,
+    changelog: [
+      { date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register). The later trial attribution in this review was withdrawn on December 20." },
+      { date: C1A_REVIEW, note: "Correction to the December 15 entry. The terminated ILP100-Topical study (NCT05608187) tested a different intervention and does not describe the LL-37 program. Added route-specific safety and nonclinical reproductive findings." },
+    ],
   },
   {
     slug: "thymosin-beta-4",
@@ -2541,7 +2610,7 @@ export const peptides: Peptide[] = [
     faqs: [
       {
         q: "Is thymosin β4 the same as TB-500?",
-        a: "No. Thymosin β4 is the whole 43-residue protein studied in the eye trials. TB-500 is a synthetic seven-residue fragment with no human trials of its own. Results for one do not transfer to the other.",
+        a: "No. Thymosin β4 is the whole 43-residue protein studied in the eye trials. TB-500 is a synthetic seven-residue fragment. Its registered cardiovascular study has no posted results. The eye trials cannot establish how the fragment performs.",
       },
       {
         q: "Did the dry-eye trial succeed?",
@@ -2579,11 +2648,12 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
+    updated: C1A_REVIEW,
+    reviewed: C1A_REVIEW,
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Replaced the “Phase 3 ongoing” claim with ARISE-3’s posted Phase 3 results (no difference from placebo) and noted the completed neurotrophic keratopathy Phase 3 (NCT05555589, no results posted)." },
+      { date: C1A_REVIEW, note: "Corrected the FAQ to distinguish TB-500 trial registration from published outcomes." },
     ],
   },
   {

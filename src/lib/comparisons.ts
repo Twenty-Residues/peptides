@@ -203,7 +203,7 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
         aspect: "What it is",
         a: "A synthetic 15-residue peptide derived from a protective protein in gastric juice.",
         b: "A synthetic, acetylated 7-residue fragment of thymosin β4 (Ac-LKKTETQ).",
-        source: fromCatalog("tb-500", "UniProt"),
+        source: fromCatalog("tb-500", "Rahaman"),
       },
       {
         aspect: "Preclinical signal",
@@ -221,8 +221,8 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
       {
         aspect: "Known safety",
         a: "The two-person pilot cannot establish long-term safety.",
-        b: "A registry entry alone cannot establish long-term safety.",
-        source: fromCatalog("tb-500", "ClinicalTrials.gov"),
+        b: "FDA flags potential immune reactions to compounded fragments. Long-term safety remains uncertain.",
+        source: fromCatalog("tb-500", "Compounding safety"),
         second: fromCatalog("bpc-157", "Safety of intravenous"),
       },
     ],
@@ -440,7 +440,7 @@ export const comparisons: Comparison[] = reviews.map(review => {
   for (const d of differences) {
     for (const s of [d.source, d.second]) if (s) sources.set(s.href, s);
   }
-  return { ...review, slug, differences, sources: [...sources.values()], updated: "2026-12-16",
+  return { ...review, slug, differences, sources: [...sources.values()], updated: review.updated ?? "2026-12-16",
     ...(prior?.faqs ? { faqs: prior.faqs } : {}) };
 });
 
