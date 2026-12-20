@@ -1,7 +1,20 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { TIERS } from "./evidence";
+import { parseSequence } from "./sequence";
 import { sequenceStrip } from "./sequence-strip";
+
+test("classifies complete sequences and preserves the original fallback text", () => {
+  assert.deepEqual(parseSequence("GEPPPGKPADDAGLV"), {
+    kind: "one-letter", residues: [..."GEPPPGKPADDAGLV"],
+  });
+  assert.deepEqual(parseSequence("Aib-His-D-2-Nal-D-Phe-Lys-NH₂"), {
+    kind: "three-letter", residues: ["Aib", "His", "D-2-Nal", "D-Phe", "Lys"],
+  });
+  for (const text of ["GLP-1(7-37) backbone with Aib8", "Ac-Unknown-NH₂", "  "]) {
+    assert.deepEqual(parseSequence(text), { kind: "prose", text });
+  }
+});
 
 function tiles(text: string) {
   const markup = sequenceStrip(text, 3);
@@ -25,4 +38,12 @@ test("omits the whole strip for prose, rings and unrecognized notation", () => {
     "Ala-Xxx-Gly", "GHK?", "Ala--Gly", "<script>"]) {
     assert.equal(sequenceStrip(text, 1), null);
   }
+});
+
+test("marks the BPC-157 proline run once and leaves the double aspartate unmarked", () => {
+  const text = "GEPPPGKPADDAGLV";
+  const markup = sequenceStrip(text, 3);
+  assert.deepEqual(markup?.match(/data-run="\d+"/g), ['data-run="3"']);
+  assert.deepEqual(tiles(text), [...text]);
+  assert.doesNotMatch(sequenceStrip("PP", 3)!, /data-run/);
 });
