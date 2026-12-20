@@ -4,13 +4,17 @@ type Palette = { ink: string; fill: string; ring: string; muted: string };
 
 // SVG backgrounds cannot inherit CSS variables. The build supplies the
 // resolved tier palette. Only parser-approved residue codes enter the SVG.
-export function sequencePreview(input: string, width: number, colors: Palette) {
+export function sequencePreview(input: string, size: number | "search", colors: Palette) {
   const parsed = parseSequence(input);
   if (parsed.kind === "prose") return null;
   const { residues } = parsed;
-  const limit = width < 420 ? 8 : 15;
+  const search = size === "search";
+  const width = search ? 184 : size;
+  const limit = search
+    ? (parsed.kind === "one-letter" ? 6 : 2)
+    : (width < 420 ? 8 : 15);
   const gap = 3;
-  const countWidth = 70;
+  const countWidth = search ? 36 : 70;
   const ellipsisWidth = 13;
   const tiles: string[] = [];
   const lines: string[] = [];
@@ -40,5 +44,5 @@ export function sequencePreview(input: string, width: number, colors: Palette) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${countX + countWidth}" height="29" viewBox="0 0 ${countX + countWidth} 29">
 <style>rect{fill:${colors.fill};stroke:${colors.ring};stroke-opacity:.2}text{font:600 13px monospace;text-anchor:middle;fill:${colors.ink}}path{stroke:${colors.ink};stroke-width:2}</style>
 ${tiles.join("")}${lines.join("")}${truncated ? `<text x="${x + 6}" y="16">…</text>` : ""}
-<text x="${countX}" y="16" style="font:12px sans-serif;text-anchor:start;fill:${colors.muted}">${residues.length} residues</text></svg>`;
+<text x="${countX}" y="16" style="font:12px sans-serif;text-anchor:start;fill:${colors.muted}">${residues.length} ${search ? "aa" : "residues"}</text></svg>`;
 }
