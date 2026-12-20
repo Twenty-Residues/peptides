@@ -32,3 +32,14 @@ test("every card with a status mismatch gets a gloss", () => {
   const retatrutide = cardData(peptides.find((p) => p.slug === "retatrutide")!);
   assert.ok(statusGloss(retatrutide.floor, retatrutide.regulatory));
 });
+
+test("doseLink names the gap before the link unless human dose data are established", async () => {
+  const { doseLink } = await import("./copy");
+  assert.equal(doseLink("established").line, null);
+  assert.equal(doseLink("established").prominent, true);
+  for (const s of ["limited", "none"] as const) {
+    assert.ok(doseLink(s).line);
+    assert.equal(doseLink(s).prominent, false);
+    assert.doesNotMatch(doseLink(s).label, /dosage/i);
+  }
+});

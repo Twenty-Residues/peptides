@@ -5,6 +5,7 @@ import type { GetServerSideProps, InferGetServerSidePropsType } from "next";
 import { parseData } from "../../../data/schema";
 import { authority, regions, selectRegion, type Entry } from "../../../data/regions";
 import records from "../../../data/records.json";
+import { coverage } from "../../../data/studies";
 import Link from "next/link";
 import { Disclaimer } from "@/components/Disclaimer";
 import {
@@ -30,6 +31,7 @@ import {
   CORRECTION_LINES,
   DISCLAIMER_LEADS,
   OPEN_QUESTION_CODAS,
+  doseLink,
   pick,
   statusGloss,
 } from "@/lib/copy";
@@ -112,11 +114,12 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
     listed: records.offers.some((o: { compound_id: string }) => o.compound_id === p.slug),
     floor: evidenceFloor(efficacyTiers(p)), snap: snapshot(p),
     overdue: reviewOverdue(p.reviewed, todayIso()),
+    dose: doseLink(coverage(p.slug).status),
   } };
 }) satisfies GetServerSideProps;
 
 export default function PeptidePage({
-  p, searchIndex, headToHead, entry, cats, related, inTheNews, listed, floor, snap, overdue,
+  p, searchIndex, headToHead, entry, cats, related, inTheNews, listed, floor, snap, overdue, dose,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const { region, status, detail, citation_url, checked_at } = entry;
   const gloss = statusGloss(floor, p.regulatory?.status ?? null);
@@ -324,10 +327,6 @@ export default function PeptidePage({
         {p.summary}
       </p>
 
-      <Link prefetch={false} href={`/${p.slug}/dosage`} className="mt-4 inline-block font-medium text-plum-500 underline underline-offset-4">
-        {p.name} dosage in research →
-      </Link>
-
       {listed && (
         <Link prefetch={false} href={`/prices/${p.slug}`} className="mt-3 block font-medium text-plum-500 underline underline-offset-4">
           Compare {p.name} prices per mg →
@@ -422,6 +421,16 @@ export default function PeptidePage({
               </li>
             ))}
         </ul>
+        {/* Dose records: after the evidence, never in the lead */}
+        <div className="mt-6 max-w-prose text-sm">
+          {dose.line && <p className="leading-relaxed text-ink/80">{dose.line}</p>}
+          <Link prefetch={false} href={`/${p.slug}/dosage`}
+            className={dose.prominent
+              ? "inline-block font-medium text-plum-500 underline underline-offset-4"
+              : "mt-1 inline-block text-muted underline underline-offset-4 hover:text-plum"}>
+            {dose.label}
+          </Link>
+        </div>
       </Section>
 
       {/* Safety */}

@@ -68,8 +68,6 @@ const LANGUAGE_RULES = [
  * A finding is allowed only if the flagged line contains that exact text.
  */
 const ALLOW = [
-  // Neutral heading for product-specific FDA label records.
-  ["src/pages/[compound]/dosage.tsx", ">Reconstitution by formulation</h2>"],
   // FDA's stated reasoning, quoted from its August 2026 warning letters.
   ["src/lib/news.ts", "It cites the sale of bacteriostatic water alongside a 'peptide guide' and 'peptide calculator.'"],
   // The name of a federal charge, quoted from DOJ.
