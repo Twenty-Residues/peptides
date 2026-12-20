@@ -6,9 +6,11 @@ import { site } from "@/lib/site";
 import { loadData } from "../../../data/catalog";
 import { amount, studies, coverage, states } from "../../../data/studies";
 import type { Data } from "../../../data/schema";
+import { Disclaimer } from "@/components/Disclaimer";
+import { doseLink } from "@/lib/copy";
 
 const tabs = [["human", "Human"], ["animal", "Animal"], ["in_vitro", "In vitro"]] as const;
-const notice = "Research use only (RUO) · Study records, not medical advice.";
+const notice = "Study records, not medical advice.";
 const link = "font-medium text-plum-500 underline decoration-plum-500/35 underline-offset-4 hover:decoration-current";
 const table = "max-lg:block max-lg:[&_caption]:block max-lg:[&_thead]:sr-only max-lg:[&_tbody]:block max-lg:[&_tr]:block max-lg:[&_tbody_th]:block max-lg:[&_tbody_th]:bg-plum-050 w-full text-left text-sm leading-relaxed [&_th]:text-plum [&_th]:font-semibold [&_th]:p-4 [&_td]:p-4 [&_tr]:align-top [&_tbody_tr]:border-t [&_tbody_tr]:border-line [&_thead]:bg-plum-050";
 const frame = "mt-4 overflow-x-auto rounded-xl border border-line bg-surface";
@@ -21,7 +23,9 @@ export function getStaticPaths() {
 export function getStaticProps({ params }: { params: { compound: string } }) {
   const p = getPeptide(params.compound);
   if (!p) throw new Error("Unknown compound " + params.compound);
-  const { groups, formulations, sources } = studies(loadData(), p.slug);
+  const { groups, formulations: all, sources } = studies(loadData(), p.slug);
+  // Label formulations only for an approved product: the label is the record.
+  const formulations = p.regulatory?.status === "approved" ? all : [];
   const { status, note, reference } = coverage(p.slug);
   const amounts = Object.fromEntries(Object.values(groups).flat().map(r => [r.id, amount(r)]));
   const ids = new Set([...Object.values(groups).flat().flatMap(r => [r.source_id, r.second_source_id]),
@@ -29,6 +33,7 @@ export function getStaticProps({ params }: { params: { compound: string } }) {
   return { props: {
     amounts, p: { name: p.name, slug: p.slug }, groups, formulations, note, reference,
     state: states[status] + (status === "none" ? " for dosing in this review" : ""),
+    gap: doseLink(status).line,
     citations: [...sources.values()].filter(s => ids.has(s.id)),
   } };
 }
@@ -50,7 +55,7 @@ function Citation({ source }: { source: Source }) {
   return <a className={link} href={source.url} rel="noopener noreferrer">{source.title ?? label}</a>;
 }
 
-export default function DosagePage({ amounts, p, groups, formulations, note, reference, state, citations }:
+export default function DosagePage({ amounts, p, groups, formulations, note, reference, state, gap, citations }:
   InferGetStaticPropsType<typeof getStaticProps>) {
   const sources = new Map(citations.map(s => [s.id, s]));
   const rows = Object.values(groups).flat();
@@ -87,9 +92,11 @@ export default function DosagePage({ amounts, p, groups, formulations, note, ref
       <header className="mt-8 max-w-3xl">
         <h1 className="font-serif text-[2rem] break-words leading-tight text-plum sm:text-5xl">{p.name} dosage in research</h1>
         <p className="mt-5 border-l-4 border-gold pl-3 font-semibold text-plum">{state}</p>
+        {gap && <p className="mt-3 text-lg font-medium leading-relaxed text-ink">{gap}</p>}
         <p className="mt-4 text-lg leading-relaxed">{note}</p>
         <a href={reference.href} className={link + " mt-2 inline-block text-sm"}>{reference.label}</a>
         <p className="mt-5 text-sm text-muted">{notice} Evidence grades describe research quality. Amounts reflect specific studies or dated labels. They are not starting doses or recommendations.</p>
+        <Disclaimer className="mt-4 max-w-prose rounded-xl border border-line bg-surface px-4 py-3 text-sm text-muted" />
       </header>
       <nav aria-label="Research populations" className="sticky top-0 z-10 mt-8 flex flex-wrap gap-x-5 border-y border-line bg-background py-2 text-sm font-medium text-plum">
         {tabs.map(([key, label]) => <a className="py-2 hover:underline" href={"#" + key} key={key}>{label} <span className="text-muted">({groups[key].length})</span></a>)}
@@ -97,7 +104,11 @@ export default function DosagePage({ amounts, p, groups, formulations, note, ref
       </nav>
       {tabs.map(([key, label]) => (
         <section key={key} id={key} className="mt-9 scroll-mt-28">
-          <h2 className="font-serif text-3xl text-plum">{label} evidence</h2>
+          <details open={key === "human" || groups[key].length === 0} className="group">
+          <summary className="cursor-pointer list-none">
+            <h2 className="inline font-serif text-3xl text-plum">{label} evidence</h2>
+            {key !== "human" && groups[key].length > 0 && <span className="ml-3 text-sm text-muted group-open:hidden">Show {groups[key].length} {groups[key].length === 1 ? "record" : "records"}. These cannot establish a human dose.</span>}
+          </summary>
           {key === "human" && <p className="mt-2 text-sm text-muted">Only product labels, randomized trials and meta-analyses qualify for this table.</p>}
           {groups[key].length === 0 ?
             <p className="mt-3 text-ink">{p.name} · {label.toLowerCase()} amounts are not verified for this table.</p> :
@@ -125,21 +136,19 @@ export default function DosagePage({ amounts, p, groups, formulations, note, ref
                 </table>
               </div>
             </>}
+          </details>
         </section>
       ))}
       {formulations.length > 0 && <section id="formulations" className="mt-10 scroll-mt-28">
-        <h2 className="font-serif text-3xl text-plum">Reconstitution by formulation</h2>
-        <p className="mt-2 max-w-prose">These label records apply only to the named products. The two formulations are not interchangeable.</p>
+        <h2 className="font-serif text-3xl text-plum">Label formulations</h2>
+        <p className="mt-2 max-w-prose">The approved products differ in vial content and labeled concentration and are not interchangeable. Preparation is set by each product&apos;s label; follow the source link.</p>
         <div className={frame} tabIndex={0} role="region" aria-label="Formulation records">
           <table className={table + " lg:min-w-[760px]"}>
             <caption className="caption-bottom p-4 text-left text-xs text-muted">{notice}</caption>
-            <thead><tr>{["Formulation", "Vial", "Diluent", "Added volume", "Final strength", "Label arithmetic", "Source"].map(h => <th scope="col" key={h}>{h}</th>)}</tr></thead>
+            <thead><tr>{["Formulation", "Vial", "Labeled concentration", "Source"].map(h => <th scope="col" key={h}>{h}</th>)}</tr></thead>
             <tbody>{formulations.map(f => <tr key={f.id}>
-              <th scope="row">{f.formulation}</th><Cell label="Vial">{f.vial_mg} mg</Cell><Cell label="Diluent">{f.diluent}
-                {formulations.some(other => other.formulation === f.formulation && other.vial_mg === f.vial_mg && other.diluent !== f.diluent) &&
-                  <strong className="block text-caution">Contested diluent · compare labels</strong>}
-              </Cell>
-              <Cell label="Volume">{f.diluent_ml} mL</Cell><Cell label="Strength">{f.resulting_mg_per_ml} mg/mL</Cell><Cell label="Calculation">{f.notes}</Cell>
+              <th scope="row">{f.formulation}</th><Cell label="Vial">{f.vial_mg} mg</Cell>
+              <Cell label="Concentration">{f.resulting_mg_per_ml} mg/mL</Cell>
               <Cell label="Source"><Citation source={sources.get(f.source_id)!} /></Cell>
             </tr>)}</tbody>
           </table>

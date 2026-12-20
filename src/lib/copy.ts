@@ -78,3 +78,26 @@ export const OPEN_QUESTION_CODAS = [
   "The record cannot yet, and we will not guess. Send us the strongest argument either way.",
   "Settle them wherever you argue, and send us the strongest case from either camp.",
 ] as const;
+
+/** How much human dose data the dosage review found (data/studies.ts). */
+export type DoseCoverage = "established" | "limited" | "none";
+
+/**
+ * The monograph's pointer to the dose records. It sits after the evidence,
+ * never in the lead, and it says what is missing before it says where to
+ * click: a link titled "dosage" on a compound with no human trial implies a
+ * dose exists to be found.
+ */
+export function doseLink(status: DoseCoverage): { line: string | null; label: string; prominent: boolean } {
+  if (status === "established") {
+    return { line: null, label: "Doses and routes used in the cited studies →", prominent: true };
+  }
+  return {
+    line:
+      status === "limited"
+        ? "Human dose evidence in this review is limited. Each record comes with a note on what it can and cannot show."
+        : "No verified human dose data exist. Any reported amounts come from animal or cell studies.",
+    label: "Study dose records →",
+    prominent: false,
+  };
+}
