@@ -48,6 +48,37 @@ function Drawing({ diagram: d }: { diagram: Diagram }) {
       <text x="295" y="137">C-terminus</text>
     </>;
   }
+  if (d.kind === "bridged") {
+    const [from, to] = d.bridge;
+    return <>
+      <text x="170" y="21">{d.core}</text>
+      <text x="129" y="51">Disulfide bridge</text>
+      <path d="M89 105V82Q89 68 103 68H155Q169 68 169 82V105" />
+      <path d="M24 105H89 M24 105V197H103" />
+      <path d="M89 105H169" strokeDasharray="3 3" />
+      <circle cx="24" cy="105" r="4" />
+      {tile(89, 105, 62, `Cys${from}`)}
+      {tile(169, 105, 62, `Cys${to}`)}
+      <text x="224" y="105">…</text>
+      {tile(289, 105, 76, "Amide")}
+      <text x="68" y="141">N-terminus</text>
+      <text x="289" y="141">C-terminus</text>
+      <text x="78" y="174">{d.linker}</text>
+      {tile(173, 197, 156, d.lipid, true)}
+    </>;
+  }
+  if (d.kind === "extended") {
+    return <>
+      <text x="170" y="21">CJC-1295 with DAC</text>
+      <text x="83" y="59">Modified core</text>
+      <text x="249" y="59">C-terminal addition</text>
+      <path d="M83 97H249V183H170" />
+      {tile(83, 97, 124, d.core)}
+      {tile(249, 97, 144, d.extension, true)}
+      <text x="83" y="138">4 substitutions</text>
+      {tile(170, 183, 212, d.group)}
+    </>;
+  }
   const position = (site: number) => 20 + 300 * (site - d.first) / (d.last - d.first);
   const branch = position(d.attachment);
   return <>
@@ -55,15 +86,16 @@ function Drawing({ diagram: d }: { diagram: Diagram }) {
     <path d={`M20 96H320 M20 90V102 M320 90V102 M${branch} 96V176`} />
     <text x="20" y="120">{d.first}</text>
     <text x="320" y="120">{d.last}</text>
-    {d.sites.map(site => {
+    {d.sites.map((site, index) => {
       const x = position(site);
-      const named = d.change === "Aib";
+      const change = d.changes[index];
+      const named = change !== "Modified";
       const center = named ? Math.max(38, x) : Math.max(51, Math.min(289, x));
       return <g key={site}>
         <path d={`M${x} 96L${center} 69`} />
         <circle cx={x} cy="96" r="4" />
-        {tile(center, 53, named ? 60 : 80, named ? `Aib${site}` : `Pos. ${site}`)}
-        {!named && <text x={center + (x < 70 ? 19 : x > 270 ? -19 : 0)} y="120">{d.change}</text>}
+        {tile(center, 53, named ? 60 : 80, named ? `${change}${site}` : `Pos. ${site}`)}
+        {!named && <text x={center + (x < 70 ? 19 : x > 270 ? -19 : 0)} y="120">{change}</text>}
       </g>;
     })}
     {tile(branch, 96, 68, `Lys${d.attachment}`, true)}
@@ -79,7 +111,7 @@ function Drawing({ diagram: d }: { diagram: Diagram }) {
 export function structureSchematic(slug: string, sequence: Sequence) {
   const record = reviewedStructure(slug, sequence);
   if (!record) return null;
-  const { diagram, caption, locator, basedOn } = record;
+  const { diagram, caption, locator, basedOn, diagramSource } = record;
   const height = diagram.kind === "ring" ? 244 : diagram.kind === "termini" ? 162 : 236;
   return renderToStaticMarkup(
     <span className="mb-4 grid max-w-3xl gap-3 rounded-xl border border-line bg-surface p-3 sm:grid-cols-2 sm:items-center sm:p-4">
@@ -94,8 +126,8 @@ export function structureSchematic(slug: string, sequence: Sequence) {
         <span className="mb-1 block font-medium text-plum">Structure schematic</span>
         {caption}
         <a className="mt-2 block text-plum-500 underline underline-offset-4"
-          href={basedOn.source.href} target="_blank" rel="noopener noreferrer">
-          {locator}<span className="sr-only"> (opens in a new tab)</span>
+          href={diagramSource?.href ?? basedOn.source.href} target="_blank" rel="noopener noreferrer">
+          {diagramSource && `${diagramSource.label} · `}{locator}<span className="sr-only"> (opens in a new tab)</span>
         </a>
       </span>
     </span>,
