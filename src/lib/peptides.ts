@@ -561,24 +561,52 @@ export const peptides: Peptide[] = [
     },
     safety: [
       {
-        text: "Gastrointestinal symptoms were the most common adverse events in phase 2. Heart rate rose more at higher doses, peaked at week 24 and then declined.",
+        text: "Gastrointestinal symptoms were the most common adverse events in the 48-week phase 2 study. Heart rate rose more at higher doses, peaked at week 24 and then declined.",
         source: {
           label: "Jastreboff et al., 2023 (NEJM, Phase 2)",
           href: "https://pubmed.ncbi.nlm.nih.gov/37366315/",
         },
       },
       {
-        text: "In both knee osteoarthritis trials, serious adverse events occurred more often with retatrutide than with placebo. These counts include events regardless of cause.",
+        text: "In the knee osteoarthritis trials at 68 weeks (TRIUMPH-4) and 80 weeks (TRIUMPH-1-OA), serious adverse events occurred more often with retatrutide than with placebo. These counts include events regardless of cause.",
         source: {
           label: "Schnitzer et al., 2026 (NEJM, TRIUMPH-4)",
           href: "https://pubmed.ncbi.nlm.nih.gov/43001755/",
+        },
+      },
+      {
+        text: "In TRIUMPH-4, 14 of 147 participants in the 9 mg group and 16 of 148 in the 12 mg group had a serious adverse event, compared with 3 of 149 on placebo. Safety follow-up extended to 72 weeks. One participant died in each active group and none in the placebo group. These counts do not establish causation.",
+        source: {
+          label: "ClinicalTrials.gov – NCT05931367",
+          href: "https://clinicaltrials.gov/study/NCT05931367",
+        },
+      },
+      {
+        text: "A completed study in postmenopausal women examined blood levels of ethinyl estradiol and drospirenone with retatrutide. The registry has no posted results. The study cannot determine contraceptive failure rates.",
+        source: {
+          label: "ClinicalTrials.gov – NCT06039826",
+          href: "https://clinicaltrials.gov/study/NCT06039826",
+        },
+      },
+      {
+        text: "A separate trial is tracking cardiovascular and kidney outcomes. The registry has no posted results. Weight loss alone cannot establish fewer heart attacks or strokes.",
+        source: {
+          label: "ClinicalTrials.gov – NCT06383390",
+          href: "https://clinicaltrials.gov/study/NCT06383390",
+        },
+      },
+      {
+        text: "FDA warns about products sold directly to consumers under research labels. Their quality is uncertain. Reports about products sold outside trials cannot supply trial adverse-event rates.",
+        source: {
+          label: "FDA – Unapproved GLP-1 drugs and weight loss",
+          href: "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss",
         },
       },
     ],
     faqs: [
       {
         q: "What do these results tell us about fertility or sexual function?",
-        a: "TRIUMPH-1 measured weight, knee pain and sleep apnea. Those results cannot establish changes in desire, erectile function or fertility, or determine pregnancy risk.",
+        a: "TRIUMPH-1 measured weight, knee pain and sleep apnea. Those results cannot establish changes in desire, erectile function, ovulation or fertility. They also cannot establish pregnancy safety, transfer into breast milk or effects on breastfed infants.",
       },
       {
         q: "Are products labeled for research equivalent to the trial drug?",
@@ -646,6 +674,7 @@ export const peptides: Peptide[] = [
     changelog: [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Added the published Phase 3 TRIUMPH-1 result (NEJM, 2026) as Tier 1; confirmed no approval in Drugs@FDA." }, { date: DEC_REVIEW, note: "Added the published TRIUMPH-4 knee-osteoarthritis and TRIUMPH-2 sleep-apnea results (NEJM, 2026) as Tier 1 claims, so the entry matches the news desk. Reviewed against those records." },
       { date: HEALTH_REVIEW, note: "Corrected positions 2 and 13 and the Lys17 attachment against Figure 1g. Updated safety, US status and the limits of the trial outcomes." },
+      { date: HEALTH_REVIEW, note: "Added TRIUMPH-4 safety denominators, follow-up and separate records for contraceptive exposure and cardiovascular outcomes." },
     ],
   },
   {
@@ -887,21 +916,21 @@ export const peptides: Peptide[] = [
     ],
     safety: [
       {
-        text: "The two trials lasted 28 and 49 days. Investigators reported no serious adverse reactions in those studies. Short follow-up limits conclusions about longer exposure.",
+        text: "The two trials of CJC-1295 with DAC lasted 28 and 49 days. After one exposure, GH rose for at least six days and IGF-1 for nine to eleven days. Investigators reported no serious adverse reactions in those studies. Neither trial included ipamorelin. They cannot establish combined safety or long-term effects on glucose regulation.",
         source: {
           label: "Teichman et al., 2006 (J Clin Endocrinol Metab)",
           href: "https://pubmed.ncbi.nlm.nih.gov/16352683/",
         },
       },
       {
-        text: "FDA separately identified serious events associated with CJC-1295, including increased heart rate and widespread blood vessel dilation. Its summary gives no event rate.",
+        text: "FDA separately identified serious events associated with CJC-1295, including increased heart rate and widespread blood vessel dilation. The reports cannot establish how often these events occur or whether risk differs between DAC and DAC-free products.",
         source: {
           label: "FDA – Compounding safety risks for bulk drug substances",
           href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
         },
       },
       {
-        text: "A review found no established improvement in sexual function, strength or recovery in healthy men despite the hormone response.",
+        text: "A review found no established improvement in sexual function, strength or recovery in healthy men despite the hormone response. That conclusion does not settle outcomes in people with diagnosed hormone deficiencies.",
         source: {
           label: "Cheng & Witherspoon, 2026 (Canadian Urological Association Journal)",
           href: "https://pubmed.ncbi.nlm.nih.gov/43209787/",
@@ -950,6 +979,7 @@ export const peptides: Peptide[] = [
       },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: HEALTH_REVIEW, note: "Distinguished DAC from DAC-free peptides, separated hormone changes from sexual outcomes and added FDA safety reports." },
+      { date: HEALTH_REVIEW, note: "Distinguished hormone response times from trial duration and clarified that neither DAC trial tested ipamorelin." },
     ],
   },
   {
@@ -1653,11 +1683,11 @@ export const peptides: Peptide[] = [
     slug: "selank",
     name: "Selank",
     class: "Tuftsin-derived heptapeptide",
-    hook: "Registered in Russia for anxiety; the trial data are small and unreplicated.",
+    hook: "A small study found similar anxiety relief with Selank and medazepam.",
     summary:
-      "A registered prescription drug in Russia, its home market; rigorous international trial data are scarce. Selank is a synthetic analog of the immunopeptide tuftsin, developed in Russia as an anxiolytic and studied for anxiety and cognition.",
+      "Researchers compared 30 people receiving Selank with 32 receiving medazepam for generalized anxiety disorder or neurasthenia. They reported similar changes in anxiety. This comparison cannot establish equivalent safety.",
     mechanism:
-      "Selank extends the natural tetrapeptide tuftsin with a Pro-Gly-Pro tail that makes it more stable. It is reported to influence GABA/serotonin signaling and enkephalin turnover, producing anxiety relief without the sedation associated with benzodiazepines – chiefly in Russian studies.",
+      "Selank extends the four amino acids of tuftsin with a Pro-Gly-Pro tail. Laboratory work suggests it can alter how GABA receptors respond. The clinical study measured symptoms and enkephalin activity.",
     sequence: {
       residues: "TKPRPGP",
       note: "Tuftsin (TKPR) plus a stabilizing Pro-Gly-Pro tail. Widely reported but secondary-sourced.",
@@ -1665,42 +1695,74 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "approved-abroad",
       detail:
-        "Registered as a prescription anxiolytic in Russia. Not approved by the FDA or EMA.",
+        "Russian product instructions describe nonprescription nasal drops for anxiety and related symptoms. This information applies to the nasal product sold in Russia.",
       source: {
-        label: "Zozulia et al., 2008 (Selank in GAD, PubMed)",
-        href: "https://pubmed.ncbi.nlm.nih.gov/18454096/",
+        label: "Russian product instructions – Selank nasal drops",
+        href: "https://selank.ru/o-selanke/instruktsiya/",
       },
     },
-    faqs: [
-      {
-        q: "Is Selank proven to treat anxiety?",
-        a: "It is used clinically in Russia and small studies there report anxiolytic effects, but it has not been validated in large independent Western trials.",
-      },
-    ],
     safety: [
       {
-        text: "In the Russian clinical literature it is described as free of sedation, dependence, and withdrawal, the usual liabilities of GABAergic anxiolytics. Those reports are small and not independently replicated.",
+        text: "The instructions list unpleasant taste and possible allergic reactions. They contraindicate use during pregnancy and breastfeeding because safety and efficacy studies are lacking.",
+        source: {
+          label: "Russian product instructions – Selank nasal drops",
+          href: "https://selank.ru/o-selanke/instruktsiya/",
+        },
+      },
+      {
+        text: "The study used symptom scales and blood tests. The abstract does not describe a dedicated sedation assessment or follow-up after stopping to detect withdrawal or dependence. Lower anxiety scores cannot establish changes in sexual desire, sexual function or fertility.",
         source: {
           label: "Zozulia et al., 2008 (Selank in GAD, PubMed)",
           href: "https://pubmed.ncbi.nlm.nih.gov/18454096/",
         },
       },
       {
-        text: "The proposed mechanism is allosteric modulation of GABA-A receptors, which means interactions with benzodiazepines and other GABAergic drugs are plausible and have not been systematically studied in people.",
+        text: "The product instructions state that Selank does not cause dependence or habituation. The short clinical report does not independently establish that claim.",
+        source: {
+          label: "Russian product instructions – Selank nasal drops",
+          href: "https://selank.ru/o-selanke/instruktsiya/",
+        },
+      },
+      {
+        text: "Laboratory findings raise a question about interactions with drugs that act on GABA receptors. They cannot predict sedation or other effects in people.",
         source: {
           label: "Vyunova et al., 2018 (Protein Pept Lett)",
           href: "https://pubmed.ncbi.nlm.nih.gov/30255741/",
         },
       },
+      {
+        text: "Researchers tested Selank with diazepam in rats under stress. The study cannot quantify the risk of combining them in people.",
+        source: {
+          label: "Kasian et al., 2017 (animal study)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/28280289/",
+        },
+      },
+      {
+        text: "FDA flags possible immune reactions to compounded Selank acetate on some routes due to aggregates or impurities. The review does not quantify risk for the Russian nasal drops.",
+        source: {
+          label: "FDA – Compounding safety risks for bulk drug substances",
+          href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: "Does Selank avoid sedation?",
+        a: "The report describes anxiety symptoms and fatigue. It does not provide comparative rates of drowsiness or establish how alert people remain.",
+      },
+      {
+        q: "Does the study show what happens after stopping?",
+        a: "The abstract gives no duration of observation after treatment or systematic assessment of withdrawal symptoms.",
+      },
     ],
     openQuestions: [
-      "A registered prescription drug in Russia with almost no trial data indexed in the West. Is that a regulatory gap, a translation gap, or evidence of a lower bar?",
-      "The comparator in its key study was a benzodiazepine. Matching one on anxiety without sedation would matter if replicated. What would replication need to look like to convince either side?",
+      "How often do people experience drowsiness during treatment?",
+      "What symptoms occur after people stop Selank?",
     ],
     tags: ["neuro", "anxiolytic", "frontier", "approved-abroad"],
     claims: [
       {
-        text: "Comparable anxiolytic effect to a benzodiazepine, with added anti-asthenic effects, in a small Russian study of generalized anxiety and neurasthenia.",
+        text: "A study of 62 patients reported similar anxiety relief with Selank and medazepam.",
         tier: 4,
         source: {
           label: "Zozulia et al., 2008 (Selank in GAD, PubMed)",
@@ -1708,32 +1770,33 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "Registered as a prescription anxiolytic in Russia; not approved by the FDA or EMA.",
+        text: "Russian instructions classify Selank nasal drops as a nonprescription medicine.",
         tier: 1,
         kind: "regulatory",
         source: {
-          label: "Zozulia et al., 2008 (Selank in GAD, PubMed)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/18454096/",
+          label: "Russian product instructions – Selank nasal drops",
+          href: "https://selank.ru/o-selanke/instruktsiya/",
         },
       },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
+    updated: HEALTH_REVIEW,
+    reviewed: HEALTH_REVIEW,
     changelog: [
       ...VERIFIED_LOG,
       { date: "2026-10-01", note: "Added safety section." },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register). The Russian registration was not re-verified: the Russian state register was unreachable from our checks." },
+      { date: HEALTH_REVIEW, note: "Corrected prescription status using nasal product instructions. Qualified sedation, withdrawal and interaction claims." },
     ],
   },
   {
     slug: "semax",
     name: "Semax",
     class: "ACTH (4-10) analog",
-    hook: "Used in Russian stroke care; the efficacy data are Russian and unreplicated.",
+    hook: "A stroke study linked higher BDNF levels with better daily function.",
     summary:
-      "The clinical efficacy data are overwhelmingly Russian and unreplicated abroad, though it is used clinically in Russia, including in stroke. Semax is a short peptide derived from ACTH and studied for neuroprotection and cognition; the mechanism work on BDNF and dopamine signaling is Western-indexed.",
+      "A study of 110 people after ischemic stroke compared earlier and later rehabilitation with and without Semax. People receiving Semax had higher blood levels of brain-derived neurotrophic factor (BDNF). The association with recovery cannot establish that BDNF caused the improvement.",
     mechanism:
-      "Semax is ACTH(4-7) with a Pro-Gly-Pro tail that removes the hormone activity and adds stability. In animal work it raises BDNF and TrkB signaling – pathways tied to neuron survival and plasticity – the mechanistic basis for its nootropic and neuroprotective reputation.",
+      "Semax combines an ACTH fragment with a Pro-Gly-Pro tail. Researchers studied BDNF and its receptor TrkB in rat brain tissue. Those results cannot establish how recovery occurs in people.",
     sequence: {
       residues: "MEHFPGP",
       note: "ACTH(4-7) (Met-Glu-His-Phe) plus a stabilizing Pro-Gly-Pro tail.",
@@ -1745,42 +1808,67 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "approved-abroad",
       detail:
-        "Registered in Russia as an intranasal drug for cognitive/cerebrovascular indications and stroke. Not approved by the FDA or EMA.",
+        "Russian instructions for Semax 1% nasal drops describe their use alongside other care in acute moderate or severe ischemic stroke. This indication is distinct from the later rehabilitation study.",
       source: {
-        label: "Dolotov et al., 2006 (Neuroscience)",
-        href: "https://pubmed.ncbi.nlm.nih.gov/16996037/",
+        label: "Russian product instructions – Semax 1% nasal drops",
+        href: "https://semax.ru/upload/iblock/fcd/fcd41345266f1ee84ac10364c17c904e.pdf",
       },
     },
-    faqs: [
-      {
-        q: "Is Semax an approved stroke treatment?",
-        a: "In Russia it is used clinically, including in stroke care. It has not been approved or validated in large Western randomized trials.",
-      },
-    ],
     safety: [
       {
-        text: "Decades of Russian clinical use, including in stroke patients, have not produced reports of serious drug-related harm, but that record consists of open or lightly controlled studies rather than formal pharmacovigilance.",
+        text: "The instructions list pregnancy, breastfeeding, age under 18, hypersensitivity, acute psychiatric disorders, anxiety disorders and a history of seizures as contraindications. They cite a lack of clinical studies in pregnancy and lactation. Prolonged use may irritate the nose.",
+        source: {
+          label: "Russian product instructions – Semax 1% nasal drops",
+          href: "https://semax.ru/upload/iblock/fcd/fcd41345266f1ee84ac10364c17c904e.pdf",
+        },
+      },
+      {
+        text: "The instructions discourage combining Semax with nasal medicines that constrict local blood vessels.",
+        source: {
+          label: "Russian product instructions – Semax 1% nasal drops",
+          href: "https://semax.ru/upload/iblock/fcd/fcd41345266f1ee84ac10364c17c904e.pdf",
+        },
+      },
+      {
+        text: "Rehabilitation began about 89 or 214 days after stroke. These figures describe when rehabilitation began. The abstract gives no follow-up duration after treatment. The study used two ten-day courses separated by 20 days. The abstract gives no systematic account of delayed harm or interactions with antiplatelet or anticoagulant medicines.",
         source: {
           label: "Gusev et al., 2018 (Zh Nevrol Psikhiatr)",
           href: "https://pubmed.ncbi.nlm.nih.gov/29798983/",
         },
       },
       {
-        text: "Semax raises circulating BDNF in treated patients. Growth-factor elevation is the mechanism behind its claimed benefits and also the reason long-term effects outside the Russian data are an open question.",
+        text: "Researchers measured BDNF, motor performance and daily function on the Barthel Index. None measures sexual function, fertility or transfer into breast milk.",
         source: {
           label: "Gusev et al., 2018 (Zh Nevrol Psikhiatr)",
           href: "https://pubmed.ncbi.nlm.nih.gov/29798983/",
         },
+      },
+      {
+        text: "FDA identifies possible immune reactions to compounded Semax on some routes because of aggregation or peptide impurities. Limited safety reports cannot establish how often serious events occur.",
+        source: {
+          label: "FDA – Compounding safety risks for bulk drug substances",
+          href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: "What did the rehabilitation study show?",
+        a: "Higher BDNF levels correlated with better Barthel scores. Rehabilitation timing also mattered. The study abstract does not establish randomized allocation or isolate the effect of other stroke treatments.",
+      },
+      {
+        q: "Does a change in BDNF establish a memory benefit?",
+        a: "No. The study assessed movement and daily activities after stroke. It cannot establish cognitive benefits in healthy people.",
       },
     ],
     openQuestions: [
-      "The mechanism work on BDNF and TrkB is Western-indexed; the efficacy work is entirely Russian. Should a reader weight the two literatures differently, and on what basis?",
-      "Used in Russian stroke care for decades. If it worked as described, what would the Western literature look like today? If it did not, what would the Russian literature look like?",
+      "How does recovery compare when rehabilitation starts at the same time in both groups?",
+      "What adverse events occur after treatment ends?",
     ],
     tags: ["neuro", "nootropic", "frontier", "approved-abroad"],
     claims: [
       {
-        text: "Regulated BDNF and TrkB expression in rat hippocampus – the mechanistic basis for its nootropic claims.",
+        text: "Semax changed BDNF and TrkB expression in the rat hippocampus.",
         tier: 3,
         source: {
           label: "Dolotov et al., 2006 (Neuroscience)",
@@ -1788,7 +1876,7 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "Neuroprotective and pro-cognitive effects reported in Russian clinical studies; not independently replicated in Western RCTs.",
+        text: "In a study of 110 people after ischemic stroke, higher plasma BDNF correlated with better Barthel Index scores. Rehabilitation timing influenced the association.",
         tier: 4,
         source: {
           label: "Gusev et al., 2018 (Zh Nevrol Psikhiatr)",
@@ -1796,17 +1884,17 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "Registered in Russia as an intranasal drug; not approved by the FDA or EMA.",
+        text: "Russian instructions describe Semax 1% as an adjunct to acute ischemic stroke care.",
         tier: 1,
         kind: "regulatory",
         source: {
-          label: "Dolotov et al., 2006 (Neuroscience)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/16996037/",
+          label: "Russian product instructions – Semax 1% nasal drops",
+          href: "https://semax.ru/upload/iblock/fcd/fcd41345266f1ee84ac10364c17c904e.pdf",
         },
       },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
+    updated: HEALTH_REVIEW,
+    reviewed: HEALTH_REVIEW,
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -1814,6 +1902,7 @@ export const peptides: Peptide[] = [
         note: "Added safety section; cited the Russian stroke data.",
       },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register). The Russian registration was not re-verified: the Russian state register was unreachable from our checks." },
+      { date: HEALTH_REVIEW, note: "Replaced historical safety reassurance with formulation-specific restrictions and the outcomes of the rehabilitation study." },
     ],
   },
 
@@ -2415,7 +2504,7 @@ export const peptides: Peptide[] = [
     },
     safety: [
       {
-        text: "In phase 2, 41% to 63% of participants receiving cagrilintide reported gastrointestinal events versus 32% on placebo. Nausea affected 20% to 47% versus 18%. Injection-site reactions were also common.",
+        text: "In the 26-week phase 2 trial, 41% to 63% of participants receiving cagrilintide reported gastrointestinal events versus 32% on placebo. Nausea affected 20% to 47% versus 18%. Injection-site reactions were also common.",
         source: {
           label: "Lau et al., 2021 (Lancet, Phase 2)",
           href: "https://pubmed.ncbi.nlm.nih.gov/34798060/",
@@ -2428,15 +2517,43 @@ export const peptides: Peptide[] = [
           href: "https://pubmed.ncbi.nlm.nih.gov/40544433/",
         },
       },
+      {
+        text: "Through week 32, the numbers of participants with serious adverse events were 6 of 101 (0.3 mg), 2 of 100 (0.6 mg), 7 of 102 (1.2 mg), 3 of 102 (2.4 mg) and 4 of 101 (4.5 mg) in the cagrilintide groups. The counts were 4 of 99 for liraglutide and 3 of 101 for placebo. These totals include events regardless of cause.",
+        source: {
+          label: "ClinicalTrials.gov – NCT03856047",
+          href: "https://clinicaltrials.gov/study/NCT03856047",
+        },
+      },
+      {
+        text: "Across all 706 participants, 73 stopped treatment permanently, including 30 because of adverse events. Separately, 29 withdrew from the trial. The study included six weeks of observation off treatment. These totals span all treatments.",
+        source: {
+          label: "Lau et al., 2021 (Lancet, Phase 2)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/34798060/",
+        },
+      },
+      {
+        text: "REDEFINE 1 compared four groups at 68 weeks. A separate two-year extension follows a subset off study medication. The 68-week findings cannot establish how much weight loss persists after stopping.",
+        source: {
+          label: "ClinicalTrials.gov – REDEFINE 1",
+          href: "https://clinicaltrials.gov/study/NCT05567796",
+        },
+      },
+      {
+        text: "A completed study examined stomach emptying with CagriSema. The registry has no posted results. Studying the combination cannot isolate the effect of cagrilintide on oral drug absorption or establish compatibility with other GLP-1 drugs.",
+        source: {
+          label: "ClinicalTrials.gov – NCT06207877",
+          href: "https://clinicaltrials.gov/study/NCT06207877",
+        },
+      },
     ],
     faqs: [
       {
         q: "How much did cagrilintide add to semaglutide?",
-        a: "The 20.4% figure measures change from baseline on both drugs. The 3.0% comparator was placebo. Estimating the additional effect requires the semaglutide-only group in the same trial.",
+        a: "REDEFINE 1 assigned 2,108 people to both drugs, 302 to semaglutide alone, 302 to cagrilintide alone and 705 to placebo. The 20.4% and 3.0% figures compare the combination with placebo regardless of adherence. They cannot tell us how much cagrilintide added to semaglutide. The 26-week study estimated weight loss assuming continued treatment.",
       },
       {
         q: "Do the results in women show a fertility benefit?",
-        a: "A change in body weight does not measure ovulation, fertility or sexual desire. The reported weight outcomes also cannot establish safety during pregnancy or breastfeeding.",
+        a: "A change in body weight does not measure ovulation, fertility or sexual desire. The reported weight outcomes also cannot establish safety during pregnancy or breastfeeding. Semaglutide labeling cannot establish reproductive risks for cagrilintide alone.",
       },
     ],
     openQuestions: [
@@ -2477,6 +2594,7 @@ export const peptides: Peptide[] = [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Confirmed no approval in Drugs@FDA; noted the December 2025 US filing for CagriSema." },
       { date: HEALTH_REVIEW, note: "Separated single-agent and combination results, quantified gastrointestinal events and clarified what weight outcomes can establish." },
+      { date: HEALTH_REVIEW, note: "Separated phase 2 safety counts and withdrawals from combination outcomes and off-treatment follow-up." },
     ],
   },
   {
@@ -2484,11 +2602,11 @@ export const peptides: Peptide[] = [
     name: "Sermorelin",
     aka: ["GHRH(1-29)", "Geref"],
     class: "GHRH analog",
-    hook: "Approved for children, discontinued in 2008; adult anti-aging use is unstudied.",
+    hook: "Pediatric growth studies and short adult trials measured different outcomes.",
     summary:
-      "The pediatric evidence is real; the adult anti-aging use is not studied. Sermorelin, the shortest fragment of growth hormone-releasing hormone that keeps full activity, was an FDA-approved diagnostic and pediatric treatment (Geref) until the manufacturer discontinued it in 2008. It is now widely compounded for adult use that was never on the label.",
+      "Sermorelin increased growth velocity in some children with growth hormone deficiency. A six-week study of GHRH(1–29) in older men measured hormone release and muscle function. It cannot establish a longevity benefit.",
     mechanism:
-      "Sermorelin is the first 29 residues of native GHRH(1-44). It binds the GHRH receptor on pituitary somatotrophs and triggers a physiological pulse of growth hormone, subject to the body's own feedback – which is the argument made for it over injecting GH directly.",
+      "Sermorelin is the first 29 residues of growth hormone-releasing hormone (GHRH), with an amide at the end. It stimulates the pituitary to release growth hormone (GH).",
     sequence: {
       residues: "YADAIFTNSYRKVLGQLSARKLLQDIMSR-NH₂",
       note: "Human GHRH(1-29) amide, unmodified. Tesamorelin and CJC-1295 are both built on this backbone.",
@@ -2500,34 +2618,55 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "withdrawn",
       detail:
-        "Approved in the US as Geref for diagnosis and then treatment of pediatric growth hormone deficiency; the manufacturer discontinued it in 2008 for reasons unrelated to safety or effectiveness. No approved product exists today, and compounded sermorelin is unapproved.",
+        "Geref had US approvals for diagnostic testing and pediatric GH deficiency treatment. The manufacturer notified FDA of discontinuation in 2008. FDA withdrew approval of both Geref applications effective June 18, 2009. In 2013 FDA determined that safety and effectiveness were not the reasons for withdrawal from sale.",
       source: {
-        label: "Prakash & Goa, 1999 (BioDrugs review)",
-        href: "https://pubmed.ncbi.nlm.nih.gov/18031173/",
+        label: "FDA – Geref withdrawal determination, 2013",
+        href: "https://www.govinfo.gov/content/pkg/FR-2013-03-04/html/2013-04827.htm",
       },
     },
     safety: [
       {
-        text: "In the pediatric program the main adverse effects were injection-site reactions and transient flushing; no serious drug-related harm emerged in the trials reviewed. Adult, long-term, or anti-aging use has no controlled safety data.",
+        text: "The pediatric review identified injection-site pain and temporary facial flushing as the most common adverse events. Growth measurements cannot establish adult sexual benefit, fertility, pregnancy safety or transfer into milk.",
         source: {
           label: "Prakash & Goa, 1999 (BioDrugs review)",
           href: "https://pubmed.ncbi.nlm.nih.gov/18031173/",
         },
       },
+      {
+        text: "Eleven men aged 64 to 76 received GHRH(1–29) for six weeks. Nighttime GH rose, while IGF-1 and body composition showed no significant change. Two of six strength measures improved. The authors observed no significant adverse effects. This small before-and-after study cannot exclude delayed harm.",
+        source: {
+          label: "Vittone et al., 1997 (GHRH 1–29)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/9005976/",
+        },
+      },
+      {
+        text: "The review identifies the GHRH(1–29) study as sermorelin research. The primary abstract does not specify a commercial formulation. These findings cannot verify the contents of compounded products.",
+        source: {
+          label: "Adult secretagogue review, 2020",
+          href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7108996/",
+        },
+      },
+      {
+        text: "In six volunteers, one dexamethasone regimen increased the GH response to GHRH(1–29) and another suppressed it. Medication exposure can change a stimulation test. The experiment did not assess chronic combinations with other GH secretagogues.",
+        source: {
+          label: "Dexamethasone and GHRH stimulation study",
+          href: "https://pubmed.ncbi.nlm.nih.gov/3124015/",
+        },
+      },
     ],
     faqs: [
       {
-        q: "Is sermorelin FDA-approved?",
-        a: "It was. The approved product was withdrawn from the market in 2008 for commercial reasons, so what is prescribed today is compounded and unapproved. The approval covered children with growth hormone deficiency, not adults.",
+        q: "Why did Geref leave the US market?",
+        a: "The manufacturer requested withdrawal. FDA ruled out safety and effectiveness as reasons for removal from sale. That finding does not establish safety for other uses.",
       },
       {
-        q: "Does it work for anti-aging in adults?",
-        a: "That has not been tested in a controlled trial. It reliably raises growth hormone, which is a different thing from improving an outcome.",
+        q: "Did the adult research show slower aging?",
+        a: "No. Changes in GH and selected strength tests over six weeks cannot establish longer survival or sustained independence.",
       },
     ],
     openQuestions: [
-      "Approved for children, withdrawn for business reasons, now compounded for adults. The pediatric evidence is real. Does any of it transfer to an adult anti-aging use that was never studied?",
-      "A discontinued drug is not a disproven one. How should a reader treat 'withdrawn' when the reason was commercial?",
+      "How do longer studies compare with the short-term strength findings?",
+      "How do other medicines affect the interpretation of GH stimulation tests?",
     ],
     tags: ["GH-axis", "GHRH", "frontier"],
     claims: [
@@ -2548,18 +2687,22 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "Formerly FDA-approved (Geref) for pediatric GH deficiency; discontinued in 2008, no approved product today.",
+        text: "FDA withdrew both Geref approvals in 2009 after the manufacturer requested withdrawal in 2008.",
         tier: 1,
         kind: "regulatory",
         source: {
-          label: "Prakash & Goa, 1999 (BioDrugs review)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/18031173/",
+          label: "FDA – Geref withdrawal determination, 2013",
+          href: "https://www.govinfo.gov/content/pkg/FR-2013-03-04/html/2013-04827.htm",
         },
       },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
-    changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: Geref remains listed as discontinued in Drugs@FDA; no other approved product." }],
+    updated: HEALTH_REVIEW,
+    reviewed: HEALTH_REVIEW,
+    changelog: [
+      { date: "2026-10-01", note: "Entry added." },
+      { date: DEC_REVIEW, note: "Re-checked: Geref remains listed as discontinued in Drugs@FDA; no other approved product." },
+      { date: HEALTH_REVIEW, note: "Corrected the withdrawal timeline and added older adult GHRH research and medication effects on testing." },
+    ],
   },
   {
     slug: "ghrp-2",

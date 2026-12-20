@@ -45,6 +45,12 @@ const FDA_SAFETY_RECORDS = new Set([
   "/drugs/postmarket-drug-safety-information-patients-and-providers/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss",
   "/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
 ]);
+// Pin individual product instructions and the FDA determination to the reviewed URLs.
+const PRODUCT_RECORDS = new Set([
+  "https://www.govinfo.gov/content/pkg/FR-2013-03-04/html/2013-04827.htm",
+  "https://selank.ru/o-selanke/instruktsiya/",
+  "https://semax.ru/upload/iblock/fcd/fcd41345266f1ee84ac10364c17c904e.pdf",
+]);
 const RECORD_HOSTS = [
   { host: "pubmed.ncbi.nlm.nih.gov", path: /^\/\d+\/?$/, what: "PMID" },
   { host: "pmc.ncbi.nlm.nih.gov", path: /^\/articles\/PMC\d+\/?$/, what: "PMCID" },
@@ -69,6 +75,7 @@ function checkHref(slug, where, href) {
   }
   if (u.protocol !== "https:") return err(slug, `${where}: non-https href ${href}`);
   if (u.origin === "https://www.fda.gov" && FDA_SAFETY_RECORDS.has(u.pathname + u.search)) return;
+  if (PRODUCT_RECORDS.has(href)) return;
   const rule = RECORD_HOSTS.find((r) => r.host === u.hostname);
   if (!rule) return err(slug, `${where}: host ${u.hostname} is not a fixed-record source (${href})`);
   if (!rule.path.test(u.pathname + u.search)) {
