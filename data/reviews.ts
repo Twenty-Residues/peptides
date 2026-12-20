@@ -46,6 +46,7 @@ export type Review = {
 export const reviews: Review[] = [
   {
     pair: ["semaglutide", "tirzepatide"],
+    updated: "2026-12-20",
     hook: "A direct test of weight and waist change over 72 weeks.",
     summary: "SURMOUNT-5 randomly assigned 751 adults with obesity and no diabetes to tirzepatide or semaglutide. Mean weight loss reached 20.2% with tirzepatide and 13.7% with semaglutide. The open-label design matters when interpreting that gap. The trial measured weight and waist circumference, leaving cardiovascular events to separate studies.",
     mechanism: "Semaglutide activates the GLP-1 receptor. Tirzepatide also activates the GIP receptor.",
@@ -136,6 +137,7 @@ export const reviews: Review[] = [
   },
   {
     pair: ["tesamorelin", "cjc-1295"],
+    updated: "2026-12-20",
     hook: "Visceral fat on a scan versus hormone levels in blood.",
     summary: "Tesamorelin trials measured changes in abdominal visceral fat by CT in adults with HIV-associated lipodystrophy. CJC-1295 researchers followed growth hormone and IGF-1 in healthy volunteers. A longer circulating half-life for CJC-1295 cannot tell us whether those volunteers would show the same change on a scan.",
     mechanism: "Both stimulate the GHRH receptor. The modified CJC-1295 molecule maintains exposure over days, whereas the WR label reports an 11-minute elimination half-life for tesamorelin.",
