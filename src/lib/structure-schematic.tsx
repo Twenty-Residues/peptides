@@ -1,0 +1,103 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import type { Sequence } from "./peptides";
+import { reviewedStructure, type Diagram } from "./structures";
+
+function tile(x: number, y: number, width: number, label: string, solid = false) {
+  return (
+    <g>
+      <rect x={x - width / 2} y={y - 16} width={width} height={32} rx="7"
+        fill={solid ? "var(--plum)" : "var(--surface)"} stroke="var(--plum-500)" />
+      <text x={x} y={y} className="font-mono" fill={solid ? "var(--surface)" : "var(--plum)"}>
+        {label}
+      </text>
+    </g>
+  );
+}
+
+function Drawing({ diagram: d }: { diagram: Diagram }) {
+  if (d.kind === "ring") {
+    // Both reviewed heptapeptides share this Asp–Lys ring. The acetylated
+    // norleucine is outside the loop and the terminal groups differ.
+    return <>
+      <path d="M43 52V100H119L176 44L266 72V158L176 188L119 150H44V200" />
+      <path d="M119 100V150 M97 226H125" strokeDasharray="4 4" />
+      {tile(43, 52, 74, "Acetyl")}
+      {tile(43, 100, 52, "Nle", true)}
+      {tile(119, 100, 50, "Asp")}
+      {tile(176, 44, 52, "His")}
+      {tile(266, 72, 68, "D-Phe")}
+      {tile(266, 158, 52, "Arg")}
+      {tile(176, 188, 54, "Trp")}
+      {tile(119, 150, 50, "Lys")}
+      {tile(44, 200, 84, d.end)}
+      <text x="190" y="114">6 in ring</text>
+      <text x="190" y="134">7 total</text>
+      <text x="185" y="226">Ring closure</text>
+    </>;
+  }
+  if (d.kind === "termini") {
+    return <>
+      <text x="170" y="27">{d.core}</text>
+      <path d="M55 96H145 M205 96H300" />
+      {tile(50, 96, 92, d.cap)}
+      {tile(134, 96, 54, "Tyr1", true)}
+      <text x="173" y="96">…</text>
+      {tile(217, 96, 62, "Leu44", true)}
+      {tile(300, 96, 68, d.end)}
+      <text x="55" y="137">N-terminus</text>
+      <text x="295" y="137">C-terminus</text>
+    </>;
+  }
+  const position = (site: number) => 20 + 300 * (site - d.first) / (d.last - d.first);
+  const branch = position(d.attachment);
+  return <>
+    <text x="170" y="20">{d.numbering}</text>
+    <path d={`M20 96H320 M20 90V102 M320 90V102 M${branch} 96V176`} />
+    <text x="20" y="120">{d.first}</text>
+    <text x="320" y="120">{d.last}</text>
+    {d.sites.map(site => {
+      const x = position(site);
+      const named = d.change === "Aib";
+      const center = named ? Math.max(38, x) : Math.max(51, Math.min(289, x));
+      return <g key={site}>
+        <path d={`M${x} 96L${center} 69`} />
+        <circle cx={x} cy="96" r="4" />
+        {tile(center, 53, named ? 60 : 80, named ? `Aib${site}` : `Pos. ${site}`)}
+        {!named && <text x={center + (x < 70 ? 19 : x > 270 ? -19 : 0)} y="120">{d.change}</text>}
+      </g>;
+    })}
+    {tile(branch, 96, 68, `Lys${d.attachment}`, true)}
+    <text x={branch + 36} y="140">{d.connector}</text>
+    {tile(branch, 176, 158, d.lipid)}
+    {d.end && <text x="302" y="142">{d.end}</text>}
+    <text x="170" y="215">Selected sites only</text>
+  </>;
+}
+
+// Only getServerSideProps calls this. Keep HTML phrasing content inside
+// the existing sequence paragraph and leave the caption accessible.
+export function structureSchematic(slug: string, sequence: Sequence) {
+  const record = reviewedStructure(slug, sequence);
+  if (!record) return null;
+  const { diagram, caption, locator, basedOn } = record;
+  const height = diagram.kind === "ring" ? 244 : diagram.kind === "termini" ? 162 : 236;
+  return renderToStaticMarkup(
+    <span className="mb-4 grid max-w-3xl gap-3 rounded-xl border border-line bg-surface p-3 sm:grid-cols-2 sm:items-center sm:p-4">
+      <svg aria-hidden="true" viewBox={`0 0 340 ${height}`} width="340" height={height}
+        className="mx-auto h-auto w-full max-w-sm rounded-lg bg-background"
+        textAnchor="middle" dominantBaseline="central" fontSize="14" fill="var(--plum)">
+        <g className="[&_path]:fill-none [&_path]:stroke-plum-500 [&_path]:stroke-2">
+          <Drawing diagram={diagram} />
+        </g>
+      </svg>
+      <span className="block leading-relaxed text-ink">
+        <span className="mb-1 block font-medium text-plum">Structure schematic</span>
+        {caption}
+        <a className="mt-2 block text-plum-500 underline underline-offset-4"
+          href={basedOn.source.href} target="_blank" rel="noopener noreferrer">
+          {locator}<span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      </span>
+    </span>,
+  );
+}

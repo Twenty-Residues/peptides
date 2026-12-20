@@ -37,7 +37,7 @@ export function sequenceStrip(text: string, tier: Tier | null) {
     start = end;
   }
   return renderToStaticMarkup(
-    <span className="my-2 flex flex-wrap items-start gap-1 font-mono text-sm font-medium">
+    <span aria-hidden="true" className="my-2 flex flex-wrap items-start gap-1 font-mono text-sm font-medium">
       {tiles}
     </span>,
   );

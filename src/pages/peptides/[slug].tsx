@@ -16,6 +16,7 @@ import {
   type Source,
 } from "@/lib/peptides";
 import { evidenceFloor, TIERS, TierBadge } from "@/lib/evidence";
+import { structureSchematic } from "@/lib/structure-schematic";
 import { sequenceStrip } from "@/lib/sequence-strip";
 import { editorial, site } from "@/lib/site";
 import { categoriesFor } from "@/lib/categories";
@@ -115,7 +116,9 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
     inTheNews: newsForCompound(p.slug).slice(0, 3),
     listed: records.offers.some((o: { compound_id: string }) => o.compound_id === p.slug),
     floor, snap: snapshot(p),
-    strip: p.sequence ? sequenceStrip(p.sequence.residues, floor) : null,
+    strip: p.sequence
+      ? sequenceStrip(p.sequence.residues, floor) ?? structureSchematic(p.slug, p.sequence)
+      : null,
     overdue: reviewOverdue(p.reviewed, todayIso()),
     dose: doseLink(coverage(p.slug).status),
   } };
@@ -377,7 +380,7 @@ export default function PeptidePage({
           {p.sequence && (
             <p className="mt-4 text-sm text-muted">
               {strip && (
-                <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: strip }} />
+                <span dangerouslySetInnerHTML={{ __html: strip }} />
               )}
               Sequence:{" "}
               <code className="rounded bg-plum-050 px-1.5 py-0.5 font-mono wrap-anywhere text-plum">
