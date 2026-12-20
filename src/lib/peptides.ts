@@ -182,6 +182,7 @@ export function cardData(p: Peptide): CardData {
 /** Date of the sourced-review pass that verified every entry below. */
 const REVIEWED = "2026-09-19";
 /** December 2026 status review: Drugs@FDA, PubMed and ClinicalTrials.gov re-checked. */
+const HEALTH_REVIEW = "2026-12-20";
 const DEC_REVIEW = "2026-12-15";
 /**
  * Backfill for `reviewed`. Inferred, not a fresh review: it is the date of the
@@ -370,48 +371,56 @@ export const peptides: Peptide[] = [
     name: "Retatrutide",
     aka: ["LY3437943"],
     class: "GIP / GLP-1 / glucagon triple agonist",
-    hook: "Phase 3 top dose: 25.0% mean weight loss; approved nowhere yet.",
+    hook: "Phase 3 reported 25.0% mean weight loss at the top dose.",
     summary:
-      "Its first Phase 3 obesity trial is published and it is not approved anywhere: this is late-stage clinical evidence, not a settled therapy. The investigational once-weekly peptide activates three metabolic receptors at once.",
+      "In TRIUMPH-1, adults with obesity without diabetes lost an average of 25.0% of body weight at the highest dose versus 3.9% with placebo over 80 weeks. Retatrutide activates three hormone receptors and remains investigational in the US.",
     mechanism:
-      "Retatrutide adds glucagon-receptor activity to the GIP + GLP-1 combination. The glucagon arm is thought to raise energy expenditure on top of the appetite and insulin effects of the other two – a three-receptor bet on bigger metabolic swings.",
+      "Retatrutide activates GIP, GLP-1 and glucagon receptors. TRIUMPH-1 compared the whole molecule with placebo. It cannot isolate how much the glucagon receptor contributed to weight loss.",
     sequence: {
-      residues:
-        "39-residue engineered peptide on a GIP-like backbone, with Aib substitutions and a C20 fatty-diacid side chain on a lysine linker",
-      note: "Lilly's published structure (LY3437943). Described rather than spelled out: not letter-verified against a primary sequence database.",
+      residues: "39-residue peptide with Aib at position 2, α-methylleucine at position 13 and a fatty diacid linked to Lys17",
+      note: "Figure 1g identifies selected modifications. The full sequence has not been independently verified letter by letter.",
       source: {
-        label: "Doggrell, 2023 (Expert Opin Investig Drugs)",
-        href: "https://pubmed.ncbi.nlm.nih.gov/37086147/",
+        label: "Li et al., 2024",
+        href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11255275/#Fig1",
       },
     },
     regulatory: {
       status: "research-only",
-      detail:
-        "Not approved anywhere as of December 2026. TRIUMPH-1, the first Phase 3 obesity trial, was published in NEJM in 2026, and Eli Lilly has said it plans to file for approval in Q1 2027.",
+      detail: "Retatrutide remains investigational in the US. FDA says federal law prohibits its use in compounding.",
       source: {
-        label: "ClinicalTrials.gov – TRIUMPH-1 (NCT05929066)",
-        href: "https://clinicaltrials.gov/study/NCT05929066",
+        label: "FDA – Unapproved GLP-1 drugs and weight loss",
+        href: "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss",
       },
     },
     safety: [
       {
-        text: "In the Phase 2 trial, adverse events were mostly gastrointestinal and dose-related. The glucagon-receptor activity draws attention to heart rate and glucose, which the Phase 3 program was designed to characterize.",
+        text: "Gastrointestinal symptoms were the most common adverse events in phase 2. Heart rate rose more at higher doses, peaked at week 24 and then declined.",
         source: {
           label: "Jastreboff et al., 2023 (NEJM, Phase 2)",
           href: "https://pubmed.ncbi.nlm.nih.gov/37366315/",
         },
       },
+      {
+        text: "In both knee osteoarthritis trials, serious adverse events occurred more often with retatrutide than with placebo. These counts include events regardless of cause.",
+        source: {
+          label: "Schnitzer et al., 2026 (NEJM, TRIUMPH-4)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/43001755/",
+        },
+      },
     ],
     faqs: [
       {
-        q: "Can I get retatrutide?",
-        a: "Not as an approved medicine – it remains investigational. Any material sold as retatrutide outside a clinical trial is unapproved and unverified.",
+        q: "What do these results tell us about fertility or sexual function?",
+        a: "TRIUMPH-1 measured weight, knee pain and sleep apnea. Those results cannot establish changes in desire, erectile function or fertility, or determine pregnancy risk.",
+      },
+      {
+        q: "Are products labeled for research equivalent to the trial drug?",
+        a: "FDA warns that products marketed directly to consumers under research labels have unknown quality. The trial results apply to the material studied.",
       },
     ],
     openQuestions: [
-      "Phase 3 reported surgery-level loss and a dropout rate that rises with dose. Is the right dose the one that produces the most loss, or the one most people stay on?",
-      "The glucagon receptor is the new piece. Glucagon raises energy expenditure and also blood glucose. What does that trade-off look like beyond 80 weeks?",
-      "This molecule is sold gray-market before any approval exists. Does that pressure speed regulatory review, slow it, or change nothing?",
+      "How much of the weight change persists after treatment ends?",
+      "How do cardiovascular outcomes compare with placebo beyond 80 weeks?",
     ],
     tags: ["metabolic", "GLP-1", "GIP", "glucagon", "investigational"],
     claims: [
@@ -424,7 +433,7 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "Reduced knee-osteoarthritis pain by 1.61 to 1.83 points more than placebo on the 0 to 10 WOMAC pain score at 68 weeks in 445 adults with obesity, with more serious adverse events than placebo (TRIUMPH-4, Phase 3).",
+        text: "Reduced knee-osteoarthritis pain by 1.61 to 1.83 points more than placebo on the 0 to 10 WOMAC pain score at 68 weeks (hybrid estimate) in 445 adults with obesity, with more serious adverse events than placebo (TRIUMPH-4, Phase 3).",
         tier: 1,
         source: {
           label: "Schnitzer et al., 2026 (NEJM, TRIUMPH-4)",
@@ -432,7 +441,7 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "Lowered the apnea-hypopnea index by 8.9 to 15.1 more events per hour than placebo at 80 weeks in 448 adults with type 2 diabetes and moderate-to-severe sleep apnea (TRIUMPH-2-OSA, Phase 3).",
+        text: "Lowered the apnea-hypopnea index by 8.9 to 15.1 more events per hour than placebo at 80 weeks (hybrid estimate) in 448 adults with type 2 diabetes and moderate-to-severe sleep apnea (TRIUMPH-2-OSA, Phase 3).",
         tier: 1,
         source: {
           label: "Grunstein et al., 2026 (NEJM, TRIUMPH sleep apnea)",
@@ -440,7 +449,7 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "83% of participants lost ≥15% body weight and mean loss reached ~24.2% at 48 weeks on the top dose in a Phase 2 RCT.",
+        text: "In phase 2, 83% of participants in the highest dose group lost at least 15% of body weight by week 48. Mean loss was 24.2% in that group versus 2.1% with placebo.",
         tier: 2,
         source: {
           label: "Jastreboff et al., 2023 (NEJM, Phase 2)",
@@ -456,18 +465,21 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "No approved indication as of December 2026; filing planned for Q1 2027.",
+        text: "FDA reports that no FDA-approved drug contains retatrutide.",
         tier: 1,
         kind: "regulatory",
         source: {
-          label: "ClinicalTrials.gov – TRIUMPH-1 (NCT05929066)",
-          href: "https://clinicaltrials.gov/study/NCT05929066",
+          label: "FDA – Unapproved GLP-1 drugs and weight loss",
+          href: "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss",
         },
       },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
-    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Added the published Phase 3 TRIUMPH-1 result (NEJM, 2026) as Tier 1; confirmed no approval in Drugs@FDA." }, { date: DEC_REVIEW, note: "Added the published TRIUMPH-4 knee-osteoarthritis and TRIUMPH-2 sleep-apnea results (NEJM, 2026) as Tier 1 claims, so the entry matches the news desk. Reviewed against those records." }],
+    updated: HEALTH_REVIEW,
+    reviewed: HEALTH_REVIEW,
+    changelog: [
+      ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Added the published Phase 3 TRIUMPH-1 result (NEJM, 2026) as Tier 1; confirmed no approval in Drugs@FDA." }, { date: DEC_REVIEW, note: "Added the published TRIUMPH-4 knee-osteoarthritis and TRIUMPH-2 sleep-apnea results (NEJM, 2026) as Tier 1 claims, so the entry matches the news desk. Reviewed against those records." },
+      { date: HEALTH_REVIEW, note: "Corrected positions 2 and 13 and the Lys17 attachment against Figure 1g. Updated safety, US status and the limits of the trial outcomes." },
+    ],
   },
   {
     slug: "aod-9604",
@@ -615,61 +627,63 @@ export const peptides: Peptide[] = [
     name: "CJC-1295",
     aka: ["CJC-1295 with DAC"],
     class: "Long-acting GHRH analog",
-    hook: "GH and IGF-1 raised for days in humans; no long-term safety data.",
+    hook: "Short trials found higher growth hormone and IGF-1 levels for days.",
     summary:
-      "A human PK study showed sustained GH and IGF-1 elevation; it remains investigational and is not approved for human use. It is a GHRH analog engineered to bind albumin (via a Drug Affinity Complex, or DAC), stretching its action from minutes to days. The DAC-free version is a different, short-acting molecule.",
+      "Two short trials in healthy adults found that CJC-1295 with DAC raised growth hormone (GH) and insulin-like growth factor 1 (IGF-1) for days. The trials measured hormone levels and drug clearance. They leave long-term safety and clinical benefit unresolved.",
     mechanism:
-      "CJC-1295 is a modified GHRH(1-29) fragment. The DAC – an albumin-binding chemical group – latches onto a blood protein so the peptide circulates for days instead of minutes, producing a long, low 'bleed' of growth-hormone release. Remove the DAC and you get 'modified GRF 1-29', which acts for only about half an hour.",
+      "CJC-1295 mimics growth hormone-releasing hormone (GHRH), which stimulates the pituitary to release GH. Its Drug Affinity Complex (DAC) binds albumin in the blood and prolongs circulation.",
     sequence: {
-      residues:
-        "Modified GRF(1-29): D-Ala2, Gln8, Ala15, Leu27 substitutions, plus a DAC albumin-binding group",
-      note: "'CJC-1295 with DAC' (long-acting) and DAC-free 'modified GRF 1-29' (~30-minute action) are two distinct molecules that are often conflated.",
+      residues: "GRF(1–29) core with four substitutions and an added C-terminal lysine derivative carrying the albumin-binding group",
+      note: "This structure represents CJC-1295 with DAC. The cited abstract does not identify the four substitution sites.",
       source: {
-        label: "Teichman et al., 2006 (J Clin Endocrinol Metab)",
-        href: "https://pubmed.ncbi.nlm.nih.gov/16352683/",
+        label: "Jetté et al., 2005",
+        href: "https://pubmed.ncbi.nlm.nih.gov/15817669/",
       },
     },
     regulatory: {
       status: "research-only",
-      detail:
-        "Not approved for human use in any jurisdiction; investigational only. There is no long-term human safety data.",
+      detail: "CJC-1295 has no FDA-approved indication. FDA flags potential immune reactions, peptide impurities and difficulties verifying the active ingredient in compounded products.",
       source: {
-        label: "Teichman et al., 2006 (J Clin Endocrinol Metab)",
-        href: "https://pubmed.ncbi.nlm.nih.gov/16352683/",
+        label: "FDA – Potential safety risks in compounding, CJC-1295",
+        href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
       },
     },
     faqs: [
       {
-        q: "What's the difference between CJC-1295 with and without DAC?",
-        a: "The DAC (Drug Affinity Complex) binds albumin and extends action to several days. Without it, 'modified GRF 1-29' works for roughly 30 minutes. They are not interchangeable, despite often being sold under the same 'CJC-1295' name.",
+        q: "Does higher GH mean better erections or fertility?",
+        a: "The trials measured GH and IGF-1. Neither is a measure of erections, sexual desire or sperm quality. These trials also cannot establish pregnancy or breastfeeding safety.",
+      },
+      {
+        q: "Do the same findings apply to modified GRF without DAC?",
+        a: "The albumin-binding group changes how long the molecule circulates. The half-life reported for CJC-1295 with DAC cannot be assigned to a DAC-free peptide.",
       },
     ],
     safety: [
       {
-        text: "In the single-dose and repeat-dose human PK study, the most common adverse events were transient injection-site reactions, headache, and flushing; no serious drug-related events were reported in the small cohorts studied.",
+        text: "The two trials lasted 28 and 49 days. Investigators reported no serious adverse reactions in those studies. Short follow-up limits conclusions about longer exposure.",
         source: {
           label: "Teichman et al., 2006 (J Clin Endocrinol Metab)",
           href: "https://pubmed.ncbi.nlm.nih.gov/16352683/",
         },
       },
       {
-        text: "Continuous stimulation preserved pulsatile GH secretion rather than flattening it, which argues against a crude override of the axis, though it says nothing about months or years of use.",
+        text: "FDA separately identified serious events associated with CJC-1295, including increased heart rate and widespread blood vessel dilation. Its summary gives no event rate.",
         source: {
-          label: "Ionescu & Frohman, 2006 (J Clin Endocrinol Metab)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/17018654/",
+          label: "FDA – Potential safety risks in compounding, CJC-1295",
+          href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
         },
       },
       {
-        text: "There are no long-term human safety data. Sustained elevation of GH and IGF-1 is the same exposure that raises theoretical concerns around glucose handling and tumor growth with any GH-axis therapy.",
+        text: "A review found no established improvement in sexual function, strength or recovery in healthy men despite the hormone response.",
         source: {
-          label: "Teichman et al., 2006 (J Clin Endocrinol Metab)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/16352683/",
+          label: "Cheng & Witherspoon, 2026 (Canadian Urological Association Journal)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/43209787/",
         },
       },
     ],
     openQuestions: [
-      "A single dose raises GH and IGF-1 for over a week in humans. Elevated IGF-1 is what oncologists watch. Does a long-acting secretagogue deserve a different evidence bar than a short-acting one?",
-      "The DAC and non-DAC versions are different molecules sold under one name. How much of the community's experience with 'CJC-1295' describes which one?",
+      "Which clinical outcomes, if any, improve when GH stays elevated for days?",
+      "How often do cardiovascular reactions occur in larger groups over longer follow-up?",
     ],
     tags: ["GH-axis", "GHRH", "investigational"],
     claims: [
@@ -682,17 +696,25 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "No approved human indication.",
+        text: "In healthy men studied overnight one week after exposure, GH levels between pulses rose while pulse frequency and size remained similar.",
+        tier: 2,
+        source: {
+          label: "Ionescu & Frohman, 2006 (J Clin Endocrinol Metab)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/17018654/",
+        },
+      },
+      {
+        text: "FDA lists CJC-1295 among substances with potential safety risks in compounding.",
         tier: 1,
         kind: "regulatory",
         source: {
-          label: "Teichman et al., 2006 (J Clin Endocrinol Metab)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/16352683/",
+          label: "FDA – Potential safety risks in compounding, CJC-1295",
+          href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
         },
       },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
+    updated: HEALTH_REVIEW,
+    reviewed: HEALTH_REVIEW,
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -700,6 +722,7 @@ export const peptides: Peptide[] = [
         note: "Added safety section citing the human PK studies.",
       },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
+      { date: HEALTH_REVIEW, note: "Distinguished DAC from DAC-free peptides, separated hormone changes from sexual outcomes and added FDA safety reports." },
     ],
   },
   {
@@ -1561,69 +1584,139 @@ export const peptides: Peptide[] = [
     name: "Bremelanotide",
     aka: ["PT-141", "Vyleesi"],
     class: "Melanocortin receptor agonist",
-    hook: "FDA-approved for a desire disorder in premenopausal women; acts centrally, not vascularly.",
+    hook: "Trials found improved desire and less distress in premenopausal women with HSDD.",
     summary:
-      "FDA-approved (Vyleesi, 2019) for acquired hypoactive sexual desire disorder (HSDD) in premenopausal women, based on two Phase 3 trials. A cyclic melanocortin receptor agonist, it acts centrally on sexual desire rather than on blood flow. Structurally it is the near-twin of melanotan II, differing by a C-terminal acid.",
+      "FDA approved bremelanotide (Vyleesi) for acquired, generalized hypoactive sexual desire disorder (HSDD) in premenopausal women. In two trials, participants reported more desire and less distress than with placebo. The groups showed no statistically significant difference in the change in the number of satisfying sexual events.",
     mechanism:
-      "Bremelanotide is a non-selective melanocortin agonist, but its therapeutic effect is attributed to central MC4R/MC3R activity in brain circuits governing sexual desire – a fundamentally different route from blood-flow drugs like the PDE5 inhibitors.",
+      "Bremelanotide activates several melanocortin receptors. The FDA label identifies MC1R and MC4R as particularly relevant at clinical exposure. MC1R activity can increase pigmentation. How bremelanotide improves HSDD remains unknown.",
     sequence: {
       residues: "Ac-Nle-cyclo(Asp-His-D-Phe-Arg-Trp-Lys)-OH",
       note: "A cyclic lactam heptapeptide with N-acetylation, non-natural Nle, and a D-Phe. It differs from melanotan II only by a C-terminal free acid (vs amide).",
       source: {
-        label: "FDA label – Vyleesi (accessdata)",
-        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf",
+        label: "FDA label – Vyleesi (October 2026)",
+        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf",
       },
     },
     regulatory: {
       status: "approved",
       detail:
-        "FDA-approved (Vyleesi, 2019) for acquired, generalized hypoactive sexual desire disorder (HSDD) in premenopausal women.",
+        "The US indication covers low desire that causes marked distress or interpersonal difficulty in premenopausal women. It excludes low desire explained by a medical or psychiatric condition, relationship problems, medication or another substance. The approval does not cover men, postmenopausal women or sexual performance enhancement.",
       source: {
-        label: "FDA label – Vyleesi (accessdata)",
-        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf",
+        label: "FDA label – Vyleesi (October 2026)",
+        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf",
       },
     },
     safety: [
       {
-        text: "The label documents transient increases in blood pressure and decreases in heart rate after each dose, plus nausea and focal hyperpigmentation; it is not for people with uncontrolled hypertension or known cardiovascular disease.",
+        text: "Vyleesi temporarily raises blood pressure and slows heart rate. The label lists uncontrolled hypertension and known cardiovascular disease as contraindications and advises against use in people at high cardiovascular risk.",
         source: {
-          label: "FDA label – Vyleesi (accessdata)",
-          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf",
+          label: "FDA label – Vyleesi (October 2026)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf",
+        },
+      },
+      {
+        text: "Nausea affected 40.0% of participants on Vyleesi versus 1.3% on placebo. It led 8% of the Vyleesi group to stop. Overall, 18% stopped because of adverse reactions versus 2% on placebo.",
+        source: {
+          label: "FDA label – Vyleesi (October 2026)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf",
+        },
+      },
+      {
+        text: "About 1% reported areas of darker skin or tissue, including on the face, gums or breasts. Risk was higher in people with darker skin. Investigators could not confirm that every change faded after treatment stopped.",
+        source: {
+          label: "FDA label – Vyleesi (October 2026)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf",
+        },
+      },
+      {
+        text: "Slower stomach emptying can change absorption of oral medicines. The label advises against combining Vyleesi with oral naltrexone for alcohol or opioid dependence because reduced naltrexone exposure can compromise treatment.",
+        source: {
+          label: "FDA label – Vyleesi (October 2026)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf",
+        },
+      },
+      {
+        text: "Seven pregnancies in the clinical program provide too little information to estimate human risk. Animal studies found developmental harm. The label advises effective contraception during treatment and discontinuation if pregnancy is suspected.",
+        source: {
+          label: "FDA label – Vyleesi (October 2026)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf",
+        },
+      },
+      {
+        text: "In 10 lactating women after a single dose, estimated infant exposure through milk was 0.132% of the maternal dose adjusted for body weight. Researchers did not assess effects on infants. Data on milk production are unavailable.",
+        source: {
+          label: "FDA label – Vyleesi (October 2026)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf",
+        },
+      },
+      {
+        text: "A urology review found limited early evidence in men with erectile dysfunction. The HSDD trials cannot establish benefits or risks in men.",
+        source: {
+          label: "Cheng & Witherspoon, 2026 (Canadian Urological Association Journal)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/43209787/",
         },
       },
     ],
     faqs: [
       {
-        q: "How is bremelanotide different from melanotan II?",
-        a: "They share almost the same structure, but bremelanotide ends in a free acid and was refined toward central MC4R activity – becoming an FDA-approved drug. Melanotan II stayed broad-spectrum (including MC1R tanning), unapproved, and carries the safety concerns.",
+        q: "What do acquired and generalized mean?",
+        a: "Acquired means low desire developed after a period without that difficulty. Generalized means it occurs across partners, situations and types of stimulation. Low desire alone does not meet the label criteria.",
+      },
+      {
+        q: "Does a higher desire score mean more sex or more orgasms?",
+        a: "The desire questions asked about the frequency and intensity of interest. A separate question asked how often low desire bothered participants. Neither score counts sexual activity or orgasms.",
+      },
+      {
+        q: "What about erectile dysfunction in men?",
+        a: "Early studies examined erectile responses in men. Evidence remains limited, and FDA has not approved Vyleesi for erectile dysfunction.",
+      },
+      {
+        q: "Does bremelanotide affect fertility?",
+        a: "The label reports no impairment of fertility in male or female mice. Those findings cannot establish the effect on human fertility.",
+      },
+      {
+        q: "Are PT-141 and melanotan II interchangeable?",
+        a: "PT-141 is another name for bremelanotide. Its chain ends in a free acid. Melanotan II ends in an amide. The Vyleesi trials studied a specific formulation of bremelanotide. A PT-141 listing alone cannot verify product identity or approval.",
       },
     ],
     openQuestions: [
-      "FDA-approved for desire in premenopausal women; its near-twin melanotan II is sold gray-market for the same effect. What does a C-terminal acid buy a molecule besides a label?",
-      "The effect size in RECONNECT was modest and the nausea rate was not. How should a reader weigh a real but small benefit against a common but transient side effect?",
+      "How closely do changes in desire scores track the improvements participants consider meaningful?",
+      "What happens to distress and tolerability beyond the 24-week placebo-controlled trials?",
     ],
     tags: ["melanocortin", "sexual-health", "approved"],
     claims: [
       {
-        text: "FDA-approved for HSDD in premenopausal women, based on two Phase 3 trials (RECONNECT).",
+        text: "FDA approved Vyleesi in 2019 for acquired, generalized HSDD in premenopausal women.",
         tier: 1,
+        kind: "regulatory",
         source: {
-          label: "FDA label – Vyleesi (accessdata)",
-          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf",
+          label: "FDA label – Vyleesi (October 2026)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf",
         },
       },
       {
-        text: "Acts centrally as a melanocortin (MC4R/MC3R) agonist rather than on vascular blood flow.",
+        text: "Across two 24-week RECONNECT trials, desire improved by 0.35 points more than with placebo on a 1.2 to 6 scale. Distress fell by 0.33 points more on a 0 to 4 scale.",
         tier: 1,
         source: {
-          label: "FDA label – Vyleesi (accessdata)",
-          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf",
+          label: "Kingsberg et al., 2019 (RECONNECT trials)",
+          href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6819021/",
+        },
+      },
+      {
+        text: "Neither trial found a statistically significant difference from placebo in the change in the number of satisfying sexual events, a secondary outcome.",
+        tier: 1,
+        source: {
+          label: "FDA label – Vyleesi (October 2026)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf",
         },
       },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
-    changelog: [...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA; no change to the indication." }],
+    updated: HEALTH_REVIEW,
+    reviewed: HEALTH_REVIEW,
+    changelog: [
+      ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA; no change to the indication." },
+      { date: HEALTH_REVIEW, note: "Updated to the October 2026 label. Clarified the indication, unknown mechanism, RECONNECT endpoints, adverse reactions, pregnancy and lactation data." },
+    ],
   },
   {
     slug: "melanotan-ii",
@@ -1634,7 +1727,7 @@ export const peptides: Peptide[] = [
     summary:
       "It has no regulatory approval and carries documented safety concerns from unregulated use. Melanotan II is a broad-spectrum melanocortin agonist studied for pigmentation and sexual function, and its mechanism is well characterized.",
     mechanism:
-      "Melanotan II is a potent full agonist across MC1R, MC3R, MC4R, and MC5R. MC1R activation drives melanin production (tanning); MC3R/MC4R activity affects appetite and sexual response. That receptor breadth – especially MC1R – is what separates it from the central-MC4R-weighted bremelanotide.",
+      "Melanotan II is a potent full agonist across MC1R, MC3R, MC4R, and MC5R. MC1R activation drives melanin production (tanning); MC3R/MC4R activity affects appetite and sexual response. Bremelanotide also activates several melanocortin receptors.",
     sequence: {
       residues: "Ac-Nle-cyclo(Asp-His-D-Phe-Arg-Trp-Lys)-NH₂",
       note: "A cyclic lactam heptapeptide; identical to bremelanotide except for a C-terminal amide (vs free acid).",
@@ -1809,39 +1902,37 @@ export const peptides: Peptide[] = [
     name: "Cagrilintide",
     aka: ["NN9838", "CagriSema (with semaglutide)"],
     class: "Long-acting amylin analog",
-    hook: "Unapproved amylin analog; 20.4% mean loss with semaglutide in Phase 3.",
+    hook: "Cagrilintide alone and with semaglutide have separate weight-loss results.",
     summary:
-      "It is not approved in any form. Paired with semaglutide as CagriSema it produced 20.4% mean weight loss in Phase 3; alone it produced weight loss comparable to liraglutide in Phase 2. Cagrilintide is a once-weekly, lipidated analog of amylin, the pancreatic satiety hormone.",
+      "In phase 2, participants taking cagrilintide alone lost 6.0% to 10.8% of body weight on average over 26 weeks. The 20.4% mean loss in REDEFINE 1 came from the combination with semaglutide over 68 weeks. Cagrilintide is an investigational analog of amylin, a hormone involved in fullness.",
     mechanism:
-      "Amylin is co-released with insulin and signals fullness through the brainstem, slowing gastric emptying and suppressing glucagon. Cagrilintide is a stabilized, fatty-acid-linked version built to last a week. Its appeal is additivity: amylin and GLP-1 act on different receptors, so the combination can outdo either alone.",
+      "The pancreas releases amylin alongside insulin. Cagrilintide mimics amylin signals involved in fullness. Semaglutide acts at the GLP-1 receptor. Trials with separate treatment groups can measure what each contributes.",
     sequence: {
-      residues:
-        "37-residue amylin analog with stabilizing substitutions and a C20 fatty-diacid side chain",
-      note: "Described rather than spelled out: the exact substitutions are in the sponsor's chemistry papers and have not been letter-verified here.",
+      residues: "37-residue amylin analog with a Cys2–Cys7 disulfide bridge, an N-terminal lipid and a C-terminal amide",
+      note: "The diagram shows selected features from Figure 1a. The full sequence has not been independently verified letter by letter.",
       source: {
-        label: "Lau et al., 2021 (Lancet, Phase 2)",
-        href: "https://pubmed.ncbi.nlm.nih.gov/34798060/",
+        label: "Cao et al., 2025",
+        href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11982234/#Fig1",
       },
     },
     regulatory: {
       status: "research-only",
-      detail:
-        "Investigational. Neither cagrilintide alone nor the CagriSema combination is approved anywhere as of December 2026. Phase 3 results for the combination were published in 2025, and Novo Nordisk filed CagriSema with the FDA in December 2025; no FDA decision had been announced at this review.",
+      detail: "Cagrilintide remains investigational in the US. REDEFINE 1 studied cagrilintide alone and in combination with semaglutide.",
       source: {
-        label: "Garvey et al., 2025 (NEJM, REDEFINE 1)",
-        href: "https://pubmed.ncbi.nlm.nih.gov/40544433/",
+        label: "ClinicalTrials.gov – REDEFINE 1",
+        href: "https://clinicaltrials.gov/study/NCT05567796",
       },
     },
     safety: [
       {
-        text: "Gastrointestinal events, mainly nausea, were more common than placebo at every dose in Phase 2, along with injection-site reactions; discontinuation rates were similar across groups.",
+        text: "In phase 2, 41% to 63% of participants receiving cagrilintide reported gastrointestinal events versus 32% on placebo. Nausea affected 20% to 47% versus 18%. Injection-site reactions were also common.",
         source: {
           label: "Lau et al., 2021 (Lancet, Phase 2)",
           href: "https://pubmed.ncbi.nlm.nih.gov/34798060/",
         },
       },
       {
-        text: "In the Phase 3 combination trial, gastrointestinal adverse events affected about four in five participants on CagriSema versus two in five on placebo, mostly transient and mild to moderate.",
+        text: "In the Phase 3 combination trial, gastrointestinal adverse events affected 79.6% of participants on CagriSema versus 39.9% on placebo, mostly transient and mild to moderate.",
         source: {
           label: "Garvey et al., 2025 (NEJM, REDEFINE 1)",
           href: "https://pubmed.ncbi.nlm.nih.gov/40544433/",
@@ -1850,22 +1941,22 @@ export const peptides: Peptide[] = [
     ],
     faqs: [
       {
-        q: "Is cagrilintide a GLP-1 drug?",
-        a: "No. It mimics amylin, a different hormone with a different receptor. That is exactly why it is being paired with semaglutide: the two signals add rather than overlap.",
+        q: "How much did cagrilintide add to semaglutide?",
+        a: "The 20.4% figure measures change from baseline on both drugs. The 3.0% comparator was placebo. Estimating the additional effect requires the semaglutide-only group in the same trial.",
       },
       {
-        q: "How much does cagrilintide add to semaglutide?",
-        a: "In REDEFINE 1 the combination produced about 20% weight loss at 68 weeks against 3% on placebo. The trial also ran each drug alone, and the combination beat both arms.",
+        q: "Do the results in women show a fertility benefit?",
+        a: "A change in body weight does not measure ovulation, fertility or sexual desire. The reported weight outcomes also cannot establish safety during pregnancy or breastfeeding.",
       },
     ],
     openQuestions: [
-      "Alone it matches liraglutide; with semaglutide it reaches the low twenties. How much of CagriSema's result is amylin, and how much is simply adding anything to semaglutide?",
-      "Amylin agonism is a different pathway with a different side-effect profile. Is a second mechanism progress, or a second set of unknowns?",
+      "How does weight maintenance compare between cagrilintide alone and the combination beyond 68 weeks?",
+      "How often do gastrointestinal symptoms lead participants to stop each treatment?",
     ],
     tags: ["metabolic", "amylin", "investigational"],
     claims: [
       {
-        text: "Produced 6.0% to 10.8% mean weight loss across doses vs 3.0% on placebo over 26 weeks, and beat liraglutide at the top dose (Phase 2).",
+        text: "Produced 6.0% to 10.8% mean weight loss across doses vs 3.0% on placebo over 26 weeks, with 10.8% at the top dose versus 9.0% with liraglutide (phase 2, trial product estimate).",
         tier: 2,
         source: {
           label: "Lau et al., 2021 (Lancet, Phase 2)",
@@ -1881,20 +1972,21 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "No approved indication in any jurisdiction.",
+        text: "The REDEFINE 1 registry describes a phase 3 study of investigational treatments.",
         tier: 1,
         kind: "regulatory",
         source: {
-          label: "Garvey et al., 2025 (NEJM, REDEFINE 1)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/40544433/",
+          label: "ClinicalTrials.gov – REDEFINE 1",
+          href: "https://clinicaltrials.gov/study/NCT05567796",
         },
       },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
+    updated: HEALTH_REVIEW,
+    reviewed: HEALTH_REVIEW,
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Confirmed no approval in Drugs@FDA; noted the December 2025 US filing for CagriSema." },
+      { date: HEALTH_REVIEW, note: "Separated single-agent and combination results, quantified gastrointestinal events and clarified what weight outcomes can establish." },
     ],
   },
   {

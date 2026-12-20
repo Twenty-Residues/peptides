@@ -111,7 +111,7 @@ function Drawing({ diagram: d }: { diagram: Diagram }) {
 export function structureSchematic(slug: string, sequence: Sequence) {
   const record = reviewedStructure(slug, sequence);
   if (!record) return null;
-  const { diagram, caption, locator, basedOn, diagramSource } = record;
+  const { diagram, caption, locator, basedOn } = record;
   const height = diagram.kind === "ring" ? 244 : diagram.kind === "termini" ? 162 : 236;
   return renderToStaticMarkup(
     <span className="mb-4 grid max-w-3xl gap-3 rounded-xl border border-line bg-surface p-3 sm:grid-cols-2 sm:items-center sm:p-4">
@@ -126,8 +126,8 @@ export function structureSchematic(slug: string, sequence: Sequence) {
         <span className="mb-1 block font-medium text-plum">Structure schematic</span>
         {caption}
         <a className="mt-2 block text-plum-500 underline underline-offset-4"
-          href={diagramSource?.href ?? basedOn.source.href} target="_blank" rel="noopener noreferrer">
-          {diagramSource && `${diagramSource.label} · `}{locator}<span className="sr-only"> (opens in a new tab)</span>
+          href={basedOn.source.href} target="_blank" rel="noopener noreferrer">
+          {locator}<span className="sr-only"> (opens in a new tab)</span>
         </a>
       </span>
     </span>,

@@ -88,6 +88,82 @@ export type NewsStory = {
 
 export const news: NewsStory[] = [
   {
+    slug: "vyleesi-bremelanotide-lactation-label-2026",
+    title: "Vyleesi label reports low transfer into breast milk in a study of 10 women",
+    dek: "The October 2026 FDA label reports milk measurements after one exposure and leaves infant outcomes unmeasured.",
+    category: "regulation",
+    published: "2026-12-20",
+    status: "settled",
+    documented: [
+      "The 2019 label had no human milk data. Section 8.2 of the October 2026 label describes 10 healthy lactating women between 10 days and six months postpartum.",
+      "Over 24 hours after a single injection, the estimated infant dose through milk was 0.132% of the maternal dose adjusted for body weight. At 24 hours, concentrations were below the measurement limit in every milk sample.",
+      "The label describes transfer as clinically insignificant and says effects on breastfed infants are unlikely at that exposure.",
+    ],
+    notEstablished: [
+      "The study measured milk concentrations. It did not follow breastfed infants for adverse effects or establish how repeated exposure affects them. The label reports no data on milk production.",
+      "Pregnancy is a separate question. Seven pregnancies reported in the clinical program cannot establish human risk. Animal studies found developmental harm. The label advises effective contraception during treatment and stopping if pregnancy is suspected.",
+    ],
+    wouldChange: "A study following mothers and infants over repeated exposures could measure milk production, infant growth and adverse events directly.",
+    openQuestion: "How do measured infant outcomes compare across different durations of exposure through milk?",
+    compounds: ["bremelanotide"],
+    newsReflected: {
+      bremelanotide: "The safety section now separates milk transfer, infant outcomes and pregnancy evidence.",
+    },
+    sources: [
+      {
+        grade: "primary",
+        kind: "FDA prescribing information",
+        label: "Vyleesi, October 2026, sections 8.1–8.3",
+        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf",
+      },
+      {
+        grade: "primary",
+        kind: "Original FDA prescribing information",
+        label: "Vyleesi, June 2019, section 8.2",
+        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf",
+      },
+    ],
+  },
+  {
+    slug: "bremelanotide-reconnect-desire-distress-sexual-events",
+    title: "Bremelanotide trials found better desire and distress scores, no clear change in satisfying sexual event counts",
+    shortTitle: "Bremelanotide improved desire scores without a clear change in event counts",
+    dek: "Two 24-week trials asked premenopausal women how often they felt desire and how much low desire bothered them.",
+    category: "clinical",
+    published: "2026-12-20",
+    status: "settled",
+    documented: [
+      "The RECONNECT trials enrolled premenopausal women with acquired, generalized hypoactive sexual desire disorder (HSDD). Acquired means the difficulty developed after a period without it. Generalized means it occurred across situations, partners and types of stimulation.",
+      "In the pooled analysis, the improvement over placebo averaged 0.35 points for desire on a scale from 1.2 to 6 and 0.33 points for distress on a scale from 0 to 4. Both differences were statistically significant.",
+      "The FDA label reports no statistically significant difference between groups in the change in the number of satisfying sexual events in either trial. This was a secondary outcome.",
+      "Nausea affected 40.0% on bremelanotide and 1.3% on placebo. Adverse reactions led 18% and 2%, respectively, to stop treatment.",
+    ],
+    notEstablished: [
+      "A group average cannot predict whether an individual will notice a meaningful change. A count of sexual events cannot tell us how distressed someone feels about low desire.",
+      "The results do not establish effects on orgasm, fertility or erectile dysfunction in men. FDA approval excludes sexual performance enhancement and does not extend to postmenopausal women.",
+    ],
+    wouldChange: "Longer controlled follow-up could show how often participants report sustained relief from distress and how often adverse effects lead them to stop.",
+    openQuestion: "Which changes do participants describe as meaningful when their desire and event counts move in different directions?",
+    compounds: ["bremelanotide"],
+    newsReflected: {
+      bremelanotide: "The entry reports the two primary measures separately from the secondary event count and includes discontinuations.",
+    },
+    sources: [
+      {
+        grade: "primary",
+        kind: "Randomized trial report",
+        label: "Kingsberg et al., 2019, RECONNECT",
+        href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6819021/",
+      },
+      {
+        grade: "primary",
+        kind: "FDA prescribing information",
+        label: "Vyleesi, October 2026, sections 1, 6 and 14",
+        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf",
+      },
+    ],
+  },
+  {
     slug: "retatrutide-sleep-apnea-nejm-phase-3-2026",
     title: "Retatrutide sleep-apnea trials in NEJM: 14 to 24 fewer breathing events per hour than placebo at 80 weeks",
     shortTitle: "Retatrutide sleep-apnea trials: 14 to 24 fewer events per hour than placebo",
@@ -237,7 +313,11 @@ export const news: NewsStory[] = [
     dek: "Five letters dated August 24, 2026 went to online sellers of research-use peptides. FDA explains why it read the products as intended for human use despite 'research use only' labels.",
     category: "enforcement",
     published: "2026-10-03",
-    status: "settled",
+    updated: "2026-12-20",
+    status: "updated",
+    changelog: [
+      { date: "2026-12-20", note: "Distinguished the PT-141 listings in the letters from the approved Vyleesi product." },
+    ],
     documented: [
       "All five letters are dated August 24, 2026 and allege the firms marketed unapproved new drugs and misbranded drugs under the Federal Food, Drug, and Cosmetic Act.",
       "One letter names tirzepatide, semaglutide, retatrutide, SS-31 (elamipretide), PT-141, tesamorelin, and BIMORELIN.",
@@ -246,6 +326,7 @@ export const news: NewsStory[] = [
     ],
     notEstablished: [
       "A warning letter is not a court finding, a seizure, or a shutdown order. It is FDA's allegation and a demand for a response.",
+      "The PT-141 listings do not establish that the products contain bremelanotide or match Vyleesi. The letters leave the FDA approval of Vyleesi for acquired, generalized HSDD in premenopausal women unchanged.",
       "The letters do not test or characterize the products. They say nothing about purity, identity, or contamination.",
       "Five letters on one day is a visible signal, but the letters themselves do not announce a policy change or a broader sweep.",
     ],
@@ -257,11 +338,17 @@ export const news: NewsStory[] = [
     newsReflected: {
       tirzepatide: "Action against sellers, not against the approved product; the entry's status and evidence are unchanged.",
       semaglutide: "Action against sellers, not against the approved product; the entry's status and evidence are unchanged.",
-      retatrutide: "Letters to sellers; the entry already says no product is approved and material sold outside trials is unapproved and unverified.",
+      retatrutide: "Letters to sellers; the entry covers US approval status and the uncertain quality of products marketed for research.",
       tesamorelin: "Action against sellers, not against the approved product; the entry's status and evidence are unchanged.",
-      bremelanotide: "Action against sellers, not against the approved product; the entry's status and evidence are unchanged.",
+      bremelanotide: "The entry distinguishes the name PT-141 from verification of an approved product.",
     },
     sources: [
+      {
+        grade: "primary",
+        kind: "FDA prescribing information",
+        label: "Vyleesi (bremelanotide), section 1",
+        href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf",
+      },
       {
         grade: "primary",
         kind: "FDA warning letter",
@@ -883,7 +970,7 @@ export const news: NewsStory[] = [
     newsReflected: {
       semaglutide: "Letters about marketing of compounded copies, not the approved product; the entry's status and evidence are unchanged.",
       tirzepatide: "Letters about marketing of compounded copies, not the approved product; the entry's status and evidence are unchanged.",
-      retatrutide: "Letters to sellers; the entry already says no product is approved and material sold outside trials is unapproved and unverified.",
+      retatrutide: "Letters to sellers; the entry covers US approval status and the uncertain quality of products marketed for research.",
     },
     sources: [
       {

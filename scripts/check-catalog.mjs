@@ -40,6 +40,11 @@ const err = (slug, msg) => errors.push(`${slug}: ${msg}`);
 const warn = (slug, msg) => warnings.push(`${slug}: ${msg}`);
 
 // ── Fixed-record hosts and the shape a record URL must take there ─────────
+// Only these reviewed FDA safety publications qualify on the general agency site.
+const FDA_SAFETY_RECORDS = new Set([
+  "/drugs/postmarket-drug-safety-information-patients-and-providers/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss",
+  "/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
+]);
 const RECORD_HOSTS = [
   { host: "pubmed.ncbi.nlm.nih.gov", path: /^\/\d+\/?$/, what: "PMID" },
   { host: "pmc.ncbi.nlm.nih.gov", path: /^\/articles\/PMC\d+\/?$/, what: "PMCID" },
@@ -63,6 +68,7 @@ function checkHref(slug, where, href) {
     return err(slug, `${where}: unparseable href "${href}"`);
   }
   if (u.protocol !== "https:") return err(slug, `${where}: non-https href ${href}`);
+  if (u.origin === "https://www.fda.gov" && FDA_SAFETY_RECORDS.has(u.pathname + u.search)) return;
   const rule = RECORD_HOSTS.find((r) => r.host === u.hostname);
   if (!rule) return err(slug, `${where}: host ${u.hostname} is not a fixed-record source (${href})`);
   if (!rule.path.test(u.pathname + u.search)) {

@@ -62,10 +62,10 @@
       "retrieved_at": "2026-12-16"
     },
     {
-      "id": "ref-16997c2ec2032d883960",
-      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf",
+      "id": "ref-d47e61d33dfe11875176",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf",
       "kind": "label",
-      "retrieved_at": "2026-12-16"
+      "retrieved_at": "2026-12-20"
     },
     {
       "id": "ref-53b4fa37921113502c96",
@@ -487,7 +487,7 @@
     {
       "id": "bremelanotide-22",
       "compound_id": "bremelanotide",
-      "source_id": "ref-16997c2ec2032d883960",
+      "source_id": "ref-d47e61d33dfe11875176",
       "study": "Two phase 3 trials",
       "population": "Premenopausal women with acquired, generalized HSDD",
       "dose_low": 1.75,
@@ -1513,8 +1513,8 @@
       "compound_id": "bremelanotide",
       "region": "US",
       "status": "prescription",
-      "citation_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210557s000lbl.pdf",
-      "checked_at": "2026-12-16",
+      "citation_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf",
+      "checked_at": "2026-12-20",
       "detail": "Vyleesi injection."
     },
     {

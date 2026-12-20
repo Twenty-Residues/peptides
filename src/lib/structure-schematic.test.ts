@@ -73,7 +73,10 @@ test("terminal annotations preserve the free acid versus amide distinction", () 
 });
 
 test("retatrutide keeps the two distinct modifications and Lys17 attachment", () => {
-  const html = structureSchematic("retatrutide", getPeptide("retatrutide")!.sequence!)!;
+  const sequence = getPeptide("retatrutide")!.sequence!;
+  assert.match(sequence.residues, /Aib at position 2.*α-methylleucine at position 13.*Lys17/);
+  assert.doesNotMatch(sequence.residues, /Aib substitutions|C20/);
+  const html = structureSchematic("retatrutide", sequence)!;
   assert.match(html, /Aib2<.*αMeL13<.*Lys17<.*Fatty diacid/);
   assert.doesNotMatch(html, /Aib13|C20|Lys20/);
   assert.match(html, /Li et al., 2024 · Fig. 1g/);
