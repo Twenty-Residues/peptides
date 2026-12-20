@@ -329,6 +329,13 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
         second: fromCatalog("melanotan-ii", "Dorr"),
       },
       {
+        aspect: "Follow-up",
+        a: "After the 24-week trials, 272 of 684 women completed a 52-week open-label extension without a placebo group.",
+        b: "The pilot studied three men and did not assess HSDD.",
+        source: fromCatalog("bremelanotide", "RECONNECT extension"),
+        second: fromCatalog("melanotan-ii", "Dorr"),
+      },
+      {
         aspect: "Receptor profile",
         a: "Several melanocortin receptors. The mechanism of the clinical effect remains unknown.",
         b: "The pilot recorded pigmentation and spontaneous erections in three men.",
@@ -366,7 +373,7 @@ const studies: Record<string, [string, string, string]> = {
   "33567185": ["1,961 adults without diabetes", "STEP 1 · 68 weeks", "Mean weight change of −14.9% with semaglutide and −2.4% with placebo."],
   "35658024": ["2,539 adults without diabetes", "SURMOUNT-1 · 72 weeks", "Mean loss reached 20.9% in the highest tirzepatide arm versus 3.1% with placebo."],
   "42814954": ["2,339 adults with obesity without diabetes", "TRIUMPH-1 · 80 weeks", "The study measured knee pain and sleep apnea severity in the relevant subgroups."],
-  "27295427": ["People with type 2 diabetes at high cardiovascular risk", "LEADER · cardiovascular outcomes", "Fewer primary cardiovascular events with liraglutide than placebo."],
+  "27295427": ["People with type 2 diabetes at high cardiovascular risk", "LEADER · cardiovascular outcomes", "Fewer primary cardiovascular events with liraglutide than placebo over a median of 3.8 years."],
   "34798060": ["706 adults without diabetes", "Phase 2 · 26 weeks plus follow-up", "Mean weight loss ranged from 6.0% to 10.8% across cagrilintide arms in the trial product analysis."],
   "18031173": ["Children with suspected growth hormone deficiency", "Review of diagnostic and growth studies", "A normal response can miss a hypothalamic cause of deficiency."],
   "7559885": ["Children of short stature", "Intravenous stimulation with follow-up testing in selected responders", "All 15 children in the nasal subset had a significant growth hormone response."],

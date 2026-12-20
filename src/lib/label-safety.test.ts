@@ -43,3 +43,21 @@ test("Scenesse distinguishes a contraindication from absent interaction data", (
   assert.match(label, /twice yearly.*no human pregnancy data.*no drug interaction studies/);
   assert.match(safetyFor("afamelanotide", "/26132941/"), /180 and 270 days/);
 });
+
+test("liraglutide separates pregnancy guidance, exposure studies and follow-up", () => {
+  const saxenda = safetyFor("liraglutide", "206321Orig1s024lbl.pdf");
+  assert.match(saxenda, /stopping when pregnancy is recognized/);
+  assert.match(saxenda, /levonorgestrel/);
+  assert.doesNotMatch(saxenda, /four weeks after/);
+  const victoza = safetyFor("liraglutide", "5a9ef4ea-c76a-4d34-a604-27c5b505f5a4");
+  assert.match(victoza, /potential benefit.*fetal risk/);
+  assert.match(safetyFor("liraglutide", "28479118/"), /72 women.*live birth/);
+  assert.match(safetyFor("liraglutide", "28237263/"), /47%.*55%.*after withdrawal/);
+  assert.match(safetyFor("liraglutide", "27295427/"), /type 2 diabetes.*3.8 years/);
+});
+
+test("RECONNECT separates randomized withdrawals from selected extension entrants", () => {
+  assert.match(safetyFor("bremelanotide", "PMC6819021/"), /41.9%.*16.0%.*43.8%.*28.4%/);
+  assert.match(safetyFor("bremelanotide", "31599847/"), /without a serious adverse event.*52-week open-label.*684.*272/);
+  assert.match(safetyFor("bremelanotide", "210557s005lbl.pdf"), /indomethacin.*oral naltrexone.*hepatitis/);
+});

@@ -48,3 +48,9 @@ test("bremelanotide coverage cites the current label alongside the primary recor
     assert.ok(story.sources.some(s => s.grade === "primary" && s.href === label));
   }
 });
+
+test("RECONNECT story identifies the uncontrolled extension and attrition", () => {
+  const story = news.find(n => n.slug.startsWith("bremelanotide-reconnect"))!;
+  assert.ok(story.sources.some(s => s.href.endsWith("/31599847/")));
+  assert.match(story.documented.join(" "), /52-week open-label.*684.*272.*no placebo group/);
+});

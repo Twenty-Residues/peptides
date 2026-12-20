@@ -133,22 +133,30 @@ export const news: NewsStory[] = [
     published: "2026-12-20",
     status: "settled",
     documented: [
-      "The RECONNECT trials enrolled premenopausal women with acquired, generalized hypoactive sexual desire disorder (HSDD). Acquired means the difficulty developed after a period without it. Generalized means it occurred across situations, partners and types of stimulation.",
+      "The two RECONNECT trials randomized 1,267 premenopausal women with acquired, generalized hypoactive sexual desire disorder (HSDD). Acquired means the difficulty developed after a period without it. Generalized means it occurred across situations, partners and types of stimulation.",
       "In the pooled analysis, the improvement over placebo averaged 0.35 points for desire on a scale from 1.2 to 6 and 0.33 points for distress on a scale from 0 to 4. Both differences were statistically significant.",
       "The FDA label reports no statistically significant difference between groups in the change in the number of satisfying sexual events in either trial. This was a secondary outcome.",
       "Nausea affected 40.0% on bremelanotide and 1.3% on placebo. Adverse reactions led 18% and 2%, respectively, to stop treatment.",
+      "Only women who finished the 24 weeks without a serious adverse event could enter the 52-week open-label extension. Of 856 eligible women, 684 joined and 272 finished. Everyone received bremelanotide. Adverse events and withdrawal of consent were common reasons for leaving.",
+      "Participants reported improved desire and less distress relative to baseline during the extension. The extension had no placebo group.",
     ],
     notEstablished: [
-      "A group average cannot predict whether an individual will notice a meaningful change. A count of sexual events cannot tell us how distressed someone feels about low desire.",
+      "With fewer than half of entrants finishing and no continuing placebo comparison, the extension cannot establish how much benefit persisted because of treatment. A group average cannot predict whether an individual will notice a meaningful change. A count of sexual events cannot tell us how distressed someone feels about low desire.",
       "The results do not establish effects on orgasm, fertility or erectile dysfunction in men. FDA approval excludes sexual performance enhancement and does not extend to postmenopausal women.",
     ],
     wouldChange: "Longer controlled follow-up could show how often participants report sustained relief from distress and how often adverse effects lead them to stop.",
     openQuestion: "Which changes do participants describe as meaningful when their desire and event counts move in different directions?",
     compounds: ["bremelanotide"],
     newsReflected: {
-      bremelanotide: "The entry reports the two primary measures separately from the secondary event count and includes discontinuations.",
+      bremelanotide: "The entry reports the two primary measures separately from the secondary event count and distinguishes trial discontinuations from extension follow-up.",
     },
     sources: [
+      {
+        grade: "primary",
+        kind: "Open-label extension",
+        label: "Simon et al., 2019, RECONNECT follow-up",
+        href: "https://pubmed.ncbi.nlm.nih.gov/31599847/",
+      },
       {
         grade: "primary",
         kind: "Randomized trial report",
