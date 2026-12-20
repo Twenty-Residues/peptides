@@ -29,12 +29,21 @@ export default plugin(({ addBase }) => {
       ring: token(name ? `${name}-ring` : "line"),
       muted: token("muted"),
     };
-    const image = (width: number) => {
+    const image = (width: number | "search") => {
       const svg = sequencePreview(input, width, colors);
       return svg && `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
     };
     const small = image(230);
     if (!small) continue;
+    // Only peptide entries carry a slug. Keep the palette's two-line layout.
+    addBase({
+      "@media (min-width: 40rem)": {
+        [`[data-search-sequence="${p.slug}"]`]: {
+          display: "block",
+          content: image("search")!,
+        },
+      },
+    });
     // Only PeptideCard has this link and status footer combination.
     const selector = `a.group[href="/peptides/${p.slug}"] > .mt-auto::before`;
     addBase({ [selector]: { content: '""', backgroundImage: small } });

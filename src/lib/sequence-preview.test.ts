@@ -3,14 +3,14 @@ import assert from "node:assert/strict";
 import { getPeptide } from "./peptides";
 import { sequencePreview } from "./sequence-preview";
 
-function preview(slug: string, width: number) {
+function preview(slug: string, width: number | "search") {
   const input = getPeptide(slug)?.sequence?.residues;
   assert.ok(input);
   const svg = sequencePreview(input, width, {
     ink: "currentColor", fill: "none", ring: "currentColor", muted: "currentColor",
   });
   if (!svg) return null;
-  assert.ok(Number(svg.match(/width="(\d+)"/)?.[1]) <= width);
+  assert.ok(Number(svg.match(/width="(\d+)"/)?.[1]) <= (width === "search" ? 184 : width));
   return {
     labels: Array.from(svg.matchAll(/<text [^>]*>([^<]+)<\/text>/g), m => m[1]),
     runs: svg.match(/<path /g)?.length ?? 0,
@@ -37,4 +37,14 @@ test("modified labels are never split at the edge of a card", () => {
     ["Aib", "His", "D-2-Nal", "…", "5 residues"]);
   assert.deepEqual(preview("ipamorelin", 420)?.labels,
     ["Aib", "His", "D-2-Nal", "D-Phe", "Lys", "5 residues"]);
+});
+
+test("palette previews cap labels, preserve runs and report the full count", () => {
+  assert.deepEqual(preview("bpc-157", "search"), {
+    labels: [..."GEPPPG", "…", "15 aa"], runs: 1,
+  });
+  assert.deepEqual(preview("kpv", "search")?.labels, ["K", "P", "V", "3 aa"]);
+  assert.deepEqual(preview("ll-37", "search")?.labels, [..."LLGDFF", "…", "37 aa"]);
+  assert.deepEqual(preview("ipamorelin", "search")?.labels, ["Aib", "His", "…", "5 aa"]);
+  assert.equal(preview("semaglutide", "search"), null);
 });

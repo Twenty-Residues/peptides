@@ -205,6 +205,11 @@ export function SearchPalette({ index }: { index: SearchEntry[] }) {
                             <p className="truncate text-sm text-ink/70">{e.sub}</p>
                           )}
                         </div>
+                        <span
+                          aria-hidden="true"
+                          data-search-sequence={e.slug}
+                          className="search-sequence ml-auto shrink-0 self-center"
+                        />
                         {e.meta && (
                           <span className="shrink-0 font-mono text-xs text-muted">
                             {e.meta}

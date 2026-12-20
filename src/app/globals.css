@@ -166,3 +166,10 @@ a.group[href^="/peptides/"] > .mt-auto::before {
   background-size: contain;
   background-repeat: no-repeat;
 }
+
+/* Only generated desktop rules opt eligible search results into a preview. */
+@layer base {
+  :where(.search-sequence) {
+    display: none;
+  }
+}
