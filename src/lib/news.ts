@@ -1092,7 +1092,7 @@ export const news: NewsStory[] = [
   {
     slug: "fda-approves-glemway-cagrisema-december-2026",
     title: "FDA approves Glemway (semaglutide + cagrilintide): −20.4% vs −2.8% body weight at 68 weeks, 7% vs 3% stopped for adverse reactions",
-    shortTitle: "FDA approves Glemway: −20.4% vs −2.8% weight, 7% vs 3% stopped for adverse reactions",
+    shortTitle: "FDA approves Glemway: −20.4% vs −2.8% weight, 7% vs 3% stopped for AEs",
     dek: "Novo Nordisk announced on December 17, 2026 that the FDA approved CagriSema as Glemway for chronic weight management in adults. The prescribing information (revised 12/2026) carries a boxed warning on thyroid C-cell tumors.",
     category: "regulation",
     published: "2026-12-21",
