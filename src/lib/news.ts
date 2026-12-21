@@ -1089,6 +1089,51 @@ export const news: NewsStory[] = [
       },
     ],
   },
+  {
+    slug: "fda-approves-glemway-cagrisema-december-2026",
+    title: "FDA approves Glemway (semaglutide + cagrilintide): −20.4% vs −2.8% body weight at 68 weeks, 7% vs 3% stopped for adverse reactions",
+    shortTitle: "FDA approves Glemway: −20.4% vs −2.8% weight, 7% vs 3% stopped for AEs",
+    dek: "Novo Nordisk announced on December 17, 2026 that the FDA approved CagriSema as Glemway for chronic weight management in adults. The prescribing information (revised 12/2026) carries a boxed warning on thyroid C-cell tumors.",
+    category: "regulation",
+    published: "2026-12-21",
+    status: "developing",
+    documented: [
+      "Novo's company announcement No 74/2026 (December 17, 2026) says the FDA approved once-weekly subcutaneous Glemway, a combination of semaglutide (up to 2.4 mg) and cagrilintide (up to 2.4 mg), for adults with obesity, or with overweight and at least one weight-related condition, alongside diet and physical activity.",
+      "Label Section 14: in Trial 1 (REDEFINE 1, NCT05567796; 3,417 adults without type 2 diabetes), mean body-weight change at week 68 was −20.4% on Glemway vs −2.8% on placebo, −14.9% on semaglutide 2.4 mg and −11.3% on cagrilintide 2.4 mg, using all data regardless of treatment discontinuation. Novo's release reports −22.7% vs −2.3% under its efficacy estimand, which assumes treatment continued.",
+      "Label Section 14: in Trial 2 (NCT05394519; 1,206 adults with type 2 diabetes), the change was −13.9% on Glemway vs −3.1% on placebo. At week 68, 57% (Trial 1) and 62% (Trial 2) of patients were on the 2.4/2.4 mg dose.",
+      "Label Section 6: in the pooled trials, 7% of Glemway patients and 3% of placebo patients permanently stopped treatment because of adverse reactions, mostly gastrointestinal. Nausea was reported in 52% vs 12%, vomiting 26% vs 4%, constipation 29% vs 11%, diarrhea 24% vs 13%. In Trial 1, 12% stopped trial drug on Glemway vs 24% on placebo for any reason.",
+      "The label's boxed warning states that semaglutide causes thyroid C-cell tumors in rodents, that it is unknown whether Glemway does so in humans, and that the drug is contraindicated with a personal or family history of medullary thyroid carcinoma or MEN 2. Novo expects a US launch in early January 2027.",
+    ],
+    notEstablished: [
+      "We reviewed Novo's announcement and the label as hosted by Novo. We did not review an FDA approval letter or Drugs@FDA record, so the approval date and review documents are as the company states them.",
+      "Weight loss from two trials with 68 weeks of follow-up does not show how long the loss lasts after treatment stops, or what the combination does to cardiovascular events: the label says an effect on major adverse cardiovascular events has not been established for Glemway.",
+      "The rodent tumor finding in the boxed warning is a warning about an unknown, not a finding of tumors in people. The label itself says human relevance has not been determined. Equally, 'not determined' is not 'ruled out'.",
+      "This is an approved, supervised, dose-escalated product studied in trials. It says nothing about the contents, dose or purity of cagrilintide or semaglutide sold outside the approved supply.",
+    ],
+    wouldChange:
+      "The FDA approval letter and review documents, peer-reviewed publication of REDEFINE 1 and 2 long-term safety data, post-marketing safety reports, or a head-to-head trial against another approved weight-management drug.",
+    openQuestion:
+      "If the same label shows the largest average weight change yet approved for a peptide combination and also an adverse-reaction dropout rate more than double placebo's, which of those two numbers should a prescriber lead with, and who gets to decide?",
+    compounds: ["cagrilintide", "semaglutide"],
+    newsReflected: {
+      cagrilintide: "Approval of a branded combination; earlier cagrilintide entries cite the same trials as sponsor results, and this story adds the label's figures.",
+      semaglutide: "Approval of a semaglutide combination product; the semaglutide entry makes no claim about the combination.",
+    },
+    sources: [
+      {
+        grade: "primary",
+        kind: "Company press release",
+        label: "FDA approves Novo's Glemway (CagriSema), company announcement No 74/2026 (Novo Nordisk, 2026-12-17)",
+        href: "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=922643",
+      },
+      {
+        grade: "primary",
+        kind: "Prescribing information",
+        label: "GLEMWAY full prescribing information, Revised 12/2026, Reference ID 5923872 (Novo Nordisk-hosted)",
+        href: "https://www.novo-pi.com/glemway.pdf",
+      },
+    ],
+  },
 ];
 
 /** The card and share-image headline: `shortTitle`, else the full title. */
