@@ -9,7 +9,7 @@ import socket
 import subprocess
 import sys
 import time
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
 
@@ -17,7 +17,8 @@ class Page(HTMLParser):
     def __init__(self, html):
         super().__init__()
         self.links, self.main, self.related, self.trail = set(), set(), set(), []
-        self.ids, self.canonicals, self.breadcrumbs = set(), [], []
+        self.ids, self.canonicals, self.breadcrumbs = Counter(), [], []
+        self.named_anchors = Counter()
         self.in_main = self.in_trail = self.current = False
         self.sections = []
         self.ld = None
@@ -34,7 +35,9 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if a.get("id"):
-            self.ids.add(a["id"])
+            self.ids[a["id"]] += 1
+        if tag == "a" and a.get("name"):
+            self.named_anchors[a["name"]] += 1
         if tag == "main":
             self.in_main = True
         if tag == "section":
@@ -160,11 +163,13 @@ def audit(get, inventory, static_pages):
     if set(locs) != expected or len(locs) != len(expected):
         issues.append(f"Sitemap differs from inventory or contains duplicates {sorted(expected ^ set(locs))}")
 
-    graph, docs = {}, {}
-    for path in sorted(pages | categories.keys()):
-        doc = docs[path] = Page(get(path))
+    # Load each document once so links can target later pages in crawl order.
+    docs = {path: Page(get(path)) for path in sorted(pages | categories.keys())}
+    graph = {}
+    anchors = 0
+    for path, doc in docs.items():
         graph[path] = set()
-        for href in doc.links:
+        for href in sorted(doc.links):
             target = urlsplit(urljoin(origin + path, href))
             if target.netloc != urlsplit(origin).netloc or target.scheme not in ("http", "https"):
                 continue
@@ -174,9 +179,19 @@ def audit(get, inventory, static_pages):
                 continue
             if dest == "/peptides" and target.query.startswith("category="):
                 dest += "?" + target.query
-            if dest not in pages and dest not in categories:
+            if dest not in docs:
                 issues.append(f"{path} links to unexpected page {href}")
-            elif dest != path:
+                continue
+            # Text directives do not name elements. A preceding ID still must resolve.
+            fragment = unquote(target.fragment.partition(":~:")[0])
+            if fragment and fragment.lower() != "top":
+                anchors += 1
+                page = docs[dest]
+                matches = page.ids[fragment] or page.named_anchors[fragment]
+                if matches != 1:
+                    problem = "missing" if not matches else "duplicate"
+                    issues.append(f"{path} links to {problem} anchor {href}")
+            if dest != path:
                 graph[path].add(dest)
         missing = required.get(path, set()) - doc.main
         if missing:
@@ -220,7 +235,7 @@ def audit(get, inventory, static_pages):
     orphans = sorted(graph.keys() - depth.keys())
     deep = sorted((p, depth[p]) for p in depth if depth[p] > 4)
     counts = Counter(depth[p] for p in pages & depth.keys())
-    print(f"{len(pages)} content URLs, {len(categories)} category filters, {len(orphans)} orphans, "
+    print(f"{len(pages)} content URLs, {len(categories)} category filters, {anchors} anchor links, {len(orphans)} orphans, "
           f"maximum depth {max(depth.values())}. Content counts by depth {dict(sorted(counts.items()))}")
     for path in orphans:
         issues.append(f"Unreachable from home {path}")

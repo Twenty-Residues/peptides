@@ -5,11 +5,13 @@ from check_graph import audit, Page
 
 
 class GraphTests(unittest.TestCase):
-    def check(self, links, omit=None, canonicals=None):
+    def check(self, links, omit=None, canonicals=None, ids=None):
         inventory = dict(origin="https://example.org", compounds=[], pairs=[], news=[])
         html = {path: "".join(f'<a href="{h}">link</a>' for h in targets)
                 for path, targets in links.items()}
         for path in html:
+            for target in (ids or {}).get(path, []):
+                html[path] += f'<section id="{target}"></section>'
             default = ["https://example.org" + path.rstrip("/")]
             for url in (canonicals or {}).get(path, default):
                 html[path] += f'<link rel="canonical" href="{url}">'
@@ -47,7 +49,22 @@ class GraphTests(unittest.TestCase):
         links.update({"/d": ["/e"], "/e": []})
         self.assertIn("/e requires 5 clicks", self.check(links))
         links["/"].append("/d#details")
-        self.assertEqual(self.check(links), "")
+        self.assertEqual(self.check(links, ids={"/d": ["details"]}), "")
+
+    def test_missing_citation_and_section_targets(self):
+        links = {"/": ["/paper#ref-3"], "/paper": ["#summary"]}
+        errors = self.check(links, ids={"/": ["ref-3"], "/paper": ["ref-2"]})
+        self.assertIn("/ links to missing anchor /paper#ref-3", errors)
+        self.assertIn("/paper links to missing anchor #summary", errors)
+
+    def test_ambiguous_citation_target(self):
+        errors = self.check({"/": ["#ref-1"]}, ids={"/": ["ref-1", "ref-1"]})
+        self.assertIn("/ links to duplicate anchor #ref-1", errors)
+
+    def test_fragment_resolution_uses_the_destination_document(self):
+        links = {"/": ["https://example.org/paper#ref%2D3", "https://external.org/#other"],
+                 "/paper": ["#summary", "#top", "#:~:text=trial"]}
+        self.assertEqual(self.check(links, ids={"/paper": ["ref-3", "summary"]}), "")
 
     def test_isolated_cycles_and_missing_sitemap_rows(self):
         errors = self.check({"/": ["/missing"], "/a": ["/b"], "/b": ["/a"]}, omit="/a")

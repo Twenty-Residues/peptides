@@ -18,10 +18,13 @@ export default function NewsIndex() {
   const stories = sortedNews();
   const [lead, ...rest] = stories;
 
-  const counts = stories.reduce<Record<string, number>>((acc, s) => {
-    acc[s.category] = (acc[s.category] ?? 0) + 1;
-    return acc;
-  }, {});
+  const counts: Record<string, number> = {};
+  const firstStory = new Map<NewsCategory, string>();
+  for (const story of stories) {
+    const { category, slug } = story;
+    if (!counts[category]) firstStory.set(category, slug);
+    counts[category] = (counts[category] ?? 0) + 1;
+  }
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -84,14 +87,18 @@ export default function NewsIndex() {
       <h2 className="sr-only">Stories</h2>
 
       {lead && (
-        <section className="mt-10">
+        <section id={lead.category} className="mt-10 scroll-mt-24">
           <NewsCard story={lead} />
         </section>
       )}
 
       <section className="mt-6 grid gap-4 sm:grid-cols-2">
         {rest.map((s) => (
-          <div key={s.slug} id={s.category}>
+          <div
+            key={s.slug}
+            id={firstStory.get(s.category) === s.slug ? s.category : undefined}
+            className="scroll-mt-24"
+          >
             <NewsCard story={s} />
           </div>
         ))}
