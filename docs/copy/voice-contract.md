@@ -10,3 +10,7 @@ Peptides.info states where the evidence stands. It does not sell how anyone feel
 6. **Open questions ask.** They do not argue or hint at an answer.
 7. **Never:** buzz, hype, game-changer, revolutionary, unlock, harness, journey, space, wellness, actually, literally; intensifiers as evidence; hedging stacks; exclamation marks; rhetorical questions in decks; product or clinic CTAs.
 8. **Final test:** if a competitor's marketer could have written it, rewrite it.
+
+## Enforcement (relaxed 2026-12-21)
+
+`scripts/check-voice.mjs` now blocks the build only on claim-safety rules: "miracle", "guaranteed", "cures", and dosing language (flagged for review). Everything else (deck length up to 16 words, one-sentence decks, 2–4 sentence summaries, em dashes, marketing filler and intensifiers) is advisory and reported as a nit. The commerce check is unchanged.

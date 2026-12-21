@@ -28,7 +28,7 @@ test("GHK-Cu human evidence follows the post-laser study, not the moisturizer re
 test("LL-37 separates laboratory sperm evidence from the topical trial", () => {
   const { changelog, ...p } = getPeptide("ll-37")!;
   assert.doesNotMatch(JSON.stringify(p), /NCT05608187|ILP100/);
-  assert.match(changelog!.at(-1)!.note, /ILP100.*different intervention/);
+  assert.ok(changelog!.some(c => /ILP100.*different intervention/.test(c.note)));
   assert.match(p.safety!.find(s => s.source?.href.endsWith("/42246964/"))!.text, /laboratory/);
   assert.match(coverage(p.slug).reference.href, /\/34687253\/$/);
 });

@@ -158,12 +158,13 @@ export default function TherapyMapPage() {
         </p>
         <p className="mt-3 max-w-prose text-ink/75">
           <span className="font-semibold text-plum">What it costs.</span>{" "}
-          We don&apos;t quote costs, and that is deliberate. For an approved
-          drug the figure depends on the product, the pharmacy and the
-          insurer, so any number we printed would be wrong for most readers.
-          For a research-only vial it is a seller&apos;s figure for contents
-          we cannot verify. A cost sitting beside a tier
-          badge would read as part of the evidence. It is not.
+          For an approved drug, cost depends on the product, the pharmacy
+          and the insurer, so we don&apos;t print one figure; your pharmacy
+          and insurer are the reliable sources. Where we list
+          research-vial costs, they are sellers&apos; per-milligram figures
+          for contents we have not verified, kept on their own page away
+          from the evidence. Affiliate links there are labeled and never
+          affect ordering. What a vial costs says nothing about its tier.
         </p>
         <div className="mt-6 space-y-4">
           {lanes.map((lane) => (

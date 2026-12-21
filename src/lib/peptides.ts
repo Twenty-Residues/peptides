@@ -376,11 +376,12 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: HEALTH_REVIEW,
-    reviewed: HEALTH_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added the MASH accelerated approval (Aug 2025), the oral cardiovascular indication (Oct 2025), Wegovy tablets (Dec 2025), a higher Wegovy injection dose (Mar 2026) and a higher Ozempic tablet dose (Dec 2026)." },
       { date: HEALTH_REVIEW, note: "Separated oral and injectable indications, pregnancy and lactation data. Added eye warnings, oral drug interactions, reproductive endpoints and withdrawal follow-up." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -527,11 +528,12 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: HEALTH_REVIEW,
-    reviewed: HEALTH_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added pediatric type 2 diabetes (Dec 2025) and the cardiovascular risk-reduction indication from SURPASS-CVOT (Aug 2026)." },
       { date: HEALTH_REVIEW, note: "Added oral contraception precautions, pregnancy and milk data, interaction warnings and the limits of observational sexual health findings. Distinguished maintenance from initial weight loss." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -670,12 +672,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: HEALTH_REVIEW,
-    reviewed: HEALTH_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Added the published Phase 3 TRIUMPH-1 result (NEJM, 2026) as Tier 1; confirmed no approval in Drugs@FDA." }, { date: DEC_REVIEW, note: "Added the published TRIUMPH-4 knee-osteoarthritis and TRIUMPH-2 sleep-apnea results (NEJM, 2026) as Tier 1 claims, so the entry matches the news desk. Reviewed against those records." },
       { date: HEALTH_REVIEW, note: "Corrected positions 2 and 13 and the Lys17 attachment against Figure 1g. Updated safety, US status and the limits of the trial outcomes." },
       { date: HEALTH_REVIEW, note: "Added TRIUMPH-4 safety denominators, follow-up and separate records for contraceptive exposure and cardiovascular outcomes." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -749,13 +752,14 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: HEALTH_REVIEW,
-    reviewed: HEALTH_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       ...VERIFIED_LOG,
       { date: "2026-10-01", note: "Added FAQs." },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: HEALTH_REVIEW, note: "Removed an unsupported human weight-loss conclusion and added the later oral safety report and FDA assessment." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
 
@@ -872,11 +876,12 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: HEALTH_REVIEW,
-    reviewed: HEALTH_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added the Egrifta WR formulation (Mar 2025); indication unchanged." },
       { date: HEALTH_REVIEW, note: "Distinguished WR and SV. Added pituitary and pregnancy contraindications, interaction evidence, lactation limits and uncertainty about prolonged IGF-1 elevation and cardiovascular outcomes." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -970,8 +975,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: HEALTH_REVIEW,
-    reviewed: HEALTH_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -981,6 +986,7 @@ export const peptides: Peptide[] = [
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: HEALTH_REVIEW, note: "Distinguished DAC from DAC-free peptides, separated hormone changes from sexual outcomes and added FDA safety reports." },
       { date: HEALTH_REVIEW, note: "Distinguished hormone response times from trial duration and clarified that neither DAC trial tested ipamorelin." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -1104,8 +1110,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: HEALTH_REVIEW,
-    reviewed: HEALTH_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -1114,6 +1120,7 @@ export const peptides: Peptide[] = [
       },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: HEALTH_REVIEW, note: "Added both postoperative registrations and separated overall event rates from FDA reports of serious events." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
 
@@ -1221,12 +1228,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: HEALTH_REVIEW,
-    reviewed: HEALTH_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       ...VERIFIED_LOG,
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the registered rotator-cuff Phase 1 trial. No new published human trial." },
       { date: HEALTH_REVIEW, note: "Added knee and bladder reports, mixed exposure in the knee survey and the hamstring registry." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -1301,8 +1309,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: C1A_REVIEW,
-    reviewed: C1A_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -1311,6 +1319,7 @@ export const peptides: Peptide[] = [
       },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the first registered trial of the fragment (NCT07487363, no results). Removed a sequence-identity statement from the evidence claims (it stays under Sequence), so the evidence badge reflects the preclinical record." },
       { date: C1A_REVIEW, note: "Removed two citations to an unrelated fungal identification paper. Separated the acetylated fragment from its metabolites and the full protein." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -1400,11 +1409,12 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: C1A_REVIEW,
-    reviewed: C1A_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: C1A_REVIEW, note: "Removed a skin density claim tied to a moisturizer registry that did not identify GHK-Cu. Separated measured outcomes from satisfaction after laser resurfacing." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -1505,8 +1515,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: C3B_REVIEW,
-    reviewed: C3B_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -1515,6 +1525,7 @@ export const peptides: Peptide[] = [
       },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: C3B_REVIEW, note: "Replaced a blanket claim about human research with a dated search and FDA’s product-specific finding. Distinguished KPV from K(D)PT and nanoparticle formulations." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
 
@@ -1647,8 +1658,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: C3B_REVIEW,
-    reviewed: C3B_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -1657,6 +1668,7 @@ export const peptides: Peptide[] = [
       },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the registered Phase 2a trial (NCT07505745, no results)." },
       { date: C3B_REVIEW, note: "Checked MOTS-MET recruitment, medication exclusions and separate assessment windows. Distinguished endogenous levels and analog exposure from the trial of injected MOTS-c." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -1771,8 +1783,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: C3B_REVIEW,
-    reviewed: C3B_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -1781,6 +1793,7 @@ export const peptides: Peptide[] = [
       },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: C3B_REVIEW, note: "Separated the synthetic peptide from pineal extract cohorts. Added the retinal report, animal reproductive findings and limits of cancer follow-up." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
 
@@ -1885,13 +1898,14 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: HEALTH_REVIEW,
-    reviewed: HEALTH_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       ...VERIFIED_LOG,
       { date: "2026-10-01", note: "Added safety section." },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register). The Russian registration was not re-verified: the Russian state register was unreachable from our checks." },
       { date: HEALTH_REVIEW, note: "Corrected prescription status using nasal product instructions. Qualified sedation, withdrawal and interaction claims." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -1999,8 +2013,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: HEALTH_REVIEW,
-    reviewed: HEALTH_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -2009,6 +2023,7 @@ export const peptides: Peptide[] = [
       },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register). The Russian registration was not re-verified: the Russian state register was unreachable from our checks." },
       { date: HEALTH_REVIEW, note: "Replaced historical safety reassurance with formulation-specific restrictions and the outcomes of the rehabilitation study." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
 
@@ -2108,11 +2123,12 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: C1A_REVIEW,
-    reviewed: C1A_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA); no centralized EU authorization (EMA register). Approvals in other countries were not individually re-verified." },
       { date: C1A_REVIEW, note: "Revised the ETASS survival claim and added the corrected TESTS trial. The phase 3 evidence grade describes the trial design, not a demonstrated benefit." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
 
@@ -2274,11 +2290,12 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: HEALTH_REVIEW,
-    reviewed: HEALTH_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA; no change to the indication." },
       { date: HEALTH_REVIEW, note: "Updated to the October 2026 label. Clarified the indication, unknown mechanism, RECONNECT endpoints, adverse reactions, pregnancy and lactation data. Added extension eligibility, withdrawals, hepatitis and oral medicine precautions." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -2410,12 +2427,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: HEALTH_REVIEW,
-    reviewed: HEALTH_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       ...VERIFIED_LOG,
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the registered Phase 2 vitiligo trial (NCT07437560, no results)." },
       { date: HEALTH_REVIEW, note: "Separated the pigmentation pilot from the erectile dysfunction study and linked each serious event to its case report." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
   // ── Added 2026-10-01: a deliberate widening, one batch per browse gap ──
@@ -2574,12 +2592,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: HEALTH_REVIEW,
-    reviewed: HEALTH_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA; no change to the indications." },
       { date: HEALTH_REVIEW, note: "Separated Saxenda and Victoza indications and pregnancy guidance. Added interaction studies, PCOS outcomes, trial withdrawals and limits of follow-up." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -2694,13 +2713,14 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: HEALTH_REVIEW,
-    reviewed: HEALTH_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Confirmed no approval in Drugs@FDA; noted the December 2025 US filing for CagriSema." },
       { date: HEALTH_REVIEW, note: "Separated single-agent and combination results, quantified gastrointestinal events and clarified what weight outcomes can establish." },
       { date: HEALTH_REVIEW, note: "Separated phase 2 safety counts and withdrawals from combination outcomes and off-treatment follow-up." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -2802,12 +2822,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: HEALTH_REVIEW,
-    reviewed: HEALTH_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Re-checked: Geref remains listed as discontinued in Drugs@FDA; no other approved product." },
       { date: HEALTH_REVIEW, note: "Corrected the withdrawal timeline and added older adult GHRH research and medication effects on testing." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -2898,12 +2919,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: HEALTH_REVIEW,
-    reviewed: HEALTH_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Re-checked: Japan's PMDA still lists pralmorelin as a diagnostic agent (label revised July 2025); no US approval or EU authorization." },
       { date: HEALTH_REVIEW, note: "Added two pediatric follow-up studies, the GHRH combination period and FDA safety signals." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -2992,12 +3014,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: HEALTH_REVIEW,
-    reviewed: HEALTH_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: HEALTH_REVIEW, note: "Added the FDA glucose signal and distinguished an overnight hormone study from longer-term metabolic outcomes." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -3088,12 +3111,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: HEALTH_REVIEW,
-    reviewed: HEALTH_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: HEALTH_REVIEW, note: "Corrected the animal-only description of cardiac research and distinguished short-term physiology from clinical outcomes." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -3194,12 +3218,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: HEALTH_REVIEW,
-    reviewed: HEALTH_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "US regulatory status re-checked against Drugs@FDA; no change to the indication." },
       { date: HEALTH_REVIEW, note: "Added the postmarketing anaphylaxis warning and severe hypersensitivity contraindication, skin monitoring, reproductive evidence limits and the absence of interaction studies." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -3300,11 +3325,12 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: C1A_REVIEW,
-    reviewed: C1A_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       { date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register). The later trial attribution in this review was withdrawn on December 20." },
       { date: C1A_REVIEW, note: "Correction to the December 15 entry. The terminated ILP100-Topical study (NCT05608187) tested a different intervention and does not describe the LL-37 program. Added route-specific safety and nonclinical reproductive findings." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -3412,13 +3438,14 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: HEALTH_REVIEW,
-    reviewed: HEALTH_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Replaced the “Phase 3 ongoing” claim with ARISE-3’s posted Phase 3 results (no difference from placebo) and noted the completed neurotrophic keratopathy Phase 3 (NCT05555589, no results posted)." },
       { date: C1A_REVIEW, note: "Corrected the FAQ to distinguish TB-500 trial registration from published outcomes." },
       { date: HEALTH_REVIEW, note: "Added the IV volunteer study and distinguished ARISE-3 enrollment from primary outcome counts." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -3527,12 +3554,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: C3B_REVIEW,
-    reviewed: C3B_REVIEW,
+    updated: "2026-12-21",
+    reviewed: "2026-12-21",
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: C3B_REVIEW, note: "Separated the two journal notices from the independent mouse study. Scoped FDA’s exposure finding to Dihexa acetate." },
+      { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
 ];

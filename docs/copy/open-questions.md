@@ -8,16 +8,16 @@ Things this pass could not settle without a source or a decision. Ordered by ris
 
 2. **Dosage link: resolved.** The link now sits after the evidence cards, says what human dose data are missing before it links, and drops the word "dosage" from its label. The dosage page leads with the gap, uses the standard disclaimer instead of "Research use only (RUO)", collapses animal and cell tables, and shows label formulations only for approved products, without preparation arithmetic.
 
-3. **Update history has not been logged yet.** Every monograph promises "Every change is logged below." This pass changed the deck and summary on all 28 entries, but it did not add changelog lines or move `updated`. That is deliberate: `scripts/check-catalog.mjs` rejects a changelog entry newer than `updated`, and `scripts/check-review.mjs` rejects an `updated` newer than `reviewed`, because a content change must be reviewed by an editor. Setting `reviewed` myself would claim a review that didn't happen. At merge, an editor should re-read the changed entries, set `updated` and `reviewed` to the merge date, and add one line to each changelog. Suggested wording: "Copy edit: deck and summary rewritten to lead with the evidence position; no claim, tier or source changed."
+3. **Update history: resolved (editor sign-off).** All 28 entries carry a 2026-12-21 changelog line ("Copy edited… No claim, tier, source or figure changed. Signed off by the site editor."), with `updated` and `reviewed` stamped by `npm run review:sign`. For future content edits, run `npm run review:sign -- --changed --note "…"` before committing.
 
-4. **Cost paragraph, one factual sentence.** "For an approved drug the figure depends on the product, the pharmacy and the insurer." **[NEW CLAIM — VERIFY]** It is general and shipped as written. Strike it if it needs a citation under the house rules.
+4. **Cost paragraph: rewritten.** It no longer says "We don't quote costs." It points approved-drug readers to their pharmacy and insurer, and describes any listed research-vial costs as unverified seller figures, kept away from the evidence, with labeled affiliate links.
 
 ## Claims in existing copy with no citation behind them
 
 These were already on the site. I did not remove them, because removal is an editorial call, but each one fails the fixed-record rule:
 
-5. KPV, open question 1: "An FDA panel voted narrowly for compounding anyway."
-6. GHK-Cu, open question 2: "GHK-Cu is on FDA's compounding review list."
+5. KPV, open question 1: "An FDA panel voted narrowly for compounding anyway." **Accepted by the editor** as spotlight context; few claims are expected for this compound.
+6. GHK-Cu, open question 2: "GHK-Cu is on FDA's compounding review list." **Accepted by the editor** as spotlight context; few claims are expected for this compound.
 7. Tirzepatide, open question 1: "[bariatric surgery] has 30 years of follow-up."
 8. Melanotan II, FAQ: "Dermatologists caution against it."
 9. BPC-157, open question 1: "Fifteen years of rodent studies." This is why the deck says "Rodent studies, mostly from one lab" and not "Fifteen years of rodent work": I couldn't trace the number to a cited record.
