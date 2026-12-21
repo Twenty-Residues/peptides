@@ -210,6 +210,12 @@ The top-level evidence fields preserve the full monograph history. `current_evid
 
 `/data/claims.json` and `/data/claims.csv` retain historical claims with their original tiers and sources. When a claim has a `supersededBy` record, `superseded_by_url` links to the newer record and `supersession_note` explains what changed. Otherwise these fields are null in JSON and empty in CSV. An empty field does not establish that a claim is current. Monograph claim counts include historical efficacy claims, while comparison rankings exclude superseded claims.
 
+## E1A study maps
+
+The [study map](src/lib/study-map.ts) replaces the first two rows of the monograph overview for retatrutide, MOTS-c and Dihexa. It resolves current claim excerpts against fixed PubMed records and reuses the cited D1 passages. Dihexa’s two journal notices appear as separate rows ahead of the independent study. Never present an affected paper as a new result. A registry entry cannot stand in for a treatment outcome.
+
+Recheck the populations, endpoints, study status and notice targets when reviewing a pilot. The map has an independent review lock. Data validation rejects missing, stale, superseded or ambiguous supporting records. A map mismatch at request time retains the standard D1 layout when D1 is valid. Only static markup enters the existing research HTML field.
+
 ## OPEN QUESTIONS
 
 1. Before publishing 1C, obtain verified per-SKU feeds from the approved sources, confirm reuse rights, shipping and tax treatment, refresh ownership and any additional vendor approvals. Who can supply the third eligible vendor?

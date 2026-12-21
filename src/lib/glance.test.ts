@@ -7,6 +7,7 @@ import { glances } from "./glances";
 import { monographReferences } from "./monograph-references";
 import { getPeptide, peptides, snapshot } from "./peptides";
 import { checkGlances, resolveGlance } from "./resolve-glance";
+import { resolveStudyMap } from "./study-map";
 
 const { jurisdictions } = parseData(records, "records");
 const record = (slug: string) => glances.find(g => g.slug === slug)!;
@@ -155,4 +156,62 @@ test("the cagrilintide comparison cites monotherapy and distinguishes combinatio
   assert.deepEqual(trial.citations.map(n => refs[n - 1].href), ["https://pubmed.ncbi.nlm.nih.gov/34798060/"]);
   assert.match(trial.text, /alone.*6.0% to 10.8%.*3.0%.*26 weeks/);
   assert.match(interactions.text, /CagriSema.*cannot isolate/);
+});
+
+test("study maps replace only the research rows of the three pilots", () => {
+  const pilots = ["retatrutide", "mots-c", "dihexa"];
+  for (const p of peptides) {
+    const { html } = render(p.slug);
+    assert.equal(html.includes('id="study-map"'), pilots.includes(p.slug), p.slug);
+    for (const title of ["Medicine status", "Long-term safety", "Reproductive health", "Drug interactions"]) {
+      assert.ok(html.includes(title));
+    }
+    if (!pilots.includes(p.slug)) {
+      assert.match(html, /Human research.*Controlled trials/);
+      continue;
+    }
+    assert.equal(html.match(/<li /g)?.length, 3);
+    assert.doesNotMatch(html, /Controlled trials/);
+  }
+});
+
+test("study maps distinguish populations, registered research and separate journal notices", () => {
+  const ret = render("retatrutide").html;
+  assert.match(ret, /TRIUMPH-1.*2,339.*TRIUMPH-4.*445.*TRIUMPH-2-OSA.*448/);
+  assert.match(ret, /serious adverse events were more common/);
+  const mots = render("mots-c").html;
+  assert.match(mots, /Mouse.*naturally occurring.*20 adults.*MOTS-MET.*no posted results/);
+  const dihexa = render("dihexa").html;
+  assert.match(dihexa, /2013 rat study.*notice of.*2014 mechanism.*Independent mouse study/);
+  assert.match(dihexa, /no human exposure data/);
+  assert.match(dihexa, /cannot establish a treatment benefit/);
+});
+
+test("study citations follow reordered claims and refuse withdrawn or ambiguous support", () => {
+  const p = getPeptide("retatrutide")!;
+  const reordered = { ...p, claims: [...p.claims].reverse() };
+  const refs = monographReferences(reordered);
+  const g = resolveGlance(reordered, record(p.slug));
+  const map = resolveStudyMap(reordered, g)!;
+  assert.deepEqual(map.studies.map(s => refs[s.line.citations[0] - 1].href), [
+    "https://pubmed.ncbi.nlm.nih.gov/42814954/",
+    "https://pubmed.ncbi.nlm.nih.gov/43001755/",
+    "https://pubmed.ncbi.nlm.nih.gov/42904878/",
+  ]);
+  const m = getPeptide("mots-c")!;
+  const mouse = m.claims.find(c => c.source?.href.endsWith("/25738459/"))!;
+  const summary = resolveGlance(m, record(m.slug));
+  const others = m.claims.filter(c => c !== mouse);
+  const retired = { ...mouse, supersededBy: { href: "/news", note: "Updated" } };
+  for (const claims of [others, [...others, retired], [...m.claims, mouse]]) {
+    assert.throws(() => resolveStudyMap({ ...m, claims }, summary), /missing/);
+  }
+  assert.throws(() => resolveStudyMap({ ...m, reviewed: "2026-12-20" }, summary), /review date/);
+});
+
+test("publication notice citations cannot be exchanged or dropped in the Dihexa map", () => {
+  const p = getPeptide("dihexa")!;
+  const g = resolveGlance(p, record(p.slug));
+  assert.throws(() => resolveStudyMap(p, { ...g, notices: [] }), /publication history/);
+  assert.throws(() => resolveStudyMap(p, { ...g, notices: [...g.notices].reverse() }), /mismatched/);
 });
