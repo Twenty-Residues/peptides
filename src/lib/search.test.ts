@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { codeKey } from "./synonyms";
 import { compareRow } from "./compare";
 import { glances } from "./glances";
 import { peptides } from "./peptides";
@@ -13,8 +14,10 @@ test("peptide results retain catalog order, original matching text and current t
     const row = compareRow(p);
     assert.ok(row.state === "current");
     const g = glances.find(g => g.slug === p.slug)!;
+    const aliasCodes = (p.aka ?? []).map(codeKey).filter(Boolean);
     assert.deepEqual(results[i], {
       kind: "peptide", title: p.name, slug: p.slug, href: `/peptides/${p.slug}`,
+      ...(aliasCodes.length ? { aliasCodes } : {}),
       sub: peptideSubtitle(g), meta: row.floor ? `T${row.floor}` : undefined,
       keywords: [p.name, ...(p.aka ?? []), p.class, p.hook, ...p.tags, p.slug].join(" ").toLowerCase(),
     });

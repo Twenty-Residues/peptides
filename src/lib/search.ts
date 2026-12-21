@@ -1,3 +1,4 @@
+import { codeKey } from "./synonyms";
 import { peptides } from "./peptides";
 import { compareRank } from "./compare";
 import { glances, type Glance } from "./glances";
@@ -32,6 +33,7 @@ export function buildSearchIndex(): SearchEntry[] {
   for (const p of peptides) {
     const g = glances.find(record => record.slug === p.slug);
     const current = g && !p.supersededBy && g.reviewedWith === p.reviewed;
+    const aliasCodes = (p.aka ?? []).map(codeKey).filter(code => code !== undefined);
     const floor = current ? compareRank(p, g.notices).floor : null;
     out.push({
       kind: "peptide",
@@ -39,6 +41,7 @@ export function buildSearchIndex(): SearchEntry[] {
       sub: current ? peptideSubtitle(g) : "Summary unavailable",
       href: `/peptides/${p.slug}`,
       slug: p.slug,
+      ...(aliasCodes.length ? { aliasCodes } : {}),
       meta: floor ? `T${floor}` : undefined,
       keywords: [p.name, ...(p.aka ?? []), p.class, p.hook, ...p.tags, p.slug]
         .join(" ")

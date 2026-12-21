@@ -74,6 +74,17 @@ export const SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   mitochondria: ["mots-c"],
 };
 
+/** Only fold complete catalog codes. Never remove punctuation from arbitrary prose. */
+export function codeKey(name: string): string | undefined {
+  const match = /^([a-z]+)[‐‑‒–—−-]([a-z0-9]+)$/i.exec(name);
+  return match ? (match[1] + match[2]).toLowerCase() : undefined;
+}
+
+export function matchesCode(word: string, name: string): boolean {
+  const key = codeKey(name);
+  return key !== undefined && key === (codeKey(word) ?? word);
+}
+
 const synonymEntries = Object.entries(SYNONYMS);
 
 function matchingSynonyms(query: string, slug?: string) {
@@ -151,6 +162,6 @@ export function cardMatches(
       (word) =>
         hay.includes(word) ||
         consumed.has(word) ||
-        names.some((n) => fuzzyNameHit(word, n)),
+        names.some((n) => matchesCode(word, n) || fuzzyNameHit(word, n)),
     );
 }
