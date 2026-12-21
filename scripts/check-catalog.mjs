@@ -264,7 +264,7 @@ if (write) {
     "",
   ];
   if (by.size === 0) lines.push("Clean. Nothing to do.");
-  for (const [slug, items] of [...by.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+  for (const [slug, items] of [...by.entries()].sort((a, b) => a[0].localeCompare(b[0], "en"))) {
     lines.push(`### ${slug}`, "");
     for (const i of items) lines.push(`- [ ] ${i}`);
     lines.push("");
