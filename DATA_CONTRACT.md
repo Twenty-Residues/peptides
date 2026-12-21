@@ -200,6 +200,10 @@ Data validation rejects broken history. At request time a mismatch leaves the ex
 
 `/data/peptides.json` retains `regulatory_status` and adds `regulatory_detail`, `regulatory_source_label` and `regulatory_source_url`. All four fields come from the same monograph’s `regulatory` record. Missing values serialize as `null`. Read the detail for product and jurisdiction limits before interpreting a status. Regional classifications remain separate.
 
+## Claim export history
+
+`/data/claims.json` and `/data/claims.csv` retain historical claims with their original tiers and sources. When a claim has a `supersededBy` record, `superseded_by_url` links to the newer record and `supersession_note` explains what changed. Otherwise these fields are null in JSON and empty in CSV. An empty field does not establish that a claim is current. Monograph claim counts include historical efficacy claims, while comparison rankings exclude superseded claims.
+
 ## OPEN QUESTIONS
 
 1. Before publishing 1C, obtain verified per-SKU feeds from the approved sources, confirm reuse rights, shipping and tax treatment, refresh ownership and any additional vendor approvals. Who can supply the third eligible vendor?

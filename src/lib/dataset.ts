@@ -41,6 +41,8 @@ export type ClaimRow = {
   source_url: string;
   updated: string;
   page: string;
+  superseded_by_url: string | null;
+  supersession_note: string | null;
 };
 
 export function claimRows(): ClaimRow[] {
@@ -57,6 +59,8 @@ export function claimRows(): ClaimRow[] {
         source_url: c.source?.href ?? "",
         updated: p.updated ?? "",
         page: `${site.url}/peptides/${p.slug}`,
+        superseded_by_url: c.supersededBy ? new URL(c.supersededBy.href, site.url).href : null,
+        supersession_note: c.supersededBy?.note ?? null,
       });
     }
   }
@@ -144,7 +148,7 @@ export type DataFile = { path: string; what: string };
 const CORE_FILES: DataFile[] = [
   {
     path: "claims.json",
-    what: "One row per claim: text, tier, kind, fixed record, page.",
+    what: "One row per claim: text, tier, kind, fixed record, page and any supersession note and link.",
   },
   { path: "claims.csv", what: "The same rows as CSV, for spreadsheets." },
   {
