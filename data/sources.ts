@@ -10,6 +10,8 @@ export function sourceId(url: string) {
 const documents = new Map([
   ["215256", "ref-2be97cdf3c37c3d2f7b7"], // Wegovy
   ["217806", "ref-a4836867c35f23cbba7a"], // Zepbound
+  ["215866", "ref-a9da0b0942a9cdf1096d"], // Mounjaro
+  ["210797", "ref-aad23118508618acf12f"], // Scenesse
   ["206321", "ref-8e1ca6b9b83396c7fd04"], // Saxenda
   ["022505s018", "ref-f29684d6eb508d3309b2"], // Egrifta SV
   ["022505s020", "ref-8a5393e89b18ffc000c0"], // Egrifta WR

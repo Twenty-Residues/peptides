@@ -5,8 +5,13 @@ import { resolveTimeline, timelines } from "./evidence-timeline";
 import { monographReferences } from "./monograph-references";
 import { getPeptide, peptides } from "./peptides";
 
-test("only the six timelines replace D4 presentation, keeping each archive", () => {
+test("only the eleven timelines replace D4 presentation, keeping each archive", () => {
   const expected: Record<string, string[]> = {
+    tirzepatide: ["2022", "2024", "2026-08", "2026-08"],
+    liraglutide: ["2015", "2016", "2017", "2026-02"],
+    cagrilintide: ["2021", "2025"],
+    afamelanotide: ["2015", "2024-08"],
+    tesamorelin: ["2024-02", "2025-03"],
     retatrutide: ["2023-06", "2026-09", "2026-10", "2026-11"],
     bremelanotide: ["2019-11", "2019-11", "2026-10"],
     "bpc-157": ["2021", "2026-02-27", "2026-10"],
@@ -78,4 +83,35 @@ test("registry posting remains distinct from the editorial status check", () => 
   assert.equal(history.date, "2026-12-20");
   assert.match(history.html, /2026-02-27.*Registry posting.*first listed.*no posted results/);
   assert.doesNotMatch(history.html, /began recruiting|started recruiting/);
+});
+
+test("E2C1 keeps trials and product-specific label revisions distinct after reordering", () => {
+  for (const [slug, ids] of Object.entries({
+    tirzepatide: ["35658024", "38078870", "217806Orig1s041correctedlbl.pdf", "215866s044s045lbl.pdf"],
+    liraglutide: ["26132939", "27295427", "28237263", "206321Orig1s024lbl.pdf"],
+    cagrilintide: ["34798060", "40544433"],
+    afamelanotide: ["26132941", "210797s007lbl.pdf"],
+    tesamorelin: ["022505s018lbl.pdf", "022505s020lbl.pdf"],
+  })) {
+    const p = getPeptide(slug)!;
+    const next = { ...p, claims: [...p.claims].reverse(), safety: [...p.safety!].reverse() };
+    const refs = monographReferences(next);
+    const rows = resolveTimeline(next)!;
+    assert.deepEqual(rows.map(r => refs[r.citations[0] - 1].href.split("/").filter(Boolean).at(-1)), ids);
+    for (const row of rows) {
+      assert.ok(row.excerpt || row.safetyExcerpt);
+      if (row.kind === "US label revision") assert.match(row.date, /^\d{4}-\d{2}$/);
+    }
+  }
+});
+
+test("E2C1 preserves limitations on attribution, follow-up and formulation", () => {
+  const html = (slug: string) => historySnapshot(getPeptide(slug)!)!.html;
+  assert.match(html("cagrilintide"), /alone.*26 weeks.*combination.*68 weeks.*cannot isolate/);
+  assert.match(html("liraglutide"), /160 weeks.*withdrew.*later outcomes unknown/);
+  assert.match(html("afamelanotide"), /anaphylaxis after approval.*cannot establish how often/);
+  assert.match(html("tesamorelin"), /SV and blood glucose.*WR and SV.*contraindication/);
+  const p = getPeptide("tesamorelin")!;
+  const safety = p.safety!.filter(r => !r.text.includes("Pregnancy is a contraindication"));
+  assert.throws(() => resolveTimeline({ ...p, safety }), /safety support/);
 });
