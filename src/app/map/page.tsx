@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import records from "../../../data/records.json";
 import { peptides } from "@/lib/peptides";
 import { site } from "@/lib/site";
 import { TierBadge } from "@/lib/evidence";
@@ -159,31 +158,13 @@ export default function TherapyMapPage() {
         </p>
         <p className="mt-3 max-w-prose text-ink/75">
           <span className="font-semibold text-plum">What it costs.</span>{" "}
-          The price tables are kept away from the tier badges, deliberately.
-          For an approved drug the figure depends on the product, the pharmacy
-          and the insurer, so a number printed beside the evidence would be
-          wrong for most readers. For a research-only vial it is a
-          seller&apos;s figure for contents we cannot verify. A price sitting
-          next to a tier would read as part of the evidence. It is not.{" "}
-          {records.offers.length > 0 ? (
-            <>
-              So it lives in its own table, with a timestamp on every row and
-              its own disclosure.{" "}
-              <Link
-                href="/prices"
-                className="font-semibold text-plum-500 underline-offset-4 hover:underline"
-              >
-                Compare what sellers charge per milligram
-              </Link>
-              .
-            </>
-          ) : (
-            <>
-              So it will live in its own table, with a timestamp on every row
-              and its own disclosure, once enough sellers publish both a price
-              and a vial size.
-            </>
-          )}
+          For an approved drug, cost depends on the product, the pharmacy
+          and the insurer, so we don&apos;t print one figure; your pharmacy
+          and insurer are the reliable sources. Where we list
+          research-vial costs, they are sellers&apos; per-milligram figures
+          for contents we have not verified, kept on their own page away
+          from the evidence. Affiliate links there are labeled and never
+          affect ordering. What a vial costs says nothing about its tier.
         </p>
         <div className="mt-6 space-y-4">
           {lanes.map((lane) => (
@@ -221,7 +202,7 @@ export default function TherapyMapPage() {
           If a provider offers these
         </h2>
         <p className="mt-2 max-w-prose text-ink/75">
-          We name no clinics and take no referral fees, so we cannot tell you
+          We name no clinics and take no clinic referral fees, so we cannot tell you
           where to go. We can tell you what separates a provider reading the
           evidence from one reading a sales script. Four questions do most of
           the work.

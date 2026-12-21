@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const UPDATED = "2026-12-21";
+const UPDATED = "2026-12-16";
 
 export default function PrivacyPage() {
   return (
@@ -33,10 +33,9 @@ export default function PrivacyPage() {
         </li>
         <li>
           <span className="font-semibold text-plum">Vendor link clicks.</span>{" "}
-          On the price tables, Vercel Web Analytics counts outbound vendor
-          clicks with the vendor, compound, vial size, listing position,
-          currency and cost per milligram. We send no reader identifiers with
-          this event. Certificate-of-analysis links are not counted.
+          On comparison tables, Vercel Web Analytics counts outbound vendor
+          clicks with the vendor, compound, vial size, listing position, currency
+          and cost per milligram. We send no reader identifiers with this event.
         </li>
         <li>
           <span className="font-semibold text-plum">Standard server logs.</span>{" "}
@@ -62,12 +61,8 @@ export default function PrivacyPage() {
       </h2>
       <ul className="mt-3 max-w-prose list-disc space-y-2 pl-5 leading-relaxed text-ink/75">
         <li>No accounts, no sign-ups, no newsletters.</li>
-        <li>No advertising, no ad networks, no affiliate links.</li>
-        <li>
-          No tracking cookies and no cookie banner, because there is nothing
-          here to consent to. Once you follow a vendor link, that vendor&apos;s
-          own cookie policy applies.
-        </li>
+        <li>No advertising and no ad networks. Affiliate links, where they exist, are labeled and never affect ordering.</li>
+        <li>No tracking cookies and no cookie banner, because there is nothing to consent to.</li>
         <li>
           No third-party font or script calls on page load. Fonts are served
           from our own domain.

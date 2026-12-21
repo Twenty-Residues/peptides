@@ -8,7 +8,6 @@ import records from "../../../data/records.json";
 import { coverage } from "../../../data/studies";
 import Link from "next/link";
 import { Disclaimer } from "@/components/Disclaimer";
-import { monographPreview } from "@/lib/monograph-preview";
 import { compactCard } from "@/lib/discovery";
 import {
   efficacyTiers,
@@ -112,7 +111,6 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
     slug: c.slug, hook: c.hook, other: pairOf(c).find(x => x.slug !== p.slug)!.name,
   }));
   return { props: {
-    imageAlt: monographPreview(p).alt,
     p, searchIndex, headToHead, entry, cats: categoriesFor(p), related: relatedPeptides(p).map(q => ({
       ...compactCard(q), topic: sharedTopics(p, q)[0].label,
     })),
@@ -128,7 +126,7 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
 }) satisfies GetServerSideProps;
 
 export default function PeptidePage({
-  imageAlt, p, searchIndex, headToHead, entry, cats, related, inTheNews, listed, research, strip, overdue, dose,
+  p, searchIndex, headToHead, entry, cats, related, inTheNews, listed, research, strip, overdue, dose,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const { region, status, detail, citation_url, checked_at } = entry;
   const correction = pick(p.slug, CORRECTION_LINES);
@@ -222,10 +220,6 @@ export default function PeptidePage({
         <meta property="og:description" content={p.summary} />
         <meta property="og:url" content={url} />
         <meta property="og:image" content={url + "/opengraph-image"} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:type" content="image/png" />
-        <meta property="og:image:alt" content={imageAlt} />
       </Head>
       <script
         type="application/ld+json"

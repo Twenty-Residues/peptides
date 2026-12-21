@@ -118,3 +118,11 @@ test("unknown jurisdiction still requires a record and real date", () => {
   assert.throws(() => check({ citation_url: null }), /citation_url/);
   assert.throws(() => check({ checked_at: "2026-13-01" }), /checked_at/);
 });
+
+test("every dose row says what it shows and doesn't show", async () => {
+  const { default: records } = await import("./records.json", { with: { type: "json" } });
+  for (const r of records.dose_rows as { id: string; shows?: string; not_shown?: string }[]) {
+    assert.ok(r.shows && r.not_shown, r.id + " is missing a scope note");
+    assert.ok((r.shows + " " + r.not_shown).split(/\s+/).length <= 30, r.id + " scope note is too long");
+  }
+});

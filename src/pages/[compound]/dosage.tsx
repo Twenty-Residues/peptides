@@ -130,7 +130,10 @@ export default function DosagePage({ amounts, p, groups, formulations, note, ref
                   <thead><tr>{["Study and population", "Route", "Amount or range", "Frequency", "Duration", "Evidence and sources", "Confidence and verification"].map(h => <th scope="col" key={h}>{h}</th>)}</tr></thead>
                   <tbody>{groups[key].map(r => (
                     <tr key={r.id}>
-                      <th scope="row" className="min-w-52">{r.study}<span className="mt-1 block font-normal text-ink">{r.population}</span></th>
+                      <th scope="row" className="min-w-52">{r.study}<span className="mt-1 block font-normal text-ink">{r.population}</span>
+                        {r.shows && <span className="mt-2 block text-xs font-normal text-muted"><span className="font-medium text-ink/80">Shows:</span> {r.shows}</span>}
+                        {r.not_shown && <span className="mt-1 block text-xs font-normal text-muted"><span className="font-medium text-ink/80">Doesn&apos;t show:</span> {r.not_shown}</span>}
+                      </th>
                       <Cell label="Route">{r.route}</Cell><Cell label="Amount"><strong className="tabular-nums">{amounts[r.id]}</strong></Cell>
                       <Cell label="Frequency">{r.frequency ?? "Not verified"}</Cell><Cell label="Duration">{r.duration ?? "Not verified"}</Cell>
                       <Cell label="Evidence"><Link href={"/peptides/" + p.slug + "#evidence"}>Tier {r.tier}</Link>
