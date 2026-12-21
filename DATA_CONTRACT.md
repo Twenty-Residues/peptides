@@ -172,6 +172,12 @@ Compute the strongest tier and the Tier 1–2 count used for sorting from nonreg
 
 The build still rejects missing or invalid D1 records and superseded entries. Defensive rendering places unavailable entries last, showing identity and either a replacement link or an unavailable message. No second editorial dataset, client-side resolver or regional inference is involved.
 
+## D3A discovery cards
+
+[Discovery cards](src/lib/discovery.ts) project current Compare evidence on the server. Full catalog cards pair the human research line with the trial line. Compact cards show a complete trial line or the human line when the trial needs more context. Publication notices take precedence on both layouts. Review the compact selection whenever changing a D1 line. The catalog keeps the original hook, aliases and tags for matching. No support excerpts or source records are required by the card renderer.
+
+Keep the relative monograph link and direct status footer for generated sequence previews. Check the preview palette against the current tier after any supersession. The search palette, social images and exports use their existing projections.
+
 ## OPEN QUESTIONS
 
 1. Before publishing 1C, obtain verified per-SKU feeds from the approved sources, confirm reuse rights, shipping and tax treatment, refresh ownership and any additional vendor approvals. Who can supply the third eligible vendor?

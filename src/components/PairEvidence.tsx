@@ -1,7 +1,8 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { compareRow, type CompareRow } from "../lib/compare";
 import { TIERS } from "../lib/evidence";
-import { cardData, type Peptide } from "../lib/peptides";
+import { compactCard } from "../lib/discovery";
+import type { Peptide } from "../lib/peptides";
 import { Finding, Icon } from "./EvidenceFinding";
 
 const topics = [
@@ -98,8 +99,7 @@ export function pairEvidence(pair: [Peptide, Peptide]) {
     return row;
   });
   const members = pair.map((p, i) => ({
-    ...cardData(p),
-    floor: rows[i].floor,
+    ...compactCard(p, rows[i]),
     claims: rows[i].claims,
   }));
   return { members, evidenceHtml: renderToStaticMarkup(<PairEvidence rows={rows} />) };

@@ -8,8 +8,8 @@ import records from "../../../data/records.json";
 import { coverage } from "../../../data/studies";
 import Link from "next/link";
 import { Disclaimer } from "@/components/Disclaimer";
+import { compactCard } from "@/lib/discovery";
 import {
-  cardData,
   efficacyTiers,
   getPeptide,
   type Source,
@@ -112,7 +112,7 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
   }));
   return { props: {
     p, searchIndex, headToHead, entry, cats: categoriesFor(p), related: relatedPeptides(p).map(q => ({
-      ...cardData(q), topic: sharedTopics(p, q)[0].label,
+      ...compactCard(q), topic: sharedTopics(p, q)[0].label,
     })),
     inTheNews: newsForCompound(p.slug).slice(0, 3),
     listed: records.offers.some((o: { compound_id: string }) => o.compound_id === p.slug),
@@ -573,7 +573,7 @@ export default function PeptidePage({
             {related.map((r) => (
               <li key={r.slug} className="flex flex-col gap-2">
                 <span className="text-xs font-medium text-plum-500">{r.topic}</span>
-                <PeptideCard p={r} compact />
+                <PeptideCard p={r} />
               </li>
             ))}
           </ul>
