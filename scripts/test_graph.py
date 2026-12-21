@@ -5,10 +5,14 @@ from check_graph import audit, Page
 
 
 class GraphTests(unittest.TestCase):
-    def check(self, links, omit=None):
+    def check(self, links, omit=None, canonicals=None):
         inventory = dict(origin="https://example.org", compounds=[], pairs=[], news=[])
         html = {path: "".join(f'<a href="{h}">link</a>' for h in targets)
                 for path, targets in links.items()}
+        for path in html:
+            default = ["https://example.org" + path.rstrip("/")]
+            for url in (canonicals or {}).get(path, default):
+                html[path] += f'<link rel="canonical" href="{url}">'
         locs = "".join(f'<url><loc>https://example.org{p.rstrip("/")}</loc></url>'
                        for p in links if p != omit)
         html["/sitemap.xml"] = "<urlset>" + locs + "</urlset>"
@@ -17,6 +21,25 @@ class GraphTests(unittest.TestCase):
             ok = audit(html.__getitem__, inventory, links)
         self.assertEqual(ok, not errors.getvalue())
         return errors.getvalue()
+
+    def test_static_pages_require_one_self_canonical(self):
+        links = {"/": ["/about"], "/about": []}
+        self.assertEqual(self.check(links), "")
+        about = "https://example.org/about"
+        for urls in ([], [about, about], ["https://example.org"], [about + "?ref=home"]):
+            with self.subTest(urls=urls):
+                errors = self.check(links, canonicals={"/about": urls})
+                self.assertIn("/about incorrect canonical", errors)
+        self.assertIn("/ incorrect canonical", self.check(links, canonicals={"/": [about]}))
+
+    def test_category_canonical_points_to_unfiltered_catalog(self):
+        path = "/peptides?category=metabolic"
+        origin = "https://example.org"
+        for target in ("/peptides", path, ""):
+            with self.subTest(target=target):
+                issues = []
+                Page(f'<link rel="canonical" href="{origin}{target}">').check_canonical(origin, path, issues)
+                self.assertEqual(len(issues), 0 if target == "/peptides" else 1)
 
     def test_depth_boundary_and_shortcuts(self):
         links = {"/": ["/a"], "/a": ["/b"], "/b": ["/c"], "/c": ["/d"], "/d": []}
