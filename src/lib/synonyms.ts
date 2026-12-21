@@ -74,32 +74,23 @@ export const SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   mitochondria: ["mots-c"],
 };
 
-/**
- * Slugs a query reaches through synonyms. Multi-word keys match as a phrase
- * anywhere in the query; single-word keys match a whole query word.
- */
-export function synonymSlugs(query: string): Set<string> {
-  const q = query.toLowerCase().trim().replace(/\s+/g, " ");
-  const words = new Set(q.split(" ").filter(Boolean));
-  const out = new Set<string>();
-  for (const [key, slugs] of Object.entries(SYNONYMS)) {
-    const hit = key.includes(" ") ? ` ${q} `.includes(` ${key} `) : words.has(key);
-    if (hit) for (const s of slugs) out.add(s);
-  }
-  return out;
+const synonymEntries = Object.entries(SYNONYMS);
+
+function matchingSynonyms(query: string, slug?: string) {
+  const q = ` ${query.toLowerCase().trim().replace(/\s+/g, " ")} `;
+  return synonymEntries.filter(([key, slugs]) =>
+    (slug === undefined || slugs.includes(slug)) && q.includes(` ${key} `),
+  );
 }
 
-/**
- * Query words consumed by a multi-word synonym ("fat loss" consumes "fat" and
- * "loss"), so the remaining words can still be required to match normally.
- */
-export function synonymWords(query: string): Set<string> {
-  const q = ` ${query.toLowerCase().trim().replace(/\s+/g, " ")} `;
-  const used = new Set<string>();
-  for (const key of Object.keys(SYNONYMS)) {
-    if (q.includes(` ${key} `)) for (const w of key.split(" ")) used.add(w);
-  }
-  return used;
+/** All entries reached by any whole word or phrase in the query. */
+export function synonymSlugs(query: string): Set<string> {
+  return new Set(matchingSynonyms(query).flatMap(([, slugs]) => slugs));
+}
+
+/** Only phrases mapped to the candidate can satisfy words on its behalf. */
+export function synonymWords(query: string, slug?: string): Set<string> {
+  return new Set(matchingSynonyms(query, slug).flatMap(([key]) => key.split(" ")));
 }
 
 /** Edit distance, capped: returns max + 1 as soon as it is exceeded. */
@@ -150,7 +141,7 @@ export function cardMatches(
   const hay = [p.name, ...p.aka, p.class, p.hook, ...p.tags]
     .join(" ")
     .toLowerCase();
-  const consumed = synonymSlugs(q).has(p.slug) ? synonymWords(q) : new Set<string>();
+  const consumed = synonymWords(q, p.slug);
   const names = [p.name, ...p.aka];
   return q
     .toLowerCase()

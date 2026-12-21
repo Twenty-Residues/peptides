@@ -1,4 +1,4 @@
-import { fuzzyNameHit, synonymSlugs, synonymWords } from "./synonyms";
+import { fuzzyNameHit, synonymWords } from "./synonyms";
 
 /**
  * One static index for the whole site. Built on the server at render time
@@ -36,23 +36,21 @@ export const KIND_LABEL: Record<SearchKind, string> = {
  *
  * Two fallbacks widen recall without outranking a real match:
  *   - a synonym ("fat loss", "healing", see src/lib/synonyms.ts) that maps to
- *     this entry's slug scores like a keyword hit (+2), once per synonym phrase;
+ *     this entry's slug scores like a keyword hit (+2), once per entry;
  *   - a word within one edit of a title word ("tirzepatid") scores +1.
  *     Titles only, never keywords, so typos can't match prose.
  */
 export function scoreEntry(e: SearchEntry, words: string[]): number {
   const title = e.title.toLowerCase();
-  const query = words.join(" ");
-  const synHit = e.slug !== undefined && synonymSlugs(query).has(e.slug);
-  const consumed = synHit ? synonymWords(query) : new Set<string>();
-  let score = synHit ? 2 : 0;
+  const consumed = e.slug === undefined ? undefined : synonymWords(words.join(" "), e.slug);
+  let score = consumed?.size ? 2 : 0;
   for (const w of words) {
     if (title.startsWith(w)) score += 6;
     else if (title.split(/[\s\-–]+/).some((t) => t.startsWith(w))) score += 4;
     else if (title.includes(w)) score += 3;
     else if (e.keywords.split(/[\s\-–/(),.]+/).some((k) => k.startsWith(w)))
       score += 2;
-    else if (consumed.has(w)) continue;
+    else if (consumed?.has(w)) continue;
     else if (fuzzyNameHit(w, e.title)) score += 1;
     else return 0;
   }
