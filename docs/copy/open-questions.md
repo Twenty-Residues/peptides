@@ -18,24 +18,24 @@ These were already on the site. I did not remove them, because removal is an edi
 
 5. KPV, open question 1: "An FDA panel voted narrowly for compounding anyway." **Accepted by the editor** as spotlight context; few claims are expected for this compound.
 6. GHK-Cu, open question 2: "GHK-Cu is on FDA's compounding review list." **Accepted by the editor** as spotlight context; few claims are expected for this compound.
-7. Tirzepatide, open question 1: "[bariatric surgery] has 30 years of follow-up."
-8. Melanotan II, FAQ: "Dermatologists caution against it."
-9. BPC-157, open question 1: "Fifteen years of rodent studies." This is why the deck says "Rodent studies, mostly from one lab" and not "Fifteen years of rodent work": I couldn't trace the number to a cited record.
+7. Tirzepatide, open question 1: "[bariatric surgery] has 30 years of follow-up." **Accepted by the editor (2026-12-21)** as in range and appropriate.
+8. Melanotan II, FAQ: "Dermatologists caution against it." **Accepted by the editor (2026-12-21)** as in range and appropriate.
+9. BPC-157, open question 1: "Fifteen years of rodent studies." This is why the deck says "Rodent studies, mostly from one lab" and not "Fifteen years of rodent work": I couldn't trace the number to a cited record. **Accepted by the editor (2026-12-21)** as in range and appropriate.
 10. Removed, not kept: BPC-157's "best-selling repair peptide in the space" and "the protocol would be cheap"; AOD-9604's "a pattern that applies to most Tier 3 entries here". All three were unsupported. The rewrites are in the before/after table.
 
 ## Decks that now lead with something the changelog says was not re-verified
 
-11. **Thymosin alpha-1:** "Approved in dozens of countries." The December changelog says approvals outside the US "were not individually re-verified."
-12. **Selank:** "Registered in Russia for anxiety." The changelog says the Russian register "was unreachable from our checks." Semax ("Used in Russian stroke care") rests on the same record.
+11. **Thymosin alpha-1:** "Approved in dozens of countries." The December changelog says approvals outside the US "were not individually re-verified." **Accepted by the editor (2026-12-21)** as in range and appropriate.
+12. **Selank:** "Registered in Russia for anxiety." The changelog says the Russian register "was unreachable from our checks." Semax ("Used in Russian stroke care") rests on the same record. **Accepted by the editor (2026-12-21)** as in range and appropriate.
 
 The old decks made the same claims. The new ones put them first, so the verification gap matters more.
 
 ## Internal inconsistencies left alone (numbers and tiers are frozen)
 
-13. **Tirzepatide:** the open question says "~21% mean loss"; the claim says "~20.9%". The deck now uses ~20.9%. I didn't edit the question, because the brief forbids changing numbers.
-14. **Cagrilintide:** the summary and open question say alone it is "comparable to" or "matches" liraglutide. The Tier 2 claim says it "beat liraglutide at the top dose." One of them is wrong.
+13. **Tirzepatide: resolved.** No "~21%" remains; the deck, summary and claim all say ~20.9%.
+14. **Cagrilintide: resolved.** The "comparable to" / "matches" wording is gone; the only liraglutide comparison is the Tier 2 claim (10.8% vs 9.0%).
 15. **Cagrilintide:** REDEFINE 1 is Phase 3 but tiered 2. See the tier memo.
-16. **Thymosin β4:** the regulatory text says "Phase 3 trials in dry eye" (plural), but only ARISE-3 is cited. The deck follows the plural.
+16. **Thymosin β4:** the regulatory text says "Phase 3 trials in dry eye" (plural), but only ARISE-3 is cited. The deck follows the plural. **Accepted by the editor (2026-12-21)** as in range and appropriate.
 
 ## Reconciliations made. Please confirm
 
