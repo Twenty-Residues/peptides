@@ -74,3 +74,25 @@ test("plain queries behave as before", () => {
   assert.deepEqual(peptideHits("zzzz"), []);
   assert.equal(catalogHits("").length, peptides.length);
 });
+
+for (const [surface, hits] of [["catalog", catalogHits], ["palette", peptideHits]] as const) {
+  test(`${surface} requires each synonym to apply to the same result`, () => {
+    assert.deepEqual(hits("fat loss libido"), []);
+    assert.deepEqual(hits("libido   FAT loss"), []);
+    assert.deepEqual(hits("healing gut"), ["bpc-157"]);
+    assert.deepEqual(hits("fat loss sleep").sort(), ["retatrutide", "tirzepatide"]);
+  });
+
+  test(`${surface} still checks remaining words after a synonym phrase`, () => {
+    assert.deepEqual(hits(" FAT  loss Wegovy "), ["semaglutide"]);
+    assert.deepEqual(hits("fat loss tirzepatid"), ["tirzepatide"]);
+    assert.deepEqual(hits("fat loss zzzz"), []);
+  });
+}
+
+test("a word mapped elsewhere can still match literal text on this entry", () => {
+  const card = cardData(peptides.find(p => p.slug === "bpc-157")!);
+  const entry = index.find(e => e.slug === card.slug)!;
+  assert.ok(cardMatches({ ...card, hook: "Sleep" }, "healing sleep"));
+  assert.equal(scoreEntry({ ...entry, keywords: "sleep" }, ["healing", "sleep"]), 4);
+});
