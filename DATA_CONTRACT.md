@@ -210,11 +210,19 @@ The top-level evidence fields preserve the full monograph history. `current_evid
 
 `/data/claims.json` and `/data/claims.csv` retain historical claims with their original tiers and sources. When a claim has a `supersededBy` record, `superseded_by_url` links to the newer record and `supersession_note` explains what changed. Otherwise these fields are null in JSON and empty in CSV. An empty field does not establish that a claim is current. Monograph claim counts include historical efficacy claims, while comparison rankings exclude superseded claims.
 
-## E1A study maps
+## F1 sequence anatomy
 
-The [study map](src/lib/study-map.ts) replaces the first two rows of the monograph overview for retatrutide, MOTS-c and Dihexa. It resolves current claim excerpts against fixed PubMed records and reuses the cited D1 passages. Dihexa’s two journal notices appear as separate rows ahead of the independent study. Never present an affected paper as a new result. A registry entry cannot stand in for a treatment outcome.
+The [anatomy guide](src/lib/anatomy.tsx) uses the monograph’s existing server-rendered strip. Number linear residues from one within the displayed chain, excluding terminal groups. Preserve D prefixes, modified residues and grouped runs. The explanations describe residue chemistry, not clinical effects. For the eight reviewed schematics, use only documented sites with the diagram’s numbering. A changed source or unsupported description leaves the text and note in place without a guide. Keep the controls out of cards, search and catalog data.
 
-Recheck the populations, endpoints, study status and notice targets when reviewing a pilot. The map has an independent review lock. Data validation rejects missing, stale, superseded or ambiguous supporting records. A map mismatch at request time retains the standard D1 layout when D1 is valid. Only static markup enters the existing research HTML field.
+## E1 study maps
+
+The [study map](src/lib/study-map.ts) replaces the first two rows of the monograph overview for retatrutide, MOTS-c and Dihexa. It resolves current claim excerpts against fixed source records and reuses the cited D1 passages. Dihexa’s two journal notices appear as separate rows ahead of the independent study. Never present an affected paper as a new result. A registry entry cannot stand in for a treatment outcome.
+
+E1B adds semaglutide, tirzepatide, bremelanotide, BPC-157 and cagrilintide. Keep SELECT’s relative risk separate from STEP weight outcomes. Treat continuation and withdrawal as groups within SURMOUNT-4. Keep RECONNECT’s desire and distress scales separate from the secondary event count. Distinguish BPC-157 animal findings from human reports and registered trials. Attribute the REDEFINE 1 combination result to both drugs together.
+
+E1C pairs the remaining 20 [study contexts](src/lib/study-context.ts) with the two resolved D1 passages. The takeaway cites the union of their sources and any correction. Keep the BMJ correction ahead of TESTS. Preserve registry and preclinical labels even when the catalog includes human evidence for a different compound.
+
+Recheck the populations, endpoints, study status and notice targets when reviewing a map. The map has an independent review lock. Data validation rejects missing, stale, superseded or ambiguous supporting records. A map mismatch at request time retains the standard D1 layout when D1 is valid. Only static markup enters the existing research HTML field.
 
 ## OPEN QUESTIONS
 

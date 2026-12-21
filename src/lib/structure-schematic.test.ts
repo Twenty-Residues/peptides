@@ -96,3 +96,16 @@ test("CJC-1295 distinguishes the GRF core from its DAC addition", () => {
   assert.match(html, /Jetté et al., 2005 · Abstract/);
   assert.doesNotMatch(html, /29 residues|D-Ala2|Gln8|Ala15|Leu27/);
 });
+
+test("structural controls stay inside the reviewed schematic and distinguish sites", () => {
+  const guide = (slug: string) => structureSchematic(slug, getPeptide(slug)!.sequence!)!;
+  for (const slug of supported) {
+    assert.equal(guide(slug).match(/checked=""/g)?.length, 1);
+    assert.match(guide(slug), /role="radiogroup"/);
+  }
+  assert.match(guide("semaglutide"), /Arginine · 34.*Lysine · 26/);
+  assert.match(guide("retatrutide"), /α-Methylleucine · 13.*Lysine · 17/);
+  assert.match(guide("bremelanotide"), /free carboxyl group/);
+  assert.match(guide("melanotan-ii"), /ends in an amide group/);
+  assert.equal(guide("dihexa"), null);
+});

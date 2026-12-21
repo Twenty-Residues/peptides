@@ -1,4 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
+import { Anatomy, sites } from "./anatomy";
 import type { Sequence } from "./peptides";
 import { reviewedStructure, type Diagram } from "./structures";
 
@@ -114,6 +115,7 @@ export function structureSchematic(slug: string, sequence: Sequence) {
   const { diagram, caption, locator, basedOn } = record;
   const height = diagram.kind === "ring" ? 244 : diagram.kind === "termini" ? 162 : 236;
   return renderToStaticMarkup(
+    <>
     <span className="mb-4 grid max-w-3xl gap-3 rounded-xl border border-line bg-surface p-3 sm:grid-cols-2 sm:items-center sm:p-4">
       <svg aria-hidden="true" viewBox={`0 0 340 ${height}`} width="340" height={height}
         className="mx-auto h-auto w-full max-w-sm rounded-lg bg-background"
@@ -130,6 +132,8 @@ export function structureSchematic(slug: string, sequence: Sequence) {
           {locator}<span className="sr-only"> (opens in a new tab)</span>
         </a>
       </span>
-    </span>,
+    </span>
+    <Anatomy features={sites(diagram)} prompt="Select a structural feature" />
+    </>,
   );
 }
