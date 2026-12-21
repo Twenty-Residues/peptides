@@ -129,3 +129,39 @@ test("nasal product restrictions are distinct from FDA compounding concerns", ()
   assert.match(safetyText("selank", "28280289"), /diazepam in rats/);
   assert.match(safetyText("semax", "29798983"), /rehabilitation began.*no follow-up duration/);
 });
+
+test("Dihexa separates the rat study notice, mechanism retraction and independent mouse study", () => {
+  const { claims } = getPeptide("dihexa")!;
+  const paper = (id: string) => claims.find(c => c.source?.href.endsWith("/" + id + "/"))!;
+  assert.match(paper("23055539").text, /notice of concern/i);
+  assert.match(paper("34551989").text, /2021.*2013/);
+  assert.match(paper("40312093").text, /2025.*retracted.*2014/);
+  assert.equal(paper("34827486").tier, 3);
+  assert.match(safetyText("dihexa", "fda.gov"), /Dihexa acetate/);
+});
+
+test("KPV keeps the K(D)PT clinical trial separate from the transporter experiments", () => {
+  assert.match(safetyText("kpv", "28092306"), /different tripeptide, K\(D\)PT/);
+  assert.match(safetyText("kpv", "18061177"), /PepT1.*does not establish a drug interaction/);
+  assert.equal(snapshot(getPeptide("kpv")!).humanClaims, 0);
+});
+
+test("MOTS-MET distinguishes planned outcomes from endogenous measurements and CB4211", () => {
+  const protocol = safetyText("mots-c", "NCT07505745");
+  assert.match(protocol, /12 weeks.*16 weeks/);
+  assert.match(protocol, /metformin.*does not demonstrate an interaction/);
+  assert.match(protocol, /breastfeeding.*contraception/);
+  assert.match(safetyText("mots-c", "33473109"), /CohBar/);
+  assert.match(coverage("mots-c").reference.href, /NCT07505745$/);
+  const analog = getPeptide("mots-c")!.claims.find(c => c.source?.href.endsWith("NCT03998514"));
+  assert.match(analog!.text, /CB4211/);
+});
+
+test("Epithalon human coverage follows the retinal study and distinguishes pineal preparations", () => {
+  const review = coverage("epithalon");
+  assert.equal(review.status, "limited");
+  assert.match(review.reference.href, /\/12195242\/$/);
+  assert.match(safetyText("epithalon", "14523363"), /Epithalamin.*Thymalin/);
+  assert.match(safetyText("epithalon", "22451889"), /15-year.*three years/);
+  assert.match(safetyText("epithalon", "16224563"), /rabbits.*human fetal exposure/);
+});
