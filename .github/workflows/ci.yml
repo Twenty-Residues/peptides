@@ -40,7 +40,7 @@ jobs:
           npm run check:catalog
           npm run check:review
           npm run check:supersession
-          git diff --exit-code -I '^Generated ' -- docs/ ':!docs/review-check.md' || {
+          git diff --exit-code -- docs/ ':!docs/review-check.md' || {
             echo "::error::docs/*-check.md is stale. Run 'npm run check:voice', 'npm run check:catalog' and 'npm run check:supersession' and commit the result."; exit 1; }
       - name: Unit tests
         run: npm test
