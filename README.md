@@ -4,7 +4,7 @@ A plain-language, research-grade reference for peptides — "Examine for peptide
 Every claim is graded by how well it's proven (the Standard) and cited to a fixed
 record. We sell nothing.
 
-Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Node ≥ 22.6.
+Next.js 16 (App Router and Pages Router) · TypeScript · Tailwind CSS v4 · Node ≥ 22.6.
 
 ## What's here
 
@@ -67,8 +67,11 @@ search page fails the run.
 
 ## Develop
 
+Use Node 22 with the npm version pinned in `package.json` to match CI.
+Python 3 runs the production crawl.
+
 ```bash
-npm install
+npm ci --strict-allow-scripts
 npm run dev
 ```
 
@@ -87,9 +90,10 @@ npm test
 npm run build && npm start
 ```
 
-The `build` script runs `npm run check` (sources, catalog, voice) before `next build`.
-CI (`.github/workflows/ci.yml`) runs the same checks plus worklist freshness, unit tests, typecheck, lint, and build on every PR.
+The build runs structured data, commerce, source, catalog, review, supersession and voice checks before Next.js. CI also checks worklist drift, tests, types, lint and the production crawl. Run `npm run check:graph` after building to reproduce the crawl.
 
-## Deploy
+## Dependency and release checks
 
-Vercel — connect the `Twenty-Residues/peptides` repo, or `vercel deploy --prod --yes`.
+- Review Dependabot PRs for GitHub Actions and npm weekly. Verify action commit pins against their upstream releases. Review lockfile changes and any new install scripts before changing `allowScripts`. Keep the npm pin in CI in sync with `packageManager`.
+- Before merging, check the PR’s **Catalog, voice, types, build** result and review the preview for affected routes, citations and canonical URLs. Run `npm run check:links` for citation changes. The scheduled link check reports external availability separately.
+- For a Vercel release, verify the deployment matches the reviewed commit. Check the affected pages and sitemap after release. If a regression reaches production, restore the previous known-good deployment and revert the faulty change through a PR.
