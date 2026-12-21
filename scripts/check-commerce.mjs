@@ -83,6 +83,10 @@ const ALLOW = [
   ["src/app/map/page.tsx", "seller&apos;s figure for contents we cannot verify. A price sitting"],
   ["src/app/map/page.tsx", 'href="/prices"'],
   ["src/app/map/page.tsx", "and its own disclosure, once enough sellers publish both a price"],
+  // Terms page: disclaims seller prices (editor-approved 2026-12-21).
+  ["src/app/terms/page.tsx", "placement. The order of a price table is price per milligram, never"],
+  ["src/app/terms/page.tsx", "Prices are the seller&apos;s figures"],
+  ["src/app/terms/page.tsx", "Price tables republish what a seller advertises for a labeled vial,"],
   // Privacy page: names the price tables where vendor clicks are counted.
   ["src/app/privacy/page.tsx", "On the price tables, Vercel Web Analytics counts outbound vendor"],
 ];
