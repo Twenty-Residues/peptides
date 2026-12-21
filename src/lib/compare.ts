@@ -1,83 +1,79 @@
-import { peptides, snapshot, type Claim, type Peptide } from "./peptides";
 import { categories, inCategory, type Category } from "./categories";
-import type { Tier } from "./evidence";
+import { evidenceFloor } from "./evidence";
+import { glances, type Glance } from "./glances";
+import { peptides, type Peptide, type Regulatory } from "./peptides";
+import { resolveGlance } from "./resolve-glance";
+import { reviewOverdue, todayIso } from "./review";
 
-/**
- * The one efficacy claim that best represents what the evidence shows: the
- * first claim at the entry's strongest tier. Derived, never hand-picked, so
- * the compare table can't drift from the monograph.
- */
-export function headlineClaim(p: Peptide): Claim | null {
-  const efficacy = p.claims.filter((c) => c.kind !== "regulatory");
-  if (efficacy.length === 0) return null;
-  const best = Math.min(...efficacy.map((c) => c.tier)) as Tier;
-  return efficacy.find((c) => c.tier === best) ?? null;
-}
-
-export type CompareRow = {
-  slug: string;
-  name: string;
-  class: string;
-  floor: Tier | null;
-  humanClaims: number;
-  totalClaims: number;
-  references: number;
-  regulatory: Peptide["regulatory"] extends infer R
-    ? R extends { status: infer S }
-      ? S | null
-      : null
-    : null;
-  headline: string | null;
-  headlineTier: Tier | null;
-};
-
-export function compareRow(p: Peptide): CompareRow {
-  const snap = snapshot(p);
-  const h = headlineClaim(p);
+// Compare ranks current claims only. Keep the complete monograph intact for
+// citation numbering, including historical claims and publication notices.
+export function compareRank(p: Peptide, notices?: Glance["notices"]) {
+  const retracted = new Set<string>(
+    (notices ?? []).filter(n => n.kind === "retraction").map(n => n.affected),
+  );
+  const tiers = p.claims
+    .filter(c => c.kind !== "regulatory" && !c.supersededBy &&
+      !(c.source && retracted.has(c.source.href)))
+    .map(c => c.tier);
   return {
-    slug: p.slug,
-    name: p.name,
-    class: p.class,
-    floor: snap.floor,
-    humanClaims: snap.humanClaims,
-    totalClaims: snap.totalClaims,
-    references: snap.references,
+    floor: evidenceFloor(tiers),
+    humanClaims: tiers.filter(tier => tier <= 2).length,
     regulatory: p.regulatory?.status ?? null,
-    headline: h?.text ?? null,
-    headlineTier: h?.tier ?? null,
   };
 }
 
-const REG_RANK: Record<string, number> = {
+export function compareRow(p: Peptide, today = todayIso()) {
+  const identity = { slug: p.slug, name: p.name, class: p.class };
+  if (p.supersededBy) {
+    return { ...identity, state: "superseded" as const, replacement: p.supersededBy };
+  }
+  const g = glances.find(record => record.slug === p.slug);
+  if (!g) return { ...identity, state: "unavailable" as const };
+
+  // data:validate enforces one record per slug. Resolve every dimension
+  // strictly here too, even though only two appear on the comparison page.
+  const { human, trial, notices } = resolveGlance(p, g);
+  return {
+    ...identity,
+    state: "current" as const,
+    ...compareRank(p, g.notices),
+    human,
+    trial,
+    notices,
+    reviewed: p.reviewed,
+    overdue: reviewOverdue(p.reviewed, today),
+  };
+}
+
+export type CompareRow = ReturnType<typeof compareRow>;
+export type CompareGroup = { category: Category; rows: CompareRow[] };
+
+const REG_RANK: Record<Regulatory["status"], number> = {
   approved: 0,
   "approved-abroad": 1,
   withdrawn: 2,
   "research-only": 3,
 };
 
-/** Strongest evidence first; ties broken by approval, then human coverage. */
 export function compareSort(a: CompareRow, b: CompareRow): number {
-  const fa = a.floor ?? 5;
-  const fb = b.floor ?? 5;
-  if (fa !== fb) return fa - fb;
-  const ra = REG_RANK[a.regulatory ?? ""] ?? 4;
-  const rb = REG_RANK[b.regulatory ?? ""] ?? 4;
-  if (ra !== rb) return ra - rb;
-  if (b.humanClaims !== a.humanClaims) return b.humanClaims - a.humanClaims;
-  return a.name.localeCompare(b.name);
+  if (a.state !== "current" || b.state !== "current") {
+    if (a.state === "current") return -1;
+    if (b.state === "current") return 1;
+    return a.name.localeCompare(b.name);
+  }
+  const ra = a.regulatory ? REG_RANK[a.regulatory] : 4;
+  const rb = b.regulatory ? REG_RANK[b.regulatory] : 4;
+  return (a.floor ?? 5) - (b.floor ?? 5) || ra - rb ||
+    b.humanClaims - a.humanClaims || a.name.localeCompare(b.name);
 }
 
-export type CompareGroup = { category: Category; rows: CompareRow[] };
-
-/** Every browse category with its members, each group sorted by evidence. */
 export function compareGroups(): CompareGroup[] {
+  const today = todayIso();
+  const entries = peptides.map(p => ({ tags: p.tags, row: compareRow(p, today) }));
   return categories
-    .map((category) => ({
+    .map(category => ({
       category,
-      rows: peptides
-        .filter((p) => inCategory(p, category))
-        .map(compareRow)
-        .sort(compareSort),
+      rows: entries.filter(p => inCategory(p, category)).map(p => p.row).sort(compareSort),
     }))
-    .filter((g) => g.rows.length > 0);
+    .filter(g => g.rows.length > 0);
 }
