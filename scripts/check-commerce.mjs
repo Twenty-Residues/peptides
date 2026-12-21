@@ -56,6 +56,8 @@ const LANGUAGE_RULES = [
   ["affiliate path", /https?:\/\/[^\s"')]+\/(?:go|aff|affiliate|recommends|refer|out)\/[^\s"')]*/i],
   // Sales language.
   ["sales language", /\b(?:buy|buying|purchas(?:e|es|ing)|order (?:now|online|today)|shop (?:now|online)|add to cart|in stock|for sale|where to (?:buy|get|order|source)|best (?:place|site|vendor|source)s? (?:to|for)|vendors? (?:list|review|ranking)|trusted (?:vendor|source|supplier)s?|discount|coupon|promo(?:tional)? code|free shipping|price[sd]?|pricing|per vial|wholesale)\b/i],
+  // Runs on the raw line: NEUTRAL strips "price" before the sales rule.
+  ["price pitch", /\b(?:best|lowest|cheapest|great|unbeatable|low)\s+prices?\b/i],
   ["price", /(?:[$€£]\s?\d|\b\d+(?:\.\d{2})?\s?(?:USD|EUR|GBP)\b)/],
   // Dosing, preparation and protocol instructions.
   ["preparation", /\b(?:reconstitut\w*|bacteriostatic|bac[\s-]?water|peptide calculator|dosage calculator|dosing calculator|draw (?:up|into)|insulin syringe|units? on (?:a|the|an insulin) syringe)\b/i],
@@ -78,33 +80,26 @@ const ALLOW = [
   ["src/lib/news.ts", "Both defendants were ordered to pay $78,317.52 in restitution"],
   // The open-question idiom "what does X buy a molecule".
   ["src/lib/peptides.ts", "What does a C-terminal acid buy a molecule besides a label?"],
-  // Therapy map cost paragraph: explains why prices are kept away from tiers (editor-approved 2026-12-21).
-  ["src/app/map/page.tsx", "The price tables are kept away from the tier badges, deliberately."],
-  ["src/app/map/page.tsx", "seller&apos;s figure for contents we cannot verify. A price sitting"],
-  ["src/app/map/page.tsx", 'href="/prices"'],
-  ["src/app/map/page.tsx", "and its own disclosure, once enough sellers publish both a price"],
-  // Terms page: disclaims seller prices (editor-approved 2026-12-21).
-  ["src/app/terms/page.tsx", "placement. The order of a price table is price per milligram, never"],
-  ["src/app/terms/page.tsx", "Prices are the seller&apos;s figures"],
-  ["src/app/terms/page.tsx", "Price tables republish what a seller advertises for a labeled vial,"],
-  // Privacy page: names the price tables where vendor clicks are counted.
-  ["src/app/privacy/page.tsx", "On the price tables, Vercel Web Analytics counts outbound vendor"],
 ];
 
 const files = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" })
   .split("\n")
   .filter((f) => f && TEXT.test(f) && !SKIP.has(f));
 
-// Permit the neutral term in the matrix and its internal links. Still scan
-// the remainder of each line for calls to purchase and all other rules.
-const MATRIX = "src/pages/prices/[[...compound]].tsx";
-function editorialLine(file, line) {
-  if (file === "src/app/page.tsx") return line.replace('href="/prices"', "");
-  if (file === MATRIX) return line.replace(/\bprices?\b/gi, "");
-  if (file === "src/pages/compare/[slug].tsx" || file === "src/app/sitemap.ts" || file === "src/pages/peptides/[slug].tsx")
-    return line.replaceAll("/prices", "").replace("Compare {p.name} prices per mg", "");
-  return line;
-}
+/**
+ * Navigation and data vocabulary, not sales copy. Stripped before the sales
+ * rule runs, so "price per milligram" is neutral while "best price" still is
+ * not. Adding a term here is the reviewed way to widen the allowance; the
+ * per-file special cases this replaces are gone.
+ */
+const NEUTRAL = [
+  /\/prices?/gi,
+  /\bprices?(?:\s+per\s+(?:mg|milligram))?\b/gi,
+  /\bpricing\b/gi,
+  /\bcosts?\s+per\s+(?:mg|milligram)\b/gi,
+  /\bcertificates?[-\s]of[-\s]analysis\b/gi,
+];
+const neutralize = (line) => NEUTRAL.reduce((s, re) => s.replace(re, ""), line);
 
 const findings = [];
 for (const f of files) {
@@ -119,7 +114,7 @@ for (const f of files) {
   lines.forEach((line, i) => {
     const rules = PUBLISHED.test(f) ? [...VENDOR_RULES, ...LANGUAGE_RULES] : VENDOR_RULES;
     for (const [label, re] of rules) {
-      const m = (label === "sales language" ? editorialLine(f, line) : line).match(re);
+      const m = (label === "sales language" ? neutralize(line) : line).match(re);
       if (!m) continue;
       if (ALLOW.some(([af, text]) => af === f && line.includes(text))) continue;
       findings.push(`${f}:${i + 1}  [${label}]  "${m[0]}"`);
