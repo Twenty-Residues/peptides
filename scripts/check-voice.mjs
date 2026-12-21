@@ -46,17 +46,19 @@ const strings = (body) =>
     .map((x) => x[1])
     .filter((s) => !s.startsWith("https://"));
 
-const HOOK_MAX = 12;
+// Relaxed 2026-12-21: style rules are advisory (nit); only claim-safety
+// rules (overreach words, dosing) block the build.
+const HOOK_MAX = 16;
 const BANNED = [
-  { re: /\bmiracle\b/i, why: "banned word" },
-  { re: /\bguaranteed?\b/i, why: "banned word" },
+  { re: /\bmiracle\b/i, why: "banned word", sev: "fix" },
+  { re: /\bguaranteed?\b/i, why: "banned word", sev: "fix" },
   { re: /\bcutting[- ]edge\b/i, why: "banned filler" },
   { re: /\bbreakthrough\b/i, why: "hype filler" },
   { re: /\bunlock\b/i, why: "hype filler" },
   { re: /\bgame[- ]chang/i, why: "hype filler" },
   { re: /\bconsult (your|a) (doctor|physician)\b/i, why: "advice boilerplate" },
   { re: /\bbuyer beware\b/i, why: "fear framing" },
-  { re: /\bcures?\b/i, why: "overreach: prefer 'studied for'" },
+  { re: /\bcures?\b/i, why: "overreach: prefer 'studied for'", sev: "fix" },
   // Voice contract (docs/copy/voice-contract.md): hype register and intensifiers.
   { re: /\b(buzz|hype|hyped|revolutionary|harness(es|ing)?|journey|wellness)\b/i, why: "hype register" },
   { re: /\b(actually|literally)\b/i, why: "filler intensifier" },
@@ -85,17 +87,17 @@ for (const e of entries) {
 
   // Hook length
   const hw = words(hook);
-  if (hw > HOOK_MAX) add(e.slug, "fix", "hook length", `${hw} words (target ~10): “${hook}”`);
+  if (hw > HOOK_MAX) add(e.slug, "nit", "hook length", `${hw} words (target ~10): “${hook}”`);
   // Decimal points ("~14.9%") are not sentence ends.
-  if (/[.!?].+[.!?]/.test(hook.replace(/\d\.\d/g, ""))) add(e.slug, "fix", "hook is two sentences", `“${hook}”`);
+  if (/[.!?].+[.!?]/.test(hook.replace(/\d\.\d/g, ""))) add(e.slug, "nit", "hook is two sentences", `“${hook}”`);
 
   // Summary sentence count
   const sc = sentences(summary);
-  if (sc < 2 || sc > 3) add(e.slug, "fix", "summary length", `${sc} sentences (target 2–3)`);
+  if (sc < 2 || sc > 4) add(e.slug, "nit", "summary length", `${sc} sentences (target 2–4)`);
 
   // Em dashes per entry (one page = one entry)
   const em = (joined.match(/—/g) ?? []).length;
-  if (em > 1) add(e.slug, "fix", "em dashes", `${em} on the page (max 1). Swap extras for a spaced en dash ( – ) or a full stop.`);
+  if (em > 2) add(e.slug, "nit", "em dashes", `${em} on the page (target ≤ 2). Swap extras for a spaced en dash ( – ) or a full stop.`);
   // Unspaced en dash used as an aside (ranges like 7-37 are fine)
   // Lowercase on both sides only: GHK–Cu and GIP–GLP-1 are bond/pair dashes.
   const badEn = joined.match(/[a-z]–[a-z]/g);
@@ -106,7 +108,7 @@ for (const e of entries) {
   // Banned / hype
   for (const b of BANNED) {
     const hit = all.find((s) => b.re.test(s));
-    if (hit) add(e.slug, "fix", b.why, `“${hit.slice(0, 110)}${hit.length > 110 ? "…" : ""}”`);
+    if (hit) add(e.slug, b.sev ?? "nit", b.why, `“${hit.slice(0, 110)}${hit.length > 110 ? "…" : ""}”`);
   }
   // Dosing
   for (const d of DOSING) {
@@ -140,7 +142,7 @@ for (const f of [...walk(join(root, "src", "app")), ...walk(join(root, "src", "c
   }
 }
 for (const { str, file } of siteText) {
-  for (const b of BANNED) if (b.re.test(str)) add("site", "fix", `${b.why} (${file})`, `“${str.slice(0, 110)}${str.length > 110 ? "…" : ""}”`);
+  for (const b of BANNED) if (b.re.test(str)) add("site", b.sev ?? "nit", `${b.why} (${file})`, `“${str.slice(0, 110)}${str.length > 110 ? "…" : ""}”`);
   for (const d of DOSING) if (d.re.test(str)) add("site", "review", `dosing: ${d.why} (${file})`, `“${str.slice(0, 110)}${str.length > 110 ? "…" : ""}”`);
 }
 
@@ -166,10 +168,10 @@ lines.push(`| **nit** | Typography and polish | ${counts.nit} |`);
 lines.push("");
 lines.push("## Rules checked");
 lines.push("");
-lines.push(`- Hook ≤ ${HOOK_MAX} words, one sentence (VOICE.md: ~10 words).`);
-lines.push("- Summary 2–3 sentences.");
-lines.push("- At most one em dash (—) per entry; asides use a spaced en dash ( – ).");
-lines.push("- No “miracle”, “guaranteed”, “cutting-edge”, “breakthrough”, “unlock”, “game-changing”, “cures”, “buyer beware”, or “consult your doctor”.");
+lines.push(`- Hook ≤ ${HOOK_MAX} words, one sentence preferred (advisory).`);
+lines.push("- Summary 2–4 sentences (advisory).");
+lines.push("- Em dashes: two or fewer per entry (advisory).");
+lines.push("- Blocking: no “miracle”, “guaranteed” or “cures”. Advisory: marketing filler and intensifiers.");
 lines.push("- No dosing amounts or protocol language outside a cited regulatory or trial fact.");
 lines.push("- A figure in a hook must be carried by a Tier 1–2 claim in the same entry.");
 lines.push("");

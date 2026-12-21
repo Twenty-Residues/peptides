@@ -42,7 +42,7 @@ export type Glance = {
 export const glances: readonly Glance[] = [
   {
     slug: "semaglutide",
-    reviewedWith: "2026-12-20",
+    reviewedWith: "2026-12-21",
     human: {
       basis: "intervention",
       text: "STEP 1 studied adults with obesity. SELECT studied adults with cardiovascular disease, excess weight and no diabetes.",
@@ -83,7 +83,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "retatrutide",
-    reviewedWith: "2026-12-20",
+    reviewedWith: "2026-12-21",
     human: {
       basis: "intervention",
       text: "TRIUMPH-1 followed adults with obesity and no diabetes for 80 weeks.",
@@ -130,7 +130,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "bremelanotide",
-    reviewedWith: "2026-12-20",
+    reviewedWith: "2026-12-21",
     human: {
       basis: "intervention",
       text: "RECONNECT enrolled premenopausal women with acquired, generalized hypoactive sexual desire disorder.",
