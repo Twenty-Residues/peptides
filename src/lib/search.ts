@@ -1,20 +1,42 @@
-import { efficacyTiers, peptides } from "./peptides";
-import { evidenceFloor } from "./evidence";
+import { peptides } from "./peptides";
+import { compareRank } from "./compare";
+import { glances, type Glance } from "./glances";
 import { comparisons } from "./comparisons";
 import { CATEGORY_LABEL, sortedNews } from "./news";
 import { footerNav } from "./site";
 import type { SearchEntry } from "./searchScoring";
 export * from "./searchScoring";
 
+// Prefer a notice or an observed finding over the existence of a registration.
+// The original hook remains searchable and these labels never affect scoring.
+export function peptideSubtitle(g: Glance): string {
+  if (g.notices?.length) return "Publication history";
+  if (g.human.basis === "observational") return "Observational study";
+  if (g.trial.state === "registered") return "Trial registered";
+
+  switch (g.human.basis) {
+    case "intervention":
+      return g.trial.state === "reported" ? "Human study" : g.searchCue ?? "Study limitations";
+    case "preclinical":
+      return "Preclinical research";
+    case "mixed":
+      return "Mixed evidence";
+    case "unresolved":
+      return "Evidence uncertain";
+  }
+}
+
 export function buildSearchIndex(): SearchEntry[] {
   const out: SearchEntry[] = [];
 
   for (const p of peptides) {
-    const floor = evidenceFloor(efficacyTiers(p));
+    const g = glances.find(record => record.slug === p.slug);
+    const current = g && !p.supersededBy && g.reviewedWith === p.reviewed;
+    const floor = current ? compareRank(p, g.notices).floor : null;
     out.push({
       kind: "peptide",
       title: p.name,
-      sub: p.hook,
+      sub: current ? peptideSubtitle(g) : "Summary unavailable",
       href: `/peptides/${p.slug}`,
       slug: p.slug,
       meta: floor ? `T${floor}` : undefined,
