@@ -200,6 +200,8 @@ Data validation rejects broken history. At request time a mismatch leaves the ex
 
 `/data/peptides.json` retains `regulatory_status` and adds `regulatory_detail`, `regulatory_source_label` and `regulatory_source_url`. All four fields come from the same monograph’s `regulatory` record. Missing values serialize as `null`. Read the detail for product and jurisdiction limits before interpreting a status. Regional classifications remain separate.
 
+In each row, `updated` records the last substantive content change and `editorially_reviewed_at` records the editorial check. A separate `medical_review` object contains the named reviewer’s `name`, `credential` and `date` only when a medical review is recorded and passes the existing review checks. Missing dates and absent medical reviews are null. Review dates do not set the dataset version.
+
 Each monograph also has a `publication_notices` array. Each entry gives the notice `kind` (concern, correction or retraction), editorial `text`, the original paper’s `affected_url` and the notice’s supporting `source_urls`. An empty array means the monograph has no recorded notices.
 
 The top-level evidence fields preserve the full monograph history. `current_evidence` gives the comparison page’s `evidence_floor`, `human_claims` (tiers 1–2) and `total_claims`. These count efficacy claims, including negative findings, and exclude regulatory claims, superseded claims and claims citing retracted papers. A higher evidence grade does not imply benefit. An unavailable or superseded monograph has `current_evidence: null`.

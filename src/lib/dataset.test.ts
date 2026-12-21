@@ -4,6 +4,7 @@ import { GET as claimsJson } from "../app/data/claims.json/route";
 import { GET as claimsCsv } from "../app/data/claims.csv/route";
 import { GET } from "../app/data/peptides.json/route";
 import { compareRow } from "./compare";
+import { monographDates } from "./dataset";
 import { site } from "./site";
 import { peptides } from "./peptides";
 
@@ -78,4 +79,23 @@ test("monograph JSON separates historical counts from current comparison evidenc
       total_claims: row.claims.length,
     } : null, p.slug);
   }
+});
+
+test("monograph JSON keeps editorial review separate from medical sign-off", async () => {
+  const { data } = await GET().json();
+  for (const [i, p] of peptides.entries()) {
+    assert.equal(data[i].updated, p.updated ?? null, p.slug);
+    assert.equal(data[i].editorially_reviewed_at, p.reviewed, p.slug);
+    assert.deepEqual(data[i].medical_review, p.reviewedBy ?? null, p.slug);
+  }
+});
+
+test("monograph dates never substitute a content change for a review or vice versa", () => {
+  const { slug, reviewed, updated } = peptides[0];
+  assert.deepEqual(monographDates({ slug, updated }), {
+    updated, editorially_reviewed_at: null, medical_review: null,
+  });
+  assert.deepEqual(monographDates({ slug, reviewed }), {
+    updated: null, editorially_reviewed_at: reviewed, medical_review: null,
+  });
 });

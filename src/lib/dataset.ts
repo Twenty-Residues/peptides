@@ -5,6 +5,7 @@ import { news } from "./news";
 import { glances } from "./glances";
 import { monographReferences } from "./monograph-references";
 import { compareRow } from "./compare";
+import { reviewFields, type ReviewDates } from "./review";
 import { site } from "./site";
 
 /**
@@ -70,6 +71,19 @@ export function claimRows(): ClaimRow[] {
   return out;
 }
 
+export function monographDates(entry: ReviewDates & { slug: string }) {
+  const dates = reviewFields(entry);
+  return {
+    updated: dates.updated_at,
+    editorially_reviewed_at: dates.reviewed_at,
+    medical_review: entry.reviewedBy ? {
+      name: entry.reviewedBy.name,
+      credential: entry.reviewedBy.credential,
+      date: entry.reviewedBy.date,
+    } : null,
+  };
+}
+
 export function peptideRows() {
   return peptides.map((p) => {
     const snap = snapshot(p);
@@ -90,7 +104,7 @@ export function peptideRows() {
       references: snap.references,
       sequence: p.sequence?.residues ?? null,
       open_questions: p.openQuestions ?? [],
-      updated: p.updated ?? null,
+      ...monographDates(p),
       page: `${site.url}/peptides/${p.slug}`,
       regulatory_detail: p.regulatory?.detail ?? null,
       regulatory_source_label: p.regulatory?.source?.label ?? null,
@@ -171,7 +185,7 @@ const CORE_FILES: DataFile[] = [
   { path: "claims.csv", what: "The same rows as CSV, for spreadsheets." },
   {
     path: "peptides.json",
-    what: "One row per monograph: class, categories, regulatory status with context and source, historical and current evidence tiers and counts, sequence, open questions and publication notices.",
+    what: "One row per monograph: class, categories, regulatory status with context and source, historical and current evidence tiers and counts, sequence, open questions, publication notices and review dates.",
   },
   {
     path: "news.json",
