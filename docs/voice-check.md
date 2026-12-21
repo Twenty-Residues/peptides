@@ -1,11 +1,11 @@
 # Voice check — catalog copy vs VOICE.md
 
-Generated 2026-12-20 by `node scripts/check-voice.mjs --write`. Re-run after editing `src/lib/peptides.ts`.
+Generated 2026-12-21 by `node scripts/check-voice.mjs --write`. Re-run after editing `src/lib/peptides.ts`.
 
 | Severity | Meaning | Count |
 |---|---|---|
 | **fix** | Breaks a VOICE.md rule outright | 0 |
-| **review** | Judgment calls: dosing-adjacent language, or a figure in a hook | 8 |
+| **review** | Judgment calls: dosing-adjacent language, or a figure in a hook | 7 |
 | **nit** | Typography and polish | 0 |
 
 ## Rules checked
@@ -31,9 +31,9 @@ Generated 2026-12-20 by `node scripts/check-voice.mjs --write`. Re-run after edi
 | bpc-157 | 10 | Small uncontrolled studies cannot establish whether BPC-157 speeds injury recovery. |
 | tb-500 | 11 | A cardiovascular study has yet to report results for this fragment. |
 | ghk-cu | 10 | After laser resurfacing, wrinkle scores showed no advantage with GHK-Cu. |
-| kpv | 10 | A three-residue α-MSH fragment; mouse colitis data, no human trials. |
-| mots-c | 10 | Exercise-like effects in mice; human data so far are correlational. |
-| epithalon | 12 | Telomerase in a dish; lifespan claims come mostly from one Russian group. |
+| kpv | 9 | KPV reduced intestinal inflammation in mouse models of colitis. |
+| mots-c | 10 | A trial of injected MOTS-c is recruiting adults with prediabetes. |
+| epithalon | 9 | Longer telomeres in cultured cells leave human lifespan uncertain. |
 | selank | 11 | A small study found similar anxiety relief with Selank and medazepam. |
 | semax | 11 | A stroke study linked higher BDNF levels with better daily function. |
 | thymosin-alpha-1 | 10 | The phase 3 sepsis trial found no clear survival benefit. |
@@ -48,7 +48,7 @@ Generated 2026-12-20 by `node scripts/check-voice.mjs --write`. Re-run after edi
 | afamelanotide | 10 | The approved implant increased pain-free sunlight exposure in erythropoietic protoporphyria. |
 | ll-37 | 11 | Topical LL-37 showed no overall healing advantage in venous leg ulcers. |
 | thymosin-beta-4 | 10 | Dry-eye trials and short IV studies answer different safety questions. |
-| dihexa | 11 | Rodent data only; its key mechanism paper was retracted in 2025. |
+| dihexa | 10 | The journal retracted a key paper on Dihexa’s proposed mechanism. |
 
 ## Worklist by entry
 
@@ -59,10 +59,6 @@ Generated 2026-12-20 by `node scripts/check-voice.mjs --write`. Re-run after edi
 ### cagrilintide
 
 - [ ] **review** · dosing: dose amount — “Through week 32, the numbers of participants with serious adverse events were 6 of 101 (0.3 mg), 2 of 100 (0.6…”
-
-### dihexa
-
-- [ ] **review** · numeric claim in hook — “Rodent data only; its key mechanism paper was retracted in 2025.” — confirm a human-tier claim below carries the figure, or soften.
 
 ### ll-37
 

@@ -183,6 +183,7 @@ export function cardData(p: Peptide): CardData {
 const REVIEWED = "2026-09-19";
 /** December 2026 status review: Drugs@FDA, PubMed and ClinicalTrials.gov re-checked. */
 const C1A_REVIEW = "2026-12-20";
+const C3B_REVIEW = "2026-12-21";
 const HEALTH_REVIEW = "2026-12-20";
 const DEC_REVIEW = "2026-12-15";
 /**
@@ -1411,11 +1412,11 @@ export const peptides: Peptide[] = [
     name: "KPV",
     aka: ["α-MSH (11-13)"],
     class: "Anti-inflammatory tripeptide",
-    hook: "A three-residue α-MSH fragment; mouse colitis data, no human trials.",
+    hook: "KPV reduced intestinal inflammation in mouse models of colitis.",
     summary:
-      "Human trials are absent; the anti-inflammatory evidence for the gut and skin is preclinical. KPV is a tripeptide from the tail end of alpha-MSH, and its mechanism appears to run largely independent of melanocortin receptors.",
+      "Researchers found less intestinal inflammation in mice given KPV. They also studied human cells in culture. These experiments cannot establish symptom relief in people with colitis.",
     mechanism:
-      "Despite coming from α-MSH, KPV's anti-inflammatory effect looks receptor-independent: it is taken into cells by the PepT1 transporter and dampens NF-κB and related inflammatory signaling from the inside, rather than acting as a melanocortin-receptor agonist.",
+      "KPV consists of the last three amino acids of alpha-melanocyte-stimulating hormone (α-MSH). In cultured intestinal and immune cells, the PepT1 transporter carried KPV into cells, where inflammatory signaling decreased.",
     sequence: {
       residues: "KPV",
       note: "The C-terminal tripeptide of α-MSH (residues 11–13).",
@@ -1427,35 +1428,60 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "Not approved for human use anywhere; research-only. Low production cost has driven gray-market availability well ahead of any clinical validation.",
+        "FDA’s compounding review identified no human exposure data for drug products containing KPV by any route.",
       source: {
-        label: "Dalmasso et al., 2008 (Gastroenterology)",
-        href: "https://pubmed.ncbi.nlm.nih.gov/18061177/",
+        label: "FDA – Compounding safety risks for bulk drug substances",
+        href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
       },
     },
-    faqs: [
-      {
-        q: "Does KPV work through the melanocortin receptors like α-MSH?",
-        a: "Evidence suggests mostly not – its anti-inflammatory action appears to be receptor-independent, via cellular uptake and NF-κB inhibition. All of this is preclinical so far.",
-      },
-    ],
     safety: [
       {
-        text: "No human safety data exist for KPV itself. Its appeal in reviews is precisely that it keeps the anti-inflammatory activity of α-MSH while dropping the pigmentary effect, but that profile has only been shown in cells and animals.",
+        text: "FDA could not determine whether KPV products cause harm in people. A December 21, 2026 search of PubMed records and ClinicalTrials.gov found no clinical trial of KPV itself for colitis.",
+        source: {
+          label: "FDA – Compounding safety risks for bulk drug substances",
+          href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
+        },
+      },
+      {
+        text: "The mouse studies cannot estimate adverse-event rates or long-term gastrointestinal safety in people. PepT1 uptake in cultured cells does not establish a drug interaction in patients.",
+        source: {
+          label: "Dalmasso et al., 2008 (Gastroenterology)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/18061177/",
+        },
+      },
+      {
+        text: "KPV is a fragment of α-MSH. The parent hormone’s effects cannot predict changes in pigmentation or sexual desire with KPV. Human fertility, pregnancy outcomes and transfer into breast milk remain unresolved.",
         source: {
           label: "Brzoska et al., 2008 (Endocr Rev)",
           href: "https://pubmed.ncbi.nlm.nih.gov/18612139/",
         },
       },
+      {
+        text: "A randomized trial in people with ulcerative colitis tested a different tripeptide, K(D)PT. Its adverse events cannot establish the safety of KPV.",
+        source: {
+          label: "Kucharzik et al., 2017 (ulcerative colitis trial)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/28092306/",
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: "Does KPV act through the same receptors as α-MSH?",
+        a: "Mouse studies suggest KPV can reduce inflammation without the usual melanocortin receptor response. Whether that mechanism matters in patients remains unclear.",
+      },
+      {
+        q: "What counts as human exposure?",
+        a: "A study can use human cells without giving anyone the peptide. A trial of a related tripeptide also leaves the effects of KPV itself unresolved.",
+      },
     ],
     openQuestions: [
-      "The mouse colitis data are consistent and the human data are absent. An FDA panel voted narrowly for compounding anyway. What did the panel weigh that the agency's reviewers did not, or the reverse?",
-      "KPV appears to act without the melanocortin receptor. If the mechanism is unclear, does that make the preclinical signal more interesting or less trustworthy?",
+      "How does the delivery formulation affect the amount of KPV that reaches the intestine?",
+      "What happens to symptoms and adverse events during longer follow-up in people with colitis?",
     ],
     tags: ["anti-inflammatory", "gut", "investigational"],
     claims: [
       {
-        text: "Reduced colitis in mouse models; taken up via the PepT1 transporter and suppresses NF-κB inflammatory signaling.",
+        text: "KPV reduced inflammation in two mouse models of colitis. In cultured cells, KPV reduced activation of NF-κB, a regulator of inflammation.",
         tier: 3,
         source: {
           label: "Dalmasso et al., 2008 (Gastroenterology)",
@@ -1463,24 +1489,24 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "Anti-inflammatory activity appears largely independent of melanocortin receptors.",
+        text: "Mouse experiments suggest KPV can reduce inflammation independently of melanocortin receptors.",
         tier: 3,
         source: {
-          label: "Getting et al., 2003 (dissecting α-MSH, PubMed)",
+          label: "Getting et al., 2003 (α-MSH fragments)",
           href: "https://pubmed.ncbi.nlm.nih.gov/12750433/",
         },
       },
       {
-        text: "No human clinical trials have been conducted; all efficacy evidence is preclinical.",
-        tier: 4,
+        text: "A separate mouse study compared two nanoparticle formulations carrying KPV in a hydrogel. The formulation influenced the results.",
+        tier: 3,
         source: {
-          label: "Brzoska et al., 2008 (Endocr Rev)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/18612139/",
+          label: "Xiao et al., 2017 (nanoparticle delivery in mice)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/28143741/",
         },
       },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
+    updated: C3B_REVIEW,
+    reviewed: C3B_REVIEW,
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -1488,6 +1514,7 @@ export const peptides: Peptide[] = [
         note: "Added safety section; cited the no-human-trials claim to the Endocrine Reviews overview.",
       },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
+      { date: C3B_REVIEW, note: "Replaced a blanket claim about human research with a dated search and FDA’s product-specific finding. Distinguished KPV from K(D)PT and nanoparticle formulations." },
     ],
   },
 
@@ -1496,11 +1523,11 @@ export const peptides: Peptide[] = [
     slug: "mots-c",
     name: "MOTS-c",
     class: "Mitochondrial-derived peptide",
-    hook: "Exercise-like effects in mice; human data so far are correlational.",
+    hook: "A trial of injected MOTS-c is recruiting adults with prediabetes.",
     summary:
-      "Human data are early and mostly associative; the mechanism work is Western and peer-reviewed. MOTS-c is a 16-amino-acid peptide encoded within mitochondrial DNA that activates AMPK and improves insulin sensitivity in mice, which is why it is called an exercise mimetic.",
+      "Exercise raised levels of the body’s own MOTS-c in a small human study. Researchers also gave MOTS-c to mice and measured physical performance. A separate trial of injections in people has no posted results.",
     mechanism:
-      "MOTS-c is encoded inside the mitochondrial 12S rRNA gene. It activates AMPK – a master energy sensor – shifting cells toward glucose use and metabolic stress resistance, which is why it is described as an 'exercise mimetic'. Most administered-peptide data is from mice; human work is correlational.",
+      "Mitochondrial DNA encodes MOTS-c. In cell experiments, MOTS-c activated AMPK, an enzyme involved in energy use. Researchers also measured insulin resistance in mice. The clinical trial tests whether insulin sensitivity changes in people.",
     sequence: {
       residues: "MRWQEMGYIFYPRKLR",
       note: "A 16-residue peptide encoded in mitochondrial 12S rRNA; no standard modifications.",
@@ -1512,22 +1539,43 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "Not an approved drug in any jurisdiction; research-only. There is no interventional human safety data on administered MOTS-c; a first Phase 2a trial in prediabetes was registered in 2026 and has no results.",
+        "MOTS-c remains investigational. The phase 2a MOTS-MET trial lists a target of 120 adults with prediabetes and overweight or obesity.",
       source: {
-        label: "Lee et al., 2015 (Cell Metabolism)",
-        href: "https://pubmed.ncbi.nlm.nih.gov/25738459/",
+        label: "ClinicalTrials.gov – MOTS-c Phase 2a (NCT07505745)",
+        href: "https://clinicaltrials.gov/study/NCT07505745",
       },
     },
     safety: [
       {
-        text: "No interventional human safety data exist for administered MOTS-c. The human findings to date measure the body's own MOTS-c, which rises with exercise, not the effect of injecting it.",
+        text: "The protocol compares subcutaneous MOTS-c with placebo. It specifies insulin sensitivity at 12 weeks and new or worsening adverse events through 16 weeks. These are planned assessments. Even complete follow-up over this interval would leave long-term safety uncertain.",
         source: {
-          label: "Reynolds et al., 2021 (Nat Commun)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/33473109/",
+          label: "ClinicalTrials.gov – MOTS-c Phase 2a (NCT07505745)",
+          href: "https://clinicaltrials.gov/study/NCT07505745",
         },
       },
       {
-        text: "Mice given MOTS-c into old age tolerated intermittent treatment, but rodent tolerability is a weak guide to human safety, and the senior authors hold a commercial interest in the molecule.",
+        text: "The trial excludes people who used glucose-lowering medicines in the preceding three months, including metformin, GLP-1 receptor agonists and SGLT2 inhibitors. This limits what the trial can tell us about combining them with MOTS-c. The exclusion does not demonstrate an interaction.",
+        source: {
+          label: "ClinicalTrials.gov – MOTS-c Phase 2a (NCT07505745)",
+          href: "https://clinicaltrials.gov/study/NCT07505745",
+        },
+      },
+      {
+        text: "The trial excludes pregnancy, breastfeeding and planned pregnancy. It requires contraception for participants who could become pregnant. These precautions do not establish fetal risk, transfer into milk or effects on fertility.",
+        source: {
+          label: "ClinicalTrials.gov – MOTS-c Phase 2a (NCT07505745)",
+          href: "https://clinicaltrials.gov/study/NCT07505745",
+        },
+      },
+      {
+        text: "FDA identified no human exposure data for MOTS-c drug products in its compounding review. It flagged possible immune reactions on some routes and uncertainty about peptide purity and identity. The trial registration provides no event rates.",
+        source: {
+          label: "FDA – Compounding safety risks for bulk drug substances",
+          href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
+        },
+      },
+      {
+        text: "The exercise study measured MOTS-c levels in ten healthy young men. It cannot establish effects on sexual function or fertility. Two authors disclosed that they consulted for and held shares in CohBar.",
         source: {
           label: "Reynolds et al., 2021 (Nat Commun)",
           href: "https://pubmed.ncbi.nlm.nih.gov/33473109/",
@@ -1536,22 +1584,22 @@ export const peptides: Peptide[] = [
     ],
     faqs: [
       {
-        q: "Is MOTS-c really an exercise mimetic?",
-        a: "In mice, yes in the narrow sense: it activates AMPK, improves insulin sensitivity, and raised physical performance even when started late in life. In people, exercise raises natural MOTS-c levels, which is an association, not evidence that taking it reproduces exercise.",
+        q: "Can MOTS-c reproduce the effects of exercise in people?",
+        a: "In the human study, exercise came first and researchers measured the body’s response. Testing whether injections improve endurance requires a separate comparison.",
       },
       {
-        q: "Has MOTS-c been given to humans in a trial?",
-        a: "Not as MOTS-c itself in a published trial. A modified analog was taken into early-phase testing by a biotech company, but those results do not transfer to the native peptide.",
+        q: "Did the earlier CB4211 study test the same molecule?",
+        a: "CB4211 is a modified analog. Its trial cannot establish safety or effectiveness for the unmodified MOTS-c sequence.",
       },
     ],
     openQuestions: [
-      "A peptide encoded in mitochondrial DNA that mimics exercise in mice, and human data that are correlational. Does causation in mice plus correlation in humans add up to anything, or is that two half-answers?",
-      "Exercise raises MOTS-c on its own. If the goal is the signal, is the injection a shortcut or a substitute for the thing that produces it?",
+      "How do adverse events compare between the MOTS-c and placebo groups through week 16?",
+      "How long do changes in insulin sensitivity persist after treatment ends?",
     ],
     tags: ["metabolic", "longevity", "investigational"],
     claims: [
       {
-        text: "A Phase 2a randomized, placebo-controlled trial of injected MOTS-c in adults with prediabetes and overweight was registered in 2026 and is recruiting; it has posted no results.",
+        text: "The randomized MOTS-MET trial is recruiting. ClinicalTrials.gov lists no posted results for the comparison with placebo.",
         tier: 4,
         source: {
           label: "ClinicalTrials.gov – MOTS-c Phase 2a (NCT07505745)",
@@ -1559,7 +1607,7 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "Activated AMPK and improved insulin sensitivity, reversing diet-induced obesity in mice.",
+        text: "MOTS-c prevented insulin resistance and diet-induced obesity in mouse experiments.",
         tier: 3,
         source: {
           label: "Lee et al., 2015 (Cell Metabolism)",
@@ -1567,7 +1615,7 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "Plasma MOTS-c levels tracked with insulin sensitivity in lean but not obese people (cross-sectional).",
+        text: "Researchers measured circulating MOTS-c in ten lean adults and ten adults with obesity. Higher levels correlated with greater insulin resistance in the lean group. The study did not test treatment.",
         tier: 2,
         source: {
           label: "Cataldo et al., 2018 (J Investig Med)",
@@ -1575,16 +1623,32 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "Intermittent treatment begun late in life increased physical capacity in old mice; in humans, exercise raised endogenous MOTS-c in muscle and blood.",
+        text: "Intermittent treatment improved physical performance in older mice. In a separate experiment, exercise raised endogenous MOTS-c in human muscle and blood.",
         tier: 3,
         source: {
           label: "Reynolds et al., 2021 (Nat Commun)",
           href: "https://pubmed.ncbi.nlm.nih.gov/33473109/",
         },
       },
+      {
+        text: "A review distinguished the completed trial of an engineered analog from the ongoing study of the unmodified peptide.",
+        tier: 4,
+        source: {
+          label: "Gallacher et al., 2026 (MOTS-c review)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/43087953/",
+        },
+      },
+      {
+        text: "The completed phase 1 trial studied CB4211 in healthy volunteers and people with fatty liver disease.",
+        tier: 4,
+        source: {
+          label: "ClinicalTrials.gov – CB4211 (NCT03998514)",
+          href: "https://clinicaltrials.gov/study/NCT03998514",
+        },
+      },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
+    updated: C3B_REVIEW,
+    reviewed: C3B_REVIEW,
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -1592,6 +1656,7 @@ export const peptides: Peptide[] = [
         note: "Added safety and FAQs; added the 2021 healthspan study.",
       },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the registered Phase 2a trial (NCT07505745, no results)." },
+      { date: C3B_REVIEW, note: "Checked MOTS-MET recruitment, medication exclusions and separate assessment windows. Distinguished endogenous levels and analog exposure from the trial of injected MOTS-c." },
     ],
   },
   {
@@ -1599,11 +1664,11 @@ export const peptides: Peptide[] = [
     name: "Epithalon",
     aka: ["Epitalon", "AEDG"],
     class: "Pineal tetrapeptide",
-    hook: "Telomerase in a dish; lifespan claims come mostly from one Russian group.",
+    hook: "Longer telomeres in cultured cells leave human lifespan uncertain.",
     summary:
-      "The lifespan and clinical longevity claims come almost entirely from older, mostly single-group Russian studies; the published telomerase result is in vitro. Epithalon is a four-amino-acid peptide reported to activate telomerase and modulate melatonin rhythms.",
+      "Epithalon lengthened telomeres in cultured human cells. An older clinical study examined vision in people with retinal disease. Frequently cited survival studies followed people who received a different pineal preparation.",
     mechanism:
-      "Epithalon (Ala-Glu-Asp-Gly) is a synthetic version of a pineal-gland extract. In cultured human cells it has been reported to switch on telomerase, the enzyme that maintains chromosome-protecting telomeres – the basis of the longevity narrative, which remains far from established in people.",
+      "Epithalon, also called Epitalon or AEDG, is a synthetic peptide of four amino acids. Researchers reported that it activated telomerase, an enzyme that maintains the ends of chromosomes, in cultured fibroblasts. Epithalamin is a mixture of peptides extracted from the pineal gland.",
     sequence: {
       residues: "AEDG",
       note: "A synthetic pineal tetrapeptide.",
@@ -1615,42 +1680,74 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "Not approved by any major regulator; not a registered pharmaceutical even in Russia. Research-only, with no modern controlled human safety data.",
+        "FDA’s compounding review lists Epitalon and describes a gap in safety information for the proposed route of administration.",
       source: {
-        label: "Khavinson et al., 2003 (Bull Exp Biol Med)",
-        href: "https://pubmed.ncbi.nlm.nih.gov/12937682/",
+        label: "FDA – Compounding safety risks for bulk drug substances",
+        href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
       },
     },
-    faqs: [
-      {
-        q: "Does epithalon extend lifespan?",
-        a: "That claim rests on decades-old, mostly single-group studies and has not been independently replicated at scale. Treat it as an open question, not a demonstrated effect.",
-      },
-    ],
     safety: [
       {
-        text: "No modern, controlled human safety data exist. The long-term clinical reports come from the originating Russian group and are not placebo-controlled by contemporary standards.",
+        text: "FDA flagged a possible immune response to compounded Epitalon on some routes because peptides can clump together or contain impurities. The review gives no event rate and cannot establish safety across routes.",
         source: {
-          label: "Anisimov & Khavinson, 2010 (Biogerontology)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/19830585/",
+          label: "FDA – Compounding safety risks for bulk drug substances",
+          href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
         },
       },
       {
-        text: "Telomerase activation is a double-edged mechanism: the same enzyme that lengthens telomeres is reactivated in most cancers. Rodent studies from the originating group report fewer tumors, not more, but the question is unresolved in people.",
+        text: "A report on 266 older adults described six to eight years of observation. Participants received Epithalamin, Thymalin or both, or served as controls. These groups cannot establish how synthetic Epithalon interacts with medicines or other peptides.",
         source: {
-          label: "Araj et al., 2025 (Int J Mol Sci)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/40141333/",
+          label: "Khavinson and Morozov, 2003 (pineal and thymus preparations)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/14523363/",
         },
+      },
+      {
+        text: "A 15-year follow-up report compared 39 heart patients who received Epithalamin alongside usual care with 40 who received usual care alone. The treatment period lasted three years. Follow-up duration cannot establish how reliably researchers detected cancer or how synthetic Epithalon affects risk.",
+        source: {
+          label: "Korkushko et al., 2011 (Epithalamin follow-up)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/22451889/",
+        },
+      },
+      {
+        text: "Researchers reported fewer and smaller mammary tumors in genetically modified mice. Neither that observation nor telomerase activation in cultured cells establishes an increase or decrease in human cancer risk.",
+        source: {
+          label: "Anisimov et al., 2002 (mammary tumors in mice)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/12209581/",
+        },
+      },
+      {
+        text: "Researchers studied mouse egg cells in culture after ovulation. These findings cannot establish longer reproductive life, improved fertility or effects on sexual function in people.",
+        source: {
+          label: "Yue et al., 2022 (mouse egg cells)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/35413689/",
+        },
+      },
+      {
+        text: "In pregnant rabbits, researchers detected a fluorescently labeled form of Epithalon in fetal organs. This finding cannot determine human fetal exposure, pregnancy safety or transfer into breast milk.",
+        source: {
+          label: "Lapina et al., 2005 (rabbit placental study)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/16224563/",
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: "Did the long-term studies test synthetic Epithalon?",
+        a: "The older survival reports cited here studied Epithalamin, sometimes with Thymalin. The names sound similar, but a pineal extract and a defined tetrapeptide differ in composition.",
+      },
+      {
+        q: "Has anyone studied Epithalon in people?",
+        a: "Yes. Researchers reported changes in vision in people with retinitis pigmentosa. The study did not assess lifespan, and its abstract gives too little information to judge long-term safety.",
       },
     ],
     openQuestions: [
-      "The telomerase result is in a dish; the lifespan claims are from decades-old Russian cohorts. Is the right response to replicate, to dismiss, or to ask why nobody has tried to replicate?",
-      "A tetrapeptide that activates telomerase would, in principle, interest oncologists as much as longevity researchers. Why has neither field followed up?",
+      "How do cancer rates compare when researchers track diagnoses systematically in people who receive synthetic Epithalon and controls?",
+      "Which reported retinal outcomes can independent groups reproduce?",
     ],
     tags: ["longevity", "frontier", "investigational"],
     claims: [
       {
-        text: "Induced telomerase (hTERT) activity and telomere elongation in cultured human somatic cells.",
+        text: "Epithalon increased telomerase activity and lengthened telomeres in cultured human fibroblasts.",
         tier: 3,
         source: {
           label: "Khavinson et al., 2003 (Bull Exp Biol Med)",
@@ -1658,16 +1755,24 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "Reported lifespan and age-marker effects in rodents and small Russian cohorts; not independently replicated at scale.",
+        text: "A study of retinitis pigmentosa reported improvement in patients treated with synthetic Epitalon. The abstract does not specify how researchers assigned treatment or defined improvement.",
+        tier: 2,
+        source: {
+          label: "Khavinson et al., 2002 (retinal disease)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/12195242/",
+        },
+      },
+      {
+        text: "A review distinguished synthetic Epitalon from Epithalamin and found insufficient evidence for long-term safety or a clinical longevity benefit.",
         tier: 4,
         source: {
-          label: "Anisimov & Khavinson, 2010 (Biogerontology)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/19830585/",
+          label: "Jain et al., 2026 (Epitalon and Epithalamin review)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42884164/",
         },
       },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
+    updated: C3B_REVIEW,
+    reviewed: C3B_REVIEW,
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -1675,6 +1780,7 @@ export const peptides: Peptide[] = [
         note: "Added safety section; cited the longevity claim to the originating group's review.",
       },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
+      { date: C3B_REVIEW, note: "Separated the synthetic peptide from pineal extract cohorts. Added the retinal report, animal reproductive findings and limits of cancer follow-up." },
     ],
   },
 
@@ -3320,11 +3426,11 @@ export const peptides: Peptide[] = [
     name: "Dihexa",
     aka: ["PNB-0408", "N-hexanoic-Tyr-Ile-(6)-aminohexanoic amide"],
     class: "Angiotensin IV analog",
-    hook: "Rodent data only; its key mechanism paper was retracted in 2025.",
+    hook: "The journal retracted a key paper on Dihexa’s proposed mechanism.",
     summary:
-      "There are no human data. It reversed drug-induced memory deficits in rats and improved an Alzheimer’s mouse model, but the paper tying it to the HGF/c-Met growth pathway was retracted in 2025 and the original rat study carries a journal Notice of Concern. Dihexa is an orally active, brain-penetrant analog of angiotensin IV developed as a cognitive enhancer.",
+      "The original rat study carries a notice of concern. In 2025 the journal retracted a different paper on how Dihexa might affect brain cells. An independent mouse study reported better spatial learning, leaving benefits in people unresolved.",
     mechanism:
-      "Dihexa is built from the three-residue core of angiotensin IV, capped and stabilized so it survives digestion and crosses the blood-brain barrier. Its developers attributed its synapse-building effect to activation of hepatocyte growth factor and its receptor c-Met; that specific claim now rests on a retracted paper. Independent work in mice points instead at PI3K/AKT signaling and reduced neuroinflammation.",
+      "Dihexa is an analog of angiotensin IV. The retracted paper proposed that Dihexa acted through hepatocyte growth factor (HGF) and its receptor, c-Met. The mouse study examined a different question about PI3K/AKT signaling during inflammation.",
     sequence: {
       residues: "N-hexanoic-Tyr-Ile-(6)-aminohexanoic amide",
       note: "A capped tripeptide-like molecule: hexanoyl N-terminus, Tyr-Ile, and a 6-aminohexanoic amide C-terminus.",
@@ -3336,48 +3442,60 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "Never approved or entered human trials in any jurisdiction. Preclinical only, and sold in gray markets on the strength of rodent data.",
+        "Dihexa remains investigational. FDA’s compounding review specifically addresses Dihexa acetate.",
       source: {
-        label: "McCoy et al., 2013 (J Pharmacol Exp Ther)",
-        href: "https://pubmed.ncbi.nlm.nih.gov/23055539/",
+        label: "FDA – Compounding safety risks for bulk drug substances",
+        href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
       },
     },
     safety: [
       {
-        text: "No human safety data of any kind exist. If the proposed HGF/c-Met mechanism is real, it is a pathway that drives tumor growth and metastasis when over-activated, which is a serious theoretical concern for chronic use.",
+        text: "FDA found no human exposure data for drug products containing Dihexa acetate by any route. That finding applies to the named ingredient. It cannot establish the safety of other formulations or related molecules.",
         source: {
-          label:
-            "Benoist et al., 2014 – retraction notice (J Pharmacol Exp Ther)",
+          label: "FDA – Compounding safety risks for bulk drug substances",
+          href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
+        },
+      },
+      {
+        text: "The journal retracted the 2014 HGF/c-Met paper after an investigation found falsified or fabricated data. A proposed pathway cannot identify which medicines interact with Dihexa in people.",
+        source: {
+          label: "Journal retraction, 2025 (Benoist et al., 2014)",
           href: "https://pubmed.ncbi.nlm.nih.gov/40312093/",
         },
       },
       {
-        text: "The originating group's foundational rat study was the subject of a 2021 journal Notice of Concern, which weakens the preclinical base the gray market relies on.",
+        text: "HGF/c-Met signaling plays a role in some cancers. A tumor risk from Dihexa remains hypothetical because its effects on this pathway in people are uncertain. The pathway alone gives no estimate of risk with long-term exposure.",
         source: {
-          label:
-            "Notice of Concern on McCoy et al., 2013 (J Pharmacol Exp Ther)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/34551989/",
+          label: "Yao et al., 2024 (HGF/c-Met and lung cancer)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/39201787/",
+        },
+      },
+      {
+        text: "Spatial learning and inflammation in mice cannot establish effects on human sexual function, fertility, pregnancy or transfer into breast milk.",
+        source: {
+          label: "Sun et al., 2021 (Brain Sci)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/34827486/",
         },
       },
     ],
     faqs: [
       {
-        q: "Is dihexa stronger than BDNF?",
-        a: "That popular claim comes from an in-vitro potency comparison in the developer's own work, part of a literature now under a Notice of Concern and a retraction. It has never been measured in a person.",
+        q: "Did the journal retract the rat study?",
+        a: "The journal issued a notice of concern about the 2013 rat study in 2021. The 2025 retraction applies to the separate 2014 mechanism paper.",
       },
       {
-        q: "Has dihexa been tested in humans?",
-        a: "No. Every result is from rats or mice. There is no pharmacokinetic, safety or efficacy data in people.",
+        q: "What did the independent mouse study measure?",
+        a: "Researchers tested how mice navigated a water maze and measured inflammatory markers in brain tissue. These findings cannot show whether Dihexa slows cognitive decline in people.",
       },
     ],
     openQuestions: [
-      "The key mechanism paper was retracted in 2025 and the original rat study is under a Notice of Concern. An independent group still reported effects in an Alzheimer's mouse model. Does that result survive the retraction, or depend on what was retracted?",
-      "A compound with no human data and a retracted mechanism paper is sold as a nootropic. Once the retracted paper is set aside, what part of the claim is left standing?",
+      "Can an independent group reproduce the proposed effect on HGF and c-Met?",
+      "How would a controlled study distinguish sustained cognitive benefit from a short-term test result?",
     ],
     tags: ["neuro", "nootropic", "frontier", "investigational"],
     claims: [
       {
-        text: "Reversed scopolamine-induced memory deficits and increased hippocampal synaptogenesis in rats (study now under a Notice of Concern).",
+        text: "McCoy and colleagues reported better performance in rat memory tests. The journal later issued a notice of concern about this study.",
         tier: 3,
         source: {
           label: "McCoy et al., 2013 (J Pharmacol Exp Ther)",
@@ -3385,26 +3503,37 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "Restored spatial learning and reduced neuroinflammation in APP/PS1 Alzheimer's-model mice via PI3K/AKT signaling (independent group).",
+        text: "The 2021 Notice of Concern applies to the rat study by McCoy and colleagues published in 2013.",
+        tier: 4,
+        source: {
+          label: "Journal Notice of Concern, 2021 (McCoy et al., 2013)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/34551989/",
+        },
+      },
+      {
+        text: "In 2025 the journal retracted the 2014 paper linking Dihexa’s proposed cognitive effects to HGF/c-Met activation.",
+        tier: 4,
+        source: {
+          label: "Journal retraction, 2025 (Benoist et al., 2014)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/40312093/",
+        },
+      },
+      {
+        text: "An independent group reported better spatial learning and lower levels of inflammatory markers in APP/PS1 mice, a model of Alzheimer’s disease.",
         tier: 3,
         source: {
           label: "Sun et al., 2021 (Brain Sci)",
           href: "https://pubmed.ncbi.nlm.nih.gov/34827486/",
         },
       },
-      {
-        text: "The claim that its effects depend on HGF/c-Met activation rests on a paper retracted in 2025.",
-        tier: 4,
-        source: {
-          label:
-            "Benoist et al., 2014 – retraction notice (J Pharmacol Exp Ther)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/40312093/",
-        },
-      },
     ],
-    updated: DEC_REVIEW,
-    reviewed: BACKFILL_REVIEWED,
-    changelog: [{ date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." }],
+    updated: C3B_REVIEW,
+    reviewed: C3B_REVIEW,
+    changelog: [
+      { date: "2026-10-01", note: "Entry added." },
+      { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
+      { date: C3B_REVIEW, note: "Separated the two journal notices from the independent mouse study. Scoped FDA’s exposure finding to Dihexa acetate." },
+    ],
   },
 ];
 
