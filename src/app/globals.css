@@ -173,3 +173,27 @@ a.group[href^="/peptides/"] > .mt-auto::before {
     display: none;
   }
 }
+
+/* The checked tile and its adjacent explanation share native radio state. */
+.anatomy > label {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  min-height: 2.25rem;
+  border-radius: .4rem;
+  font-family: var(--font-mono);
+}
+.anatomy > label:has(:checked) {
+  outline: 2px solid var(--plum);
+}
+.anatomy > label:has(:focus-visible) {
+  outline: 3px double var(--plum);
+  outline-offset: 2px;
+}
+.anatomy > label:hover {
+  box-shadow: 0 0 0 1px var(--plum);
+}
+.anatomy > label:not(:has(:checked)) + span {
+  display: none;
+}

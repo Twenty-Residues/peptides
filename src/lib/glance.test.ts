@@ -158,19 +158,15 @@ test("the cagrilintide comparison cites monotherapy and distinguishes combinatio
   assert.match(interactions.text, /CagriSema.*cannot isolate/);
 });
 
-test("study maps replace only the research rows of the three pilots", () => {
-  const pilots = ["retatrutide", "mots-c", "dihexa"];
+test("all study maps preserve safety and regional rows", () => {
+  const threeRows = ["thymosin-alpha-1", "retatrutide", "mots-c", "dihexa", "semaglutide", "tirzepatide", "bremelanotide", "bpc-157", "cagrilintide"];
   for (const p of peptides) {
     const { html } = render(p.slug);
-    assert.equal(html.includes('id="study-map"'), pilots.includes(p.slug), p.slug);
+    assert.equal(html.includes('id="study-map"'), true, p.slug);
     for (const title of ["Medicine status", "Long-term safety", "Reproductive health", "Drug interactions"]) {
       assert.ok(html.includes(title));
     }
-    if (!pilots.includes(p.slug)) {
-      assert.match(html, /Human research.*Controlled trials/);
-      continue;
-    }
-    assert.equal(html.match(/<li /g)?.length, 3);
+    assert.equal(html.match(/<li /g)?.length, threeRows.includes(p.slug) ? 3 : 2);
     assert.doesNotMatch(html, /Controlled trials/);
   }
 });
@@ -214,4 +210,52 @@ test("publication notice citations cannot be exchanged or dropped in the Dihexa 
   const g = resolveGlance(p, record(p.slug));
   assert.throws(() => resolveStudyMap(p, { ...g, notices: [] }), /publication history/);
   assert.throws(() => resolveStudyMap(p, { ...g, notices: [...g.notices].reverse() }), /mismatched/);
+});
+
+test("E1B keeps endpoints, populations and combination results distinct", () => {
+  const text = (slug: string) => render(slug).html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  assert.match(text("semaglutide"), /STEP 1 extension.*lifestyle support ended.*SELECT.*did not have diabetes.*relative risk/);
+  assert.match(text("tirzepatide"), /SURMOUNT-1.*72 weeks.*SURMOUNT-4.*36 weeks.*52 weeks.*placebo regained weight/);
+  assert.match(text("bremelanotide"), /RECONNECT.*premenopausal.*0\.35.*1\.2 to 6.*0\.33.*0 to 4.*did not differ significantly.*secondary outcome/);
+  assert.match(text("bpc-157"), /rodents.*two-person IV.*hamstring.*no posted results.*cannot establish/);
+  assert.match(text("cagrilintide"), /REDEFINE 1.*alone ranged from 6\.0% to 10\.8%.*CagriSema.*20\.4%.*plus semaglutide.*cannot isolate/);
+});
+
+test("E1B resolves each cited result after reordering and rejects retired support", () => {
+  for (const [slug, identifier, row] of [
+    ["semaglutide", "35441470", 1],
+    ["tirzepatide", "38078870", 2],
+    ["bremelanotide", "210557", -1],
+    ["bpc-157", "PMC6271067", 0],
+    ["cagrilintide", "40544433", 2],
+  ] as const) {
+    const original = getPeptide(slug)!;
+    const p = { ...original, claims: [...original.claims].reverse() };
+    const g = resolveGlance(p, record(slug));
+    const map = resolveStudyMap(p, g)!;
+    const line = row === -1 ? map.findings[0] : map.studies[row]?.line;
+    assert.ok(line);
+    const refs = monographReferences(p);
+    const target = p.claims.find(c => c.kind !== "regulatory" && c.source?.href.includes(identifier))!;
+    assert.deepEqual(line.citations.map(n => refs[n - 1].href), [target.source!.href]);
+    const claims = p.claims.map(c => c === target ? { ...c, supersededBy: { href: "/news", note: "Updated" } } : c);
+    assert.throws(() => resolveStudyMap({ ...p, claims }, g), /missing/);
+  }
+});
+
+test("E1C keeps each D1 passage and scopes its interpretation to those references", () => {
+  let count = 0;
+  for (const p of peptides) {
+    const g = resolveGlance(p, record(p.slug));
+    const map = resolveStudyMap(p, g)!;
+    if (map.studies.length !== 2 && p.slug !== "thymosin-alpha-1") continue;
+    count++;
+    assert.deepEqual(map.studies.map(s => s.line), [...g.notices, g.human, g.trial]);
+    assert.deepEqual(new Set(map.findings[0].citations),
+      new Set(map.studies.flatMap(s => s.line.citations)));
+  }
+  assert.equal(count, 20);
+  assert.match(render("thymosin-alpha-1").html, /Correction.*BMJ corrected.*23.4%.*no clear survival/);
+  assert.match(render("tb-500").html, /Registered trial.*no posted results/);
+  assert.match(render("kpv").html, /Preclinical research.*K\(D\)PT/);
 });

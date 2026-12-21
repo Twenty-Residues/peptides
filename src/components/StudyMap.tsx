@@ -2,6 +2,10 @@ import type { StudyMapData } from "../lib/study-map";
 import { Finding } from "./EvidenceFinding";
 
 const paths = {
+  heart: "M16 28 5 17C-3 8 9-1 16 8 23-1 35 8 27 17Z M6 15h6l2-4 4 9 2-5h6",
+  followUp: "M5 10a12 12 0 1 1-1 10M5 4v6h6M16 9v8l5 3",
+  groups: "M4 16h5c7 0 5-9 12-9h7m-5-5 5 5-5 5M9 16c7 0 5 9 12 9h7m-5-5 5 5-5 5",
+  scale: "M4 16h24M4 10v12M10 13v6M16 10v12M22 13v6M28 10v12",
   people: "M16 14a5 5 0 1 0-.01 0M7 27v-2a9 8 0 0 1 18 0v2M6 8a4 4 0 0 0 0 8M2 24q0-5 6-5M26 8a4 4 0 0 1 0 8M30 24q0-5-6-5",
   knee: "M6 2l3 10q0 6 8 4t0-7l-3-7M12 30l1-7q0-6 8-4t0 7l-1 4M25 10q4 5 2 9",
   sleep: "M26 20A12 12 0 0 1 12 5 12 12 0 1 0 26 20M22 4v8M18 8h8M28 13v4M26 15h4",
