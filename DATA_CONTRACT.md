@@ -186,11 +186,13 @@ Keep the relative monograph link and direct status footer for generated sequence
 
 The server builds peptide subtitles from D1. Publication notices take priority, then observational research, then trial registration. A registration alone says nothing about results. For intervention reports with an unresolved question, editors can select a more specific searchCue when the cited record supports it. Recheck that choice with the monograph. The badge uses the current Compare tier. The search index keeps the original hook in keywords. Only the subtitle and tier strings reach the existing display slots. Search scoring, nonpeptide entries and sequence previews are independent of these subtitles.
 
-## D4A1 selected evidence history
+## D4A1 and D4B selected evidence history
 
-[History selections](src/lib/evidence-history.ts) promote one existing changelog note per pilot by stable, slug-local ID. The changelog owns the date and original text. IDs also identify earlier notes corrected by the selected change. Keep authored order within a day. A registry review records what editors checked at the time. It does not imply a recruitment change.
+[History selections](src/lib/evidence-history.ts) promote one existing changelog note per monograph by stable, slug-local ID. The changelog owns the date and original text. IDs also identify earlier notes corrected by the selected change. Keep authored order within a day. A registry review records what editors checked at the time. It does not imply a recruitment change.
 
-The server resolves the current D1 passage and every notice, then maps exact source IDs to this build’s monograph references. The earlier ETASS claim links to its replacement. The excluded LL-37 study stays outside the reference list. Recheck labels and summaries whenever their source or passage changes. Never use a date or array index as identity.
+The optional `fields` list selects complete D1 passages in reading order. Choose the relevant population, trial, long-term uncertainty, reproductive health or interaction text for the change. A registry review must include the trial passage. The default is the trial passage, except for a publication notice entry which shows only the notices.
+
+The server resolves the selected D1 passages and every notice, then maps exact source IDs to this build’s monograph references. The earlier ETASS claim links to its replacement. The excluded LL-37 study stays outside the reference list. Recheck labels and summaries whenever their source or passage changes. Never use a date or array index as identity.
 
 Data validation rejects broken history. At request time a mismatch leaves the existing byline, correction link and original archive available. History does not set review dates or change claim tiers.
 
