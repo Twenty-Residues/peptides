@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   KIND_LABEL,
@@ -20,6 +20,7 @@ export function SearchPalette({ index }: { index: SearchEntry[] }) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [cursor, setCursor] = useState(0);
+  const listId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
@@ -65,7 +66,8 @@ export function SearchPalette({ index }: { index: SearchEntry[] }) {
     const onKey = (ev: KeyboardEvent) => {
       if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "k") {
         ev.preventDefault();
-        setOpen((o) => !o);
+        if (open) close();
+        else setOpen(true);
       } else if (ev.key === "/" && !open) {
         const t = ev.target as HTMLElement | null;
         const typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
@@ -82,17 +84,17 @@ export function SearchPalette({ index }: { index: SearchEntry[] }) {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener(OPEN_SEARCH_EVENT, onOpen);
     };
-  }, [open]);
+  }, [open, close]);
 
   useEffect(() => {
-    if (open) {
-      inputRef.current?.focus();
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!open) return;
+    const opener = document.activeElement;
+    const overflow = document.body.style.overflow;
+    inputRef.current?.focus();
+    document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = overflow;
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
     };
   }, [open]);
 
@@ -136,16 +138,24 @@ export function SearchPalette({ index }: { index: SearchEntry[] }) {
           <input
             ref={inputRef}
             type="search"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-controls={listId}
+            aria-expanded={flat.length > 0}
+            aria-activedescendant={flat[cursor] ? `${listId}-${cursor}` : undefined}
             value={q}
             onChange={(e) => {
               setQ(e.target.value);
               setCursor(0);
             }}
             onKeyDown={(e) => {
-              if (e.key === "Escape") close();
+              if (e.nativeEvent.isComposing) return;
+              // The input is the only tab stop. Arrow keys navigate its options.
+              if (e.key === "Tab") e.preventDefault();
+              else if (e.key === "Escape") close();
               else if (e.key === "ArrowDown") {
                 e.preventDefault();
-                setCursor((c) => Math.min(c + 1, flat.length - 1));
+                if (flat.length) setCursor((c) => Math.min(c + 1, flat.length - 1));
               } else if (e.key === "ArrowUp") {
                 e.preventDefault();
                 setCursor((c) => Math.max(c - 1, 0));
@@ -159,34 +169,39 @@ export function SearchPalette({ index }: { index: SearchEntry[] }) {
             spellCheck={false}
             className="w-full bg-transparent py-4 pr-20 pl-11 text-base text-ink outline-none placeholder:text-ink/45"
           />
-          <kbd className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 rounded border border-line px-1.5 py-0.5 font-mono text-xs text-muted">
+          <kbd aria-hidden="true" className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 rounded border border-line px-1.5 py-0.5 font-mono text-xs text-muted">
             esc
           </kbd>
         </label>
 
+        {flat.length === 0 && (
+          <p role="status" className="px-5 py-8 text-center text-sm text-muted">
+            Nothing matches. Try a peptide name, a brand, “vs”, or a category
+            like “enforcement”.
+          </p>
+        )}
         <ul
+          id={listId}
           ref={listRef}
           role="listbox"
+          aria-label="Search results"
+          hidden={!flat.length}
           className="max-h-[60vh] overflow-y-auto py-2"
         >
-          {flat.length === 0 ? (
-            <li className="px-5 py-8 text-center text-sm text-muted">
-              Nothing matches. Try a peptide name, a brand, “vs”, or a category
-              like “enforcement”.
-            </li>
-          ) : (
+          {flat.length > 0 && (
             grouped.map(([kind, list]) => (
-              <li key={kind}>
-                <p className="px-5 pt-3 pb-1 text-xs font-semibold tracking-widest text-muted uppercase">
+              <li key={kind} role="presentation">
+                <p aria-hidden="true" className="px-5 pt-3 pb-1 text-xs font-semibold tracking-widest text-muted uppercase">
                   {KIND_LABEL[kind]}
                 </p>
-                <ul>
+                <ul role="group" aria-label={KIND_LABEL[kind]}>
                   {list.map((e) => {
                     const i = flat.indexOf(e);
                     const active = i === cursor;
                     return (
                       <li
                         key={e.href}
+                        id={`${listId}-${i}`}
                         data-i={i}
                         role="option"
                         aria-selected={active}
