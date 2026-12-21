@@ -1,7 +1,7 @@
 import type { GetServerSideProps } from "next";
 import Head from "next/head";
 import Link from "next/link";
-import { cardData, type Peptide, type CardData } from "@/lib/peptides";
+import { pairEvidence } from "@/components/PairEvidence";
 import { getComparison, pairOf, type Comparison } from "@/lib/comparisons";
 import { loadData } from "../../../data/catalog";
 import { compare } from "../../../data/comparison";
@@ -9,23 +9,12 @@ import { TierBadge } from "@/lib/evidence";
 import { editorial, site } from "@/lib/site";
 import { PeptideCard } from "@/components/PeptideCard";
 
-type Props = ReturnType<typeof compare> & {
-  c: Comparison;
-  members: (CardData & { claims: Peptide["claims"] })[];
-};
+type Props = ReturnType<typeof compare> & ReturnType<typeof pairEvidence> & { c: Comparison };
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ params }) => {
   const c = getComparison(String(params?.slug));
   if (!c) return { notFound: true };
-  const members = pairOf(c).map(p => ({ ...cardData(p), claims: p.claims }));
-  return { props: { c, members, ...compare(loadData(), c, Date.now()) } };
-};
-
-const REG_LABEL: Record<string, string> = {
-  approved: "Approved",
-  "approved-abroad": "Approved abroad",
-  "research-only": "Research-only",
-  withdrawn: "Withdrawn",
+  return { props: { c, ...pairEvidence(pairOf(c)), ...compare(loadData(), c, Date.now()) } };
 };
 
 function fmtDate(iso: string) {
@@ -36,7 +25,7 @@ function fmtDate(iso: string) {
   });
 }
 
-export default function ComparisonPage({ c, members, record, sides, costs, shared, total }: Props) {
+export default function ComparisonPage({ c, members, evidenceHtml, record, sides, costs, shared, total }: Props) {
   const [a, b] = members;
   const [sa, sb] = sides;
   const d = record.differentiators;
@@ -178,6 +167,8 @@ export default function ComparisonPage({ c, members, record, sides, costs, share
         <ul className="mt-2 flex flex-wrap gap-2">{shared.map(use =>
           <li key={use} className="rounded-full bg-plum-050 px-3 py-1 text-plum">{use}</li>)}</ul>
       </aside>
+      <div dangerouslySetInnerHTML={{ __html: evidenceHtml }} />
+
       <h2 className="mt-10 text-2xl text-plum">Mechanism and evidence</h2>
       <p className="mt-3 max-w-prose leading-relaxed">{d.mechanism_divergence}</p>
       <p className="mt-3 max-w-prose text-sm text-muted">Study amounts refer to individual human trial arms.
@@ -205,29 +196,6 @@ export default function ComparisonPage({ c, members, record, sides, costs, share
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
-            <tr className="align-top">
-              <th
-                scope="row"
-                className="py-3 pr-4 pl-5 text-left text-xs font-medium tracking-wide text-muted uppercase"
-              >
-                Best evidence
-              </th>
-              {[sa, sb].map((s, i) => (
-                <td key={i} className="py-3 pr-4">
-                  {s.floor ? <TierBadge tier={s.floor} /> : "Not verified"}
-                </td>
-              ))}
-            </tr>
-            {stat(
-              "Human-tested claims",
-              `${sa.humanClaims} of ${sa.totalClaims}`,
-              `${sb.humanClaims} of ${sb.totalClaims}`,
-            )}
-            {stat(
-              "Status",
-              a.regulatory ? REG_LABEL[a.regulatory] : "Not verified",
-              b.regulatory ? REG_LABEL[b.regulatory] : "Not verified",
-            )}
             {stat(
               "Cited sources",
               String(sa.references),
@@ -352,7 +320,6 @@ export default function ComparisonPage({ c, members, record, sides, costs, share
               </h3>
               <ul className="mt-3 space-y-3">
                 {p.claims
-                  .filter((cl) => cl.kind !== "regulatory")
                   .map((cl, i) => (
                     <li
                       key={i}

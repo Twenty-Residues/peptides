@@ -7,15 +7,19 @@ import { reviewOverdue, todayIso } from "./review";
 
 // Compare ranks current claims only. Keep the complete monograph intact for
 // citation numbering, including historical claims and publication notices.
-export function compareRank(p: Peptide, notices?: Glance["notices"]) {
+function currentClaims(p: Peptide, notices?: Glance["notices"]) {
   const retracted = new Set<string>(
     (notices ?? []).filter(n => n.kind === "retraction").map(n => n.affected),
   );
-  const tiers = p.claims
-    .filter(c => c.kind !== "regulatory" && !c.supersededBy &&
-      !(c.source && retracted.has(c.source.href)))
-    .map(c => c.tier);
+  return p.claims.filter(c => c.kind !== "regulatory" && !c.supersededBy &&
+    !(c.source && retracted.has(c.source.href)));
+}
+
+export function compareRank(p: Peptide, notices?: Glance["notices"]) {
+  const claims = currentClaims(p, notices);
+  const tiers = claims.map(c => c.tier);
   return {
+    claims,
     floor: evidenceFloor(tiers),
     humanClaims: tiers.filter(tier => tier <= 2).length,
     regulatory: p.regulatory?.status ?? null,
@@ -32,13 +36,16 @@ export function compareRow(p: Peptide, today = todayIso()) {
 
   // data:validate enforces one record per slug. Resolve every dimension
   // strictly here too, even though only two appear on the comparison page.
-  const { human, trial, notices } = resolveGlance(p, g);
+  const { human, trial, notices, longTerm, reproduction, interactions } = resolveGlance(p, g);
   return {
     ...identity,
     state: "current" as const,
     ...compareRank(p, g.notices),
     human,
     trial,
+    longTerm,
+    reproduction,
+    interactions,
     notices,
     reviewed: p.reviewed,
     overdue: reviewOverdue(p.reviewed, today),
