@@ -81,6 +81,9 @@ export function peptideRows() {
       open_questions: p.openQuestions ?? [],
       updated: p.updated ?? null,
       page: `${site.url}/peptides/${p.slug}`,
+      regulatory_detail: p.regulatory?.detail ?? null,
+      regulatory_source_label: p.regulatory?.source?.label ?? null,
+      regulatory_source_url: p.regulatory?.source?.href ?? null,
     };
   });
 }
@@ -146,7 +149,7 @@ const CORE_FILES: DataFile[] = [
   { path: "claims.csv", what: "The same rows as CSV, for spreadsheets." },
   {
     path: "peptides.json",
-    what: "One row per monograph: class, categories, status, evidence floor, counts, sequence, open questions.",
+    what: "One row per monograph: class, categories, regulatory status with context and source, evidence floor, counts, sequence, open questions.",
   },
   {
     path: "news.json",
