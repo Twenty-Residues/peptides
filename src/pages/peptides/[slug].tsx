@@ -1,3 +1,5 @@
+import { EvidenceHistory } from "@/components/EvidenceHistory";
+import { historyFor } from "@/lib/evidence-history";
 import { Header } from "@/components/Header";
 import { buildSearchIndex } from "@/lib/search";
 import { ReviewByline } from "@/components/ReviewByline";
@@ -111,8 +113,12 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
   const headToHead = comparisonsFor(p).map(c => ({
     slug: c.slug, hook: c.hook, other: pairOf(c).find(x => x.slug !== p.slug)!.name,
   }));
+  const history = historyFor(p);
+  const archive = history && p.changelog
+    ? [...p.changelog].sort((a, b) => b.date.localeCompare(a.date))
+    : p.changelog;
   return { props: {
-    p, searchIndex, headToHead, entry, cats: categoriesFor(p), related: relatedPeptides(p).map(q => ({
+    history, p: archive ? { ...p, changelog: archive } : p, searchIndex, headToHead, entry, cats: categoriesFor(p), related: relatedPeptides(p).map(q => ({
       ...compactCard(q), topic: sharedTopics(p, q)[0].label,
     })),
     inTheNews: newsForCompound(p.slug).slice(0, 3),
@@ -127,7 +133,7 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
 }) satisfies GetServerSideProps;
 
 export default function PeptidePage({
-  p, searchIndex, headToHead, entry, cats, related, inTheNews, listed, research, strip, overdue, dose,
+  history, p, searchIndex, headToHead, entry, cats, related, inTheNews, listed, research, strip, overdue, dose,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const { region, status, detail, citation_url, checked_at } = entry;
   const correction = pick(p.slug, CORRECTION_LINES);
@@ -586,8 +592,10 @@ export default function PeptidePage({
         </Section>
       )}
 
+      {history && <EvidenceHistory history={history} />}
+
       {/* Meta footer */}
-      <div className="mt-14 border-t border-line pt-6 text-sm text-muted">
+      <div className={history ? "mt-6 text-sm text-muted" : "mt-14 border-t border-line pt-6 text-sm text-muted"}>
         <ReviewByline entry={p} overdue={overdue} />
         <p className="mt-3">
           {correction.before}{" "}
@@ -602,12 +610,17 @@ export default function PeptidePage({
         {p.changelog && p.changelog.length > 0 && (
           <details className="mt-2">
             <summary className="cursor-pointer text-plum-500">
-              Update history
+              {history ? `All ${p.changelog.length} editorial notes` : "Update history"}
             </summary>
             <ul className="mt-2 space-y-1 pl-4">
               {p.changelog.map((c, i) => (
                 <li key={i}>
                   <span className="font-mono text-xs">{c.date}</span> — {c.note}
+                  {history?.correction && c.id === history.correction.target && (
+                    <a className="ml-1 text-plum-500 underline" href="#evidence-history">
+                      See correction from {history.date}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
