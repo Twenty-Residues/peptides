@@ -1,5 +1,4 @@
-import { EvidenceHistory } from "@/components/EvidenceHistory";
-import { historyFor } from "@/lib/evidence-history";
+import { historySnapshot } from "@/components/EvidenceHistory";
 import { Header } from "@/components/Header";
 import { buildSearchIndex } from "@/lib/search";
 import { ReviewByline } from "@/components/ReviewByline";
@@ -113,7 +112,7 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
   const headToHead = comparisonsFor(p).map(c => ({
     slug: c.slug, hook: c.hook, other: pairOf(c).find(x => x.slug !== p.slug)!.name,
   }));
-  const history = historyFor(p);
+  const history = historySnapshot(p);
   const archive = history && p.changelog
     ? [...p.changelog].sort((a, b) => b.date.localeCompare(a.date))
     : p.changelog;
@@ -592,7 +591,10 @@ export default function PeptidePage({
         </Section>
       )}
 
-      {history && <EvidenceHistory history={history} />}
+      {history && (
+        <section id="evidence-history" aria-labelledby="history-title" className="mt-14 scroll-mt-24"
+          dangerouslySetInnerHTML={{ __html: history.html }} />
+      )}
 
       {/* Meta footer */}
       <div className={history ? "mt-6 text-sm text-muted" : "mt-14 border-t border-line pt-6 text-sm text-muted"}>
