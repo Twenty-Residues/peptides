@@ -202,6 +202,8 @@ Data validation rejects broken history. At request time a mismatch leaves the ex
 
 Each monograph also has a `publication_notices` array. Each entry gives the notice `kind` (concern, correction or retraction), editorial `text`, the original paper’s `affected_url` and the notice’s supporting `source_urls`. An empty array means the monograph has no recorded notices.
 
+The top-level evidence fields preserve the full monograph history. `current_evidence` gives the comparison page’s `evidence_floor`, `human_claims` (tiers 1–2) and `total_claims`. These count efficacy claims, including negative findings, and exclude regulatory claims, superseded claims and claims citing retracted papers. A higher evidence grade does not imply benefit. An unavailable or superseded monograph has `current_evidence: null`.
+
 ## Claim export history
 
 `/data/claims.json` and `/data/claims.csv` retain historical claims with their original tiers and sources. When a claim has a `supersededBy` record, `superseded_by_url` links to the newer record and `supersession_note` explains what changed. Otherwise these fields are null in JSON and empty in CSV. An empty field does not establish that a claim is current. Monograph claim counts include historical efficacy claims, while comparison rankings exclude superseded claims.
