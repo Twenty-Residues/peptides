@@ -24,6 +24,13 @@ class Page(HTMLParser):
         self.feed(html)
         self.close()
 
+    def check_canonical(self, origin, path, issues):
+        # Category filters are views of the catalog, not separate sitemap pages.
+        route = urlsplit(path).path
+        expected = origin if route == "/" else origin + route
+        if self.canonicals != [expected]:
+            issues.append(f"{path} incorrect canonical: expected {expected}, found {self.canonicals}")
+
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if a.get("id"):
@@ -176,9 +183,8 @@ def audit(get, inventory, static_pages):
             issues.append(f"{path} missing content links {sorted(missing)}")
         if path in categories and categories[path] != {h for h in doc.main if h.startswith("/peptides/")}:
             issues.append(f"{path} has incorrect category members")
+        doc.check_canonical(origin, path, issues)
         if path in trails:
-            if doc.canonicals != [origin + path]:
-                issues.append(f"{path} incorrect canonical")
             if not doc.current or [h for h in doc.trail if "?" not in h] != trails[path]:
                 issues.append(f"{path} missing visible breadcrumb trail")
             items = doc.breadcrumbs[0] if len(doc.breadcrumbs) == 1 else []
