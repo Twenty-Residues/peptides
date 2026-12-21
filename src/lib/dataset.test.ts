@@ -42,3 +42,21 @@ test("claims CSV keeps ETASS alongside the later inconclusive TESTS finding", as
   assert.ok(etass.endsWith(",https://pmc.ncbi.nlm.nih.gov/articles/PMC11780596/," +
     "The larger phase 3 TESTS trial found no clear reduction in 28-day mortality."));
 });
+
+test("monograph JSON distinguishes affected papers from the notices about them", async () => {
+  const { data } = await GET().json();
+  const notices = (slug: string) => data[peptides.findIndex(p => p.slug === slug)].publication_notices;
+  const [concern, retraction] = notices("dihexa");
+  assert.equal(concern.kind, "concern");
+  assert.equal(concern.affected_url, "https://pubmed.ncbi.nlm.nih.gov/23055539/");
+  assert.deepEqual(concern.source_urls, ["https://pubmed.ncbi.nlm.nih.gov/34551989/"]);
+  assert.equal(retraction.kind, "retraction");
+  assert.equal(retraction.affected_url, "https://pubmed.ncbi.nlm.nih.gov/25187433/");
+  assert.deepEqual(retraction.source_urls, ["https://pubmed.ncbi.nlm.nih.gov/40312093/"]);
+  const [correction] = notices("thymosin-alpha-1");
+  assert.equal(correction.kind, "correction");
+  assert.match(correction.text, /nine participants/);
+  assert.equal(correction.affected_url, "https://pmc.ncbi.nlm.nih.gov/articles/PMC11780596/");
+  assert.deepEqual(correction.source_urls, ["https://pmc.ncbi.nlm.nih.gov/articles/PMC12123687/"]);
+  assert.deepEqual(notices("semaglutide"), []);
+});
