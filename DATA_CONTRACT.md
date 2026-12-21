@@ -87,6 +87,8 @@ Every structured comparison requires all nine differentiators. **overlap_score**
 
 ### Validation and migration boundaries
 
+- [Source lookup](data/sources.ts) resolves complete PubMed, PMC, registry and UniProt identifiers against the supplied records. Product documents use the existing URL-derived source ID. When replacing a document, verify the product, formulation and cited claims before updating its ID with `sourceId(exactUrl)`. Preserve separate keys for distinct formulations. The historical inventory above describes the former label lookup.
+
 - For compounds and comparisons, `updated_at` records a substantive edit, `reviewed_at` an editorial check, and `medically_reviewed_at` a qualified medical review. Each is an ISO date or null. Comparison consumers must now accept null in `reviewed_at`. Never substitute a modification date or a member monograph’s review. A medical review requires a documented name, credential and date in `reviewedBy`. Only the name populates `reviewer`. Monographs still require editorial sign-off.
 - The byline shows each documented event separately. JSON-LD pairs the most recent review with its reviewer, preferring the named medical reviewer on the same day. Only explicit edits populate modification metadata.
 - Catalog IDs initially equal their slugs. Enrichment rows with that ID must exactly match the editorial name, slug, aliases, class, mechanism, status, review date and reviewer. Renames require an explicit ID and link migration. Existing citation IDs are ref- plus the first 20 hex characters of SHA-256 of the unchanged URL. Use sourceId(url) for enrichment. Search paths and term queries fail the fixed record check. Live availability and scientific accuracy require separate review.

@@ -3,7 +3,7 @@ import { reviewFields } from "../src/lib/review";
 import { halfLives } from "./reviews";
 import { applyOverrides } from "./ingestion";
 import overrides from "./price-overrides.json";
-import { createHash } from "node:crypto";
+import { sourceId } from "./sources";
 import { peptides, type Peptide, type Source } from "../src/lib/peptides";
 import { comparisons } from "../src/lib/comparisons";
 import records from "./records.json";
@@ -13,9 +13,7 @@ function references(p: Peptide) {
   return [...p.claims, p.sequence, p.regulatory, ...(p.safety ?? [])].map(r => r?.source);
 }
 
-export function sourceId(url: string) {
-  return "ref-" + createHash("sha256").update(url).digest("hex").slice(0, 20);
-}
+export { sourceId };
 
 // Build a normalized view without maintaining a second copy of editorial fields.
 function migrateSources(extra: Data["sources"]) {

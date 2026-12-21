@@ -1,3 +1,4 @@
+import { requireSource } from "./sources";
 import { peptides } from "../src/lib/peptides";
 import { checkSimilarity } from "./similarity";
 import type { Data } from "./schema";
@@ -76,10 +77,10 @@ const reviews: Record<string, [keyof typeof states, string, string]> = {
 
 export function coverage(slug: string) {
   const [status, key, note] = reviews[slug] ?? [];
-  const reference = peptides.find(p => p.slug === slug)?.claims.map(c => c.source)
-    .find(s => s?.href.includes("/" + key)) ??
-    peptides.find(p => p.slug === slug)?.regulatory?.source;
-  if (!reference?.href.includes("/" + key)) throw new Error(slug + ": missing coverage citation");
+  const p = peptides.find(p => p.slug === slug);
+  if (!p || !key) throw new Error(slug + ": missing coverage citation");
+  const sources = [...p.claims, p.regulatory].flatMap(row => row?.source ? [row.source] : []);
+  const reference = requireSource(sources, key, slug);
   return { status, note, reference };
 }
 

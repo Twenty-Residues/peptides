@@ -1,12 +1,9 @@
+import { requireSource } from "../../data/sources";
+import { monographReferences } from "./monograph-references";
 import { cite, halfLives, narrativeFields, plainText, reviews, type Passage, type Review } from "../../data/reviews";
 import { getPeptide, type FAQ, type Peptide, type Source } from "./peptides";
 
-/**
- * Head-to-head comparisons. Editorial, but held to the same rule as the
- * catalog: every point of difference cites a fixed record. Most sources are
- * looked up from the two monographs by label so the pages can never cite
- * something the monographs don't, and a new record is written out in full.
- */
+/** Each difference cites a monograph record or an explicit comparison study. */
 export type Difference = {
   aspect: string;
   a: string;
@@ -23,20 +20,10 @@ export type Comparison = Review & {
   faqs?: (FAQ & { claims: Passage })[];
 };
 
-/** A source already cited in a monograph, found by a fragment of its label. */
-function fromCatalog(slug: string, label: string): Source {
+function fromCatalog(slug: string, key: string): Source {
   const p = getPeptide(slug);
   if (!p) throw new Error(`comparisons: unknown peptide "${slug}"`);
-  const all: (Source | undefined)[] = [
-    ...p.claims.map((c) => c.source),
-    p.regulatory?.source,
-    ...(p.safety ?? []).map((s) => s.source),
-    p.sequence?.source,
-  ];
-  const hit = all.find((s) => s && s.label.includes(label));
-  if (!hit)
-    throw new Error(`comparisons: no source matching "${label}" on ${slug}`);
-  return hit;
+  return requireSource(monographReferences(p), key, slug);
 }
 
 const SURMOUNT_5: Source = {
@@ -47,7 +34,7 @@ const SURMOUNT_5: Source = {
 const direct: Record<string, Source> = {
   "40353578": SURMOUNT_5,
   P62328: fromCatalog("thymosin-beta-4", "P62328"),
-  "9849822": fromCatalog("ipamorelin", "Raun"),
+  "9849822": fromCatalog("ipamorelin", "9849822"),
   "35015037": { label: "Rubino et al., 2022 · STEP 8", href: "https://pubmed.ncbi.nlm.nih.gov/35015037/" },
   "26811125": { label: "Ferro et al., 2017 · GHSR1a binding", href: "https://pubmed.ncbi.nlm.nih.gov/26811125/" },
   "42542926": { label: "Biçer et al., 2026 · Achilles tendon repair in rats", href: "https://pubmed.ncbi.nlm.nih.gov/42542926/" },
@@ -67,8 +54,8 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
         aspect: "Receptors",
         a: "GLP-1 receptor agonist.",
         b: "Dual GIP and GLP-1 receptor agonist.",
-        source: fromCatalog("tirzepatide", "Zepbound"),
-        second: fromCatalog("semaglutide", "Wegovy"),
+        source: fromCatalog("tirzepatide", "217806"),
+        second: fromCatalog("semaglutide", "215256"),
       },
       {
         aspect: "Head-to-head weight loss",
@@ -80,22 +67,22 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
         aspect: "Cardiovascular outcomes",
         a: "About 20% fewer major adverse cardiovascular events in obesity without diabetes (SELECT).",
         b: "SURMOUNT-5 assessed weight as its primary endpoint.",
-        source: fromCatalog("semaglutide", "SELECT"),
+        source: fromCatalog("semaglutide", "37952131"),
         second: SURMOUNT_5,
       },
       {
         aspect: "US weight-management products",
         a: "Wegovy also covers cardiovascular risk reduction in eligible adults. The injection has accelerated approval for noncirrhotic MASH with F2–F3 fibrosis.",
         b: "Zepbound also covers moderate-to-severe obstructive sleep apnea in adults with obesity.",
-        source: fromCatalog("tirzepatide", "Zepbound"),
-        second: fromCatalog("semaglutide", "Wegovy"),
+        source: fromCatalog("tirzepatide", "217806"),
+        second: fromCatalog("semaglutide", "215256"),
       },
       {
         aspect: "Safety profile",
         a: "Wegovy has a boxed thyroid warning. Its breastfeeding precaution for tablets concerns the absorption enhancer SNAC.",
         b: "Zepbound has a boxed thyroid warning. Oral hormonal contraception can be less reliable after starting or increasing treatment.",
-        source: fromCatalog("tirzepatide", "Zepbound"),
-        second: fromCatalog("semaglutide", "Wegovy"),
+        source: fromCatalog("tirzepatide", "217806"),
+        second: fromCatalog("semaglutide", "215256"),
       },
     ],
     faqs: [
@@ -117,36 +104,36 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
         aspect: "Receptors",
         a: "Dual GIP and GLP-1 receptor agonist.",
         b: "Triple GIP, GLP-1 and glucagon receptor agonist.",
-        source: fromCatalog("retatrutide", "Structural insights"),
-        second: fromCatalog("tirzepatide", "Zepbound"),
+        source: fromCatalog("retatrutide", "PMC11255275"),
+        second: fromCatalog("tirzepatide", "217806"),
       },
       {
         aspect: "Separate obesity trials",
         a: "Mean 20.9% reduction at 72 weeks on the top dose vs 3.1% on placebo (SURMOUNT-1, Phase 3).",
         b: "Mean 25.0% reduction at 80 weeks in the highest arm versus 3.9% with placebo in TRIUMPH-1 (treatment-regimen estimate).",
-        source: fromCatalog("retatrutide", "TRIUMPH-1"),
-        second: fromCatalog("tirzepatide", "SURMOUNT-1"),
+        source: fromCatalog("retatrutide", "42814954"),
+        second: fromCatalog("tirzepatide", "35658024"),
       },
       {
         aspect: "Evidence stage",
         a: "Pivotal Phase 3 program complete and on the label.",
         b: "TRIUMPH-1 randomized 2,339 adults and published phase 3 outcomes.",
-        source: fromCatalog("retatrutide", "TRIUMPH-1"),
-        second: fromCatalog("tirzepatide", "Zepbound"),
+        source: fromCatalog("retatrutide", "42814954"),
+        second: fromCatalog("tirzepatide", "217806"),
       },
       {
         aspect: "Status",
         a: "FDA-approved (Mounjaro, Zepbound).",
         b: "Investigational in the cited trial.",
-        source: fromCatalog("retatrutide", "TRIUMPH-1"),
-        second: fromCatalog("tirzepatide", "Zepbound"),
+        source: fromCatalog("retatrutide", "42814954"),
+        second: fromCatalog("tirzepatide", "217806"),
       },
       {
         aspect: "Open safety questions",
         a: "Characterized on the label: gastrointestinal effects, class thyroid warning.",
         b: "Gastrointestinal events were the most common adverse events in TRIUMPH-1.",
-        source: fromCatalog("retatrutide", "TRIUMPH-1"),
-        second: fromCatalog("tirzepatide", "Zepbound"),
+        source: fromCatalog("retatrutide", "42814954"),
+        second: fromCatalog("tirzepatide", "217806"),
       },
     ],
     faqs: [
@@ -163,36 +150,36 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
         aspect: "Receptor",
         a: "GHRH receptor (a GHRH(1-29) analog).",
         b: "Ghrelin receptor, GHS-R1a.",
-        source: fromCatalog("ipamorelin", "Raun"),
-        second: fromCatalog("cjc-1295", "Teichman"),
+        source: fromCatalog("ipamorelin", "9849822"),
+        second: fromCatalog("cjc-1295", "16352683"),
       },
       {
         aspect: "Duration of action",
         a: "Days. The albumin-binding DAC group gives a half-life of roughly a week.",
         b: "Hours. Terminal half-life about two hours, with a single GH pulse.",
-        source: fromCatalog("ipamorelin", "Gobburu"),
-        second: fromCatalog("cjc-1295", "Teichman"),
+        source: fromCatalog("ipamorelin", "10496658"),
+        second: fromCatalog("cjc-1295", "16352683"),
       },
       {
         aspect: "Human evidence",
         a: "Two short randomized trials reported together in healthy adults.",
         b: "A postoperative trial found no significant improvement in time to the first tolerated meal. FDA separately flags serious events including death in IV research. Causality remains uncertain.",
-        source: fromCatalog("ipamorelin", "Beck"),
-        second: fromCatalog("cjc-1295", "Teichman"),
+        source: fromCatalog("ipamorelin", "25331030"),
+        second: fromCatalog("cjc-1295", "16352683"),
       },
       {
         aspect: "Hormonal selectivity",
         a: "Sustained GH and IGF-1 elevation; pulsatility preserved in the one study that looked.",
         b: "In pigs, GH rose without the ACTH and cortisol increases seen with GHRP-2 and GHRP-6.",
-        source: fromCatalog("cjc-1295", "Ionescu"),
-        second: fromCatalog("ipamorelin", "Raun"),
+        source: fromCatalog("cjc-1295", "17018654"),
+        second: fromCatalog("ipamorelin", "9849822"),
       },
       {
         aspect: "The combination",
         a: "No ipamorelin arm in the two cited trials.",
         b: "No CJC-1295 arm in the cited clinical trial.",
-        source: fromCatalog("cjc-1295", "Teichman"),
-        second: fromCatalog("ipamorelin", "Beck"),
+        source: fromCatalog("cjc-1295", "16352683"),
+        second: fromCatalog("ipamorelin", "25331030"),
       },
     ],
     faqs: [
@@ -211,7 +198,7 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
         aspect: "What it is",
         a: "A synthetic 15-residue peptide derived from a protective protein in gastric juice.",
         b: "A synthetic, acetylated 7-residue fragment of thymosin β4 (Ac-LKKTETQ).",
-        source: fromCatalog("tb-500", "Rahaman"),
+        source: fromCatalog("tb-500", "38382158"),
       },
       {
         aspect: "Preclinical signal",
@@ -223,15 +210,15 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
         aspect: "Human evidence",
         a: "A review identified 16 knee patients, 12 bladder patients and two IV volunteers. Certainty was very low.",
         b: "A registered cardiovascular study does not establish efficacy for tendon repair.",
-        source: fromCatalog("bpc-157", "Poolton"),
-        second: fromCatalog("tb-500", "ClinicalTrials.gov"),
+        source: fromCatalog("bpc-157", "42885452"),
+        second: fromCatalog("tb-500", "NCT07487363"),
       },
       {
         aspect: "Known safety",
         a: "The two-person pilot cannot establish long-term safety.",
         b: "FDA flags potential immune reactions to compounded fragments. Long-term safety remains uncertain.",
-        source: fromCatalog("tb-500", "Compounding safety"),
-        second: fromCatalog("bpc-157", "Safety of intravenous"),
+        source: fromCatalog("tb-500", "certain-bulk-drug-substances-use-compounding"),
+        second: fromCatalog("bpc-157", "40131143"),
       },
     ],
     faqs: [
@@ -249,36 +236,36 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
         aspect: "Molecule",
         a: "GHRH(1-44) with an N-terminal trans-3-hexenoic acid group.",
         b: "Modified GHRH(1-29) carrying an albumin-binding DAC group.",
-        source: fromCatalog("tesamorelin", "Egrifta"),
-        second: fromCatalog("cjc-1295", "Teichman"),
+        source: fromCatalog("tesamorelin", "022505s018"),
+        second: fromCatalog("cjc-1295", "16352683"),
       },
       {
         aspect: "Duration",
         a: "Daily injection.",
         b: "Half-life of roughly a week; GH and IGF-1 stay raised for days after one dose.",
-        source: fromCatalog("cjc-1295", "Teichman"),
-        second: fromCatalog("tesamorelin", "Egrifta"),
+        source: fromCatalog("cjc-1295", "16352683"),
+        second: fromCatalog("tesamorelin", "022505s018"),
       },
       {
         aspect: "Human evidence",
         a: "Two Phase 3 randomized trials.",
         b: "Two short randomized trials reported together in healthy adults.",
-        source: fromCatalog("tesamorelin", "Egrifta"),
-        second: fromCatalog("cjc-1295", "Teichman"),
+        source: fromCatalog("tesamorelin", "022505s018"),
+        second: fromCatalog("cjc-1295", "16352683"),
       },
       {
         aspect: "Status",
         a: "FDA-approved for visceral fat reduction in HIV-associated lipodystrophy.",
         b: "Investigational in the cited trials.",
-        source: fromCatalog("tesamorelin", "Egrifta"),
-        second: fromCatalog("cjc-1295", "Teichman"),
+        source: fromCatalog("tesamorelin", "022505s018"),
+        second: fromCatalog("cjc-1295", "16352683"),
       },
       {
         aspect: "Known safety",
         a: "Contraindications include pregnancy, active malignancy, pituitary-axis disruption and hypersensitivity. Long-term cardiovascular safety remains uncertain.",
         b: "Transient injection-site reactions, headache and flushing in a small study; no long-term data.",
-        source: fromCatalog("tesamorelin", "Egrifta"),
-        second: fromCatalog("cjc-1295", "Teichman"),
+        source: fromCatalog("tesamorelin", "022505s018"),
+        second: fromCatalog("cjc-1295", "16352683"),
       },
     ],
   },
@@ -289,36 +276,36 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
         aspect: "Parent peptide",
         a: "Tuftsin (TKPR), an immune tetrapeptide, plus Pro-Gly-Pro.",
         b: "ACTH(4-7), Met-Glu-His-Phe, plus Pro-Gly-Pro.",
-        source: fromCatalog("semax", "Dolotov"),
-        second: fromCatalog("selank", "Zozulia"),
+        source: fromCatalog("semax", "16996037"),
+        second: fromCatalog("selank", "18454096"),
       },
       {
         aspect: "Proposed mechanism",
         a: "Laboratory studies suggest modulation of GABA receptors.",
         b: "Researchers measured BDNF and TrkB in rat brain tissue.",
-        source: fromCatalog("selank", "Vyunova"),
-        second: fromCatalog("semax", "Dolotov"),
+        source: fromCatalog("selank", "30255741"),
+        second: fromCatalog("semax", "16996037"),
       },
       {
         aspect: "Clinical study populations",
         a: "62 people with generalized anxiety disorder or neurasthenia.",
         b: "110 people in rehabilitation after ischemic stroke.",
-        source: fromCatalog("semax", "Gusev"),
-        second: fromCatalog("selank", "Zozulia"),
+        source: fromCatalog("semax", "29798983"),
+        second: fromCatalog("selank", "18454096"),
       },
       {
         aspect: "Strongest evidence",
         a: "A small Russian study comparing it with a benzodiazepine (Tier 4).",
         b: "Russian clinical series in stroke rehabilitation (Tier 4); mechanism in rats (Tier 3).",
-        source: fromCatalog("selank", "Zozulia"),
-        second: fromCatalog("semax", "Gusev"),
+        source: fromCatalog("selank", "18454096"),
+        second: fromCatalog("semax", "29798983"),
       },
       {
         aspect: "Russian product instructions",
         a: "Nonprescription nasal drops for anxiety. Pregnancy and breastfeeding are contraindications.",
         b: "The 1% nasal drops accompany other care for acute moderate or severe ischemic stroke. Pregnancy and breastfeeding are contraindications.",
-        source: fromCatalog("semax", "Russian product instructions"),
-        second: fromCatalog("selank", "Russian product instructions"),
+        source: fromCatalog("semax", "semax-instructions"),
+        second: fromCatalog("selank", "selank-instructions"),
       },
     ],
     faqs: [
@@ -337,36 +324,36 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
         aspect: "Structure",
         a: "Cyclic heptapeptide ending in a free acid.",
         b: "The same cyclic heptapeptide ending in an amide.",
-        source: fromCatalog("bremelanotide", "Vyleesi"),
-        second: fromCatalog("melanotan-ii", "Dorr"),
+        source: fromCatalog("bremelanotide", "210557"),
+        second: fromCatalog("melanotan-ii", "8637402"),
       },
       {
         aspect: "Follow-up",
         a: "After the 24-week trials, 272 of 684 women completed a 52-week open-label extension without a placebo group.",
         b: "The pilot studied three men and did not assess HSDD.",
-        source: fromCatalog("bremelanotide", "RECONNECT extension"),
-        second: fromCatalog("melanotan-ii", "Dorr"),
+        source: fromCatalog("bremelanotide", "31599847"),
+        second: fromCatalog("melanotan-ii", "8637402"),
       },
       {
         aspect: "Receptor profile",
         a: "Several melanocortin receptors. The mechanism of the clinical effect remains unknown.",
         b: "The pilot recorded pigmentation and spontaneous erections in three men.",
-        source: fromCatalog("melanotan-ii", "Dorr"),
-        second: fromCatalog("bremelanotide", "Vyleesi"),
+        source: fromCatalog("melanotan-ii", "8637402"),
+        second: fromCatalog("bremelanotide", "210557"),
       },
       {
         aspect: "Status",
         a: "FDA-approved (Vyleesi, 2019) for acquired, generalized HSDD in premenopausal women.",
         b: "Investigational in the cited pilot.",
-        source: fromCatalog("bremelanotide", "Vyleesi"),
-        second: fromCatalog("melanotan-ii", "Dorr"),
+        source: fromCatalog("bremelanotide", "210557"),
+        second: fromCatalog("melanotan-ii", "8637402"),
       },
       {
         aspect: "Known safety",
         a: "Blood pressure can rise temporarily. Contraindications include uncontrolled hypertension and known cardiovascular disease.",
         b: "Separate reports describe muscle breakdown with kidney dysfunction, priapism and melanoma with sunbed exposure. They cannot establish frequency or melanoma causation.",
-        source: fromCatalog("melanotan-ii", "MT-II toxicity"),
-        second: fromCatalog("bremelanotide", "Vyleesi"),
+        source: fromCatalog("melanotan-ii", "23121206"),
+        second: fromCatalog("bremelanotide", "210557"),
       },
     ],
     faqs: [
@@ -433,32 +420,16 @@ function trialRows(slug: string, find: (key: string) => Source): Difference[] {
   }));
 }
 
-// The older label and FDA safety keys predate the use of complete record IDs.
-// Resolve these explicitly so truncated PMIDs cannot match longer identifiers.
-const recordSegments: Record<string, string> = {
-  "215256": "215256s031,218316s00lbl.pdf",
-  "217806": "217806Orig1s041correctedlbl.pdf",
-  "206321": "206321Orig1s024lbl.pdf",
-  "022505s020": "022505s020lbl.pdf",
-  "210557": "210557s005lbl.pdf",
-  "certain-bulk-drug-substances-use-compounding":
-    "certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
-};
-
 export function buildComparison(review: Review): Comparison {
   const slug = review.pair.join("-vs-");
   const pool = review.pair.flatMap(id => {
     const p = getPeptide(id);
     if (!p) throw new Error("Unknown member " + id);
-    return [...p.claims, p.sequence, p.regulatory, ...(p.safety ?? [])].map(x => x?.source);
+    return monographReferences(p);
   });
-  const find = (key: string) => {
-    const segment = recordSegments[key] ?? key;
-    const ref = Object.hasOwn(direct, key) ? direct[key] :
-      pool.find(s => s && new URL(s.href).pathname.split("/").includes(segment));
-    if (!key || !ref) throw new Error(slug + ": missing source " + key);
-    return ref;
-  };
+  const find = (key: string) => Object.hasOwn(direct, key)
+    ? direct[key]
+    : requireSource(pool, key, slug);
   const prior = earlier.find(c => c.slug === slug);
   const differences = prior?.differences ?? trialRows(slug, find);
   const sources = new Map(review.records.map(key => {
