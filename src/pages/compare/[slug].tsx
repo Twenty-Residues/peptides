@@ -1,3 +1,4 @@
+import type { Passage } from "../../../data/reviews";
 import type { GetServerSideProps } from "next";
 import { reviewMetadata } from "@/lib/review";
 import { ReviewByline } from "@/components/ReviewByline";
@@ -31,6 +32,23 @@ export default function ComparisonPage({ c, members, evidenceHtml, record, sides
   </caption>;
   const link = "text-plum-500 underline underline-offset-4";
   const refIndex = (href: string) => refs.findIndex((r) => r.href === href) + 1;
+
+  const cited = (parts: Passage) => parts.map(({ text, keys }, index) => (
+    <span key={index}>
+      {index > 0 && " "}{text}
+      <sup className="ml-1 whitespace-nowrap font-sans text-xs font-normal">
+        {keys.map(key => {
+          const n = c.referenceNumbers[key];
+          return (
+            <a key={key} href={`#ref-${n}`} aria-label={`Reference ${n}: ${refs[n - 1].label}`}
+              className="px-0.5 text-plum-500 underline-offset-2 hover:underline">
+              [{n}]
+            </a>
+          );
+        })}
+      </sup>
+    </span>
+  ));
 
   const url = `${site.url}/compare/${c.slug}`;
   const jsonLd = [
@@ -75,7 +93,11 @@ export default function ComparisonPage({ c, members, evidenceHtml, record, sides
             mainEntity: c.faqs.map((f) => ({
               "@type": "Question",
               name: f.q,
-              acceptedAnswer: { "@type": "Answer", text: f.a },
+              acceptedAnswer: {
+                "@type": "Answer", text: f.a,
+                citation: [...new Set(f.claims.flatMap(part =>
+                  part.keys.map(key => refs[c.referenceNumbers[key] - 1].href)))],
+              },
             })),
           },
         ]
@@ -148,10 +170,10 @@ export default function ComparisonPage({ c, members, evidenceHtml, record, sides
         </Link>
       </h1>
       <p className="mt-6 max-w-prose font-serif text-2xl leading-snug font-medium text-plum">
-        {c.hook}
+        {cited(c.passages.hook)}
       </p>
       <p className="mt-6 max-w-prose text-lg leading-relaxed text-ink/85">
-        {c.summary}
+        {cited(c.passages.summary)}
       </p>
 
       <aside className="mt-6 border-l-4 border-gold pl-4 text-sm leading-relaxed">
@@ -163,7 +185,7 @@ export default function ComparisonPage({ c, members, evidenceHtml, record, sides
       <div dangerouslySetInnerHTML={{ __html: evidenceHtml }} />
 
       <h2 className="mt-10 text-2xl text-plum">Mechanism and evidence</h2>
-      <p className="mt-3 max-w-prose leading-relaxed">{d.mechanism_divergence}</p>
+      <p className="mt-3 max-w-prose leading-relaxed">{cited(c.passages.mechanism)}</p>
       <p className="mt-3 max-w-prose text-sm text-muted">Study amounts refer to individual human trial arms.
         Routes, populations and schedules differ. The amounts do not establish equivalent doses.</p>
       <div tabIndex={0} role="region" aria-label="Study measures" className="mt-8 overflow-x-auto rounded-2xl border border-line bg-surface shadow-sm">
@@ -228,11 +250,11 @@ export default function ComparisonPage({ c, members, evidenceHtml, record, sides
         <div className="mt-5 grid gap-6 sm:grid-cols-2">
           {members.map((p, i) => <div key={p.slug}>
             <h3 className="font-serif text-lg font-semibold text-plum">{p.name}</h3>
-            <p className="mt-2 leading-relaxed">{i ? d.choose_b_if : d.choose_a_if}</p>
+            <p className="mt-2 leading-relaxed">{cited(i ? c.passages.focusB : c.passages.focusA)}</p>
           </div>)}
         </div>
         <h3 className="mt-6 font-serif text-lg font-semibold text-plum">Combination evidence</h3>
-        <p className="mt-2 max-w-prose leading-relaxed">{d.stacking_notes}</p>
+        <p className="mt-2 max-w-prose leading-relaxed">{cited(c.passages.combination)}</p>
       </section>
 
       {/* Differences */}
@@ -348,7 +370,7 @@ export default function ComparisonPage({ c, members, evidenceHtml, record, sides
                   </span>
                 </summary>
                 <p className="mt-2 max-w-prose leading-relaxed text-ink/85">
-                  {f.a}
+                  {cited(f.claims)}
                 </p>
               </details>
             ))}

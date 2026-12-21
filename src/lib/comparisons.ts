@@ -1,4 +1,4 @@
-import { halfLives, reviews, type Review } from "../../data/reviews";
+import { cite, halfLives, narrativeFields, plainText, reviews, type Passage, type Review } from "../../data/reviews";
 import { getPeptide, type FAQ, type Peptide, type Source } from "./peptides";
 
 /**
@@ -11,7 +11,7 @@ export type Difference = {
   aspect: string;
   a: string;
   b: string;
-  source?: Source;
+  source: Source;
   second?: Source;
 };
 
@@ -19,7 +19,8 @@ export type Comparison = Review & {
   slug: string;
   differences: Difference[];
   sources: Source[];
-  faqs?: FAQ[];
+  referenceNumbers: Record<string, number>;
+  faqs?: (FAQ & { claims: Passage })[];
 };
 
 /** A source already cited in a monograph, found by a fragment of its label. */
@@ -45,6 +46,7 @@ const SURMOUNT_5: Source = {
 
 const direct: Record<string, Source> = {
   "40353578": SURMOUNT_5,
+  P62328: fromCatalog("thymosin-beta-4", "P62328"),
   "9849822": fromCatalog("ipamorelin", "Raun"),
   "35015037": { label: "Rubino et al., 2022 · STEP 8", href: "https://pubmed.ncbi.nlm.nih.gov/35015037/" },
   "26811125": { label: "Ferro et al., 2017 · GHSR1a binding", href: "https://pubmed.ncbi.nlm.nih.gov/26811125/" },
@@ -52,6 +54,10 @@ const direct: Record<string, Source> = {
   "32342318": { label: "Panikratova et al., 2020 · functional connectivity", href: "https://pubmed.ncbi.nlm.nih.gov/32342318/" },
   "28702721": { label: "Slominsky et al., 2017 · behavior in rats", href: "https://pubmed.ncbi.nlm.nih.gov/28702721/" },
 };
+
+function faq(q: string, ...claims: Passage) {
+  return { q, a: plainText(claims), claims };
+}
 
 const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
   {
@@ -93,14 +99,15 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
       },
     ],
     faqs: [
-      {
-        q: "Is tirzepatide just a stronger semaglutide?",
-        a: "Tirzepatide activates two receptors. It produced more weight loss in SURMOUNT-5, which did not compare cardiovascular event rates as its primary outcome.",
-      },
-      {
-        q: "Was the head-to-head trial blinded?",
-        a: "No. SURMOUNT-5 randomized participants, but both patients and investigators knew the assigned treatment.",
-      },
+      faq(
+        "Is tirzepatide just a stronger semaglutide?",
+        cite("Tirzepatide activates two receptors.", "217806"),
+        cite("It produced more weight loss in SURMOUNT-5, which did not compare cardiovascular event rates as its primary outcome.", "40353578"),
+      ),
+      faq(
+        "Was the head-to-head trial blinded?",
+        cite("No. SURMOUNT-5 randomized participants, but both patients and investigators knew the assigned treatment.", "40353578"),
+      ),
     ],
   },
   {
@@ -143,10 +150,10 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
       },
     ],
     faqs: [
-      {
-        q: "Does retatrutide beat tirzepatide?",
-        a: "The cited phase 3 studies used different durations and enrolled separate groups. Neither trial randomized people between these two drugs.",
-      },
+      faq(
+        "Does retatrutide beat tirzepatide?",
+        cite("The cited phase 3 studies used different durations and enrolled separate groups. Neither trial randomized people between these two drugs.", "35658024", "42814954"),
+      ),
     ],
   },
   {
@@ -189,10 +196,12 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
       },
     ],
     faqs: [
-      {
-        q: "Why are they sold together?",
-        a: "Because GHRH analogs and ghrelin mimetics act on different receptors and, in older physiology work on their natural counterparts, the two signals were additive on GH release. That is a reasonable hypothesis. It has not been tested as a product in people.",
-      },
+      faq(
+        "Did the cited trials test CJC-1295 and ipamorelin together?",
+        cite("The CJC-1295 trials did not include ipamorelin.", "16352683"),
+        cite("The postoperative ipamorelin trial did not include CJC-1295 and found no significant improvement in time to the first tolerated meal.", "25331030"),
+        cite("These trials cannot establish the benefits or risks of combining them.", "16352683", "25331030"),
+      ),
     ],
   },
   {
@@ -226,10 +235,11 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
       },
     ],
     faqs: [
-      {
-        q: "Which has better evidence?",
-        a: "The cited tendon experiment used rats. BPC-157 has a small safety pilot and TB-500 has a registered cardiovascular study. Neither establishes human tendon recovery.",
-      },
+      faq(
+        "Which has better evidence?",
+        cite("The cited tendon experiment used rats.", "42542926"),
+        cite("BPC-157 has a small safety pilot and TB-500 has a registered cardiovascular study. Neither establishes human tendon recovery.", "40131143", "NCT07487363"),
+      ),
     ],
   },
   {
@@ -312,10 +322,12 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
       },
     ],
     faqs: [
-      {
-        q: "Are Selank and Semax the same drug?",
-        a: "No. They share a stabilizing tail and a country of origin. Selank derives from tuftsin and Semax from an ACTH fragment. Their clinical studies addressed different conditions.",
-      },
+      faq(
+        "Are Selank and Semax the same drug?",
+        cite("No. Selank and Semax are distinct peptides.", "28702721"),
+        cite("The Selank study assessed anxiety symptoms.", "18454096"),
+        cite("The Semax study examined recovery after ischemic stroke.", "29798983"),
+      ),
     ],
   },
   {
@@ -358,10 +370,12 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
       },
     ],
     faqs: [
-      {
-        q: "Can melanotan II be used for the same purpose as bremelanotide?",
-        a: "The pigmentation pilot recorded spontaneous erections. A separate crossover study assessed desire in ten men. Neither tested treatment of acquired, generalized HSDD in premenopausal women.",
-      },
+      faq(
+        "Can melanotan II be used for the same purpose as bremelanotide?",
+        cite("The pigmentation pilot recorded spontaneous erections.", "8637402"),
+        cite("A separate crossover study assessed desire in ten men.", "11018622"),
+        cite("Neither tested treatment of acquired, generalized HSDD in premenopausal women.", "8637402", "11018622", "210557"),
+      ),
     ],
   },
 ];
@@ -419,7 +433,19 @@ function trialRows(slug: string, find: (key: string) => Source): Difference[] {
   }));
 }
 
-export const comparisons: Comparison[] = reviews.map(review => {
+// The older label and FDA safety keys predate the use of complete record IDs.
+// Resolve these explicitly so truncated PMIDs cannot match longer identifiers.
+const recordSegments: Record<string, string> = {
+  "215256": "215256s031,218316s00lbl.pdf",
+  "217806": "217806Orig1s041correctedlbl.pdf",
+  "206321": "206321Orig1s024lbl.pdf",
+  "022505s020": "022505s020lbl.pdf",
+  "210557": "210557s005lbl.pdf",
+  "certain-bulk-drug-substances-use-compounding":
+    "certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
+};
+
+export function buildComparison(review: Review): Comparison {
   const slug = review.pair.join("-vs-");
   const pool = review.pair.flatMap(id => {
     const p = getPeptide(id);
@@ -427,8 +453,10 @@ export const comparisons: Comparison[] = reviews.map(review => {
     return [...p.claims, p.sequence, p.regulatory, ...(p.safety ?? [])].map(x => x?.source);
   });
   const find = (key: string) => {
-    const ref = direct[key] ?? pool.find(s => s?.href.includes("/" + key));
-    if (!ref) throw new Error(slug + ": missing source " + key);
+    const segment = recordSegments[key] ?? key;
+    const ref = Object.hasOwn(direct, key) ? direct[key] :
+      pool.find(s => s && new URL(s.href).pathname.split("/").includes(segment));
+    if (!key || !ref) throw new Error(slug + ": missing source " + key);
     return ref;
   };
   const prior = earlier.find(c => c.slug === slug);
@@ -447,9 +475,29 @@ export const comparisons: Comparison[] = reviews.map(review => {
   for (const d of differences) {
     for (const s of [d.source, d.second]) if (s) sources.set(s.href, s);
   }
-  return { ...review, slug, differences, sources: [...sources.values()],
+  // Preserve existing reference numbers. New claim sources are appended only.
+  const passages = [
+    ...narrativeFields.map(field => review.passages[field]),
+    ...(prior?.faqs ?? []).map(f => f.claims),
+  ];
+  const referenceNumbers: Record<string, number> = {};
+  for (const passage of passages) {
+    if (!passage.length) throw new Error(slug + ": missing passage");
+    for (const { text, keys } of passage) {
+      if (!text.trim() || !keys.length) throw new Error(slug + ": uncited claim");
+      for (const key of keys) {
+        if (Object.hasOwn(referenceNumbers, key)) continue;
+        const source = find(key);
+        sources.set(source.href, source);
+        referenceNumbers[key] = [...sources.keys()].indexOf(source.href) + 1;
+      }
+    }
+  }
+  return { ...review, slug, differences, referenceNumbers, sources: [...sources.values()],
     ...(prior?.faqs ? { faqs: prior.faqs } : {}) };
-});
+}
+
+export const comparisons = reviews.map(buildComparison);
 
 export function getComparison(slug: string): Comparison | undefined {
   return comparisons.find((c) => c.slug === slug);
