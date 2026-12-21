@@ -1,4 +1,4 @@
-import { fuzzyNameHit, synonymWords } from "./synonyms";
+import { codeKey, fuzzyNameHit, matchesCode, synonymWords } from "./synonyms";
 
 /**
  * One static index for the whole site. Built on the server at render time
@@ -19,6 +19,8 @@ export type SearchEntry = {
   keywords: string;
   /** Catalog slug, for peptide entries: lets synonyms (src/lib/synonyms.ts) reach them. */
   slug?: string;
+  /** Compact forms of standalone hyphenated aliases, e.g. PT-141. */
+  aliasCodes?: string[];
   /** Lowercase names and aliases grouped by compound for head-to-head searches. */
   comparisonNames?: string[][];
 };
@@ -49,17 +51,20 @@ export function scoreEntry(e: SearchEntry, words: string[]): number {
     if (separator > 0) {
       const left = words.slice(0, separator).join(" ");
       const right = words.slice(separator + 1).join(" ");
-      if (e.comparisonNames.some(names => names.includes(left) && names.includes(right))) return 0;
+      const matches = (names: string[], term: string) =>
+        names.some(name => name === term || matchesCode(term, name));
+      if (e.comparisonNames.some(names => matches(names, left) && matches(names, right))) return 0;
     }
   }
   const title = e.title.toLowerCase();
   const consumed = e.slug === undefined ? undefined : synonymWords(words.join(" "), e.slug);
   let score = consumed?.size ? 2 : 0;
   for (const w of words) {
-    if (title.startsWith(w)) score += 6;
+    if (title.startsWith(w) || matchesCode(w, title)) score += 6;
     else if (title.split(/[\s\-–]+/).some((t) => t.startsWith(w))) score += 4;
     else if (title.includes(w)) score += 3;
-    else if (e.comparisonNames?.some(names => names.some(name => name.startsWith(w)))) score += 2;
+    else if (e.aliasCodes?.includes(codeKey(w) ?? w)) score += 2;
+    else if (e.comparisonNames?.some(names => names.some(name => name.startsWith(w) || matchesCode(w, name)))) score += 2;
     else if (e.keywords.split(/[\s\-–/(),.]+/).some((k) => k.startsWith(w)))
       score += 2;
     else if (consumed?.has(w)) continue;

@@ -96,3 +96,25 @@ test("a word mapped elsewhere can still match literal text on this entry", () =>
   assert.ok(cardMatches({ ...card, hook: "Sleep" }, "healing sleep"));
   assert.equal(scoreEntry({ ...entry, keywords: "sleep" }, ["healing", "sleep"]), 4);
 });
+
+test("catalog and palette match exact compact codes and typographic hyphens", () => {
+  for (const [query, slug] of [
+    ["BPC157", "bpc-157"], ["BPC‑157", "bpc-157"], ["TB–500", "tb-500"],
+    ["GHKCu", "ghk-cu"], ["PT-141", "bremelanotide"], ["pt141", "bremelanotide"],
+    ["GHRP2", "ghrp-2"], ["GHRP6", "ghrp-6"], ["KP102", "ghrp-2"],
+  ]) {
+    assert.deepEqual(catalogHits(query), [slug], query);
+    assert.deepEqual(peptideHits(query), [slug], query);
+  }
+  for (const query of ["BPC158", "BPC15", "GHRP3", "TB500 unrelated"]) {
+    assert.deepEqual(catalogHits(query), [], query);
+    assert.deepEqual(peptideHits(query), [], query);
+  }
+});
+
+test("comparison code variants preserve pair identity", () => {
+  const pairs = (q: string) => search(q).filter(e => e.kind === "comparison").map(e => e.href);
+  assert.deepEqual(pairs("BPC157 vs TB‑500"), ["/compare/bpc-157-vs-tb-500"]);
+  assert.deepEqual(pairs("PT141 vs MTII"), ["/compare/bremelanotide-vs-melanotan-ii"]);
+  assert.deepEqual(pairs("KP102 vs GHRP-2"), []);
+});
