@@ -192,6 +192,20 @@ def audit(get, inventory, static_pages):
             urls = [(origin + part).rstrip("/") for part in trails[path] + [path]]
             if actual != list(enumerate(urls, 1)):
                 issues.append(f"{path} incorrect BreadcrumbList")
+    # Exercise shared URLs without adding query variants to the sitemap inventory.
+    if categories:
+        first_category = next(iter(categories))
+        for query, baseline in [
+            ("q=reta&q=sema", Page(get("/peptides?q=reta"))),
+            (urlsplit(first_category).query + "&category=unknown", docs[first_category]),
+            ("category=unknown", docs["/peptides"]),
+        ]:
+            path = "/peptides?" + query
+            doc = Page(get(path))
+            doc.check_canonical(origin, path, issues)
+            if doc.main != baseline.main:
+                issues.append(f"{path} has incorrect catalog results")
+
     for p in compounds:
         path = "/peptides/" + p["slug"]
         peers = {h for h in docs[path].related if h.startswith("/peptides/")}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DATASET_CREATOR, DATASET_LICENSE, dataDownload } from "@/lib/dataset";
 import { site } from "@/lib/site";
+import { getCategory } from "@/lib/categories";
 import { catalogCard } from "@/lib/discovery";
 import { peptides } from "@/lib/peptides";
 import { CatalogExplorer } from "@/components/CatalogExplorer";
@@ -12,14 +13,22 @@ export const metadata: Metadata = {
   alternates: { canonical: "/peptides" },
 };
 
-type SearchParams = Promise<{ q?: string; category?: string }>;
+type Param = string | string[];
+type SearchParams = Promise<{ q?: Param; category?: Param }>;
+
+// Next passes repeated keys as arrays. Match URLSearchParams.get on shared links.
+function first(value?: Param) {
+  return (Array.isArray(value) ? value[0] : value) ?? "";
+}
 
 export default async function CatalogPage({
   searchParams,
 }: {
   searchParams: SearchParams;
 }) {
-  const { q = "", category = "" } = await searchParams;
+  const params = await searchParams;
+  const q = first(params.q).trim();
+  const category = getCategory(first(params.category))?.slug ?? "";
   const cards = peptides.map(catalogCard);
   const datasetJsonLd = {
     "@context": "https://schema.org",
