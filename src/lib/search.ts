@@ -1,7 +1,7 @@
 import { peptides } from "./peptides";
 import { compareRank } from "./compare";
 import { glances, type Glance } from "./glances";
-import { comparisons } from "./comparisons";
+import { comparisons, pairOf } from "./comparisons";
 import { CATEGORY_LABEL, sortedNews } from "./news";
 import { footerNav } from "./site";
 import type { SearchEntry } from "./searchScoring";
@@ -47,14 +47,20 @@ export function buildSearchIndex(): SearchEntry[] {
   }
 
   for (const c of comparisons) {
-    const names = c.pair.map(
-      (s) => peptides.find((p) => p.slug === s)?.name ?? s,
-    );
+    const pair = pairOf(c);
+    const names = pair.map(p => p.name);
+    // Only standalone names and codes. Descriptive aliases can name a
+    // different compound or a combination, e.g. CagriSema (with semaglutide).
+    const comparisonNames = pair.map(p => [
+      p.name.toLowerCase(),
+      ...(p.aka ?? []).filter(alias => /^[a-z0-9-]+$/i.test(alias)).map(alias => alias.toLowerCase()),
+    ]);
     out.push({
       kind: "comparison",
       title: `${names[0]} vs ${names[1]}`,
       sub: c.hook,
       href: `/compare/${c.slug}`,
+      comparisonNames,
       keywords: [...names, ...c.pair, c.hook, "compare", "vs", "versus"]
         .join(" ")
         .toLowerCase(),
