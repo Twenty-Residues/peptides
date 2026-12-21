@@ -1,6 +1,6 @@
 # Dosage page audit (`/{slug}/dosage`)
 
-Audited 2026-12-21 against `src/pages/[compound]/dosage.tsx`. Suggestions only; none are implemented.
+Audited 2026-12-21 against `src/pages/[compound]/dosage.tsx`. Items 1–7, 9 and 10 are implemented; item 8 is open because it needs new per-row text from the editor.
 
 ## What works
 - Human, animal and in-vitro records are separated; non-human tables are collapsed and say they cannot establish a human dose.

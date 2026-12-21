@@ -15,6 +15,12 @@ const link = "font-medium text-plum-500 underline decoration-plum-500/35 underli
 const table = "max-lg:block max-lg:[&_caption]:block max-lg:[&_thead]:sr-only max-lg:[&_tbody]:block max-lg:[&_tr]:block max-lg:[&_tbody_th]:block max-lg:[&_tbody_th]:bg-plum-050 w-full text-left text-sm leading-relaxed [&_th]:text-plum [&_th]:font-semibold [&_th]:p-4 [&_td]:p-4 [&_tr]:align-top [&_tbody_tr]:border-t [&_tbody_tr]:border-line [&_thead]:bg-plum-050";
 const frame = "mt-4 overflow-x-auto rounded-xl border border-line bg-surface";
 type Source = Data["sources"][number];
+const CONFIDENCE: Record<string, [string, string]> = {
+  unverified: ["Not yet verified", "We have not confirmed this record against its source."],
+  single_source: ["One source", "Confirmed against a single source."],
+  corroborated: ["Corroborated", "Confirmed against two or more sources that agree."],
+  contested: ["Sources disagree", "The sources give different figures; both are cited."],
+};
 
 export function getStaticPaths() {
   return { paths: peptides.map(p => ({ params: { compound: p.slug } })), fallback: false };
@@ -34,6 +40,10 @@ export function getStaticProps({ params }: { params: { compound: string } }) {
     amounts, p: { name: p.name, slug: p.slug }, groups, formulations, note, reference,
     state: states[status] + (status === "none" ? " for dosing in this review" : ""),
     gap: doseLink(status).line,
+    status,
+    lastVerified: Object.values(groups).flat().map(r => r.verified_at).sort().at(-1) ?? null,
+    labelSource: p.regulatory?.status === "approved"
+      ? ([...sources.values()].find(s => s.kind === "label" && ids.has(s.id)) ?? null) : null,
     citations: [...sources.values()].filter(s => ids.has(s.id)),
   } };
 }
@@ -55,7 +65,7 @@ function Citation({ source }: { source: Source }) {
   return <a className={link} href={source.url} rel="noopener noreferrer">{source.title ?? label}</a>;
 }
 
-export default function DosagePage({ amounts, p, groups, formulations, note, reference, state, gap, citations }:
+export default function DosagePage({ amounts, p, groups, formulations, note, reference, state, gap, status, lastVerified, labelSource, citations }:
   InferGetStaticPropsType<typeof getStaticProps>) {
   const sources = new Map(citations.map(s => [s.id, s]));
   const rows = Object.values(groups).flat();
@@ -64,7 +74,7 @@ export default function DosagePage({ amounts, p, groups, formulations, note, ref
   const graph = [
     { "@type": "BreadcrumbList", itemListElement: crumbs.map(([name, path], i) =>
       ({ "@type": "ListItem", position: i + 1, name, item: site.url + path })) },
-    ...(rows.length ? [{
+    ...(rows.length && status !== "none" ? [{
       "@type": "Dataset", name: p.name + " research doses and concentrations", description: note, url,
       creator: { "@type": "Organization", name: site.org },
       citation: citations.map(s => s.url),
@@ -92,11 +102,10 @@ export default function DosagePage({ amounts, p, groups, formulations, note, ref
       <header className="mt-8 max-w-3xl">
         <h1 className="font-serif text-[2rem] break-words leading-tight text-plum sm:text-5xl">{p.name} dosage in research</h1>
         <p className="mt-5 border-l-4 border-gold pl-3 font-semibold text-plum">{state}</p>
+        {lastVerified && <p className="mt-2 text-sm text-muted">Records last verified <time dateTime={lastVerified}>{lastVerified}</time></p>}
         {gap && <p className="mt-3 text-lg font-medium leading-relaxed text-ink">{gap}</p>}
-        <p className="mt-4 text-lg leading-relaxed">{note}</p>
-        <a href={reference.href} className={link + " mt-2 inline-block text-sm"}>{reference.label}</a>
-        <p className="mt-5 text-sm text-muted">{notice} Evidence grades describe research quality. Amounts reflect specific studies or dated labels. They are not starting doses or recommendations.</p>
-        <Disclaimer className="mt-4 max-w-prose rounded-xl border border-line bg-surface px-4 py-3 text-sm text-muted" />
+        <p className="mt-4 text-lg leading-relaxed">{note} <a href={reference.href} className={link + " text-base"}>{reference.label}</a></p>
+        <Disclaimer className="mt-5 max-w-prose text-sm text-muted" />
       </header>
       <nav aria-label="Research populations" className="sticky top-0 z-10 mt-8 flex flex-wrap gap-x-5 border-y border-line bg-background py-2 text-sm font-medium text-plum">
         {tabs.map(([key, label]) => <a className="py-2 hover:underline" href={"#" + key} key={key}>{label} <span className="text-muted">({groups[key].length})</span></a>)}
@@ -107,11 +116,12 @@ export default function DosagePage({ amounts, p, groups, formulations, note, ref
           <details open={key === "human" || groups[key].length === 0} className="group">
           <summary className="cursor-pointer list-none">
             <h2 className="inline font-serif text-3xl text-plum">{label} evidence</h2>
-            {key !== "human" && groups[key].length > 0 && <span className="ml-3 text-sm text-muted group-open:hidden">Show {groups[key].length} {groups[key].length === 1 ? "record" : "records"}. These cannot establish a human dose.</span>}
+            {key !== "human" && groups[key].length > 0 && <span className="ml-3 text-sm text-muted group-open:hidden">Show {groups[key].length} {groups[key].length === 1 ? "record" : "records"}</span>}
           </summary>
-          {key === "human" && <p className="mt-2 text-sm text-muted">Only product labels, randomized trials and meta-analyses qualify for this table.</p>}
+          {key === "human" && <p className="mt-2 text-sm text-muted">Only product labels, randomized trials and meta-analyses qualify for this table. Amounts are what specific studies or dated labels used, not starting doses.</p>}
+          {key === "human" && labelSource && <p className="mt-2 text-sm">For prescribing, the label is the authority: see Section 2, Dosage and Administration, in the <Citation source={labelSource} />.</p>}
           {groups[key].length === 0 ?
-            <p className="mt-3 text-ink">{p.name} · {label.toLowerCase()} amounts are not verified for this table.</p> :
+            <p className="mt-3 text-ink">No {label.toLowerCase()} dose records have been verified for {p.name} yet.</p> :
             <>
               {key !== "human" && <p className="mt-2 text-sm text-caution">These findings cannot establish a human dose.</p>}
               <div className={frame} tabIndex={0} role="region" aria-label={label + " study records"}>
@@ -123,12 +133,13 @@ export default function DosagePage({ amounts, p, groups, formulations, note, ref
                       <th scope="row" className="min-w-52">{r.study}<span className="mt-1 block font-normal text-ink">{r.population}</span></th>
                       <Cell label="Route">{r.route}</Cell><Cell label="Amount"><strong className="tabular-nums">{amounts[r.id]}</strong></Cell>
                       <Cell label="Frequency">{r.frequency ?? "Not verified"}</Cell><Cell label="Duration">{r.duration ?? "Not verified"}</Cell>
-                      <Cell label="Evidence"><Link href="/methodology">Tier {r.tier}</Link>
+                      <Cell label="Evidence"><Link href={"/peptides/" + p.slug + "#evidence"}>Tier {r.tier}</Link>
                         {[r.source_id, r.second_source_id].map(id => id && <div key={id}><Citation source={sources.get(id)!} /></div>)}
                       </Cell>
                       <Cell label="Verification">
-                        {r.confidence === "contested" && <strong className="mb-2 block text-caution">Warning · sources disagree</strong>}
-                        <span className="inline-block rounded-md bg-plum-050 px-2 py-1 text-xs font-medium capitalize text-plum">{r.confidence.replace("_", " ")}</span>
+                        
+                        <span title={CONFIDENCE[r.confidence]?.[1]} className={"inline-block rounded-md px-2 py-1 text-xs font-medium " + (r.confidence === "contested" ? "bg-caution/10 text-caution" : "bg-plum-050 text-plum")}>{CONFIDENCE[r.confidence]?.[0] ?? r.confidence}</span>
+                        <span className="mt-1 block text-xs text-muted">{CONFIDENCE[r.confidence]?.[1]}</span>
                         <time className="mt-2 block whitespace-nowrap text-xs text-muted">{r.verified_at}</time>
                       </Cell>
                     </tr>
