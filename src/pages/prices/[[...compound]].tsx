@@ -107,7 +107,7 @@ export default function Matrix({ entry, entries, descending, groups }: Props) {
                     <th scope="row" className="p-4 max-lg:block max-lg:bg-plum-050">
                       <a href={row.url} className={link} target="_blank" onClick={recordClick}
                         rel={row.affiliate ? "sponsored nofollow noopener noreferrer" : "noopener noreferrer"}>{row.vendor} ↗</a>
-                      {row.affiliate && <span className="block text-xs">Sponsored link</span>}
+                      {row.affiliate && <span className="block text-xs">Affiliate link</span>}
                     </th>
                     <Cell name="Vial">{row.vial_mg} mg<div className="text-xs tabular-nums">{currency} {(row.price_cents / 100).toFixed(2)}</div></Cell>
                     <Cell name="Price / mg"><strong className="tabular-nums">{currency === "USD" ? "$" : currency + " "}{row.unit}</strong></Cell>

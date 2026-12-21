@@ -5,7 +5,7 @@ export const site = {
   repo: "https://github.com/Twenty-Residues/peptides",
   tagline: "Peptides, straight.",
   description:
-    "An independent peptide reference: every claim tiered by how well it's proven and cited to a fixed record. No products, no affiliate links.",
+    "An independent peptide reference: every claim tiered by how well it's proven and cited to a fixed record. No ads, no sponsored placements; affiliate links are labeled.",
 };
 
 
