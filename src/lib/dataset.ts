@@ -2,6 +2,9 @@ import { efficacyTiers, peptides, snapshot } from "./peptides";
 import { evidenceFloor } from "./evidence";
 import { categoriesFor } from "./categories";
 import { news } from "./news";
+import { glances } from "./glances";
+import { monographReferences } from "./monograph-references";
+import { resolveGlance } from "./resolve-glance";
 import { site } from "./site";
 
 /**
@@ -70,6 +73,9 @@ export function claimRows(): ClaimRow[] {
 export function peptideRows() {
   return peptides.map((p) => {
     const snap = snapshot(p);
+    const summary = glances.find(g => g.slug === p.slug);
+    const notices = summary?.notices ? resolveGlance(p, summary).notices : [];
+    const refs = monographReferences(p);
     return {
       slug: p.slug,
       name: p.name,
@@ -88,6 +94,12 @@ export function peptideRows() {
       regulatory_detail: p.regulatory?.detail ?? null,
       regulatory_source_label: p.regulatory?.source?.label ?? null,
       regulatory_source_url: p.regulatory?.source?.href ?? null,
+      publication_notices: (summary?.notices ?? []).map((notice, i) => ({
+        kind: notice.kind,
+        text: notice.text,
+        affected_url: notice.affected,
+        source_urls: notices[i].citations.map(n => refs[n - 1].href),
+      })),
     };
   });
 }
@@ -153,7 +165,7 @@ const CORE_FILES: DataFile[] = [
   { path: "claims.csv", what: "The same rows as CSV, for spreadsheets." },
   {
     path: "peptides.json",
-    what: "One row per monograph: class, categories, regulatory status with context and source, evidence floor, counts, sequence, open questions.",
+    what: "One row per monograph: class, categories, regulatory status with context and source, evidence floor, counts, sequence, open questions and publication notices.",
   },
   {
     path: "news.json",

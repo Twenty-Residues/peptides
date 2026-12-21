@@ -15,6 +15,9 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const { glances } = await import(
+  pathToFileURL(join(root, "src/lib/glances.ts")).href
+);
 const { news } = await import(
   pathToFileURL(join(root, "src/lib/news.ts")).href
 );
@@ -40,6 +43,12 @@ for (const p of peptides) {
   for (const s of p.safety ?? []) note(p.slug, s.source);
   note(p.slug, p.sequence?.source);
   if (p.sequence) note(p.slug, reviewedStructure(p.slug, p.sequence)?.diagramSource);
+}
+// An affected paper may no longer be cited as evidence in the monograph.
+for (const g of glances) {
+  for (const { affected } of g.notices ?? []) {
+    if (!hrefs.get(affected)?.includes(g.slug)) note(g.slug, { href: affected });
+  }
 }
 for (const story of news) {
   for (const source of story.sources) note(`news/${story.slug}`, source);

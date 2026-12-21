@@ -76,3 +76,11 @@ test("dead news citations are counted once and identify every citing story", () 
     assert.ok(failure?.includes(`news/${slug}`), `Missing news/${slug} for ${href}`);
   }
 });
+
+test("the checker includes original papers identified only by publication notices", () => {
+  const url = "https://pubmed.ncbi.nlm.nih.gov/25187433/";
+  const result = checkLinks({ [url]: { status: 404 } });
+  assert.equal(result.status, 1, result.stdout);
+  assert.ok(result.stderr.includes(url));
+  assert.match(result.stderr, /dihexa/);
+});
