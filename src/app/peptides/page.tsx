@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { cardData, peptides } from "@/lib/peptides";
+import { catalogCard } from "@/lib/discovery";
+import { peptides } from "@/lib/peptides";
 import { CatalogExplorer } from "@/components/CatalogExplorer";
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export default async function CatalogPage({
   searchParams: SearchParams;
 }) {
   const { q = "", category = "" } = await searchParams;
-  const cards = peptides.map(cardData);
+  const cards = peptides.map(catalogCard);
   const datasetJsonLd = {
     "@context": "https://schema.org",
     "@type": "Dataset",
@@ -39,10 +40,9 @@ export default async function CatalogPage({
       />
       <h1 className="text-4xl font-medium text-plum">Catalog</h1>
       <p className="mt-4 max-w-prose leading-relaxed text-ink/75">
-        {peptides.length} peptides, each with a one-line verdict and the
-        evidence behind it. The badge shows the strongest tier any claim in the
-        entry reaches, so an “Established” badge means at least one claim rests
-        on an approval or a pivotal trial, not that everything does.{" "}
+        Compare human research and trial findings for {peptides.length} peptides.
+        Each badge grades the strongest current research claim. A high tier can
+        describe a trial that found no benefit. Open a card for sources and safety.{" "}
         <Link
           href="/methodology"
           className="font-medium text-plum-500 underline-offset-4 hover:underline"

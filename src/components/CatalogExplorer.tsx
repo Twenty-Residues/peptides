@@ -2,7 +2,7 @@
 
 import { useDeferredValue, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import type { CardData } from "@/lib/peptides";
+import type { CatalogCard } from "@/lib/discovery";
 import { TIERS, type Tier } from "@/lib/evidence";
 import { categories, inCategory } from "@/lib/categories";
 import { cardMatches as matches } from "@/lib/synonyms";
@@ -15,7 +15,7 @@ export function CatalogExplorer({
   initialQuery = "",
   initialCategory = "",
 }: {
-  peptides: CardData[];
+  peptides: CatalogCard[];
   initialQuery?: string;
   initialCategory?: string;
 }) {

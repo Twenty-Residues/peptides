@@ -398,7 +398,7 @@ export default function ComparisonPage({ c, members, evidenceHtml, record, sides
         <ul className="mt-5 grid gap-4 sm:grid-cols-2">
           {[a, b].map((p) => (
             <li key={p.slug}>
-              <PeptideCard p={p} compact />
+              <PeptideCard p={p} />
             </li>
           ))}
         </ul>
