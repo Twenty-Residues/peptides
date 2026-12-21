@@ -12,11 +12,12 @@ import {
   cardData,
   efficacyTiers,
   getPeptide,
-  snapshot,
   type Source,
 } from "@/lib/peptides";
-import { evidenceFloor, TIERS, TierBadge } from "@/lib/evidence";
+import { evidenceFloor, TierBadge } from "@/lib/evidence";
 import { structureSchematic } from "@/lib/structure-schematic";
+import { researchSnapshot } from "@/components/ResearchSnapshot";
+import { monographReferences } from "@/lib/monograph-references";
 import { sequenceStrip } from "@/lib/sequence-strip";
 import { editorial, site } from "@/lib/site";
 import { categoriesFor } from "@/lib/categories";
@@ -35,7 +36,6 @@ import {
   OPEN_QUESTION_CODAS,
   doseLink,
   pick,
-  statusGloss,
 } from "@/lib/copy";
 
 const labels: Record<Entry["status"], string> = {
@@ -106,6 +106,7 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
   const entry = jurisdictions.find(r => r.compound_id === p.slug && r.region === region);
   if (!entry) throw new Error(p.slug + ": missing " + region);
   const floor = evidenceFloor(efficacyTiers(p));
+  const overdue = reviewOverdue(p.reviewed, todayIso());
   const headToHead = comparisonsFor(p).map(c => ({
     slug: c.slug, hook: c.hook, other: pairOf(c).find(x => x.slug !== p.slug)!.name,
   }));
@@ -115,20 +116,19 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
     })),
     inTheNews: newsForCompound(p.slug).slice(0, 3),
     listed: records.offers.some((o: { compound_id: string }) => o.compound_id === p.slug),
-    floor, snap: snapshot(p),
+    research: researchSnapshot(p, entry, labels[entry.status], floor, overdue),
     strip: p.sequence
       ? sequenceStrip(p.sequence.residues, floor) ?? structureSchematic(p.slug, p.sequence)
       : null,
-    overdue: reviewOverdue(p.reviewed, todayIso()),
+    overdue,
     dose: doseLink(coverage(p.slug).status),
   } };
 }) satisfies GetServerSideProps;
 
 export default function PeptidePage({
-  p, searchIndex, headToHead, entry, cats, related, inTheNews, listed, floor, strip, snap, overdue, dose,
+  p, searchIndex, headToHead, entry, cats, related, inTheNews, listed, research, strip, overdue, dose,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const { region, status, detail, citation_url, checked_at } = entry;
-  const gloss = statusGloss(floor, p.regulatory?.status ?? null);
   const correction = pick(p.slug, CORRECTION_LINES);
   const disclaimer = (
     <div className="mt-8 max-w-prose rounded-xl border border-line bg-surface px-4 py-3 text-sm text-muted">
@@ -137,19 +137,7 @@ export default function PeptidePage({
     </div>
   );
 
-  // Collect a de-duplicated, numbered reference list across the whole entry.
-  const refs: Source[] = [];
-  const seen = new Set<string>();
-  const addRef = (s?: Source) => {
-    if (s && !seen.has(s.href)) {
-      seen.add(s.href);
-      refs.push(s);
-    }
-  };
-  p.claims.forEach((c) => addRef(c.source));
-  addRef(p.regulatory?.source);
-  (p.safety ?? []).forEach((s) => addRef(s.source));
-  addRef(p.sequence?.source);
+  const refs = monographReferences(p);
   const refIndex = (href?: string) =>
     href ? refs.findIndex((r) => r.href === href) + 1 : 0;
 
@@ -276,7 +264,7 @@ export default function PeptidePage({
       </p>
       <div className="mt-2 flex flex-wrap items-center gap-3">
         <h1 className="text-4xl font-medium text-plum sm:text-5xl">{p.name}</h1>
-        {floor && <TierBadge tier={floor} />}
+        {research.headerTier && <TierBadge tier={research.headerTier} />}
       </div>
       {p.aka && p.aka.length > 0 && (
         <p className="mt-2 text-sm text-muted">
@@ -289,44 +277,7 @@ export default function PeptidePage({
         {p.hook}
       </p>
 
-      {/* Research snapshot */}
-      <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
-        {[
-          { k: "Cited sources", v: String(snap.references) },
-          {
-            k: "Claims with human data",
-            v: `${snap.humanClaims} of ${snap.totalClaims}`,
-          },
-          {
-            k: "Best evidence",
-            v: floor ? `Tier ${floor} · ${TIERS[floor].short}` : "—",
-          },
-          {
-            k: "Regulatory status",
-            v: <a href="#regulatory" className="inline-block rounded-full bg-plum-050 px-2.5 py-1 font-sans text-xs font-semibold text-plum hover:underline">
-              {region} · {labels[status]}
-            </a>,
-          },
-        ].map((s) => (
-          <div key={s.k} className="bg-surface px-4 py-3">
-            <dt className="text-xs font-medium tracking-wide text-muted uppercase">
-              {s.k}
-            </dt>
-            <dd className="mt-0.5 font-serif text-lg text-plum">{s.v}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <p className="mt-2 max-w-prose text-xs leading-relaxed text-muted">
-        Counts describe the claims on this page, not the size or quality of
-        the research behind them. Compare entries by tier, not by count.
-      </p>
-      {gloss && (
-        <p className="mt-1 max-w-prose text-xs leading-relaxed text-muted">
-          <span className="font-semibold text-ink/75">Badge vs. status:</span>{" "}
-          {gloss} The badge grades the evidence; the status is the legal record.
-        </p>
-      )}
+      <div dangerouslySetInnerHTML={{ __html: research.html }} />
 
       {/* Summary: the lead evidence fact comes first */}
       <p className="mt-6 max-w-prose text-lg leading-relaxed text-ink/85">
@@ -572,7 +523,8 @@ export default function PeptidePage({
         <Section id="references" title="References">
           <ol className="space-y-2">
             {refs.map((r, i) => (
-              <li key={r.href} className="flex gap-2 text-sm text-ink/75">
+              <li key={r.href} id={`ref-${i + 1}`} tabIndex={-1}
+                className="flex scroll-mt-24 gap-2 text-sm text-ink/75 target:bg-plum-050 target:outline-2 target:outline-plum-500">
                 <span className="shrink-0 font-mono text-muted">[{i + 1}]</span>
                 <a
                   href={r.href}
