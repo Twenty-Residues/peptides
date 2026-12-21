@@ -14,7 +14,7 @@ import {
   compareGroups,
   compareRow,
   compareSort,
-  headlineClaim,
+  compareRank,
 } from "./compare";
 import { comparisons, comparisonsFor, pairOf } from "./comparisons";
 
@@ -120,30 +120,24 @@ test("related entries exclude self, share something, and are capped", () => {
   );
 });
 
-test("headline claim is the first claim at the strongest efficacy tier", () => {
-  assert.equal(headlineClaim(fixture)?.text, "human");
-  const only: Peptide = { ...fixture, claims: [fixture.claims[2]] };
-  assert.equal(headlineClaim(only), null);
+test("compare ranks only current research claims", () => {
+  assert.equal(compareRank(fixture).floor, 2);
+  assert.equal(compareRank({ ...fixture, claims: [fixture.claims[2]] }).floor, null);
+  const claims = fixture.claims.map((c, i) => i === 1
+    ? { ...c, supersededBy: { href: "/news/update", note: "Revised" } }
+    : c);
+  assert.deepEqual(compareRank({ ...fixture, claims }), {
+    floor: 3, humanClaims: 0, regulatory: "research-only",
+  });
 });
 
 test("compare rows sort strongest evidence first, then approval", () => {
-  const a = compareRow({ ...fixture, slug: "a", name: "A" });
-  const b = compareRow({
-    ...fixture,
-    slug: "b",
-    name: "B",
-    claims: [fixture.claims[0]],
-  });
-  const c = compareRow({
-    ...fixture,
-    slug: "c",
-    name: "C",
-    regulatory: { status: "approved", detail: "d" },
-  });
-  assert.deepEqual(
-    [b, a, c].sort(compareSort).map((r) => r.slug),
-    ["c", "a", "b"],
-  );
+  const row = compareRow(getPeptide("semaglutide")!);
+  assert.ok(row.state === "current");
+  const a = { ...row, ...compareRank(fixture), name: "A" };
+  const b = { ...a, floor: 3 as const, name: "B" };
+  const c = { ...a, regulatory: "approved" as const, name: "C" };
+  assert.deepEqual([b, a, c].sort(compareSort).map(r => r.name), ["C", "A", "B"]);
 });
 
 test("every catalog entry appears in at least one compare group", () => {

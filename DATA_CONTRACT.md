@@ -164,6 +164,14 @@ Each line identifies a claim, safety passage or regulatory detail by origin, cat
 
 Editors must check population, product, endpoint, follow-up and the meaning of each excerpt. A tier alone cannot distinguish endogenous measurements from treatment or a protocol from results. A human safety report can coexist with zero Tier 1–2 claims. Use the unverified trial state to name the specific question the cited evidence leaves unanswered. For example, the oral AOD-9604 safety study cannot establish a weight loss benefit over placebo. Keep label guidance, observed findings, eligibility exclusions and uncertainty distinct. Local medicine status always comes from the selected jurisdiction. Additional regulatory context appears only in its named region. An unknown classification does not imply a prohibition. Recheck registry results, labels and notices before advancing reviewedWith.
 
+## D2A comparison index
+
+The [comparison index](src/app/compare/page.tsx) resolves each [row](src/lib/compare.ts) once at build time and reuses it in all matching categories. The D1 record owns the wording, research basis, registry details and publication history. The strict resolver checks all dimensions. Compare renders the human research, trial findings and notices in full. Each source number links to the corresponding monograph reference in the same build. The name, editorial review date, review reminder and regulatory history come from that monograph. The status link opens its regional section.
+
+Compute the strongest tier and the Tier 1–2 count used for sorting from nonregulatory claims after excluding superseded claims and sources identified as retracted. An empty set has no badge. Keep the full list for citation numbering. A concern or correction stays beside the affected evidence. A retracted paper cannot support a finding. Keep the correction to TESTS separate from the supersession of ETASS. This rule is local to Compare. Shared snapshots, exports and head-to-head pages retain their existing counts.
+
+The build still rejects missing or invalid D1 records and superseded entries. Defensive rendering places unavailable entries last, showing identity and either a replacement link or an unavailable message. No second editorial dataset, client-side resolver or regional inference is involved.
+
 ## OPEN QUESTIONS
 
 1. Before publishing 1C, obtain verified per-SKU feeds from the approved sources, confirm reuse rights, shipping and tax treatment, refresh ownership and any additional vendor approvals. Who can supply the third eligible vendor?
