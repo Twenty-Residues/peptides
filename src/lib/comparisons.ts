@@ -20,7 +20,6 @@ export type Comparison = Review & {
   differences: Difference[];
   sources: Source[];
   faqs?: FAQ[];
-  updated: string;
 };
 
 /** A source already cited in a monograph, found by a fragment of its label. */
@@ -448,7 +447,7 @@ export const comparisons: Comparison[] = reviews.map(review => {
   for (const d of differences) {
     for (const s of [d.source, d.second]) if (s) sources.set(s.href, s);
   }
-  return { ...review, slug, differences, sources: [...sources.values()], updated: review.updated ?? "2026-12-16",
+  return { ...review, slug, differences, sources: [...sources.values()],
     ...(prior?.faqs ? { faqs: prior.faqs } : {}) };
 });
 

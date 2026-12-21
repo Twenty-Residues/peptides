@@ -1,5 +1,6 @@
 import { Header } from "@/components/Header";
 import { buildSearchIndex } from "@/lib/search";
+import { ReviewByline } from "@/components/ReviewByline";
 import Head from "next/head";
 import type { GetServerSideProps, InferGetServerSidePropsType } from "next";
 import { parseData } from "../../../data/schema";
@@ -29,7 +30,7 @@ import { NewsCard } from "@/components/NewsCard";
 import { ProposeQuestion } from "@/components/ProposeQuestion";
 import { ShareRow } from "@/components/ShareRow";
 import { SupersededBanner } from "@/components/SupersededBanner";
-import { reviewOverdue, todayIso } from "@/lib/review";
+import { reviewMetadata, reviewOverdue, todayIso } from "@/lib/review";
 import {
   CORRECTION_LINES,
   DISCLAIMER_LEADS,
@@ -150,16 +151,8 @@ export default function PeptidePage({
       alternateName: p.aka,
       url,
       description: p.summary,
-      lastReviewed: p.reviewed,
-      dateModified: p.updated,
+      ...reviewMetadata(p, editorial.writtenBy),
       author: { "@type": "Organization", name: editorial.writtenBy },
-      ...(p.reviewedBy && {
-        reviewedBy: {
-          "@type": "Person",
-          name: p.reviewedBy.name,
-          jobTitle: p.reviewedBy.credential,
-        },
-      }),
       citation: refs.map((r) => ({
         "@type": "CreativeWork",
         name: r.label,
@@ -595,26 +588,7 @@ export default function PeptidePage({
 
       {/* Meta footer */}
       <div className="mt-14 border-t border-line pt-6 text-sm text-muted">
-        <p>
-          Written by {editorial.writtenBy}.{" "}
-          {p.reviewedBy ? (
-            <>
-              Medically reviewed by {p.reviewedBy.name},{" "}
-              {p.reviewedBy.credential}.
-            </>
-          ) : (
-            <>Medical review: {editorial.reviewStatus}.</>
-          )}
-        </p>
-        <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
-          {p.updated && <span>Last updated {fmtDate(p.updated)}.</span>}
-          <span>Reviewed {fmtDate(p.reviewed)}.</span>
-          {overdue && (
-            <span className="inline-flex items-center rounded-full bg-caution-bg px-2 py-0.5 text-xs font-medium text-caution ring-1 ring-caution-ring/20 ring-inset">
-              Review overdue
-            </span>
-          )}
-        </p>
+        <ReviewByline entry={p} overdue={overdue} />
         <p className="mt-3">
           {correction.before}{" "}
           <a

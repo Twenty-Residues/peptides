@@ -85,11 +85,54 @@ export function checkReview(entries: ReviewInput[], today: string): ReviewReport
     if (!p.reviewedBy && p.claims.some((c) => c.tier <= 2)) {
       warnings.push(`${slug}: carries a Tier 1–2 claim but has no named medical reviewer`);
     }
-    if (p.reviewedBy && (!p.reviewedBy.name.trim() || !p.reviewedBy.credential.trim())) {
-      errors.push(`${slug}: reviewedBy needs both a name and a credential`);
-    }
+    const issue = medicalReviewError(p, today);
+    if (issue) errors.push(slug + ": " + issue);
   }
 
   rows.sort((a, b) => a.reviewed.localeCompare(b.reviewed) || a.slug.localeCompare(b.slug));
   return { errors, warnings, rows };
+}
+
+/** A pair may have no recorded review. Monographs still require editorial sign-off. */
+export type ReviewDates = Partial<Pick<Peptide, "updated" | "reviewed" | "reviewedBy">>;
+
+function medicalReviewError({ reviewedBy, updated }: ReviewDates, today: string) {
+  if (!reviewedBy) return;
+  const { name, credential, date } = reviewedBy;
+  if (!name.trim() || !credential.trim()) return "reviewedBy needs both a name and a credential";
+  if (!isIsoDate(date) || date > today) return "medical review needs a valid, non-future date";
+  if (updated && date < updated) return "medical review predates the current text";
+}
+
+export function reviewFields(entry: ReviewDates & { slug: string }, today = todayIso()) {
+  const { updated, reviewed, reviewedBy } = entry;
+  for (const date of [updated, reviewed]) {
+    if (date !== undefined && (!isIsoDate(date) || date > today))
+      throw new Error(entry.slug + ": invalid or future date " + date);
+  }
+  if (updated && reviewed && reviewed < updated)
+    throw new Error(entry.slug + ": editorial review predates the current text");
+  const issue = medicalReviewError(entry, today);
+  if (issue) throw new Error(entry.slug + ": " + issue);
+  return {
+    updated_at: updated ?? null,
+    reviewed_at: reviewed ?? null,
+    medically_reviewed_at: reviewedBy?.date ?? null,
+    reviewer: reviewedBy?.name ?? null,
+  };
+}
+
+// Schema.org has one lastReviewed field. Keep the date and reviewer together.
+export function reviewMetadata({ updated, reviewed, reviewedBy }: ReviewDates, team: string) {
+  const modified = updated ? { dateModified: updated } : {};
+  if (reviewedBy && (!reviewed || reviewedBy.date >= reviewed)) {
+    return {
+      ...modified,
+      lastReviewed: reviewedBy.date,
+      reviewedBy: { "@type": "Person", name: reviewedBy.name, jobTitle: reviewedBy.credential },
+    };
+  }
+  return reviewed
+    ? { ...modified, lastReviewed: reviewed, reviewedBy: { "@type": "Organization", name: team } }
+    : modified;
 }

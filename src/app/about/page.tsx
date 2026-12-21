@@ -75,10 +75,10 @@ export default function AboutPage() {
         Editorial &amp; review
       </h2>
       <p className="mt-3 max-w-prose leading-relaxed text-ink/75">
-        Written by {editorial.writtenBy}. Medical review is{" "}
-        {editorial.reviewStatus}. A named clinical reviewer strengthens a
-        reference like this, and we will show the name on every entry the day
-        one is in place rather than imply a review that hasn&apos;t happened.
+        Written by {editorial.writtenBy}. An editorial review records when an
+        editor checked the evidence. The last update records a change to the
+        text. We credit medical review only when we can document the reviewer,
+        their credentials and the date of that review.
       </p>
 
       <h2 className="mt-12 text-2xl font-medium text-plum">

@@ -31,15 +31,10 @@ export const footerNav: readonly NavItem[] = [
   { href: "/terms", label: "Terms of use" },
 ];
 
-/**
- * Editorial byline — a swappable placeholder until a named author/reviewer is
- * assigned. Shown as "Written by" / "Reviewed by" on every monograph.
- */
 export const editorial = {
   writtenBy: "Twenty Residues editorial",
   reviewedBy: "Pending named medical review",
-  /** Reads naturally after "Medical review:" */
-  reviewStatus: "pending; a named reviewer is being assigned",
+  reviewStatus: "pending",
   contact: "corrections@peptides.info",
   questions: "questions@peptides.info",
 } as const;

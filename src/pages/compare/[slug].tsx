@@ -1,4 +1,6 @@
 import type { GetServerSideProps } from "next";
+import { reviewMetadata } from "@/lib/review";
+import { ReviewByline } from "@/components/ReviewByline";
 import Head from "next/head";
 import Link from "next/link";
 import { pairEvidence } from "@/components/PairEvidence";
@@ -16,14 +18,6 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params }) 
   if (!c) return { notFound: true };
   return { props: { c, ...pairEvidence(pairOf(c)), ...compare(loadData(), c, Date.now()) } };
 };
-
-function fmtDate(iso: string) {
-  return new Date(iso + "T00:00:00").toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
 
 export default function ComparisonPage({ c, members, evidenceHtml, record, sides, costs, shared, total }: Props) {
   const [a, b] = members;
@@ -46,8 +40,7 @@ export default function ComparisonPage({ c, members, evidenceHtml, record, sides
       name: title,
       url,
       description: c.summary,
-      lastReviewed: c.updated,
-      dateModified: c.updated,
+      ...reviewMetadata(c, editorial.writtenBy),
       author: { "@type": "Organization", name: editorial.writtenBy },
       about: [a, b].map((p) => ({
         "@type": "Drug",
@@ -405,11 +398,7 @@ export default function ComparisonPage({ c, members, evidenceHtml, record, sides
       </section>
 
       <div className="mt-14 border-t border-line pt-6 text-sm text-muted">
-        <p>
-          Written by {editorial.writtenBy}. Medical review:{" "}
-          {editorial.reviewStatus}.
-        </p>
-        <p className="mt-1">Last updated {fmtDate(c.updated)}.</p>
+        <ReviewByline entry={c} />
         <p className="mt-3">
           Tiers are explained in{" "}
           <Link

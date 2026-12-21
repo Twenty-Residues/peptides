@@ -58,6 +58,11 @@ const recordUrl = field<string>("fixed HTTPS record", v =>
   typeof v === "string" && v.startsWith("https://") && URL.canParse(v) &&
   !/([?&]term=|\/search\b)/i.test(v));
 
+const reviewFields = {
+  updated_at: nullable(date), reviewed_at: nullable(date),
+  medically_reviewed_at: nullable(date), reviewer: nullable(text),
+};
+
 const matched = list(object({
   currency: field<string>("currency code", v => typeof v === "string" && /^[A-Z]{3}$/.test(v)),
   vial_mg: positive, delta_pct: number,
@@ -81,7 +86,7 @@ export const parseData = object({
     mechanism_summary: nullable(text), half_life: nullable(text),
     molecular_weight: nullable(positive), cas: nullable(text), pubchem_id: nullable(integer),
     ruo_only: nullable(bool), regulatory_state: nullable(text),
-    reviewed_at: nullable(date), reviewer: nullable(text),
+    ...reviewFields,
   })),
   sources: list(object({
     id, kind: nullable(choice("label", "rct", "meta_analysis", "animal", "in_vitro", "registry", "monograph")),
@@ -115,7 +120,7 @@ export const parseData = object({
   })),
   comparisons: list(object({
     id, slug, compound_a: id, compound_b: id, compound_c: nullable(id), compound_d: nullable(id),
-    differentiators, authored_by: text, reviewed_at: date,
+    differentiators, authored_by: text, ...reviewFields,
   })),
   jurisdictions: list(object({
     id, region: choice("US", "UK", "EU", "AU", "CA"), compound_id: id,

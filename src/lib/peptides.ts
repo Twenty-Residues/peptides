@@ -54,7 +54,7 @@ export type Supersession = {
 };
 
 /** A named medical reviewer. Never filled with a placeholder. */
-export type Reviewer = { name: string; credential: string };
+export type Reviewer = { name: string; credential: string; date: string };
 
 /** Tiers of the efficacy claims only — what the floor badge should reflect. */
 export function efficacyTiers(p: Peptide): Tier[] {
@@ -186,14 +186,6 @@ const C1A_REVIEW = "2026-12-20";
 const C3B_REVIEW = "2026-12-21";
 const HEALTH_REVIEW = "2026-12-20";
 const DEC_REVIEW = "2026-12-15";
-/**
- * Backfill for `reviewed`. Inferred, not a fresh review: it is the date of the
- * December 2026 status review, the latest re-check each entry's changelog
- * records. That pass re-checked regulatory status and new trials; it did not
- * re-read every claim. The September batch date (REVIEWED) can't be used: it
- * is older than every entry's `updated`, and ten entries were added after it.
- */
-const BACKFILL_REVIEWED = DEC_REVIEW;
 const VERIFIED_LOG: ChangeLogEntry[] = [
   {
     date: REVIEWED,
