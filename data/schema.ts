@@ -96,6 +96,8 @@ export const parseData = object({
     frequency: nullable(text), duration: nullable(text), population: text, source_id: id,
     confidence: choice("unverified", "single_source", "corroborated", "contested"),
     verified_at: nullable(date),
+    // What the record establishes and the nearest wrong conclusion (docs/copy/dose-notes.md).
+    shows: nullable(text), not_shown: nullable(text),
   })),
   reconstitution: list(object({
     id, compound_id: id, vial_mg: positive, diluent: text, diluent_ml: positive,

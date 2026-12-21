@@ -1,6 +1,6 @@
 # Dose record notes: worksheet
 
-One short note per record in `data/records.json` → `dose_rows`, shown under the study name on `/{slug}/dosage`. Edit the drafts below; once you approve them, I'll add the field and display it.
+One short note per record in `data/records.json` → `dose_rows`, shown under the study name on `/{slug}/dosage`. The notes are live as the `shows` and `not_shown` fields on each dose row; edit them in `data/records.json`. A test requires both fields on every row, 30 words or fewer together.
 
 ## The rule for a note
 
@@ -11,11 +11,11 @@ One short note per record in `data/records.json` → `dose_rows`, shown under th
 - **Never phrase anything as an instruction**: no "start at", "should" or "safe".
 - **One note per study is fine.** Rows from the same trial arm set share a note (marked "same as above").
 
-## Proposed field
+## Field
 
-`scope_note: nullable(text)` on each dose row in `data/schema.ts`, rendered as a small muted line under the population in the "Study and population" cell. Rows without a note show nothing.
+`shows` and `not_shown` (both `nullable(text)`) on each dose row in `data/schema.ts`, rendered as two small muted lines under the population in the "Study and population" cell. Rows without a note show nothing.
 
-## Drafts
+## Notes
 
 ### Semaglutide
 
@@ -112,7 +112,7 @@ One short note per record in `data/records.json` → `dose_rows`, shown under th
 
 ## Data problems found while drafting (please confirm)
 
-1. **kpv-38 and mots-c-40 are filed as in-vitro records**, but both studied live mice. On the dosage page they appear under "In vitro" and not "Animal". They should probably move to the animal group.
-2. **The cagrilintide population says "dyslipidaemia"**, which is UK spelling. The site uses US spelling: "dyslipidemia".
+1. **Fixed: kpv-38 and mots-c-40 were filed as in-vitro records**, but both studied live mice. On the dosage page they appear under "In vitro" and not "Animal". Both now set `model: "animal"`.
+2. **Fixed: the cagrilintide population said "dyslipidaemia"**, which is UK spelling. The site uses US spelling: "dyslipidemia".
 3. **Seven records have no duration** (tesamorelin-19 and -20, semax-28, ll-37-34 and -35, kpv-37 and -38). The page shows "Not verified" for these, which is correct; the tesamorelin notes rely on the label, not a trial length.
-4. **"The same weekly target" (semaglutide-2) and "Use for tanning" (afamelanotide)** are inferences from the population fields: the first that the dose matches Study 2, the second that tanning is a likely misreading [NEW CLAIM — VERIFY]. Strike them if you'd rather keep the notes strictly to what the record says.
+4. **"The same weekly target" (semaglutide-2) and "Use for tanning" (afamelanotide)** are inferences from the population fields: the first that the dose matches Study 2, the second confirmed by the editor (2026-12-21): afamelanotide is used for tanning, and the record does not support that use. Strike them if you'd rather keep the notes strictly to what the record says.

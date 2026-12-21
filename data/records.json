@@ -139,7 +139,9 @@
       "tier": 1,
       "confidence": "corroborated",
       "verified_at": "2026-12-16",
-      "second_source_id": "ref-68da66f4fb9230736a18"
+      "second_source_id": "ref-68da66f4fb9230736a18",
+      "shows": "The labeled weekly injection target in adults with obesity or overweight, without type 2 diabetes, over 68 weeks.",
+      "not_shown": "A starting dose; the target was reached through escalation."
     },
     {
       "id": "semaglutide-2",
@@ -156,7 +158,9 @@
       "duration": "68 weeks including escalation",
       "tier": 1,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "The same weekly target studied in adults with type 2 diabetes and BMI ≥27.",
+      "not_shown": "That results transfer from the non-diabetic trials."
     },
     {
       "id": "semaglutide-3",
@@ -173,7 +177,9 @@
       "duration": "68 weeks including escalation",
       "tier": 1,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "The weekly target given alongside an intensive lifestyle program.",
+      "not_shown": "The effect of the drug apart from that program."
     },
     {
       "id": "semaglutide-4",
@@ -190,7 +196,9 @@
       "duration": "64 weeks including escalation",
       "tier": 1,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "The oral daily amount studied over 64 weeks.",
+      "not_shown": "An equivalent to the injection; tablet and injection milligrams are not comparable."
     },
     {
       "id": "tirzepatide-5",
@@ -208,7 +216,9 @@
       "tier": 1,
       "confidence": "corroborated",
       "verified_at": "2026-12-16",
-      "second_source_id": "ref-605e62fe01ed3a11fef1"
+      "second_source_id": "ref-605e62fe01ed3a11fef1",
+      "shows": "Three weekly targets compared in one 72-week trial of adults without type 2 diabetes.",
+      "not_shown": "That the highest arm suits everyone; arms were assigned, not adjusted to response."
     },
     {
       "id": "tirzepatide-6",
@@ -226,7 +236,9 @@
       "tier": 1,
       "confidence": "corroborated",
       "verified_at": "2026-12-16",
-      "second_source_id": "ref-605e62fe01ed3a11fef1"
+      "second_source_id": "ref-605e62fe01ed3a11fef1",
+      "shows": "Three weekly targets compared in one 72-week trial of adults without type 2 diabetes.",
+      "not_shown": "That the highest arm suits everyone; arms were assigned, not adjusted to response."
     },
     {
       "id": "tirzepatide-7",
@@ -244,7 +256,9 @@
       "tier": 1,
       "confidence": "corroborated",
       "verified_at": "2026-12-16",
-      "second_source_id": "ref-605e62fe01ed3a11fef1"
+      "second_source_id": "ref-605e62fe01ed3a11fef1",
+      "shows": "Three weekly targets compared in one 72-week trial of adults without type 2 diabetes.",
+      "not_shown": "That the highest arm suits everyone; arms were assigned, not adjusted to response."
     },
     {
       "id": "tirzepatide-8",
@@ -261,7 +275,9 @@
       "duration": "72 weeks including escalation",
       "tier": 1,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "Two weekly targets studied in adults with type 2 diabetes and BMI ≥27.",
+      "not_shown": "That the SURMOUNT-1 results apply to this group."
     },
     {
       "id": "tirzepatide-9",
@@ -278,7 +294,9 @@
       "duration": "72 weeks including escalation",
       "tier": 1,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "Two weekly targets studied in adults with type 2 diabetes and BMI ≥27.",
+      "not_shown": "That the SURMOUNT-1 results apply to this group."
     },
     {
       "id": "retatrutide-10",
@@ -295,7 +313,9 @@
       "duration": "80 weeks",
       "tier": 1,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "Three weekly targets studied for 80 weeks in adults with obesity, without diabetes.",
+      "not_shown": "An approved dose; retatrutide has no approval."
     },
     {
       "id": "retatrutide-11",
@@ -312,7 +332,9 @@
       "duration": "80 weeks",
       "tier": 1,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "Three weekly targets studied for 80 weeks in adults with obesity, without diabetes.",
+      "not_shown": "An approved dose; retatrutide has no approval."
     },
     {
       "id": "retatrutide-12",
@@ -329,7 +351,9 @@
       "duration": "80 weeks",
       "tier": 1,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "Three weekly targets studied for 80 weeks in adults with obesity, without diabetes.",
+      "not_shown": "An approved dose; retatrutide has no approval."
     },
     {
       "id": "retatrutide-13",
@@ -346,7 +370,9 @@
       "duration": "48 weeks",
       "tier": 2,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "The earlier dose-finding range over 48 weeks.",
+      "not_shown": "The doses carried into phase 3; those are listed separately."
     },
     {
       "id": "retatrutide-14",
@@ -363,7 +389,9 @@
       "duration": "48 weeks",
       "tier": 2,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "The earlier dose-finding range over 48 weeks.",
+      "not_shown": "The doses carried into phase 3; those are listed separately."
     },
     {
       "id": "retatrutide-15",
@@ -380,7 +408,9 @@
       "duration": "48 weeks",
       "tier": 2,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "The earlier dose-finding range over 48 weeks.",
+      "not_shown": "The doses carried into phase 3; those are listed separately."
     },
     {
       "id": "retatrutide-16",
@@ -397,7 +427,9 @@
       "duration": "48 weeks",
       "tier": 2,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "The earlier dose-finding range over 48 weeks.",
+      "not_shown": "The doses carried into phase 3; those are listed separately."
     },
     {
       "id": "aod-9604-17",
@@ -414,7 +446,9 @@
       "duration": "19 days",
       "tier": 3,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "A weight-based oral amount given to obese rats for 19 days.",
+      "not_shown": "A human dose; rat amounts do not scale directly by weight."
     },
     {
       "id": "tesamorelin-18",
@@ -431,7 +465,9 @@
       "duration": "26 weeks",
       "tier": 1,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "The daily amount used with the original 1 mg vial in the trials behind approval.",
+      "not_shown": "The amount for the current formulations, which differ."
     },
     {
       "id": "tesamorelin-19",
@@ -448,7 +484,9 @@
       "duration": null,
       "tier": 1,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "The labeled daily amount for this formulation.",
+      "not_shown": "Interchangeability with the WR formulation or the original vial."
     },
     {
       "id": "tesamorelin-20",
@@ -465,7 +503,9 @@
       "duration": null,
       "tier": 1,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "The labeled daily amount for this formulation.",
+      "not_shown": "Interchangeability with the SV formulation or the original vial."
     },
     {
       "id": "ipamorelin-21",
@@ -482,7 +522,9 @@
       "duration": "Postoperative days 1–7 or until discharge",
       "tier": 2,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "A weight-based intravenous amount given in hospital after bowel surgery.",
+      "not_shown": "Any subcutaneous or outpatient use."
     },
     {
       "id": "bremelanotide-22",
@@ -499,7 +541,9 @@
       "duration": "24 weeks",
       "tier": 1,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "The labeled single as-needed amount in premenopausal women with acquired, generalized HSDD.",
+      "not_shown": "Use in any other population; the label is limited to this group."
     },
     {
       "id": "liraglutide-23",
@@ -516,7 +560,9 @@
       "duration": "56 weeks including escalation",
       "tier": 1,
       "confidence": "single_source",
-      "verified_at": "2026-12-20"
+      "verified_at": "2026-12-20",
+      "shows": "The labeled daily target in adults without type 2 diabetes over 56 weeks.",
+      "not_shown": "A starting dose; the target was reached through escalation."
     },
     {
       "id": "liraglutide-24",
@@ -533,7 +579,9 @@
       "duration": "56 weeks including escalation",
       "tier": 1,
       "confidence": "single_source",
-      "verified_at": "2026-12-20"
+      "verified_at": "2026-12-20",
+      "shows": "The same target studied in adults with type 2 diabetes.",
+      "not_shown": "Comparability with the diabetes-treatment product, which is labeled separately."
     },
     {
       "id": "liraglutide-25",
@@ -550,7 +598,9 @@
       "duration": "56 weeks including escalation",
       "tier": 1,
       "confidence": "single_source",
-      "verified_at": "2026-12-20"
+      "verified_at": "2026-12-20",
+      "shows": "The target studied after a dietary run-in.",
+      "not_shown": "The effect without that run-in."
     },
     {
       "id": "afamelanotide-26",
@@ -567,7 +617,9 @@
       "duration": "3 implants · 180 days of follow-up",
       "tier": 1,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "The implant amount used in adults with erythropoietic protoporphyria, over 180 days.",
+      "not_shown": "Use for tanning or any other condition."
     },
     {
       "id": "afamelanotide-27",
@@ -584,7 +636,9 @@
       "duration": "5 implants · 270 days of follow-up",
       "tier": 1,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "The same implant over a longer, 270-day schedule.",
+      "not_shown": "Use for tanning or any other condition."
     },
     {
       "id": "semax-28",
@@ -601,14 +655,16 @@
       "duration": null,
       "tier": 3,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "A weight-based intranasal amount used to study brain gene expression.",
+      "not_shown": "A human dose, or any clinical effect."
     },
     {
       "id": "cagrilintide-29",
       "compound_id": "cagrilintide",
       "source_id": "ref-841c854f8c41c77773ba",
       "study": "Phase 2 · active arms",
-      "population": "Adults without diabetes with BMI ≥30 or BMI ≥27 with hypertension or dyslipidaemia",
+      "population": "Adults without diabetes with BMI ≥30 or BMI ≥27 with hypertension or dyslipidemia",
       "dose_low": 0.3,
       "dose_high": 0.3,
       "unit": "mg",
@@ -618,14 +674,16 @@
       "duration": "26 weeks including escalation",
       "tier": 2,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "Five weekly targets compared over 26 weeks in adults without diabetes.",
+      "not_shown": "A phase 3 dose; these are dose-finding arms."
     },
     {
       "id": "cagrilintide-30",
       "compound_id": "cagrilintide",
       "source_id": "ref-841c854f8c41c77773ba",
       "study": "Phase 2 · active arms",
-      "population": "Adults without diabetes with BMI ≥30 or BMI ≥27 with hypertension or dyslipidaemia",
+      "population": "Adults without diabetes with BMI ≥30 or BMI ≥27 with hypertension or dyslipidemia",
       "dose_low": 0.6,
       "dose_high": 0.6,
       "unit": "mg",
@@ -635,14 +693,16 @@
       "duration": "26 weeks including escalation",
       "tier": 2,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "Five weekly targets compared over 26 weeks in adults without diabetes.",
+      "not_shown": "A phase 3 dose; these are dose-finding arms."
     },
     {
       "id": "cagrilintide-31",
       "compound_id": "cagrilintide",
       "source_id": "ref-841c854f8c41c77773ba",
       "study": "Phase 2 · active arms",
-      "population": "Adults without diabetes with BMI ≥30 or BMI ≥27 with hypertension or dyslipidaemia",
+      "population": "Adults without diabetes with BMI ≥30 or BMI ≥27 with hypertension or dyslipidemia",
       "dose_low": 1.2,
       "dose_high": 1.2,
       "unit": "mg",
@@ -652,14 +712,16 @@
       "duration": "26 weeks including escalation",
       "tier": 2,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "Five weekly targets compared over 26 weeks in adults without diabetes.",
+      "not_shown": "A phase 3 dose; these are dose-finding arms."
     },
     {
       "id": "cagrilintide-32",
       "compound_id": "cagrilintide",
       "source_id": "ref-841c854f8c41c77773ba",
       "study": "Phase 2 · active arms",
-      "population": "Adults without diabetes with BMI ≥30 or BMI ≥27 with hypertension or dyslipidaemia",
+      "population": "Adults without diabetes with BMI ≥30 or BMI ≥27 with hypertension or dyslipidemia",
       "dose_low": 2.4,
       "dose_high": 2.4,
       "unit": "mg",
@@ -669,14 +731,16 @@
       "duration": "26 weeks including escalation",
       "tier": 2,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "Five weekly targets compared over 26 weeks in adults without diabetes.",
+      "not_shown": "A phase 3 dose; these are dose-finding arms."
     },
     {
       "id": "cagrilintide-33",
       "compound_id": "cagrilintide",
       "source_id": "ref-841c854f8c41c77773ba",
       "study": "Phase 2 · active arms",
-      "population": "Adults without diabetes with BMI ≥30 or BMI ≥27 with hypertension or dyslipidaemia",
+      "population": "Adults without diabetes with BMI ≥30 or BMI ≥27 with hypertension or dyslipidemia",
       "dose_low": 4.5,
       "dose_high": 4.5,
       "unit": "mg",
@@ -686,7 +750,9 @@
       "duration": "26 weeks including escalation",
       "tier": 2,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "Five weekly targets compared over 26 weeks in adults without diabetes.",
+      "not_shown": "A phase 3 dose; these are dose-finding arms."
     },
     {
       "id": "ll-37-34",
@@ -703,7 +769,9 @@
       "duration": null,
       "tier": 2,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "Two topical concentrations applied to venous leg ulcers under compression therapy.",
+      "not_shown": "Any injected or whole-body amount."
     },
     {
       "id": "ll-37-35",
@@ -720,7 +788,9 @@
       "duration": null,
       "tier": 2,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "Two topical concentrations applied to venous leg ulcers under compression therapy.",
+      "not_shown": "Any injected or whole-body amount."
     },
     {
       "id": "thymosin-beta-4-36",
@@ -737,7 +807,9 @@
       "duration": "28 days",
       "tier": 2,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "An eye-drop concentration studied for 28 days in moderate to severe dry eye.",
+      "not_shown": "Any injected amount; this is an eye-drop formulation."
     },
     {
       "id": "kpv-37",
@@ -754,7 +826,9 @@
       "duration": null,
       "tier": 3,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "A concentration applied to intestinal cells in a dish.",
+      "not_shown": "Any amount a person or animal would take."
     },
     {
       "id": "kpv-38",
@@ -772,7 +846,9 @@
       "tier": 3,
       "confidence": "single_source",
       "verified_at": "2026-12-16",
-      "model": "animal"
+      "model": "animal",
+      "shows": "A concentration in drinking water for mice with induced colitis.",
+      "not_shown": "How much each mouse received; that depends on water intake."
     },
     {
       "id": "mots-c-39",
@@ -789,7 +865,9 @@
       "duration": "24 and 72 hours",
       "tier": 3,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "A concentration applied to human kidney cells for up to 72 hours.",
+      "not_shown": "Any amount a person or animal would take."
     },
     {
       "id": "mots-c-40",
@@ -807,7 +885,9 @@
       "tier": 3,
       "confidence": "single_source",
       "verified_at": "2026-12-16",
-      "model": "animal"
+      "model": "animal",
+      "shows": "A weight-based injected amount given to male mice for 7 days.",
+      "not_shown": "A human dose; mouse amounts do not scale directly by weight."
     },
     {
       "id": "thymosin-alpha-1-41",
@@ -824,7 +904,9 @@
       "duration": "7 days",
       "tier": 2,
       "confidence": "single_source",
-      "verified_at": "2026-12-16"
+      "verified_at": "2026-12-16",
+      "shows": "An amount given alongside standard care to adults in intensive care with severe sepsis.",
+      "not_shown": "Use outside intensive care or for other conditions."
     }
   ],
   "reconstitution": [
