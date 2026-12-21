@@ -201,7 +201,7 @@ export default function TherapyMapPage() {
           If a provider offers these
         </h2>
         <p className="mt-2 max-w-prose text-ink/75">
-          We name no clinics and take no referral fees, so we cannot tell you
+          We name no clinics and take no clinic referral fees, so we cannot tell you
           where to go. We can tell you what separates a provider reading the
           evidence from one reading a sales script. Four questions do most of
           the work.
