@@ -1,96 +1,51 @@
 # peptides.info
 
-A plain-language, research-grade reference for peptides — "Examine for peptides."
-Every claim is graded by how well it's proven (the Standard) and cited to a fixed
-record. We sell nothing.
+[Peptides.info](https://peptides.info) is an independent reference for peptide research. Each monograph connects individual claims to evidence tiers and source records. A tier describes the evidence behind a claim. A well-designed trial can still have a negative result.
 
-Next.js 16 (App Router and Pages Router) · TypeScript · Tailwind CSS v4 · Node ≥ 22.6.
+[Read the methodology](https://peptides.info/methodology) · [Report a correction](https://github.com/Twenty-Residues/peptides/issues/new?template=correction.yml) · [Contribute](CONTRIBUTING.md)
 
-## What's here
+## Run locally
 
-- **Catalog** of peptides, each an Examine-style monograph: verdict → research
-  snapshot → how it works → tiered evidence matrix → safety → regulatory status →
-  FAQ → references, with a written-by / reviewed-by / last-updated footer.
-- **Compare** (`/compare`) links to head-to-head pages at `/compare/a-vs-b`.
-  [Pair narratives](data/reviews.ts) and [comparison rows and FAQs](src/lib/comparisons.ts)
-  cite monograph records or explicit comparison studies. [Source lookup](data/sources.ts)
-  uses fixed identifiers so editing a display label cannot redirect a citation.
-- **The Standard** (`/methodology`) — claim-level evidence tiering:
-  - **Tier 1** — regulatory approval or a pivotal / Phase 3 RCT
-  - **Tier 2** — human clinical short of pivotal (Phase 2 RCT, cohort, open-label)
-  - **Tier 3** — preclinical (animal / in-vitro)
-  - **Tier 4** — emerging (early signals, theory, community)
-- **Trust layer** — `/about`, sourcing & review policy, corrections path, and a
-  no-conflict-of-interest statement.
-- **SEO** — dynamic sitemap, robots, canonicals, JSON-LD (MedicalWebPage,
-  FAQPage, BreadcrumbList, Dataset, Organization), and a branded OG image.
-
-## Editing the catalog
-
-All content lives in [`src/lib/peptides.ts`](src/lib/peptides.ts). Every `href`
-must point to a **fixed record** (PMID / PMCID / DOI / label) — never a search
-query. The build enforces this:
-
-```bash
-npm run check:sources
-```
-
-The catalog check loads the real data and verifies its structure: unique
-slugs, every claim tiered and cited to a known record host (PubMed, PMC, DOI,
-FDA label, ClinicalTrials.gov, UniProt), regulatory claims and status tags in
-agreement, every entry in a browse category, real dates, valid sequences.
-Missing sections (safety, FAQs, sequence) and uncited Tier 4 absence claims
-are warnings, written as an editor's worklist to
-[`docs/catalog-check.md`](docs/catalog-check.md). Commit the regenerated file;
-CI fails if it is stale:
-
-```bash
-npm run check:catalog       # regenerate docs/catalog-check.md
-npm run check:catalog:ci    # errors only, no write
-```
-
-Copy is held to [`VOICE.md`](VOICE.md). The voice check audits hooks,
-summaries, dashes, banned words, and dosing language across the catalog and
-the site's own page copy, and writes a worklist to
-[`docs/voice-check.md`](docs/voice-check.md). Commit the regenerated worklist;
-CI fails if it is stale or if any rule is broken outright:
-
-```bash
-npm run check:voice       # regenerate docs/voice-check.md
-npm run check:voice:ci    # strict: exit 1 on any "fix" finding
-npm run check             # sources + catalog + voice, what `build` runs first
-```
-
-Citations are re-fetched weekly by the `Citation links` workflow (and on
-demand with `npm run check:links`); a 404, a DNS failure, or a redirect to a
-search page fails the run.
-
-## Develop
-
-Use Node 22 with the npm version pinned in `package.json` to match CI.
-Python 3 runs the production crawl.
+Use Node 22, the npm version pinned in [package.json](package.json), and Python 3 for the production crawl. From the repository root, run the following commands and open [localhost:3000](http://localhost:3000).
 
 ```bash
 npm ci --strict-allow-scripts
 npm run dev
 ```
 
-## Test
+## Where to make a change
 
-Unit tests for the catalog helpers (evidence floor, snapshot, card projection,
-categories, related entries) run on Node's test runner via `tsx`:
+The site uses Next.js 16, TypeScript and Tailwind CSS v4. The [App Router](src/app) serves the catalog, comparison index, news, methodology and dataset routes. The [Pages Router](src/pages) serves individual monographs and comparisons, study records and price pages.
+
+| Task | Files |
+| --- | --- |
+| Edit monograph claims, references, regulatory summaries or changelogs | [Peptides](src/lib/peptides.ts) and [evidence tiers](src/lib/evidence.tsx) |
+| Check the evidence summary shown across pages | [Glances](src/lib/glances.ts) and [excerpt resolution](src/lib/resolve-glance.ts) |
+| Record news and its effect on existing claims | [News](src/lib/news.ts) and [supersession checks](src/lib/supersession.ts) |
+| Edit comparison narratives, difference rows or FAQs | [Pair narratives](data/reviews.ts), [comparisons](src/lib/comparisons.ts) and [source lookup](data/sources.ts) |
+| Maintain study and regional records | [Structured records](data/records.json), [study coverage](data/studies.ts) and [regional validation](data/regions.ts) |
+| Trace how records reach pages | [Catalog assembly](data/catalog.ts), [comparison projection](data/comparison.ts) and [data contract](DATA_CONTRACT.md) |
+| Change discovery or search | [Index](src/lib/search.ts), [synonyms](src/lib/synonyms.ts), [scoring](src/lib/searchScoring.ts) and [sitemap](src/app/sitemap.ts) |
+
+## Checks
 
 ```bash
 npm test
+npm run typecheck
+npm run lint
+npm run build
+npm run check:graph
 ```
 
-## Build
+The production build runs `npm run check` before Next.js. This validates structured records, commerce rules, fixed citations, the catalog, review freshness, supersession and voice. The crawl needs a successful production build. Use `npm start` to inspect it locally.
 
-```bash
-npm run build && npm start
-```
+[CI](.github/workflows/ci.yml) also checks generated worklists. See [contribution standards](CONTRIBUTING.md) for regeneration and review requirements. The [weekly citation workflow](.github/workflows/links.yml) runs separately because it contacts external publishers.
 
-The build runs structured data, commerce, source, catalog, review, supersession and voice checks before Next.js. CI also checks worklist drift, tests, types, lint and the production crawl. Run `npm run check:graph` after building to reproduce the crawl.
+## Dataset and licensing
+
+The [dataset page](https://peptides.info/data) offers claims in JSON and CSV, plus monographs and news in JSON. [Dataset helpers](src/lib/dataset.ts) derive these downloads from the editorial records. Use the JSON header’s `version` and `citation` fields when citing a release.
+
+The published dataset carries [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit Twenty Residues, link to the dataset and license, and indicate any changes. This grant covers the published dataset. The repository currently has no separate software license. Check the rights for third-party material with its publisher.
 
 ## Dependency and release checks
 
