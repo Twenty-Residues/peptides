@@ -38,3 +38,5 @@ npm run check:supersession
 Use `npm run check:review` to inspect current review ages. CI excludes this dated report from drift detection and runs the freshness check independently.
 
 Run the [local checks](README.md#checks). For citation changes, run `npm run check:links` and inspect the records themselves. Document the affected pages, test results and any unresolved warnings in the PR.
+
+For an optional keyboard check at desktop and mobile widths, start the production build with `npm start`. In another terminal with Python Playwright and Chromium installed, run `python3 scripts/test_search_palette.py http://localhost:3000`.
