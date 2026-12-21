@@ -15,6 +15,16 @@ import { site } from "./site";
  * can never disagree with the site.
  */
 
+export const DATASET_CREATOR = { "@type": "Organization", name: site.org, url: site.url };
+
+export function dataDownload(path: string) {
+  return {
+    "@type": "DataDownload",
+    contentUrl: `${site.url}/data/${path}`,
+    encodingFormat: path.endsWith(".csv") ? "text/csv" : "application/json",
+  };
+}
+
 export const DATASET_LICENSE = {
   name: "CC BY 4.0",
   url: "https://creativecommons.org/licenses/by/4.0/",

@@ -3,7 +3,9 @@ import Link from "next/link";
 import {
   citation,
   claimRows,
+  DATASET_CREATOR,
   DATASET_LICENSE,
+  dataDownload,
   datasetVersion,
   dataFiles,
   newsRows,
@@ -34,7 +36,7 @@ export default function DataPage() {
     url: `${site.url}/data`,
     version,
     license: DATASET_LICENSE.url,
-    creator: { "@type": "Organization", name: site.org, url: site.url },
+    creator: DATASET_CREATOR,
     isAccessibleForFree: true,
     keywords: [
       "peptides",
@@ -48,11 +50,7 @@ export default function DataPage() {
       "Regulatory status",
       "Source record",
     ],
-    distribution: FILES.map((f) => ({
-      "@type": "DataDownload",
-      contentUrl: `${site.url}/data/${f.path}`,
-      encodingFormat: f.path.endsWith(".csv") ? "text/csv" : "application/json",
-    })),
+    distribution: FILES.map(f => dataDownload(f.path)),
   };
 
   const tierCounts = [1, 2, 3, 4].map(

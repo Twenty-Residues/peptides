@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DATASET_CREATOR, DATASET_LICENSE, dataDownload } from "@/lib/dataset";
+import { site } from "@/lib/site";
 import { catalogCard } from "@/lib/discovery";
 import { peptides } from "@/lib/peptides";
 import { CatalogExplorer } from "@/components/CatalogExplorer";
@@ -22,13 +24,13 @@ export default async function CatalogPage({
   const datasetJsonLd = {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: "Peptides.info catalog",
+    name: `${site.name} catalog`,
     description:
       "A catalog of research peptides with claim-level, tiered, cited evidence (the Standard).",
-    url: "https://peptides.info/peptides",
-    creator: { "@type": "Organization", name: "Peptides.info" },
-    license: "https://creativecommons.org/licenses/by/4.0/",
-    distribution: { "@type": "DataDownload", contentUrl: "https://peptides.info/data/claims.json", encodingFormat: "application/json" },
+    url: `${site.url}/peptides`,
+    creator: DATASET_CREATOR,
+    license: DATASET_LICENSE.url,
+    distribution: dataDownload("claims.json"),
     variableMeasured: "Evidence tier (1–4) per claim",
   };
 

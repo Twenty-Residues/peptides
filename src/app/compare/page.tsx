@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CompareTable } from "@/components/CompareTable";
 import { compareGroups } from "@/lib/compare";
 import { comparisons, pairOf } from "@/lib/comparisons";
+import { DATASET_CREATOR } from "@/lib/dataset";
 import { site } from "@/lib/site";
 
 const description =
@@ -19,10 +20,10 @@ export default function ComparePage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: "Peptides.info comparison table",
+    name: `${site.name} comparison table`,
     description,
     url: `${site.url}/compare`,
-    creator: { "@type": "Organization", name: site.name },
+    creator: DATASET_CREATOR,
     variableMeasured: [
       "Strongest current claim tier (1–4)",
       "Human research",
