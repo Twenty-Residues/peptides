@@ -2,6 +2,7 @@ import { perMg } from "./prices";
 import { pairOf, type Comparison } from "../src/lib/comparisons";
 import { snapshot } from "../src/lib/peptides";
 import { editorial } from "../src/lib/site";
+import { reviewFields } from "../src/lib/review";
 import { halfLives, researchUses } from "./reviews";
 import type { Data } from "./schema";
 import { amount, studies } from "./studies";
@@ -69,7 +70,7 @@ export function compare(data: Data, c: Comparison, now: number) {
   const delta = costs.map(({ currency, vial_mg, delta_pct }) => ({ currency, vial_mg, delta_pct }));
   const record: Data["comparisons"][number] = {
     id: c.slug, slug: c.slug, compound_a: c.pair[0], compound_b: c.pair[1],
-    compound_c: null, compound_d: null, authored_by: editorial.writtenBy, reviewed_at: c.updated,
+    compound_c: null, compound_d: null, authored_by: editorial.writtenBy, ...reviewFields(c),
     differentiators: {
       mechanism_divergence: c.mechanism, stacking_notes: c.combination,
       choose_a_if: c.focusA, choose_b_if: c.focusB, overlap_score: score,

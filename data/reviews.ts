@@ -1,3 +1,5 @@
+import type { ReviewDates } from "../src/lib/review";
+
 // These describe research questions, including mechanistic endpoints. They
 // do not imply the same clinical indication or a positive trial result.
 const weight = "Weight management";
@@ -31,8 +33,7 @@ export const researchUses: Record<string, readonly string[]> = {
   "melanotan-ii": ["Sexual response", "Pigmentation", "Toxicity reports"],
 };
 
-export type Review = {
-  updated?: string;
+export type Review = ReviewDates & {
   pair: [string, string];
   hook: string;
   summary: string;

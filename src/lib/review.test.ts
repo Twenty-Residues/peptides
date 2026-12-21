@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { peptides } from "./peptides";
 import {
   checkReview,
+  reviewFields,
+  reviewMetadata,
   reviewAgeDays,
   reviewOverdue,
   REVIEW_ERROR_DAYS,
@@ -67,9 +69,9 @@ test("rows come back oldest review first", () => {
 test("a Tier 1–2 claim without a named reviewer warns; Tier 3–4 alone does not", () => {
   assert.match(checkReview([entry({ claims: [claim(2)] })], today).warnings[0], /no named medical reviewer/);
   assert.deepEqual(checkReview([entry({ claims: [claim(3), claim(4)] })], today).warnings, []);
-  const named = entry({ claims: [claim(1)], reviewedBy: { name: "N", credential: "MD" } });
+  const named = entry({ claims: [claim(1)], reviewedBy: { name: "N", credential: "MD", date: today } });
   assert.deepEqual(checkReview([named], today).warnings, []);
-  const blank = entry({ reviewedBy: { name: " ", credential: "MD" } });
+  const blank = entry({ reviewedBy: { name: " ", credential: "MD", date: today } });
   assert.match(checkReview([blank], today).errors[0], /name and a credential/);
 });
 
@@ -79,4 +81,39 @@ test("the real catalog passes the review check", () => {
   for (const p of peptides) {
     assert.ok(!p.updated || p.reviewed >= p.updated, `${p.slug}: reviewed before updated`);
   }
+});
+
+test("a medical byline requires its own valid review date for the current text", () => {
+  for (const date of [undefined, "2026-02-30", "2026-12-16", "2026-11-30"]) {
+    const reviewedBy = { name: "Fixture", credential: "Test", date };
+    assert.match(checkReview([entry({ reviewedBy })], today).errors.join(), /medical review/);
+  }
+});
+
+test("missing review dates stay missing even when a modification is known", () => {
+  assert.deepEqual(reviewMetadata({}, "Editorial"), {});
+  assert.deepEqual(reviewMetadata({ updated: today }, "Editorial"), { dateModified: today });
+  assert.deepEqual(reviewFields({ slug: "pair" }, today), {
+    updated_at: null, reviewed_at: null, medically_reviewed_at: null, reviewer: null,
+  });
+  assert.throws(() => reviewFields({ slug: "pair", updated: "2026-02-30" }, today), /invalid/);
+  assert.throws(() => reviewFields({ slug: "pair", reviewed: "2026-12-16" }, today), /future/);
+});
+
+test("review metadata pairs dates with the correct reviewer and keeps the edit date", () => {
+  const updated = "2026-12-01";
+  const reviewed = "2026-12-10";
+  const reviewedBy = { name: "Fixture", credential: "Test", date: today };
+  const page = { slug: "pair", updated, reviewed, reviewedBy };
+  assert.deepEqual(reviewFields(page, today), {
+    updated_at: updated, reviewed_at: reviewed, medically_reviewed_at: today, reviewer: "Fixture",
+  });
+  assert.deepEqual(reviewMetadata(page, "Editorial"), {
+    dateModified: updated, lastReviewed: today,
+    reviewedBy: { "@type": "Person", name: "Fixture", jobTitle: "Test" },
+  });
+  assert.deepEqual(reviewMetadata({ ...page, reviewedBy: { ...reviewedBy, date: updated } }, "Editorial"), {
+    dateModified: updated, lastReviewed: reviewed,
+    reviewedBy: { "@type": "Organization", name: "Editorial" },
+  });
 });

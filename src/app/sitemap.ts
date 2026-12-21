@@ -31,14 +31,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const headToHead: MetadataRoute.Sitemap = comparisons.map((c) => ({
     url: `${base}/compare/${c.slug}`,
-    lastModified: new Date(c.updated),
+    lastModified: c.updated ? new Date(c.updated) : undefined,
     changeFrequency: "monthly",
     priority: 0.7,
   }));
 
   const stories: MetadataRoute.Sitemap = news.map((n) => ({
     url: `${base}/news/${n.slug}`,
-    lastModified: new Date(n.updated ?? n.published),
+    lastModified: n.updated ? new Date(n.updated) : undefined,
     changeFrequency: "weekly",
     priority: 0.7,
   }));

@@ -29,7 +29,7 @@ export async function generateMetadata({
       description: s.dek,
       type: "article",
       publishedTime: s.published,
-      modifiedTime: s.updated ?? s.published,
+      modifiedTime: s.updated,
     },
   };
 }
@@ -93,7 +93,7 @@ export default async function StoryPage({
       description: s.dek,
       url,
       datePublished: s.published,
-      dateModified: s.updated ?? s.published,
+      dateModified: s.updated,
       articleSection: CATEGORY_LABEL[s.category],
       author: { "@type": "Organization", name: editorial.writtenBy },
       publisher: { "@type": "Organization", name: site.name, url: site.url },

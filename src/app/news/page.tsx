@@ -34,7 +34,7 @@ export default function NewsIndex() {
       headline: s.title,
       url: `${site.url}/news/${s.slug}`,
       datePublished: s.published,
-      dateModified: s.updated ?? s.published,
+      dateModified: s.updated,
     })),
   };
 

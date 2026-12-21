@@ -1,4 +1,5 @@
 import { compare } from "./comparison";
+import { reviewFields } from "../src/lib/review";
 import { halfLives } from "./reviews";
 import { applyOverrides } from "./ingestion";
 import overrides from "./price-overrides.json";
@@ -39,7 +40,7 @@ export function loadData(input: unknown = records, changes: unknown = input === 
   const compounds = peptides.map(p => ({
     id: p.slug, slug: p.slug, name: p.name, aliases: p.aka ?? [], class: p.class,
     mechanism_summary: p.mechanism ?? null, regulatory_state: p.regulatory?.status ?? null,
-    reviewed_at: p.reviewed, reviewer: p.reviewedBy?.name ?? null,
+    ...reviewFields(p),
     half_life: halfLives[p.slug]?.value ?? null, molecular_weight: null, cas: null, pubchem_id: null, ruo_only: null,
   }));
   // Allow enrichment without changing identity, byline or editorial facts.
@@ -49,7 +50,7 @@ export function loadData(input: unknown = records, changes: unknown = input === 
     const row = supplements.get(c.id);
     if (!row) return c;
     for (const key of ["slug", "name", "class", "aliases", "mechanism_summary",
-      "regulatory_state", "reviewed_at", "reviewer"] as const) {
+      "regulatory_state", "updated_at", "reviewed_at", "medically_reviewed_at", "reviewer"] as const) {
       if (JSON.stringify(row[key]) !== JSON.stringify(c[key]))
         throw new Error(c.id + ": editorial mismatch in " + key);
     }
