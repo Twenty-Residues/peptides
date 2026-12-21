@@ -214,6 +214,12 @@ The top-level evidence fields preserve the full monograph history. `current_evid
 
 The [anatomy guide](src/lib/anatomy.tsx) uses the monograph’s existing server-rendered strip. Number linear residues from one within the displayed chain, excluding terminal groups. Preserve D prefixes, modified residues and grouped runs. The explanations describe residue chemistry, not clinical effects. For the eight reviewed schematics, use only documented sites with the diagram’s numbering. A changed source or unsupported description leaves the text and note in place without a guide. Keep the controls out of cards, search and catalog data.
 
+## E2A selected evidence timelines
+
+The [timeline records](src/lib/evidence-timeline.ts) add source dates to semaglutide, thymosin alpha-1 and Dihexa. Use the [date verification table](docs/evidence-timeline.md) for precision and provenance. Source keys identify events within a monograph. Resolve references on the server after D4 validation. Link a superseded claim to its replacement and a journal notice to the exact affected paper. Retain the notice on the original row. The retracted mechanism paper is historical only.
+
+The page receives static history markup and archive metadata. Keep the original D4 card on all other pages and when timeline validation fails at request time. Preserve the archive, correction anchor and editorial dates. Recheck the pilot review lock when updating the monograph.
+
 ## E1 study maps
 
 The [study map](src/lib/study-map.ts) replaces the first two rows of the monograph overview for retatrutide, MOTS-c and Dihexa. It resolves current claim excerpts against fixed source records and reuses the cited D1 passages. Dihexa’s two journal notices appear as separate rows ahead of the independent study. Never present an affected paper as a new result. A registry entry cannot stand in for a treatment outcome.

@@ -1,3 +1,4 @@
+import { resolveTimeline } from "../src/lib/evidence-timeline";
 import { checkStudyMaps } from "../src/lib/study-map";
 import { checkHistory } from "../src/lib/evidence-history";
 import { checkGlances } from "../src/lib/resolve-glance";
@@ -14,6 +15,7 @@ checkCoverage(data);
 checkGlances(peptides);
 checkStudyMaps(peptides);
 checkHistory(peptides);
+for (const p of peptides) resolveTimeline(p);
 checkRegions(data);
 checkPriceSources(data);
 if (editorialPairs.length !== data.comparisons.length) throw new Error("Unreviewed comparison");
