@@ -83,6 +83,8 @@ const ALLOW = [
   ["src/app/map/page.tsx", "seller&apos;s figure for contents we cannot verify. A price sitting"],
   ["src/app/map/page.tsx", 'href="/prices"'],
   ["src/app/map/page.tsx", "and its own disclosure, once enough sellers publish both a price"],
+  // Privacy page: names the price tables where vendor clicks are counted.
+  ["src/app/privacy/page.tsx", "On the price tables, Vercel Web Analytics counts outbound vendor"],
 ];
 
 const files = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" })
