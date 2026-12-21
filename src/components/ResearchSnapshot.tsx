@@ -4,6 +4,8 @@ import { statusGloss } from "../lib/copy";
 import { TIERS, type Tier } from "../lib/evidence";
 import { snapshot, type Peptide, type Snapshot } from "../lib/peptides";
 import { glanceFor, type ResolvedGlance } from "../lib/resolve-glance";
+import { studyMapFor, type StudyMapData } from "../lib/study-map";
+import { StudyMap } from "./StudyMap";
 import { Finding, Icon } from "./EvidenceFinding";
 
 type Props = {
@@ -13,9 +15,10 @@ type Props = {
   reviewed: string;
   overdue: boolean;
   glance: ResolvedGlance;
+  map: StudyMapData | null;
 };
 
-function EvidenceGlance({ snap, entry, label, reviewed, overdue, glance: g }: Props) {
+function EvidenceGlance({ snap, entry, label, reviewed, overdue, glance: g, map }: Props) {
   const date = new Date(reviewed + "T00:00:00Z").toLocaleDateString("en-US", {
     month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
   });
@@ -47,7 +50,8 @@ function EvidenceGlance({ snap, entry, label, reviewed, overdue, glance: g }: Pr
           </span>
         </div>}
       </div>
-      {g.notices.length > 0 && (
+      {map && <StudyMap map={map} />}
+      {!map && g.notices.length > 0 && (
         <div className="border-b border-line bg-caution-bg px-4 py-3 sm:px-6">
           <strong className="mb-1 flex items-center gap-2 font-semibold text-caution">
             <Icon name="notice" /> Publication history
@@ -56,7 +60,7 @@ function EvidenceGlance({ snap, entry, label, reviewed, overdue, glance: g }: Pr
         </div>
       )}
       <dl className="divide-y divide-line px-4 sm:px-6">
-        {rows.map(([key, title]) => (
+        {rows.map(([key, title]) => map && (key === "human" || key === "trial") ? null : (
           <div key={key} className="grid gap-1 py-3 sm:grid-cols-[11.5rem_1fr] sm:gap-3">
             <dt className="flex items-start gap-2 font-semibold text-plum">
               <span className="mt-0.5 text-plum-500"><Icon name={key} /></span>{title}
@@ -105,7 +109,8 @@ export function researchSnapshot(p: Peptide, entry: Entry, label: string, floor:
     return {
       headerTier: null,
       html: renderToStaticMarkup(
-        <EvidenceGlance snap={snap} entry={entry} label={label} reviewed={p.reviewed} overdue={overdue} glance={glance} />
+        <EvidenceGlance snap={snap} entry={entry} label={label} reviewed={p.reviewed} overdue={overdue}
+          glance={glance} map={studyMapFor(p, glance)} />
       ),
     };
   }

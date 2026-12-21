@@ -1,3 +1,4 @@
+import { checkStudyMaps } from "../src/lib/study-map";
 import { checkHistory } from "../src/lib/evidence-history";
 import { checkGlances } from "../src/lib/resolve-glance";
 import { peptides } from "../src/lib/peptides";
@@ -11,6 +12,7 @@ const data = loadData();
 for (const warning of validate(data)) console.warn(warning);
 checkCoverage(data);
 checkGlances(peptides);
+checkStudyMaps(peptides);
 checkHistory(peptides);
 checkRegions(data);
 checkPriceSources(data);
