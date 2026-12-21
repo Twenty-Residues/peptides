@@ -4,10 +4,16 @@ import { checkHistory, resolveHistory, selections } from "./evidence-history";
 import { monographReferences } from "./monograph-references";
 import { getPeptide, peptides } from "./peptides";
 
-test("only six pilots have selected history and same-day notes retain distinct identities", () => {
+test("all monographs have selected history and same-day notes retain distinct identities", () => {
   checkHistory(peptides);
-  assert.deepEqual(peptides.filter(p => resolveHistory(p)).map(p => p.slug).sort(),
-    ["aod-9604", "dihexa", "ll-37", "mots-c", "retatrutide", "thymosin-alpha-1"]);
+  assert.deepEqual(Object.keys(selections).sort(), peptides.map(p => p.slug).sort());
+  for (const p of peptides) {
+    const history = resolveHistory(p)!;
+    assert.ok(history.current.trim() && history.links.length);
+    const note = p.changelog!.find(n => n.id === selections[p.slug].id)!;
+    assert.equal(history.date, note.date);
+    assert.doesNotMatch(note.note, /^Copy edited/);
+  }
   const p = getPeptide("retatrutide")!;
   const history = resolveHistory(p)!;
   assert.equal(p.changelog!.filter(c => c.date === history.date).length, 2);
@@ -63,4 +69,38 @@ test("invalid archives, stale summaries and superseded entries fail validation",
   assert.throws(() => resolveHistory({ ...p, changelog: [{ ...selected, date: "2099-01-01" }] }), /archive date/);
   assert.throws(() => resolveHistory({ ...p, reviewed: "2000-01-01" }), /review date/);
   assert.throws(() => resolveHistory({ ...p, supersededBy: { href: "/news", note: "Replaced." } }), /superseded/);
+});
+
+test("safety changes retain the product, population and limits of the original evidence", () => {
+  const current = (slug: string) => resolveHistory(getPeptide(slug)!)!.current;
+  assert.match(current("semaglutide"), /Wegovy tablets.*breastfeeding/);
+  assert.match(current("tirzepatide"), /oral hormonal contraceptives/);
+  assert.match(current("selank"), /diazepam in rats.*cannot predict/);
+  assert.match(current("ghk-cu"), /no significant advantage/);
+  assert.match(current("bremelanotide"), /premenopausal.*did not differ significantly/);
+  assert.match(current("ipamorelin"), /no established causal link/);
+  assert.match(current("sermorelin"), /lacked a control group/);
+  assert.match(current("thymosin-beta-4"), /cannot rule out rare or delayed harm/);
+});
+
+test("registrations and studies of different products stay distinct", () => {
+  const tb = resolveHistory(getPeptide("tb-500")!)!;
+  assert.match(tb.current, /no posted results.*do not measure tendon/);
+  assert.match(resolveHistory(getPeptide("kpv")!)!.current, /different peptide/);
+  assert.match(resolveHistory(getPeptide("epithalon")!)!.current, /different preparation/);
+  assert.match(resolveHistory(getPeptide("bpc-157")!)!.current, /no posted results/);
+});
+
+test("missing support for any selected passage blocks publication", () => {
+  const p = getPeptide("bpc-157")!;
+  const event = structuredClone(selections[p.slug]);
+  event.records.pop();
+  assert.throws(() => resolveHistory(p, event), /citation mismatch/);
+});
+
+test("registry history cannot omit the trial or repeat a passage", () => {
+  const p = getPeptide("bpc-157")!;
+  const event = selections[p.slug];
+  assert.throws(() => resolveHistory(p, { ...event, fields: ["interactions"] }), /registry status/);
+  assert.throws(() => resolveHistory(p, { ...event, fields: ["trial", "trial"] }), /duplicate passage/);
 });
