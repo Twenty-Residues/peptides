@@ -28,6 +28,8 @@ type Notice = Line & {
 export type Glance = {
   readonly slug: Peptide["slug"];
   readonly reviewedWith: string; // ISO day, must equal Peptide.reviewed at publish
+  // Optional precision for intervention reports with an unresolved trial question.
+  readonly searchCue?: "Human safety study" | "Active comparator";
   readonly human: Research;
   readonly trial: Trial;
   readonly longTerm: Limit;
@@ -522,6 +524,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "aod-9604",
+    searchCue: "Human safety study",
     reviewedWith: "2026-12-21",
     human: {
       basis: "intervention",
@@ -1062,6 +1065,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "selank",
+    searchCue: "Active comparator",
     reviewedWith: "2026-12-21",
     human: {
       basis: "intervention",

@@ -176,7 +176,11 @@ The build still rejects missing or invalid D1 records and superseded entries. De
 
 [Discovery cards](src/lib/discovery.ts) project current Compare evidence on the server. Full catalog cards pair the human research line with the trial line. Compact cards show a complete trial line or the human line when the trial needs more context. Publication notices take precedence on both layouts. Review the compact selection whenever changing a D1 line. The catalog keeps the original hook, aliases and tags for matching. No support excerpts or source records are required by the card renderer.
 
-Keep the relative monograph link and direct status footer for generated sequence previews. Check the preview palette against the current tier after any supersession. The search palette, social images and exports use their existing projections.
+Keep the relative monograph link and direct status footer for generated sequence previews. Check the preview palette against the current tier after any supersession. Social images and exports use their existing projections.
+
+## D3B live search
+
+The server builds peptide subtitles from D1. Publication notices take priority, then observational research, then trial registration. A registration alone says nothing about results. For intervention reports with an unresolved question, editors can select a more specific searchCue when the cited record supports it. Recheck that choice with the monograph. The badge uses the current Compare tier. The search index keeps the original hook in keywords. Only the subtitle and tier strings reach the existing display slots. Search scoring, nonpeptide entries and sequence previews are independent of these subtitles.
 
 ## OPEN QUESTIONS
 
