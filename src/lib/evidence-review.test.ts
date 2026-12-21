@@ -97,3 +97,35 @@ test("melanotan II serious events have individual citations", () => {
   assert.match(safetyText("melanotan-ii", "23121206"), /rhabdomyolysis/);
   assert.match(safetyText("melanotan-ii", "NCT07437560"), /pregnancy and breastfeeding/);
 });
+
+test("TRIUMPH-4 safety counts stay separate from the contraceptive and outcomes trials", () => {
+  const knee = safetyText("retatrutide", "NCT05931367");
+  assert.match(knee, /14 of 147.*16 of 148.*3 of 149.*72 weeks/);
+  assert.match(safetyText("retatrutide", "NCT06039826"), /postmenopausal.*no posted results/);
+  assert.match(safetyText("retatrutide", "NCT06383390"), /kidney.*no posted results/);
+});
+
+test("cagrilintide separates serious events, stopping treatment and withdrawal", () => {
+  assert.match(safetyText("cagrilintide", "NCT03856047"), /week 32.*6 of 101.*4 of 101.*3 of 101/);
+  assert.match(safetyText("cagrilintide", "34798060"), /706.*73 stopped.*29 withdrew/);
+  assert.match(safetyText("cagrilintide", "NCT05567796"), /two-year extension/);
+  assert.match(safetyText("cagrilintide", "NCT06207877"), /CagriSema.*cannot isolate/);
+});
+
+test("CJC-1295 and sermorelin distinguish hormone measurements from clinical outcomes", () => {
+  assert.match(safetyText("cjc-1295", "16352683"), /DAC.*28 and 49 days.*Neither trial included ipamorelin/);
+  const status = getPeptide("sermorelin")!.regulatory!;
+  assert.match(status.source!.href, /2013-04827\.htm$/);
+  assert.match(status.detail, /2008.*June 18, 2009.*2013/);
+  assert.match(safetyText("sermorelin", "9005976"), /Eleven men.*six weeks/);
+  assert.match(safetyText("sermorelin", "3124015"), /dexamethasone/);
+});
+
+test("nasal product restrictions are distinct from FDA compounding concerns", () => {
+  for (const slug of ["selank", "semax"]) {
+    assert.match(safetyText(slug, slug + ".ru/"), /pregnancy.*breastfeeding/);
+    assert.match(safetyText(slug, "fda.gov"), /immune reactions/);
+  }
+  assert.match(safetyText("selank", "28280289"), /diazepam in rats/);
+  assert.match(safetyText("semax", "29798983"), /rehabilitation began.*no follow-up duration/);
+});

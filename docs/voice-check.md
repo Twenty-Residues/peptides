@@ -5,7 +5,7 @@ Generated 2026-12-20 by `node scripts/check-voice.mjs --write`. Re-run after edi
 | Severity | Meaning | Count |
 |---|---|---|
 | **fix** | Breaks a VOICE.md rule outright | 0 |
-| **review** | Judgment calls: dosing-adjacent language, or a figure in a hook | 7 |
+| **review** | Judgment calls: dosing-adjacent language, or a figure in a hook | 8 |
 | **nit** | Typography and polish | 0 |
 
 ## Rules checked
@@ -34,14 +34,14 @@ Generated 2026-12-20 by `node scripts/check-voice.mjs --write`. Re-run after edi
 | kpv | 10 | A three-residue α-MSH fragment; mouse colitis data, no human trials. |
 | mots-c | 10 | Exercise-like effects in mice; human data so far are correlational. |
 | epithalon | 12 | Telomerase in a dish; lifespan claims come mostly from one Russian group. |
-| selank | 12 | Registered in Russia for anxiety; the trial data are small and unreplicated. |
-| semax | 12 | Used in Russian stroke care; the efficacy data are Russian and unreplicated. |
+| selank | 11 | A small study found similar anxiety relief with Selank and medazepam. |
+| semax | 11 | A stroke study linked higher BDNF levels with better daily function. |
 | thymosin-alpha-1 | 10 | The phase 3 sepsis trial found no clear survival benefit. |
 | bremelanotide | 12 | Trials found improved desire and less distress in premenopausal women with HSDD. |
 | melanotan-ii | 10 | Small studies recorded erections and case reports describe serious harm. |
 | liraglutide | 11 | LEADER found fewer major cardiovascular events in high-risk patients with diabetes. |
 | cagrilintide | 9 | Cagrilintide alone and with semaglutide have separate weight-loss results. |
-| sermorelin | 11 | Approved for children, discontinued in 2008; adult anti-aging use is unstudied. |
+| sermorelin | 10 | Pediatric growth studies and short adult trials measured different outcomes. |
 | ghrp-2 | 9 | Small pediatric studies tracked growth during repeated GHRP-2 exposure. |
 | ghrp-6 | 10 | GHRP-6 raised growth hormone and cortisol overnight in healthy men. |
 | hexarelin | 8 | Hexarelin briefly increased cardiac output during bypass surgery. |
@@ -56,6 +56,10 @@ Generated 2026-12-20 by `node scripts/check-voice.mjs --write`. Re-run after edi
 
 - [ ] **review** · numeric claim in hook — “Small uncontrolled studies cannot establish whether BPC-157 speeds injury recovery.” — confirm a human-tier claim below carries the figure, or soften.
 
+### cagrilintide
+
+- [ ] **review** · dosing: dose amount — “Through week 32, the numbers of participants with serious adverse events were 6 of 101 (0.3 mg), 2 of 100 (0.6…”
+
 ### dihexa
 
 - [ ] **review** · numeric claim in hook — “Rodent data only; its key mechanism paper was retracted in 2025.” — confirm a human-tier claim below carries the figure, or soften.
@@ -66,15 +70,12 @@ Generated 2026-12-20 by `node scripts/check-voice.mjs --write`. Re-run after edi
 
 ### retatrutide
 
+- [ ] **review** · dosing: dose amount — “In TRIUMPH-4, 14 of 147 participants in the 9 mg group and 16 of 148 in the 12 mg group had a serious adverse …”
 - [ ] **review** · numeric claim in hook — “Phase 3 reported 25.0% mean weight loss at the top dose.” — confirm a human-tier claim below carries the figure, or soften.
 
 ### semaglutide
 
 - [ ] **review** · numeric claim in hook — “STEP 1 reported ~14.9% mean weight loss over 68 weeks.” — confirm a human-tier claim below carries the figure, or soften.
-
-### sermorelin
-
-- [ ] **review** · numeric claim in hook — “Approved for children, discontinued in 2008; adult anti-aging use is unstudied.” — confirm a human-tier claim below carries the figure, or soften.
 
 ### tirzepatide
 
