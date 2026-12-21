@@ -8,8 +8,10 @@ type History = NonNullable<ReturnType<typeof historyFor>>;
 type Timeline = NonNullable<ReturnType<typeof resolveTimeline>>;
 
 function TimelineList({ events }: { events: Timeline }) {
+  const label = events.some(e => e.kind === "Registry posting")
+    ? "Selected publications and registry postings" : "Selected publications and label revisions";
   return (
-    <ol data-timeline="" aria-label="Selected publications and label revisions" className="ml-2 min-w-0">
+    <ol data-timeline="" aria-label={label} className="ml-2 min-w-0">
       {events.map(({ source, date, kind, warning, title, text, citations }) => {
         const stamp = date.length === 4 ? date : new Date(date).toLocaleDateString("en-US", {
           month: "short", year: "numeric", day: date.length === 10 ? "numeric" : undefined, timeZone: "UTC",

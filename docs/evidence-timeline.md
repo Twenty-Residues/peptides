@@ -18,3 +18,20 @@ These dates belong to the cited records. The D4 editorial update and review byli
 | [Retraction](https://europepmc.org/article/MED/40312093) | 2025 | Europe PMC publication year, JPET 392(4), Benoist paper |
 
 Recheck the date, supporting text and affected paper when a source changes. Use the exact PMID, PMCID or pinned label key. Never infer a journal action from its position in the reference list. Keep historical claims out of the current assessment and cite the revised analysis alongside the original report.
+
+## E2B source dates
+
+The retatrutide trials use online publication months to distinguish reports released in the same year. RECONNECT and its extension share an issue month. Their order follows study design. The registry date identifies public posting only.
+
+| Record | Display date | Verification field |
+| --- | --- | --- |
+| [Retatrutide phase 2](https://europepmc.org/article/MED/37366315) | June 2023 | Europe PMC first publication, June 26 |
+| [TRIUMPH-1](https://pubmed.ncbi.nlm.nih.gov/42814954/) | September 2026 | PubMed electronic publication, September 29. The journal issue followed on November 5. |
+| [TRIUMPH-2-OSA](https://europepmc.org/article/MED/42904878) | October 2026 | [Crossref](https://api.crossref.org/works/10.1056/NEJMoa2611477) lists October 20 online. Europe PMC lists October 21 as first publication. Both support the month. |
+| [TRIUMPH-4](https://pubmed.ncbi.nlm.nih.gov/43001755/) | November 2026 | PubMed electronic publication and [Crossref](https://api.crossref.org/works/10.1056/NEJMoa2610676) online date, November 8 |
+| [RECONNECT](https://pmc.ncbi.nlm.nih.gov/articles/PMC6819021/) | November 2019 | PMC issue date, following online publication on October 10 |
+| [Open-label extension](https://pubmed.ncbi.nlm.nih.gov/31599847/) | November 2019 | PubMed journal issue date |
+| [Vyleesi prescribing information](https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf) | October 2026 | Highlights revision stamp 10/2026. Section 14, Table 4 covers the secondary endpoint. |
+| [Knee pain report](https://europepmc.org/article/MED/34324435) | 2021 | Europe PMC publication year, volume 27, issue 4 |
+| [Hamstring injury trial](https://clinicaltrials.gov/study/NCT07437547) | February 27, 2026 | [ClinicalTrials.gov record](https://clinicaltrials.gov/api/v2/studies/NCT07437547), statusModule.studyFirstPostDateStruct, actual. The registry lists February 2 as study start. The December 20 editorial check records recruitment and absence of posted results separately. |
+| [BPC-157 systematic review](https://europepmc.org/article/MED/42885452) | October 2026 | [Crossref](https://api.crossref.org/works/10.52628/92.3.15837) online month and Europe PMC first publication month agree. |

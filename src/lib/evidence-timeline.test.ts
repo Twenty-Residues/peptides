@@ -5,8 +5,11 @@ import { resolveTimeline, timelines } from "./evidence-timeline";
 import { monographReferences } from "./monograph-references";
 import { getPeptide, peptides } from "./peptides";
 
-test("only the three timelines replace D4 presentation, keeping each archive", () => {
+test("only the six timelines replace D4 presentation, keeping each archive", () => {
   const expected: Record<string, string[]> = {
+    retatrutide: ["2023-06", "2026-09", "2026-10", "2026-11"],
+    bremelanotide: ["2019-11", "2019-11", "2026-10"],
+    "bpc-157": ["2021", "2026-02-27", "2026-10"],
     semaglutide: ["2021", "2022", "2023", "2026-05"],
     "thymosin-alpha-1": ["2013", "2025-01-15", "2025-05-30"],
     dihexa: ["2013", "2014", "2021", "2021", "2025"],
@@ -50,4 +53,29 @@ test("invalid ordering, duplicate sources, stale reviews and unsupported finding
   assert.throws(() => resolveTimeline(p, [...rows, rows[0]]), /duplicate/);
   assert.throws(() => resolveTimeline({ ...p, reviewed: "2026-12-20" }), /review/);
   assert.throws(() => resolveTimeline({ ...p, claims: p.claims.map(c => ({ ...c, text: "" })) }), /support/);
+});
+
+test("E2B citations follow source identity across same-month studies and reordered records", () => {
+  for (const [slug, ids] of Object.entries({
+    retatrutide: ["37366315", "42814954", "42904878", "43001755"],
+    bremelanotide: ["PMC6819021", "31599847", "210557s005lbl.pdf"],
+    "bpc-157": ["34324435", "NCT07437547", "42885452"],
+  })) {
+    const p = getPeptide(slug)!;
+    const next = { ...p, claims: [...p.claims].reverse(), safety: [...p.safety!].reverse() };
+    const refs = monographReferences(next);
+    const rows = resolveTimeline(next)!;
+    assert.deepEqual(rows.map(r => refs[r.citations[0] - 1].href.split("/").filter(Boolean).at(-1)), ids);
+    if (slug !== "retatrutide") {
+      assert.throws(() => resolveTimeline({ ...next, safety: next.safety.map(r => ({ ...r, text: "" })) }), /safety support/);
+    }
+  }
+});
+
+test("registry posting remains distinct from the editorial status check", () => {
+  const p = getPeptide("bpc-157")!;
+  const history = historySnapshot(p)!;
+  assert.equal(history.date, "2026-12-20");
+  assert.match(history.html, /2026-02-27.*Registry posting.*first listed.*no posted results/);
+  assert.doesNotMatch(history.html, /began recruiting|started recruiting/);
 });
