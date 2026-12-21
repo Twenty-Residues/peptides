@@ -4,7 +4,7 @@ import { categoriesFor } from "./categories";
 import { news } from "./news";
 import { glances } from "./glances";
 import { monographReferences } from "./monograph-references";
-import { resolveGlance } from "./resolve-glance";
+import { compareRow } from "./compare";
 import { site } from "./site";
 
 /**
@@ -74,7 +74,8 @@ export function peptideRows() {
   return peptides.map((p) => {
     const snap = snapshot(p);
     const summary = glances.find(g => g.slug === p.slug);
-    const notices = summary?.notices ? resolveGlance(p, summary).notices : [];
+    const comparison = compareRow(p);
+    const current = comparison.state === "current" ? comparison : null;
     const refs = monographReferences(p);
     return {
       slug: p.slug,
@@ -94,12 +95,17 @@ export function peptideRows() {
       regulatory_detail: p.regulatory?.detail ?? null,
       regulatory_source_label: p.regulatory?.source?.label ?? null,
       regulatory_source_url: p.regulatory?.source?.href ?? null,
-      publication_notices: (summary?.notices ?? []).map((notice, i) => ({
+      current_evidence: current ? {
+        evidence_floor: current.floor,
+        human_claims: current.humanClaims,
+        total_claims: current.claims.length,
+      } : null,
+      publication_notices: current && summary?.notices ? summary.notices.map((notice, i) => ({
         kind: notice.kind,
         text: notice.text,
         affected_url: notice.affected,
-        source_urls: notices[i].citations.map(n => refs[n - 1].href),
-      })),
+        source_urls: current.notices[i].citations.map(n => refs[n - 1].href),
+      })) : [],
     };
   });
 }
@@ -165,7 +171,7 @@ const CORE_FILES: DataFile[] = [
   { path: "claims.csv", what: "The same rows as CSV, for spreadsheets." },
   {
     path: "peptides.json",
-    what: "One row per monograph: class, categories, regulatory status with context and source, evidence floor, counts, sequence, open questions and publication notices.",
+    what: "One row per monograph: class, categories, regulatory status with context and source, historical and current evidence tiers and counts, sequence, open questions and publication notices.",
   },
   {
     path: "news.json",

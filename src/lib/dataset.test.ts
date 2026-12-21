@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { GET as claimsJson } from "../app/data/claims.json/route";
 import { GET as claimsCsv } from "../app/data/claims.csv/route";
 import { GET } from "../app/data/peptides.json/route";
+import { compareRow } from "./compare";
 import { site } from "./site";
 import { peptides } from "./peptides";
 
@@ -59,4 +60,22 @@ test("monograph JSON distinguishes affected papers from the notices about them",
   assert.equal(correction.affected_url, "https://pmc.ncbi.nlm.nih.gov/articles/PMC11780596/");
   assert.deepEqual(correction.source_urls, ["https://pmc.ncbi.nlm.nih.gov/articles/PMC12123687/"]);
   assert.deepEqual(notices("semaglutide"), []);
+});
+
+test("monograph JSON separates historical counts from current comparison evidence", async () => {
+  const { data } = await GET().json();
+  const thymosin = data[peptides.findIndex(p => p.slug === "thymosin-alpha-1")];
+  assert.equal(thymosin.human_claims, 3);
+  assert.equal(thymosin.total_claims, 3);
+  assert.deepEqual(thymosin.current_evidence, {
+    evidence_floor: 1, human_claims: 2, total_claims: 2,
+  });
+  for (const [i, p] of peptides.entries()) {
+    const row = compareRow(p);
+    assert.deepEqual(data[i].current_evidence, row.state === "current" ? {
+      evidence_floor: row.floor,
+      human_claims: row.humanClaims,
+      total_claims: row.claims.length,
+    } : null, p.slug);
+  }
 });
