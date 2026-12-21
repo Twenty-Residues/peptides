@@ -1,3 +1,4 @@
+import { requireSource } from "./sources";
 import { perMg } from "./prices";
 import { pairOf, type Comparison } from "../src/lib/comparisons";
 import { snapshot } from "../src/lib/peptides";
@@ -61,7 +62,7 @@ export function compare(data: Data, c: Comparison, now: number) {
       url: sources.get(r.source_id)!.url, confidence: r.confidence,
     }));
     const life = halfLives[slug];
-    const ref = life && c.sources.find(s => s.href.includes("/" + life.key));
+    const ref = life && requireSource(c.sources, life.key, slug);
     return { slug, name, ...snapshot(p), doses, life: ref ? { value: life.value, url: ref.href } : null,
       listed: data.offers.some(o => o.compound_id === slug) };
   });

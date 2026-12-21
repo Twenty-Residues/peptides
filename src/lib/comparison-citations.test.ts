@@ -1,3 +1,4 @@
+import { requireSource } from "../../data/sources";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildComparison, comparisons, getComparison } from "./comparisons";
@@ -60,4 +61,31 @@ test("incomplete identifiers and empty citation lists cannot silently resolve", 
   assert.throws(() => withKeys(["37952"]), /missing source/);
   assert.throws(() => withKeys([""]), /missing source/);
   assert.throws(() => withKeys([]), /uncited claim/);
+});
+
+test("tesamorelin keeps SV for the table and WR for the narrative, with stable numbering", () => {
+  const c = getComparison("tesamorelin-vs-cjc-1295")!;
+  assert.match(c.sources[0].href, /022505s020lbl\.pdf$/);
+  assert.equal(c.referenceNumbers["022505s020"], 1);
+  assert.match(c.sources[2].href, /022505s018lbl\.pdf$/);
+  for (const row of c.differences) {
+    assert.ok([row.source, row.second].some(s => s?.href === c.sources[2].href), row.aspect);
+  }
+});
+
+test("a path component or a label filename is not an authored source key", () => {
+  const review = reviews[0];
+  for (const key of ["2026", "label", "215256s031,218316s00lbl.pdf"]) {
+    assert.throws(() => buildComparison({ ...review, records: [key] }), /missing source/);
+  }
+});
+
+test("source identity survives label edits and rejects lookalike URLs", () => {
+  const record = { label: "Revised title", href: "https://pubmed.ncbi.nlm.nih.gov/37952131/" };
+  const wrongHost = { label: "SELECT", href: "https://example.invalid/37952131/" };
+  assert.equal(requireSource([wrongHost, record], "37952131", "pair"), record);
+  assert.throws(() => requireSource([wrongHost], "37952131", "pair"), /missing source/);
+  const [wr, , sv] = getComparison("tesamorelin-vs-cjc-1295")!.sources;
+  assert.equal(requireSource([sv, wr], "022505s020", "pair"), wr);
+  assert.throws(() => requireSource([sv], "022505s020", "pair"), /missing source/);
 });

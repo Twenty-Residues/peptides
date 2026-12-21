@@ -1,0 +1,34 @@
+import { createHash } from "node:crypto";
+import type { Source } from "../src/lib/peptides";
+
+export function sourceId(url: string) {
+  return "ref-" + createHash("sha256").update(url).digest("hex").slice(0, 20);
+}
+
+// Pin product documents to the reviewed URL. A replacement label requires
+// an explicit citation update even if its product name stays the same.
+const documents = new Map([
+  ["215256", "ref-2be97cdf3c37c3d2f7b7"], // Wegovy
+  ["217806", "ref-a4836867c35f23cbba7a"], // Zepbound
+  ["206321", "ref-8e1ca6b9b83396c7fd04"], // Saxenda
+  ["022505s018", "ref-f29684d6eb508d3309b2"], // Egrifta SV
+  ["022505s020", "ref-8a5393e89b18ffc000c0"], // Egrifta WR
+  ["210557", "ref-d47e61d33dfe11875176"], // Vyleesi
+  ["certain-bulk-drug-substances-use-compounding", "ref-6b2b6b7f5b303448d763"],
+  ["selank-instructions", "ref-1b3e5673566769b1ce1f"],
+  ["semax-instructions", "ref-2f523201c7914a9eb8c3"],
+]);
+
+/** Resolve only within the records supplied by the relevant entry or pair. */
+export function requireSource(sources: readonly Source[], key: string, context: string): Source {
+  const id = documents.get(key);
+  let href: string | undefined;
+  if (/^\d+$/.test(key)) href = `https://pubmed.ncbi.nlm.nih.gov/${key}/`;
+  else if (/^PMC\d+$/.test(key)) href = `https://pmc.ncbi.nlm.nih.gov/articles/${key}/`;
+  else if (/^NCT\d{8}$/.test(key)) href = `https://clinicaltrials.gov/study/${key}`;
+  else if (key === "P62328") href = `https://www.uniprot.org/uniprotkb/${key}/entry`;
+
+  const match = sources.find(s => id ? sourceId(s.href) === id : s.href === href);
+  if (!match) throw new Error(context + ": missing source " + key);
+  return match;
+}
