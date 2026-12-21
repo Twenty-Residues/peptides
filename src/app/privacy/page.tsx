@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const UPDATED = "2026-12-16";
+const UPDATED = "2026-12-21";
 
 export default function PrivacyPage() {
   return (
@@ -61,7 +61,7 @@ export default function PrivacyPage() {
       </h2>
       <ul className="mt-3 max-w-prose list-disc space-y-2 pl-5 leading-relaxed text-ink/75">
         <li>No accounts, no sign-ups, no newsletters.</li>
-        <li>No advertising and no ad networks. Affiliate links, where they exist, are labeled and never affect ordering.</li>
+        <li>No advertising, no ad networks, no affiliate links.</li>
         <li>No tracking cookies and no cookie banner, because there is nothing to consent to.</li>
         <li>
           No third-party font or script calls on page load. Fonts are served

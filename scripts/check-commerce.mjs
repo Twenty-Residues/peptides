@@ -78,6 +78,11 @@ const ALLOW = [
   ["src/lib/news.ts", "Both defendants were ordered to pay $78,317.52 in restitution"],
   // The open-question idiom "what does X buy a molecule".
   ["src/lib/peptides.ts", "What does a C-terminal acid buy a molecule besides a label?"],
+  // Therapy map cost paragraph: explains why prices are kept away from tiers (editor-approved 2026-12-21).
+  ["src/app/map/page.tsx", "The price tables are kept away from the tier badges, deliberately."],
+  ["src/app/map/page.tsx", "seller&apos;s figure for contents we cannot verify. A price sitting"],
+  ["src/app/map/page.tsx", 'href="/prices"'],
+  ["src/app/map/page.tsx", "and its own disclosure, once enough sellers publish both a price"],
 ];
 
 const files = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" })

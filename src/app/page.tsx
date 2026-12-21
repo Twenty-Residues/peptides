@@ -106,7 +106,7 @@ export default function Home() {
           {[
             {
               k: "Independent by design",
-              v: "No ads or sponsored placements. Affiliate links, where they exist, are labeled and never affect ordering.",
+              v: "No ads, no sponsored placements, no referral fees.",
             },
             {
               k: `${totalClaims} claims, each tiered`,
