@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { news } from "../src/lib/news";
 import records from "./records.json";
 
 test("Australian tirzepatide cites the verified ARTG 439690 public summary", () => {
@@ -59,4 +60,19 @@ test("each URL counts once, including dead records and redirects to search or ho
   const counts = result.stderr.match(/6 dead, 0 unverifiable, (\d+) ok of (\d+)/);
   assert.ok(counts, result.stderr);
   assert.equal(Number(counts[1]) + 6, Number(counts[2]));
+});
+
+test("dead news citations are counted once and identify every citing story", () => {
+  const citations = news.flatMap(story =>
+    story.sources.map(source => ({ href: source.href, slug: story.slug })),
+  );
+  const responses = Object.fromEntries(citations.map(({ href }) => [href, { status: 404 }]));
+  const result = checkLinks(responses);
+  assert.equal(result.status, 1, result.stdout);
+  const failures = result.stderr.split("\n").filter(line => line.startsWith("  - "));
+  assert.equal(failures.length, Object.keys(responses).length);
+  for (const { href, slug } of citations) {
+    const failure = failures.find(line => line.startsWith(`  - ${href} →`));
+    assert.ok(failure?.includes(`news/${slug}`), `Missing news/${slug} for ${href}`);
+  }
 });

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Link liveness — fetches every unique citation in the catalog and the
- * comparisons, and reports the ones that no longer resolve. Network-bound,
+ * Link liveness — fetches unique citations across the catalog, comparisons,
+ * news stories and regional records. Network-bound,
  * so it is NOT part of the build; CI runs it on a weekly schedule and on demand.
  *
  *   node scripts/check-links.mjs
@@ -15,6 +15,9 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const { news } = await import(
+  pathToFileURL(join(root, "src/lib/news.ts")).href
+);
 const { peptides } = await import(
   pathToFileURL(join(root, "src/lib/peptides.ts")).href
 );
@@ -37,6 +40,9 @@ for (const p of peptides) {
   for (const s of p.safety ?? []) note(p.slug, s.source);
   note(p.slug, p.sequence?.source);
   if (p.sequence) note(p.slug, reviewedStructure(p.slug, p.sequence)?.diagramSource);
+}
+for (const story of news) {
+  for (const source of story.sources) note(`news/${story.slug}`, source);
 }
 for (const m of comparisonsSrc.matchAll(/href:\s*"([^"]+)"/g))
   note("comparisons", { href: m[1] });
