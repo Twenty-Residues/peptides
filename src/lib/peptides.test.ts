@@ -127,7 +127,7 @@ test("compare ranks only current research claims", () => {
     ? { ...c, supersededBy: { href: "/news/update", note: "Revised" } }
     : c);
   assert.deepEqual(compareRank({ ...fixture, claims }), {
-    floor: 3, humanClaims: 0, regulatory: "research-only",
+    claims: [fixture.claims[0]], floor: 3, humanClaims: 0, regulatory: "research-only",
   });
 });
 
