@@ -78,6 +78,9 @@ export function checkGlances(peptides: Peptide[], records = glances) {
     seen.add(g.slug);
     resolveGlance(p, g);
   }
+  for (const p of peptides) {
+    if (!seen.has(p.slug)) throw new Error("Missing evidence summary: " + p.slug);
+  }
 }
 
 export function glanceFor(p: Peptide) {
