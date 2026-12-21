@@ -196,6 +196,10 @@ The server resolves the selected D1 passages and every notice, then maps exact s
 
 Data validation rejects broken history. At request time a mismatch leaves the existing byline, correction link and original archive available. History does not set review dates or change claim tiers.
 
+## Monograph export provenance
+
+`/data/peptides.json` retains `regulatory_status` and adds `regulatory_detail`, `regulatory_source_label` and `regulatory_source_url`. All four fields come from the same monograph’s `regulatory` record. Missing values serialize as `null`. Read the detail for product and jurisdiction limits before interpreting a status. Regional classifications remain separate.
+
 ## OPEN QUESTIONS
 
 1. Before publishing 1C, obtain verified per-SKU feeds from the approved sources, confirm reuse rights, shipping and tax treatment, refresh ownership and any additional vendor approvals. Who can supply the third eligible vendor?
