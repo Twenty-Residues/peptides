@@ -86,7 +86,7 @@ export function CatalogExplorer({
       </label>
 
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Category">
-        <button type="button" onClick={() => setCategory("")} className={chip(!category)}>
+        <button type="button" onClick={() => setCategory("")} className={chip(!category)} aria-pressed={!category}>
           All
         </button>
         {categories.map((c) => (
