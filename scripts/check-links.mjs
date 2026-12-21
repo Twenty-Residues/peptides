@@ -75,6 +75,7 @@ async function probe(href) {
   }
 }
 
+const timeouts = new Set(["timeout", "ETIMEDOUT", "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_HEADERS_TIMEOUT"]);
 const queue = [...hrefs.keys()];
 const dead = [];
 const warnings = [];
@@ -86,7 +87,7 @@ async function worker() {
     const r = await probe(href);
     const who = hrefs.get(href).join(", ");
     if (r.error) {
-      (r.error === "timeout" ? warnings : dead).push(
+      (timeouts.has(r.error) ? warnings : dead).push(
         `${href} → ${r.error} (${who})`,
       );
     } else if (r.status === 404 || r.status === 410) {
@@ -94,13 +95,16 @@ async function worker() {
     } else if (r.status >= 400) {
       warnings.push(`${href} → HTTP ${r.status} (${who})`);
     } else {
-      ok++;
-      // PubMed and PMC redirect a retired ID to a search or the home page.
+      // Unknown regional status may cite a registry root directly. A record
+      // that redirects there or to search has lost its specific destination.
+      const final = new URL(r.final);
       if (
         /[?&]term=|\/search\b/.test(r.final) ||
-        new URL(r.final).pathname === "/"
+        (final.pathname === "/" && final.href !== new URL(href).href)
       ) {
         dead.push(`${href} → redirected to ${r.final} (${who})`);
+      } else {
+        ok++;
       }
     }
   }
