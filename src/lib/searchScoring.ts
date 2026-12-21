@@ -19,6 +19,8 @@ export type SearchEntry = {
   keywords: string;
   /** Catalog slug, for peptide entries: lets synonyms (src/lib/synonyms.ts) reach them. */
   slug?: string;
+  /** Lowercase names and aliases grouped by compound for head-to-head searches. */
+  comparisonNames?: string[][];
 };
 
 export const KIND_LABEL: Record<SearchKind, string> = {
@@ -41,6 +43,15 @@ export const KIND_LABEL: Record<SearchKind, string> = {
  *     Titles only, never keywords, so typos can't match prose.
  */
 export function scoreEntry(e: SearchEntry, words: string[]): number {
+  // Two names for the same compound do not identify a head-to-head page.
+  if (e.comparisonNames) {
+    const separator = words.findIndex(w => w === "vs" || w === "versus");
+    if (separator > 0) {
+      const left = words.slice(0, separator).join(" ");
+      const right = words.slice(separator + 1).join(" ");
+      if (e.comparisonNames.some(names => names.includes(left) && names.includes(right))) return 0;
+    }
+  }
   const title = e.title.toLowerCase();
   const consumed = e.slug === undefined ? undefined : synonymWords(words.join(" "), e.slug);
   let score = consumed?.size ? 2 : 0;
@@ -48,6 +59,7 @@ export function scoreEntry(e: SearchEntry, words: string[]): number {
     if (title.startsWith(w)) score += 6;
     else if (title.split(/[\s\-–]+/).some((t) => t.startsWith(w))) score += 4;
     else if (title.includes(w)) score += 3;
+    else if (e.comparisonNames?.some(names => names.some(name => name.startsWith(w)))) score += 2;
     else if (e.keywords.split(/[\s\-–/(),.]+/).some((k) => k.startsWith(w)))
       score += 2;
     else if (consumed?.has(w)) continue;

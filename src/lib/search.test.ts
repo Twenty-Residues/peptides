@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { compareRow } from "./compare";
 import { glances } from "./glances";
 import { peptides } from "./peptides";
-import { buildSearchIndex, peptideSubtitle } from "./search";
+import { buildSearchIndex, peptideSubtitle, scoreEntry } from "./search";
 
 const results = buildSearchIndex().filter(e => e.kind === "peptide");
 
@@ -39,4 +39,21 @@ test("subtitles distinguish human measurements, active comparisons, safety and n
   assert.equal(labels["tb-500"], "Trial registered");
   assert.equal(labels.semax, "Study limitations");
   assert.equal(labels.kpv, "Preclinical research");
+});
+
+test("comparison search accepts catalog aliases in either order and keeps every query term", () => {
+  const comparisons = buildSearchIndex().filter(e => e.kind === "comparison");
+  const matches = (query: string) => comparisons
+    .filter(e => scoreEntry(e, query.toLowerCase().split(/\s+/)) > 0)
+    .map(e => e.href);
+  const pair = ["/compare/semaglutide-vs-tirzepatide"];
+  assert.deepEqual(matches("Ozempic vs Mounjaro"), pair);
+  assert.deepEqual(matches("Zepbound versus semaglutide"), pair);
+  assert.deepEqual(matches("LY3437943 vs Zepbound"), ["/compare/tirzepatide-vs-retatrutide"]);
+  assert.deepEqual(matches("PT-141 vs MT-II"), ["/compare/bremelanotide-vs-melanotan-ii"]);
+  assert.deepEqual(matches("Ozempic vs Mounjaro unrelated"), []);
+  assert.deepEqual(matches("Ozempic vs Wegovy"), []);
+  assert.deepEqual(matches("semaglutide versus Ozempic"), []);
+  // CagriSema includes semaglutide. It is not another name for cagrilintide alone.
+  assert.deepEqual(matches("CagriSema vs Saxenda"), []);
 });
