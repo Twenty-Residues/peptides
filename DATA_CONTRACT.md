@@ -156,13 +156,13 @@ Monographs show three connections ranked by matching class, selected biological 
 
 See the [link audit and next ten candidates](docs/tier-1-link-audit.md) for measured coverage and editorial priorities.
 
-## D1A monograph summaries
+## D1B monograph summaries
 
-[Five editorial records](src/lib/glances.ts) opt into Evidence at a glance. A missing record keeps the four-cell snapshot. The Pages Router resolves the selected entry in getServerSideProps and uses React to escape and render static markup for either layout. No editor records enter the search index or card data. The summaries condense the existing record and retain its editorial date. A substantive finding still belongs in the monograph first, with its source, dates and change log.
+All 28 monographs have an [Evidence at a glance record](src/lib/glances.ts). The build checks for exactly one record per catalog slug. A missing record at request time still falls back to the four-cell snapshot. The Pages Router resolves the selected entry in getServerSideProps and uses React to escape and render static markup for either layout. No editor records enter the search index or card data. The summaries condense the existing record and retain its editorial date. A substantive finding still belongs in the monograph first, with its source, dates and change log.
 
 Each line identifies a claim, safety passage or regulatory detail by origin, catalog sourceId and a unique excerpt. Use sourceId on the exact record URL. The [resolver](src/lib/resolve-glance.ts) requires the same editorial review day, excludes superseded support and derives numbers in first-citation order. A registered trial requires its matching NCT record. A reported trial requires human claim support. Publication notices must cite a record separate from the affected paper. The build runs these checks through data:validate. On a mismatch at request time the page logs the error and keeps the original snapshot.
 
-Editors must check population, product, endpoint, follow-up and the meaning of each excerpt. A tier alone cannot distinguish endogenous measurements from treatment or a protocol from results. Keep label guidance, observed findings, eligibility exclusions and uncertainty distinct. Local medicine status always comes from the selected jurisdiction. Additional regulatory context appears only in its named region. An unknown classification does not imply a prohibition. Recheck registry results, labels and notices before advancing reviewedWith.
+Editors must check population, product, endpoint, follow-up and the meaning of each excerpt. A tier alone cannot distinguish endogenous measurements from treatment or a protocol from results. A human safety report can coexist with zero Tier 1–2 claims. Use the unverified trial state to name the specific question the cited evidence leaves unanswered. For example, the oral AOD-9604 safety study cannot establish a weight loss benefit over placebo. Keep label guidance, observed findings, eligibility exclusions and uncertainty distinct. Local medicine status always comes from the selected jurisdiction. Additional regulatory context appears only in its named region. An unknown classification does not imply a prohibition. Recheck registry results, labels and notices before advancing reviewedWith.
 
 ## OPEN QUESTIONS
 

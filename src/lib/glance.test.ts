@@ -9,7 +9,6 @@ import { getPeptide, peptides, snapshot } from "./peptides";
 import { checkGlances, resolveGlance } from "./resolve-glance";
 
 const { jurisdictions } = parseData(records, "records");
-const pilots = ["semaglutide", "retatrutide", "bremelanotide", "mots-c", "dihexa"];
 const record = (slug: string) => glances.find(g => g.slug === slug)!;
 const render = (slug: string, region = "US", overdue = false) => {
   const p = getPeptide(slug)!;
@@ -18,18 +17,20 @@ const render = (slug: string, region = "US", overdue = false) => {
   return researchSnapshot(p, entry, label, snapshot(p).floor, overdue);
 };
 
-test("only five pilots replace the four-cell snapshot and move the tier badge", () => {
+test("every monograph has one complete, source-linked summary and a scoped tier", () => {
   checkGlances(peptides);
-  assert.deepEqual(glances.map(g => g.slug).sort(), [...pilots].sort());
+  assert.throws(() => checkGlances(peptides, glances.slice(1)), /Missing evidence summary/);
   for (const p of peptides) {
     const { html, headerTier } = render(p.slug);
-    const pilot = pilots.includes(p.slug);
-    assert.equal(headerTier, pilot ? null : snapshot(p).floor);
-    assert.equal(html.includes("Evidence at a glance"), pilot);
-    assert.equal(html.includes("Claims with human data"), !pilot);
-    assert.equal(html.match(/<dt /g)?.length, pilot ? 6 : 4);
+    assert.equal(headerTier, null);
+    assert.match(html, /Evidence at a glance/);
+    assert.doesNotMatch(html, /Claims with human data/);
+    assert.equal(html.match(/<dt /g)?.length, 6);
+    const refs = monographReferences(p);
+    const links = [...html.matchAll(/href="#ref-(\d+)"/g)];
+    assert.ok(links.length >= 5, p.slug);
+    for (const [, n] of links) assert.ok(refs[Number(n) - 1], p.slug + " source " + n);
     assert.doesNotMatch(html, /<script|onclick|reviewedWith|sourceId/);
-    if (!pilot) continue;
     assert.match(html, /Strongest claim/);
     assert.match(html, /<details/);
     assert.match(html, /Editorial review/);
@@ -99,4 +100,59 @@ test("duplicate, stale, ambiguous, missing and superseded records fail validatio
   assert.throws(() => resolveGlance({ ...p, safety: [] }, g), /missing/);
   const claims = p.claims.map((c, i) => i === 1 ? { ...c, supersededBy } : c);
   assert.throws(() => resolveGlance({ ...p, claims }, g), /missing/);
+});
+
+test("the original snapshot remains available if a summary is missing at request time", () => {
+  const p = { ...getPeptide("kpv")!, slug: "missing-summary" };
+  const entry = jurisdictions.find(r => r.compound_id === "kpv" && r.region === "US")!;
+  const { html, headerTier } = researchSnapshot(p, entry, "Unknown", snapshot(p).floor, false);
+  assert.equal(headerTier, 3);
+  assert.equal(html.match(/<dt /g)?.length, 4);
+  assert.match(html, /Claims with human data/);
+  assert.doesNotMatch(html, /Evidence at a glance/);
+});
+
+test("a safety study or a human comparison can coexist with zero human-tier claims", () => {
+  for (const slug of ["aod-9604", "selank", "semax"]) {
+    assert.equal(snapshot(getPeptide(slug)!).humanClaims, 0);
+    assert.equal(record(slug).human.basis, "intervention");
+    assert.equal(record(slug).trial.state, "unverified");
+  }
+  assert.match(record("aod-9604").human.text, /502 adults/);
+  assert.match(record("selank").trial.text, /placebo/);
+  assert.match(record("semax").trial.text, /Rehabilitation timing/);
+});
+
+test("the two recruiting trials stay distinct from results for the full-length peptide", () => {
+  for (const [slug, id] of [["bpc-157", "NCT07437547"], ["tb-500", "NCT07487363"]]) {
+    const { trial } = record(slug);
+    assert.ok(trial.state === "registered");
+    assert.equal(trial.registryId, id);
+    assert.equal(trial.recruitment, "recruiting");
+    assert.match(trial.text, /no posted results/);
+  }
+  assert.match(record("tb-500").trial.text, /cardiovascular/);
+  assert.match(record("thymosin-beta-4").trial.text, /dry-eye trial missed both primary/);
+});
+
+test("the corrected TESTS result and its BMJ notice have distinct sources", () => {
+  const p = getPeptide("thymosin-alpha-1")!;
+  const refs = monographReferences(p);
+  const g = record(p.slug);
+  const { trial, notices } = resolveGlance(p, g);
+  const original = refs[trial.citations[0] - 1].href;
+  assert.match(original, /PMC11780596/);
+  assert.equal(g.notices![0].kind, "correction");
+  assert.equal(g.notices![0].affected, original);
+  assert.match(refs[notices[0].citations[0] - 1].href, /PMC12123687/);
+  assert.match(trial.text, /no clear survival benefit/);
+});
+
+test("the cagrilintide comparison cites monotherapy and distinguishes combination evidence", () => {
+  const p = getPeptide("cagrilintide")!;
+  const refs = monographReferences(p);
+  const { trial, interactions } = resolveGlance(p, record(p.slug));
+  assert.deepEqual(trial.citations.map(n => refs[n - 1].href), ["https://pubmed.ncbi.nlm.nih.gov/34798060/"]);
+  assert.match(trial.text, /alone.*6.0% to 10.8%.*3.0%.*26 weeks/);
+  assert.match(interactions.text, /CagriSema.*cannot isolate/);
 });
