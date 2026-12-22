@@ -19,6 +19,33 @@ These dates belong to the cited records. The D4 editorial update and review byli
 
 Recheck the date, supporting text and affected paper when a source changes. Use the exact PMID, PMCID or pinned label key. Never infer a journal action from its position in the reference list. Keep historical claims out of the current assessment and cite the revised analysis alongside the original report.
 
+## E2C2 source dates
+
+Use the publication year unless two reports on the same compound share a year, in which case the month distinguishes them. The adult GHRP-2 paper appeared online in October 2012 and in the 2013 journal issue. Neither estimated first posting date for the ipamorelin registries supplies a milestone.
+
+| Record | Display date | Verification field |
+| --- | --- | --- |
+| [GHRP-2 · Diagnostic testing](https://europepmc.org/article/MED/7559885) | 1995 | Europe PMC pubYear |
+| [GHRP-2 · Pediatric follow-up](https://europepmc.org/article/MED/9390009) | 1997 | Europe PMC pubYear |
+| [GHRP-2 · Adult stimulation tests](https://europepmc.org/article/MED/23079545) | 2013 | Europe PMC pubYear |
+| [GHRP-2 · FDA 503B category 2 listing](https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks) | 2023-09-29 | FDA date added to 503B category 2 |
+| [GHRP-6 · Adult sleep study](https://europepmc.org/article/MED/7617137) | 1995-05 | Europe PMC first publication month |
+| [GHRP-6 · Children’s hormone responses](https://europepmc.org/article/MED/7581965) | 1995-10 | Europe PMC first publication month |
+| [GHRP-6 · FDA 503B category 2 listing](https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks) | 2023-09-29 | FDA date added to 503B category 2 |
+| [Hexarelin · Pituitary reserve testing](https://europepmc.org/article/MED/10469018) | 1999 | Europe PMC pubYear |
+| [Hexarelin · One-day hormone study](https://europepmc.org/article/MED/11888836) | 2002-03 | Europe PMC first publication month |
+| [Hexarelin · Cardiac output during bypass](https://europepmc.org/article/MED/12144941) | 2002-07 | Europe PMC first publication month |
+| [Ipamorelin · Volunteer hormone response](https://europepmc.org/article/MED/10496658) | 1999 | Europe PMC pubYear |
+| [Ipamorelin · Postoperative trial](https://europepmc.org/article/MED/25331030) | 2014 | Europe PMC pubYear |
+| [Ipamorelin · FDA 503B category 2 listing](https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks) | 2023-09-29 | FDA date added to 503B category 2 |
+| [Sermorelin · GHRH(1–29) study in older men](https://europepmc.org/article/MED/9005976) | 1997 | Europe PMC pubYear |
+| [Sermorelin · Pediatric and diagnostic review](https://europepmc.org/article/MED/18031173) | 1999 | Europe PMC pubYear |
+| [Sermorelin · FDA withdrawal determination](https://www.govinfo.gov/content/pkg/FR-2013-03-04/html/2013-04827.htm) | 2013-03-04 | Federal Register vol. 78 no. 42 |
+
+The March 4, 2013 Federal Register determination identifies June 18, 2009 as the effective withdrawal date of both Geref approvals. The 2013 finding addresses the reason for withdrawal from sale.
+
+FDA lists ipamorelin acetate, GHRP-2 (injectable and nasal routes) and GHRP-6 in separate rows. September 29, 2023 is the date each entered section 503B category 2. Do not apply that date to safety reports, other compounds on the page or the page update itself.
+
 ## E2B source dates
 
 The retatrutide trials use online publication months to distinguish reports released in the same year. RECONNECT and its extension share an issue month. Their order follows study design. The registry date identifies public posting only.

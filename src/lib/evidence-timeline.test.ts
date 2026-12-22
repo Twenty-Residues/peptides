@@ -5,13 +5,18 @@ import { resolveTimeline, timelines } from "./evidence-timeline";
 import { monographReferences } from "./monograph-references";
 import { getPeptide, peptides } from "./peptides";
 
-test("only the six timelines replace D4 presentation, keeping each archive", () => {
+test("only the eleven timelines replace D4 presentation, keeping each archive", () => {
   const expected: Record<string, string[]> = {
     retatrutide: ["2023-06", "2026-09", "2026-10", "2026-11"],
     bremelanotide: ["2019-11", "2019-11", "2026-10"],
     "bpc-157": ["2021", "2026-02-27", "2026-10"],
     semaglutide: ["2021", "2022", "2023", "2026-05"],
     "thymosin-alpha-1": ["2013", "2025-01-15", "2025-05-30"],
+    ipamorelin: ["1999", "2014", "2023-09-29"],
+    sermorelin: ["1997", "1999", "2013-03-04"],
+    "ghrp-2": ["1995", "1997", "2013", "2023-09-29"],
+    "ghrp-6": ["1995-05", "1995-10", "2023-09-29"],
+    hexarelin: ["1999", "2002-03", "2002-07"],
     dihexa: ["2013", "2014", "2021", "2021", "2025"],
   };
   for (const p of peptides) {
@@ -22,6 +27,37 @@ test("only the six timelines replace D4 presentation, keeping each archive", () 
     assert.doesNotMatch(html, /<script|onclick/);
   }
   assert.match(historySnapshot(getPeptide("ll-37")!)!.html, /Excluded study NCT05608187/);
+});
+
+test("E2C2 follows exact sources after reordering and keeps diagnostic limits", () => {
+  const fda = "certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks";
+  for (const [slug, ids] of Object.entries({
+    ipamorelin: ["10496658", "25331030", fda],
+    sermorelin: ["9005976", "18031173", "2013-04827.htm"],
+    "ghrp-2": ["7559885", "9390009", "23079545", fda],
+    "ghrp-6": ["7617137", "7581965", fda],
+    hexarelin: ["10469018", "11888836", "12144941"],
+  })) {
+    const p = getPeptide(slug)!;
+    const next = { ...p, claims: [...p.claims].reverse(), safety: [...p.safety!].reverse() };
+    const refs = monographReferences(next);
+    const rows = resolveTimeline(next)!;
+    assert.deepEqual(rows.map(r => refs[r.citations[0] - 1].href.split("/").filter(Boolean).at(-1)), ids);
+    assert.ok(rows.every(r => r.excerpt || r.safetyExcerpt));
+  }
+  const html = (slug: string) => historySnapshot(getPeptide(slug)!)!.html;
+  assert.match(html("sermorelin"), /2013-03-04.*June 18, 2009.*neither safety nor effectiveness/);
+  assert.match(html("ghrp-2"), /cannot establish a treatment benefit.*injectable and nasal use/);
+  assert.match(html("hexarelin"), /90 minutes.*cannot establish whether hexarelin improved recovery/);
+});
+
+test("FDA listing dates require a matching compound-specific safety passage", () => {
+  const p = getPeptide("ghrp-6")!;
+  const rows = timelines[p.slug]!;
+  const listing = rows.at(-1)!;
+  assert.throws(() => resolveTimeline(p, [rows[0], { ...listing, kind: "Clinical trial" }]), /FDA listing/);
+  assert.throws(() => resolveTimeline(p, [rows[0], timelines.ipamorelin!.at(-1)!]), /safety support/);
+  assert.throws(() => resolveTimeline(p, [rows[0], { ...listing, safetyExcerpt: undefined }]), /FDA listing/);
 });
 
 test("affected papers retain their own notices, even when sources move", () => {
