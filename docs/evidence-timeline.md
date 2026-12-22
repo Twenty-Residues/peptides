@@ -85,3 +85,24 @@ Journal years use the Europe PMC publication year. SURMOUNT-4 appeared [online o
 | [Egrifta WR label](https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf) | 2025-03 | FDA highlights revision, 022505s020lbl.pdf |
 
 Zepbound and Mounjaro share a revision month. Resolve each by its pinned document. The Egrifta WR label distinguishes the two formulations in section 2.1. For Scenesse, keep the postmarketing reports separate from trial findings. The REDEFINE 1 comparison describes the combination arm.
+
+## E2C3 source dates
+
+Journal years follow Europe PMC publication records. Registry dates use actual ClinicalTrials.gov postings. ARISE-3 first appeared on May 6, 2019. Its milestone marks the first public results for 699 of 700 enrolled participants. The four other records had no posted results at review.
+
+| Monograph | Milestone | Date | Source |
+| --- | --- | --- | --- |
+| GHK-Cu | Post-laser skin study | 2006 | [16847171](https://europepmc.org/article/MED/16847171) |
+| GHK-Cu | CuHeal first posted | 2026-02-27 | [NCT07437586](https://clinicaltrials.gov/api/v2/studies/NCT07437586) |
+| Melanotan II | Pigmentation pilot | 1996 | [8637402](https://europepmc.org/article/MED/8637402) |
+| Melanotan II | Erectile response study | 2000 | [11018622](https://europepmc.org/article/MED/11018622) |
+| Melanotan II | Priapism case report | 2013 | [23537392](https://europepmc.org/article/MED/23537392) |
+| Melanotan II | Vitiligo trial first posted | 2026-02-27 | [NCT07437560](https://clinicaltrials.gov/api/v2/studies/NCT07437560) |
+| MOTS-c | Mouse metabolic research | 2015 | [25738459](https://europepmc.org/article/MED/25738459) |
+| MOTS-c | Circulating MOTS-c in people | 2018 | [29593067](https://europepmc.org/article/MED/29593067) |
+| MOTS-c | MOTS-MET first posted | 2026-04-01 | [NCT07505745](https://clinicaltrials.gov/api/v2/studies/NCT07505745) |
+| TB-500 | Fragment and metabolite assay | 2024 | [38382158](https://europepmc.org/article/MED/38382158) |
+| TB-500 | TBRIDGE-CV first posted | 2026-03-23 | [NCT07487363](https://clinicaltrials.gov/api/v2/studies/NCT07487363) |
+| Thymosin β4 | Short-term IV safety | 2010 | [20536472](https://europepmc.org/article/MED/20536472) |
+| Thymosin β4 | Dry-eye trial | 2015 | [26056426](https://europepmc.org/article/MED/26056426) |
+| Thymosin β4 | ARISE-3 results posted | 2026-08-28 | [NCT03937882](https://clinicaltrials.gov/api/v2/studies/NCT03937882) |

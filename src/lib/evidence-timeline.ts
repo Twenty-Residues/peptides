@@ -23,6 +23,11 @@ const dates = {
   "7617137": "1995-05", "7581965": "1995-10",
   "10469018": "1999", "11888836": "2002-03", "12144941": "2002-07",
   "certain-bulk-drug-substances-use-compounding": "2023-09-29",
+  "20536472": "2010", "26056426": "2015", NCT03937882: "2026-08-28",
+  "25738459": "2015", "29593067": "2018", NCT07505745: "2026-04-01",
+  "16847171": "2006", NCT07437586: "2026-02-27",
+  "38382158": "2024", NCT07487363: "2026-03-23",
+  "8637402": "1996", "11018622": "2000", "23537392": "2013", NCT07437560: "2026-02-27",
   "23055539": "2013", "25187433": "2014", "34551989": "2021", "34827486": "2021", "40312093": "2025",
 };
 type Key = keyof typeof dates;
@@ -208,6 +213,58 @@ export const timelines: Partial<Record<string, Event[]>> = {
       excerpt: "During coronary bypass surgery, cardiac output",
       text: "Cardiac output rose for up to 90 minutes during surgery. This brief observation cannot establish whether hexarelin improved recovery." },
   ],
+  "thymosin-beta-4": [
+    { source: "20536472", kind: "Volunteer study", title: "Short-term intravenous safety",
+      safetyExcerpt: "40 healthy volunteers examined single IV exposure",
+      text: "In 40 healthy volunteers, researchers reported mild or moderate adverse events and no serious events. The study followed repeated doses for only 14 days." },
+    { source: "26056426", kind: "Dry eye trial", title: "Eye drops in 72 participants",
+      excerpt: "Missed both primary endpoints",
+      text: "The eye drops missed both main goals for discomfort and staining of the lower cornea. Some secondary measures improved." },
+    { source: "NCT03937882", kind: "Registry results", title: "ARISE-3 results first posted",
+      excerpt: "ARISE-3 enrolled 700 people and reported primary outcomes for 699",
+      text: "Of 700 people who enrolled, 699 contributed to the main analyses. Eye discomfort fell by an average of 0.4 points with both RGN-259 eye drops and placebo." },
+  ],
+  "mots-c": [
+    { source: "25738459", kind: "Animal study", title: "Metabolic effects in mice",
+      excerpt: "MOTS-c prevented insulin resistance",
+      text: "MOTS-c prevented insulin resistance and diet-related obesity in mice. The experiment cannot establish a benefit in people." },
+    { source: "29593067", kind: "Observational study", title: "Naturally occurring MOTS-c in blood",
+      excerpt: "Researchers measured circulating MOTS-c in ten lean adults",
+      text: "Among 20 adults, higher MOTS-c levels tracked with greater insulin resistance only in the lean group. Researchers measured existing levels without giving participants MOTS-c." },
+    { source: "NCT07505745", kind: "Registry posting", title: "MOTS-MET first listed",
+      excerpt: "The randomized MOTS-MET trial",
+      text: "MOTS-MET compares injected MOTS-c with placebo in adults with prediabetes. At editorial review, the registry had no posted results." },
+  ],
+  "ghk-cu": [
+    { source: "16847171", kind: "Skin study", title: "Topical GHK-Cu after laser resurfacing",
+      excerpt: "higher patient satisfaction with GHK-Cu",
+      text: "Participants reported higher satisfaction with GHK-Cu. At 12 weeks, assessments of wrinkles and skin quality showed no significant advantage." },
+    { source: "NCT07437586", kind: "Registry posting", title: "CuHeal first listed",
+      excerpt: "compares GHK-Cu gel with vehicle gel",
+      text: "CuHeal compares how quickly acute wounds close with GHK-Cu gel or the same gel without GHK-Cu. At editorial review, the registry had no posted results." },
+  ],
+  "tb-500": [
+    { source: "38382158", kind: "Cell study", title: "TB-500 and its breakdown products",
+      excerpt: "only a breakdown product (Ac-LKKTE)",
+      text: "Only the breakdown product Ac-LKKTE showed significant activity in the wound healing test. The intact TB-500 fragment showed no significant effect." },
+    { source: "NCT07487363", kind: "Registry posting", title: "TBRIDGE-CV first listed",
+      excerpt: "Its endpoints do not measure tendon or muscle repair",
+      text: "This trial studies the fragment in people with stable cardiovascular disease. It does not measure tendon or muscle repair. At editorial review, the registry had no posted results." },
+  ],
+  "melanotan-ii": [
+    { source: "8637402", kind: "Pilot study", title: "Skin pigmentation in three volunteers",
+      excerpt: "Two of three volunteers showed increased pigmentation",
+      text: "Two volunteers had more skin pigmentation at follow-up. A study this small cannot establish long-term safety." },
+    { source: "11018622", kind: "Crossover trial", title: "Erectile response in ten men",
+      excerpt: "erections after 12 of 19 melanotan II injections",
+      text: "Ten men with erectile dysfunction reported erections after 12 of 19 melanotan II injections and 1 of 21 placebo injections." },
+    { source: "23537392", kind: "Case report", title: "Priapism after an overdose",
+      safetyExcerpt: "priapism after a melanotan II overdose",
+      text: "Doctors reported a prolonged erection after a melanotan II overdose. This is a medical emergency. One case cannot establish how often it happens." },
+    { source: "NCT07437560", kind: "Registry posting", title: "Vitiligo trial first listed",
+      excerpt: "melanotan II alongside phototherapy for vitiligo",
+      text: "The trial compares melanotan II with placebo alongside light therapy for vitiligo. At editorial review, the registry had no posted results." },
+  ],
   dihexa: [
     { source: "23055539", kind: "Concern flagged", title: "McCoy and colleagues studied rats",
       text: "The journal later issued a notice of concern about this paper." },
@@ -272,6 +329,10 @@ export function resolveTimeline(p: Peptide, events = timelines[p.slug]) {
     if (key === "certain-bulk-drug-substances-use-compounding" &&
         (!["ipamorelin", "ghrp-2", "ghrp-6"].includes(p.slug) || event.kind !== "FDA 503B listing" || !safetyExcerpt)) {
       invalid("FDA listing");
+    }
+    if (key.startsWith("NCT")) {
+      const kind = key === "NCT03937882" ? "Registry results" : "Registry posting";
+      if (event.kind !== kind || !excerpt) invalid("registry event");
     }
     if (key === "NCT07437547" && (selections[p.slug].kind !== "Registry review" ||
         !records.some(r => r.id === sourceId(source(key).href)))) invalid("registry review");
