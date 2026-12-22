@@ -12,6 +12,12 @@ const dates = {
   "34324435": "2021", NCT07437547: "2026-02-27", "42885452": "2026-10",
   "33567185": "2021", "35441470": "2022", "37952131": "2023", "215256": "2026-05",
   "23327199": "2013", PMC11780596: "2025-01-15", PMC12123687: "2025-05-30",
+  "10496658": "1999", "25331030": "2014",
+  "9005976": "1997", "18031173": "1999", "2013-04827": "2013-03-04",
+  "7559885": "1995", "9390009": "1997", "23079545": "2013",
+  "7617137": "1995-05", "7581965": "1995-10",
+  "10469018": "1999", "11888836": "2002-03", "12144941": "2002-07",
+  "certain-bulk-drug-substances-use-compounding": "2023-09-29",
   "23055539": "2013", "25187433": "2014", "34551989": "2021", "34827486": "2021", "40312093": "2025",
 };
 type Key = keyof typeof dates;
@@ -87,6 +93,64 @@ export const timelines: Partial<Record<string, Event[]>> = {
       action: "correction", target: "PMC11780596",
       text: "The journal corrected the survival analysis after updating follow-up for nine participants." },
   ],
+  ipamorelin: [
+    { source: "10496658", kind: "Volunteer study", title: "Growth hormone release",
+      excerpt: "single, dose-dependent GH pulse in healthy volunteers",
+      text: "Researchers measured a brief rise in growth hormone in healthy volunteers. The size of the rise varied with the dose." },
+    { source: "25331030", kind: "Phase 2", title: "Eating after bowel surgery",
+      excerpt: "Did not significantly shorten time to first tolerated meal",
+      text: "After bowel resection, patients who received ipamorelin did not tolerate a meal significantly sooner than those who received placebo." },
+    { source: "certain-bulk-drug-substances-use-compounding", kind: "FDA 503B listing", title: "Ipamorelin acetate and compounding",
+      safetyExcerpt: "FDA cites serious events including death during IV research",
+      text: "FDA added ipamorelin acetate to category 2 for substances that may pose significant safety risks in compounding. It cites serious events, including death, in intravenous research. The summary does not identify a trial number or establish causation." },
+  ],
+  sermorelin: [
+    { source: "9005976", kind: "Uncontrolled study", title: "Six weeks in older men",
+      safetyExcerpt: "Eleven men aged 64 to 76 received GHRH(1–29)",
+      text: "In 11 older men, nighttime growth hormone rose with GHRH(1–29). Body composition showed no significant change. The study lacked a control group." },
+    { source: "18031173", kind: "Pediatric review", title: "Growth in children",
+      excerpt: "prepubertal children with idiopathic GH deficiency",
+      text: "The review described faster growth over 12 months in prepubertal children with growth hormone deficiency. These findings cannot predict benefits in adults." },
+    { source: "2013-04827", kind: "FDA determination", title: "Why Geref left the market",
+      excerpt: "FDA withdrew both Geref approvals in 2009",
+      text: "FDA withdrew both approvals at the manufacturer’s request, effective June 18, 2009. In 2013, FDA determined that neither safety nor effectiveness concerns prompted the withdrawal from sale." },
+  ],
+  "ghrp-2": [
+    { source: "7559885", kind: "Diagnostic study", title: "Growth hormone testing in children",
+      excerpt: "Produced GH responses in children equal to GHRH",
+      text: "Researchers compared growth hormone release in children after GHRP-2 and growth hormone-releasing hormone." },
+    { source: "9390009", kind: "Pediatric follow-up", title: "Growth and follow-up",
+      safetyExcerpt: "Fifteen children participated for six months",
+      text: "Fifteen children took part for six months. Six continued for 18 to 24 months. Growth measurements cannot establish effects on puberty or later fertility." },
+    { source: "23079545", kind: "Diagnostic study", title: "Stimulation tests in adults",
+      excerpt: "higher peak GH than the insulin tolerance test",
+      text: "Growth hormone peaked higher with GHRP-2 than with the insulin tolerance test. The test comparison cannot establish a treatment benefit." },
+    { source: "certain-bulk-drug-substances-use-compounding", kind: "FDA 503B listing", title: "Injectable and nasal GHRP-2",
+      safetyExcerpt: "FDA lists reports of infection, pancreatitis",
+      text: "FDA added GHRP-2 for injectable and nasal use to category 2 for substances that may pose significant safety risks in compounding. It cites reports of infection, pancreatitis and increased insulin requirements. The reports do not establish causation." },
+  ],
+  "ghrp-6": [
+    { source: "7617137", kind: "Sleep study", title: "Overnight changes in healthy men",
+      excerpt: "increased stage 2 sleep in healthy men",
+      text: "Compared with placebo, GHRP-6 increased stage 2 sleep and overnight levels of growth hormone, ACTH and cortisol. Longer-term effects remain unclear." },
+    { source: "7581965", kind: "Pediatric study", title: "Hormone responses in children",
+      safetyExcerpt: "seven took part in a comparison of oral GHRP-6",
+      text: "Seven children of short stature took part in a comparison of growth hormone release after oral GHRP-6 and intravenous growth hormone-releasing hormone." },
+    { source: "certain-bulk-drug-substances-use-compounding", kind: "FDA 503B listing", title: "Blood glucose and insulin sensitivity",
+      safetyExcerpt: "FDA flags reduced insulin sensitivity",
+      text: "FDA added GHRP-6 to category 2 for substances that may pose significant safety risks in compounding. It flagged reduced insulin sensitivity and higher blood glucose as potential risks without estimating their frequency." },
+  ],
+  hexarelin: [
+    { source: "10469018", kind: "Diagnostic study", title: "Testing pituitary function",
+      excerpt: "as a test of pituitary reserve",
+      text: "In people with pituitary disease, growth hormone peaked higher after hexarelin than after insulin-induced low blood sugar." },
+    { source: "11888836", kind: "Volunteer study", title: "Hormone release over one day",
+      safetyExcerpt: "In six healthy men, subcutaneous exposure increased 24-hour GH secretion",
+      text: "Researchers measured increased growth hormone secretion over 24 hours in six healthy men." },
+    { source: "12144941", kind: "Surgical study", title: "Cardiac output during bypass surgery",
+      excerpt: "During coronary bypass surgery, cardiac output",
+      text: "Cardiac output rose for up to 90 minutes during surgery. This brief observation cannot establish whether hexarelin improved recovery." },
+  ],
   dihexa: [
     { source: "23055539", kind: "Concern flagged", title: "McCoy and colleagues studied rats",
       text: "The journal later issued a notice of concern about this paper." },
@@ -147,6 +211,11 @@ export function resolveTimeline(p: Peptide, events = timelines[p.slug]) {
         c.text.includes(excerpt)).length !== 1) invalid("claim support");
     if (safetyExcerpt && p.safety?.filter(row => row.source?.href === source(key).href &&
         row.text.includes(safetyExcerpt)).length !== 1) invalid("safety support");
+    // Only these three rows on the shared FDA page have this verified listing date.
+    if (key === "certain-bulk-drug-substances-use-compounding" &&
+        (!["ipamorelin", "ghrp-2", "ghrp-6"].includes(p.slug) || event.kind !== "FDA 503B listing" || !safetyExcerpt)) {
+      invalid("FDA listing");
+    }
     if (key === "NCT07437547" && (selections[p.slug].kind !== "Registry review" ||
         !records.some(r => r.id === sourceId(source(key).href)))) invalid("registry review");
     if (!citations.length) invalid("uncited event");

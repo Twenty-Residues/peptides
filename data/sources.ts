@@ -15,6 +15,7 @@ const documents = new Map([
   ["022505s020", "ref-8a5393e89b18ffc000c0"], // Egrifta WR
   ["210557", "ref-d47e61d33dfe11875176"], // Vyleesi
   ["certain-bulk-drug-substances-use-compounding", "ref-6b2b6b7f5b303448d763"],
+  ["2013-04827", "ref-85fb596afb21f791826d"], // Geref withdrawal determination
   ["selank-instructions", "ref-1b3e5673566769b1ce1f"],
   ["semax-instructions", "ref-2f523201c7914a9eb8c3"],
 ]);

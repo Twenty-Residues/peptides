@@ -220,6 +220,10 @@ The [timeline records](src/lib/evidence-timeline.ts) add source dates to semaglu
 
 The page receives static history markup and archive metadata. Keep the original D4 card on all other pages and when timeline validation fails at request time. Preserve the archive, correction anchor and editorial dates. Recheck the pilot review lock when updating the monograph.
 
+### E2C2 endocrine and regulatory timelines
+
+Ipamorelin, sermorelin, GHRP-2, GHRP-6 and hexarelin use the same server-rendered history. Keep the Geref determination distinct from the withdrawal date. Only use the shared FDA listing date for verified substance rows, pinned to an exact safety passage for each compound. Keep diagnostic responses separate from clinical outcomes.
+
 ## E1 study maps
 
 The [study map](src/lib/study-map.ts) replaces the first two rows of the monograph overview for retatrutide, MOTS-c and Dihexa. It resolves current claim excerpts against fixed source records and reuses the cited D1 passages. Dihexa’s two journal notices appear as separate rows ahead of the independent study. Never present an affected paper as a new result. A registry entry cannot stand in for a treatment outcome.
