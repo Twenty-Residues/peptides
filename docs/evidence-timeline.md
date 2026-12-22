@@ -62,3 +62,26 @@ The retatrutide trials use online publication months to distinguish reports rele
 | [Knee pain report](https://europepmc.org/article/MED/34324435) | 2021 | Europe PMC publication year, volume 27, issue 4 |
 | [Hamstring injury trial](https://clinicaltrials.gov/study/NCT07437547) | February 27, 2026 | [ClinicalTrials.gov record](https://clinicaltrials.gov/api/v2/studies/NCT07437547), statusModule.studyFirstPostDateStruct, actual. The registry lists February 2 as study start. The December 20 editorial check records recruitment and absence of posted results separately. |
 | [BPC-157 systematic review](https://europepmc.org/article/MED/42885452) | October 2026 | [Crossref](https://api.crossref.org/works/10.52628/92.3.15837) online month and Europe PMC first publication month agree. |
+
+## E2C1 source dates
+
+Journal years use the Europe PMC publication year. SURMOUNT-4 appeared [online on December 11, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10714284/) and in the [January 2, 2024 journal issue](https://api.crossref.org/works/10.1001/jama.2023.24945). The longer SCALE report follows the original program. Label dates use the prescribing information revision stamp. They do not establish when approval, a warning or an adverse event first occurred.
+
+| Record | Display date | Verification field |
+| --- | --- | --- |
+| [SURMOUNT-1 weight trial](https://europepmc.org/article/MED/35658024) | 2022 | Europe PMC publication year, PMID 35658024 |
+| [SURMOUNT-4 continuation and withdrawal](https://europepmc.org/article/MED/38078870) | 2024 | Europe PMC publication year, PMID 38078870 |
+| [Zepbound label](https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806Orig1s041correctedlbl.pdf) | 2026-08 | FDA highlights revision, 217806Orig1s041correctedlbl.pdf |
+| [Mounjaro label](https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s044s045lbl.pdf) | 2026-08 | FDA highlights revision, 215866s044s045lbl.pdf |
+| [SCALE weight trial](https://europepmc.org/article/MED/26132939) | 2015 | Europe PMC publication year, PMID 26132939 |
+| [LEADER cardiovascular outcomes](https://europepmc.org/article/MED/27295427) | 2016 | Europe PMC publication year, PMID 27295427 |
+| [SCALE longer follow-up](https://europepmc.org/article/MED/28237263) | 2017 | Europe PMC publication year, PMID 28237263 |
+| [Saxenda label](https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/206321Orig1s024lbl.pdf) | 2026-02 | FDA highlights revision, 206321Orig1s024lbl.pdf |
+| [Phase 2 monotherapy](https://europepmc.org/article/MED/34798060) | 2021 | Europe PMC publication year, PMID 34798060 |
+| [REDEFINE 1 combination](https://europepmc.org/article/MED/40544433) | 2025 | Europe PMC publication year, PMID 40544433 |
+| [Pain-free sunlight exposure trials](https://europepmc.org/article/MED/26132941) | 2015 | Europe PMC publication year, PMID 26132941 |
+| [Scenesse label revision](https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/210797s007lbl.pdf) | 2024-08 | FDA highlights revision, 210797s007lbl.pdf |
+| [Egrifta SV label](https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/022505s018lbl.pdf) | 2024-02 | FDA highlights revision, 022505s018lbl.pdf |
+| [Egrifta WR label](https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf) | 2025-03 | FDA highlights revision, 022505s020lbl.pdf |
+
+Zepbound and Mounjaro share a revision month. Resolve each by its pinned document. The Egrifta WR label distinguishes the two formulations in section 2.1. For Scenesse, keep the postmarketing reports separate from trial findings. The REDEFINE 1 comparison describes the combination arm.

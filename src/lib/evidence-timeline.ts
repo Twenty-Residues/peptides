@@ -7,6 +7,11 @@ import { isIsoDate, todayIso } from "./review";
 // Preserve the reviewed precision for each publication, label or registry posting.
 // See docs/evidence-timeline.md for locators and the online/issue distinction.
 const dates = {
+  "35658024": "2022", "38078870": "2024", "217806": "2026-08", "215866": "2026-08",
+  "26132939": "2015", "27295427": "2016", "28237263": "2017", "206321": "2026-02",
+  "34798060": "2021", "40544433": "2025",
+  "26132941": "2015", "210797": "2024-08",
+  "022505s018": "2024-02", "022505s020": "2025-03",
   "37366315": "2023-06", "42814954": "2026-09", "42904878": "2026-10", "43001755": "2026-11",
   PMC6819021: "2019-11", "31599847": "2019-11", "210557": "2026-10",
   "34324435": "2021", NCT07437547: "2026-02-27", "42885452": "2026-10",
@@ -34,6 +39,58 @@ type Event = {
 };
 
 export const timelines: Partial<Record<string, Event[]>> = {
+  tirzepatide: [
+    { source: "35658024", kind: "Clinical trial", title: "SURMOUNT-1 measured weight change",
+      excerpt: "72 weeks on the top dose vs ~3.1% on placebo (SURMOUNT-1)",
+      text: "At 72 weeks, participants lost about 20.9% of their weight on average with the highest dose of tirzepatide and 3.1% with placebo." },
+    { source: "38078870", kind: "Withdrawal trial", title: "SURMOUNT-4 studied weight maintenance",
+      excerpt: "participants switched to placebo regained weight over 52 weeks",
+      text: "After 36 weeks on tirzepatide, participants who switched to placebo regained weight over the next 52 weeks. Those who continued lost more." },
+    { source: "217806", kind: "US label revision", title: "Zepbound and oral contraception",
+      safetyExcerpt: "Tirzepatide can reduce the effectiveness of oral hormonal contraceptives",
+      text: "The Zepbound label warns that slower stomach emptying can make oral hormonal contraceptives less effective." },
+    { source: "215866", kind: "US label revision", title: "Mounjaro and cardiovascular risk",
+      excerpt: "reduce the risk of major adverse cardiovascular events in adults with type 2 diabetes",
+      text: "The Mounjaro label includes reducing the risk of major cardiovascular events in adults with type 2 diabetes at high cardiovascular risk." },
+  ],
+  liraglutide: [
+    { source: "26132939", kind: "Clinical trial", title: "SCALE studied adults without diabetes",
+      excerpt: "8.0% mean body-weight loss vs 2.6% on placebo over 56 weeks",
+      text: "Over 56 weeks, participants lost an average of 8.0% of their weight with liraglutide and 2.6% with placebo." },
+    { source: "27295427", kind: "Clinical trial", title: "LEADER studied cardiovascular outcomes",
+      excerpt: "Reduced major adverse cardiovascular events (hazard ratio 0.87)",
+      text: "Liraglutide reduced major cardiovascular events in people with type 2 diabetes at high cardiovascular risk." },
+    { source: "28237263", kind: "Follow-up", title: "SCALE followed adults with prediabetes",
+      safetyExcerpt: "1,128 of 2,254 participants finished",
+      text: "Only 1,128 of 2,254 participants completed 160 weeks. Researchers stopped following people who withdrew, leaving their later outcomes unknown." },
+    { source: "206321", kind: "US label revision", title: "Saxenda and pregnancy",
+      safetyExcerpt: "The Saxenda label advises stopping when pregnancy is recognized",
+      text: "The Saxenda label advises stopping treatment when pregnancy is recognized because weight loss offers no benefit during pregnancy and may harm the fetus." },
+  ],
+  cagrilintide: [
+    { source: "34798060", kind: "Phase 2", title: "Cagrilintide alone",
+      excerpt: "6.0% to 10.8% mean weight loss across doses",
+      text: "Assuming continued treatment, average weight loss at 26 weeks ranged from 6.0% to 10.8% across cagrilintide doses, compared with 3.0% with placebo." },
+    { source: "40544433", kind: "Phase 3", title: "REDEFINE 1 tested the combination",
+      excerpt: "Combined with semaglutide (CagriSema), produced 20.4% mean weight loss",
+      text: "At 68 weeks, average weight loss was 20.4% with cagrilintide plus semaglutide and 3.0% with placebo. This comparison cannot isolate the effect of cagrilintide." },
+  ],
+  afamelanotide: [
+    { source: "26132941", kind: "Clinical trials", title: "Time in sunlight without pain",
+      excerpt: "Both randomized trials found longer pain-free sunlight exposure",
+      text: "Two trials enrolled adults with erythropoietic protoporphyria. Those who received afamelanotide spent more time in sunlight without pain than those who received placebo." },
+    { source: "210797", kind: "US label revision", title: "Scenesse and severe allergic reactions",
+      safetyExcerpt: "serious allergic reactions to Scenesse, including anaphylaxis",
+      text: "The label describes reports of anaphylaxis after approval. These reports cannot establish how often it occurs." },
+  ],
+  tesamorelin: [
+    { source: "022505s018", kind: "US label revision", title: "Egrifta SV and blood glucose",
+      safetyExcerpt: "Egrifta SV labeling describes glucose intolerance or diabetes",
+      text: "The Egrifta SV label warns about glucose intolerance and diabetes. It also describes fluid retention and injection-site reactions." },
+    { source: "022505s020", kind: "US label revision", title: "Egrifta WR has separate requirements",
+      safetyExcerpt: "Pregnancy is a contraindication. Reducing visceral fat",
+      text: "The WR label says the WR and SV formulations cannot substitute for one another. It lists pregnancy as a contraindication." },
+  ],
   retatrutide: [
     { source: "37366315", kind: "Phase 2", title: "A 48-week weight trial",
       excerpt: "Mean loss was 24.2% in that group versus 2.1% with placebo",
