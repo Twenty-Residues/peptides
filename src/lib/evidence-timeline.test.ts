@@ -5,7 +5,7 @@ import { resolveTimeline, timelines } from "./evidence-timeline";
 import { monographReferences } from "./monograph-references";
 import { getPeptide, peptides } from "./peptides";
 
-test("only the eleven timelines replace D4 presentation, keeping each archive", () => {
+test("only selected timelines replace D4 presentation, keeping each archive", () => {
   const expected: Record<string, string[]> = {
     tirzepatide: ["2022", "2024", "2026-08", "2026-08"],
     liraglutide: ["2015", "2016", "2017", "2026-02"],
@@ -15,6 +15,12 @@ test("only the eleven timelines replace D4 presentation, keeping each archive", 
     retatrutide: ["2023-06", "2026-09", "2026-10", "2026-11"],
     bremelanotide: ["2019-11", "2019-11", "2026-10"],
     "bpc-157": ["2021", "2026-02-27", "2026-10"],
+    "aod-9604": ["2000", "2013"],
+    "cjc-1295": ["2006", "2006"],
+    epithalon: ["2002", "2003", "2026"],
+    kpv: ["2003", "2008", "2017"],
+    selank: ["2008", "2017"],
+    semax: ["2006", "2018"],
     semaglutide: ["2021", "2022", "2023", "2026-05"],
     "thymosin-alpha-1": ["2013", "2025-01-15", "2025-05-30"],
     ipamorelin: ["1999", "2014", "2023-09-29"],
@@ -94,6 +100,31 @@ test("invalid ordering, duplicate sources, stale reviews and unsupported finding
   assert.throws(() => resolveTimeline(p, [...rows, rows[0]]), /duplicate/);
   assert.throws(() => resolveTimeline({ ...p, reviewed: "2026-12-20" }), /review/);
   assert.throws(() => resolveTimeline({ ...p, claims: p.claims.map(c => ({ ...c, text: "" })) }), /support/);
+});
+
+test("E2C4 keeps distinct papers, species and comparators after reference reordering", () => {
+  for (const [slug, ids] of Object.entries({
+    "aod-9604": ["11146367", "jem157w"],
+    "cjc-1295": ["16352683", "17018654"],
+    epithalon: ["12195242", "12937682", "42884164"],
+    kpv: ["12750433", "18061177", "28143741"],
+    selank: ["18454096", "28280289"],
+    semax: ["16996037", "29798983"],
+  })) {
+    const p = getPeptide(slug)!;
+    const next = { ...p, claims: [...p.claims].reverse(), safety: [...p.safety!].reverse() };
+    const refs = monographReferences(next);
+    const rows = resolveTimeline(next)!;
+    assert.deepEqual(rows.map(r => refs[r.citations[0] - 1].href.split("/").filter(Boolean).at(-1)), ids);
+    assert.ok(rows.every(r => r.excerpt || r.safetyExcerpt));
+    assert.match(historySnapshot(p)!.html, /aria-label="Selected publications"/);
+  }
+  assert.ok(timelines.kpv!.every(e => e.title.includes("mice")));
+  assert.match(timelines.selank![0].title, /medazepam in 62 patients/);
+  assert.match(timelines.selank![1].title, /diazepam in rats/);
+  const p = getPeptide("aod-9604")!;
+  const safety = p.safety!.filter(r => r.source?.href !== "https://doi.org/10.4021/jem157w");
+  assert.throws(() => resolveTimeline({ ...p, safety }), /missing source|safety support/);
 });
 
 test("E2B citations follow source identity across same-month studies and reordered records", () => {

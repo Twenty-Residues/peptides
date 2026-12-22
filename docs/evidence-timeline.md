@@ -19,6 +19,27 @@ These dates belong to the cited records. The D4 editorial update and review byli
 
 Recheck the date, supporting text and affected paper when a source changes. Use the exact PMID, PMCID or pinned label key. Never infer a journal action from its position in the reference list. Keep historical claims out of the current assessment and cite the revised analysis alongside the original report.
 
+## E2C4 source dates
+
+Use Europe PMC `pubYear` for the 13 indexed articles and Crossref `published-print` for the oral AOD-9604 safety report. The CJC-1295 duration paper appeared online on December 13, 2005 and the KPV colitis paper on October 17, 2007. Their journal issues carry the following year's date. The two CJC-1295 papers have separate citations even though their journal years match.
+
+| Monograph | Publication | Journal year | Record |
+| --- | --- | --- | --- |
+| AOD-9604 | Rat weight-gain experiment | 2000 | [11146367](https://europepmc.org/article/MED/11146367) |
+| AOD-9604 | Human safety report | 2013 | [10.4021/jem157w](https://api.crossref.org/works/10.4021/jem157w) |
+| CJC-1295 | Hormone duration in healthy adults | 2006 | [16352683](https://europepmc.org/article/MED/16352683) |
+| CJC-1295 | Overnight hormone pulses | 2006 | [17018654](https://europepmc.org/article/MED/17018654) |
+| Epithalon | Retinal study | 2002 | [12195242](https://europepmc.org/article/MED/12195242) |
+| Epithalon | Cultured fibroblasts | 2003 | [12937682](https://europepmc.org/article/MED/12937682) |
+| Epithalon | Review distinguishing preparations | 2026 | [42884164](https://europepmc.org/article/MED/42884164) |
+| KPV | Mouse inflammation research | 2003 | [12750433](https://europepmc.org/article/MED/12750433) |
+| KPV | Mouse and cell colitis study | 2008 | [18061177](https://europepmc.org/article/MED/18061177) |
+| KPV | Mouse delivery study | 2017 | [28143741](https://europepmc.org/article/MED/28143741) |
+| Selank | Anxiety comparator study | 2008 | [18454096](https://europepmc.org/article/MED/18454096) |
+| Selank | Rat diazepam study | 2017 | [28280289](https://europepmc.org/article/MED/28280289) |
+| Semax | Rat hippocampus study | 2006 | [16996037](https://europepmc.org/article/MED/16996037) |
+| Semax | Stroke rehabilitation study | 2018 | [29798983](https://europepmc.org/article/MED/29798983) |
+
 ## E2C2 source dates
 
 Use the publication year unless two reports on the same compound share a year, in which case the month distinguishes them. The adult GHRP-2 paper appeared online in October 2012 and in the 2013 journal issue. Neither estimated first posting date for the ipamorelin registries supplies a milestone.

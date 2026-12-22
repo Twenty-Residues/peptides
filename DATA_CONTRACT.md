@@ -220,6 +220,10 @@ The [timeline records](src/lib/evidence-timeline.ts) add source dates to semaglu
 
 The page receives static history markup and archive metadata. Keep the original D4 card on all other pages and when timeline validation fails at request time. Preserve the archive, correction anchor and editorial dates. Recheck the pilot review lock when updating the monograph.
 
+### E2C4 publication dates and evidence limits
+
+Use the journal citation year for the six publication-only timelines. Pin both 2006 CJC-1295 papers separately and resolve the oral AOD-9604 safety report by its exact DOI URL. Preserve species, comparator and formulation in the headings where relevant. Distinguish synthetic Epitalon from Epithalamin and the Selank study in patients from the diazepam experiment in rats.
+
 ### E2C2 endocrine and regulatory timelines
 
 Ipamorelin, sermorelin, GHRP-2, GHRP-6 and hexarelin use the same server-rendered history. Keep the Geref determination distinct from the withdrawal date. Only use the shared FDA listing date for verified substance rows, pinned to an exact safety passage for each compound. Keep diagnostic responses separate from clinical outcomes.
