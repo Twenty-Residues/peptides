@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/terms" },
 };
 
-const UPDATED = "2026-12-21";
+const UPDATED = "2026-12-22";
 
 const link =
   "font-medium text-plum-500 underline-offset-4 hover:underline";
@@ -37,22 +37,20 @@ export default function TermsPage() {
       <h2 className="mt-12 text-2xl font-medium text-plum">Not a store</h2>
       <p className="mt-3 max-w-prose leading-relaxed text-ink/75">
         We don&apos;t sell or supply any product, and we take no payment for a
-        placement. The order of a price table is price per milligram, never
-        partnership. A citation is a pointer to a record, not an endorsement
+        placement. No supplier pays to appear in a price range. A citation is a pointer to a record, not an endorsement
         of the people behind it.
       </p>
 
       <h2 className="mt-12 text-2xl font-medium text-plum">
-        Prices are the seller&apos;s figures
+        Price ranges are general
       </h2>
       <p className="mt-3 max-w-prose leading-relaxed text-ink/75">
-        Price tables republish what a seller advertises for a labeled vial,
-        divided by its mass. We don&apos;t verify the figure, take an order,
-        hold stock, or handle fulfillment, payment, or returns. Any transaction
-        is between you and the seller on their terms. Figures are as observed
-        at the timestamp on the row, exclude shipping and tax, and may differ
-        at checkout. A certificate of analysis is the seller&apos;s document
-        and does not establish independent verification.
+        The synthesis cost page summarizes suppliers&apos; published list
+        prices for catalog peptides and custom synthesis, each with its
+        source and the date we read it. They are not quotes or offers, and
+        they are not prices for any compound reviewed here. We don&apos;t
+        take orders or handle payment. Figures exclude shipping and tax, and
+        a quote for a real project can differ.
       </p>
 
       <h2 className="mt-12 text-2xl font-medium text-plum">
@@ -87,7 +85,7 @@ export default function TermsPage() {
         Outside links and reuse
       </h2>
       <p className="mt-3 max-w-prose leading-relaxed text-ink/75">
-        Citations and vendor links lead to sites we don&apos;t control, under
+        Citations and source links lead to sites we don&apos;t control, under
         their own terms and privacy practices. The{" "}
         <Link href="/data" className={link}>
           open data

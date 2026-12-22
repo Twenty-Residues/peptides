@@ -45,9 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticRoutes,
-    ...(records.offers.length ? [{ url: base + "/prices" }] : []),
-    ...peptides.filter(p => records.offers.some((o: { compound_id: string }) => o.compound_id === p.slug))
-      .map(p => ({ url: base + "/prices/" + p.slug })),
+    ...(records.price_ranges.length ? [{ url: base + "/prices" }] : []),
     ...monographs,
     ...peptides.map(p => ({ url: base + "/" + p.slug + "/dosage" })),
     ...headToHead,

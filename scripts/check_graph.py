@@ -140,14 +140,9 @@ def audit(get, inventory, static_pages):
             category = "/peptides?category=" + name
             categories.setdefault(category, set()).add(path)
             required[path].update([category, "/compare#" + name])
-        if p["listed"]:
-            price = "/prices/" + slug
-            trails["/prices"] = ["/"]
-            trails[price] = ["/", "/prices"]
-            required[path].add(price)
-            required[price] = {path}
-            required["/"] = {"/prices"}
-            required.setdefault("/prices", set()).add(price)
+    if inventory.get("prices"):
+        trails["/prices"] = ["/"]
+        required["/"] = {"/prices"}
     for pair in inventory["pairs"]:
         path = "/compare/" + "-vs-".join(pair)
         trails[path] = ["/", "/compare"]

@@ -4,7 +4,7 @@ Things this pass could not settle without a source or a decision. Ordered by ris
 
 ## Blocking or near-blocking
 
-1. **`/prices` and affiliate links: resolved (labeled affiliate links allowed).** The site now says "No ads or sponsored placements. Affiliate links, where they exist, are labeled and never affect ordering." (home trust strip, privacy page; site description shortened to match). Remaining for the editor: the `/prices` table now labels affiliate rows "Affiliate link" (was "Sponsored link"); its sort is by price and ignores the affiliate flag. The therapy map's "We don't quote costs" also conflicts with a per-mg price table once offers exist.
+1. **`/prices`: resolved (2026-12-22).** The vendor price matrix and every affiliate path are gone. `/prices` is now a synthesis cost page with general list-price ranges for catalog peptides and custom synthesis; it stays unlinked and `noindex` until sourced ranges are added. Its "What moves the price" list is general manufacturing knowledge with no citation; confirm or cite it.
 
 2. **Dosage link: resolved.** The link now sits after the evidence cards, says what human dose data are missing before it links, and drops the word "dosage" from its label. The dosage page leads with the gap, uses the standard disclaimer instead of "Research use only (RUO)", collapses animal and cell tables, and shows label formulations only for approved products, without preparation arithmetic.
 

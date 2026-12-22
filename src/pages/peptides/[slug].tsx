@@ -123,7 +123,6 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
       ...compactCard(q), topic: sharedTopics(p, q)[0].label,
     })),
     inTheNews: newsForCompound(p.slug).slice(0, 3),
-    listed: records.offers.some((o: { compound_id: string }) => o.compound_id === p.slug),
     research: researchSnapshot(p, entry, labels[entry.status], floor, overdue),
     strip: p.sequence
       ? sequenceStrip(p.sequence.residues, floor) ?? structureSchematic(p.slug, p.sequence)
@@ -134,7 +133,7 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
 }) satisfies GetServerSideProps;
 
 export default function PeptidePage({
-  imageAlt, history, p, searchIndex, headToHead, entry, cats, related, inTheNews, listed, research, strip, overdue, dose,
+  imageAlt, history, p, searchIndex, headToHead, entry, cats, related, inTheNews, research, strip, overdue, dose,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const { region, status, detail, citation_url, checked_at } = entry;
   const correction = pick(p.slug, CORRECTION_LINES);
@@ -288,11 +287,6 @@ export default function PeptidePage({
         {p.summary}
       </p>
 
-      {listed && (
-        <Link prefetch={false} href={`/prices/${p.slug}`} className="mt-3 block font-medium text-plum-500 underline underline-offset-4">
-          Compare {p.name} prices per mg →
-        </Link>
-      )}
 
       {p.tags.length > 0 && (
         <div className="mt-5 flex flex-wrap gap-2">

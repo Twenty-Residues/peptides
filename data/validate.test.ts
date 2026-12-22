@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { peptides } from "../src/lib/peptides";
 import { loadData, sourceId } from "./catalog";
 import { checkSimilarity } from "./similarity";
-import { validate, offerAge } from "./validate";
+import { validate } from "./validate";
 import records from "./records.json";
 
 const now = Date.UTC(2026, 0, 22);
@@ -61,35 +61,29 @@ test("requires linked evidence, distinct bases and daily frequency", () => {
   assert.throws(() => check({ dose_high: 0.5 }), /range/);
 });
 
-const vendor = { id: "fixture", slug: "test-store", name: "Fixture", coa_policy: "required",
-  ships_from: "test", payment_methods: [], affiliate: false };
-const offer = { id: "test", compound_id, vendor_id: vendor.id, vial_mg: 1,
-  price_cents: 1, currency: "USD", in_stock: false, url: "https://example.invalid/",
-  coa_url: "https://example.invalid/report", last_checked_at: new Date(now).toISOString() };
+const listSource = { id: "fixture-list", url: "https://example.invalid/price-list", kind: "price_list" };
+const range = { id: "range", category: "custom", item: "Crude, up to 15 residues", basis: "per_residue",
+  low: 5, high: 20, currency: "USD", source_id: listSource.id, observed_at: "2026-01-01" };
 
-test("staleness uses elapsed time, including unavailable offers", () => {
-  const input = { ...fixture, vendors: [vendor], offers: [offer] };
-  assert.equal(offerAge(offer, now + 10 * day).stale, false);
-  assert.equal(validate(input, now + 10 * day + 1).length, 1);
-  assert.equal(validate(input, now + 21 * day).length, 1);
-  assert.throws(() => validate(input, now + 21 * day + 1), /expired/);
-  assert.throws(() => validate(input, now - 1), /future/);
+test("validates price ranges: order, source kind, currency, observation date", () => {
+  const check = (patch: object, at = now) => validate({ ...fixture,
+    sources: [...fixture.sources, listSource], price_ranges: [{ ...range, ...patch }] }, at);
+  assert.deepEqual(check({}), []);
+  assert.throws(() => check({ low: 30 }), /inverted/);
+  assert.throws(() => check({ source_id: source_id }), /price_list/);
+  assert.throws(() => check({ source_id: "missing" }), /reference/);
+  assert.throws(() => check({ currency: "usd" }), /currency/);
+  assert.throws(() => check({ currency: "ZZZ" }), /currency/);
+  assert.throws(() => check({ basis: "per_vial" }), /basis/);
+  assert.throws(() => check({ category: "vendor" }), /category/);
+  assert.throws(() => check({ compound_id }), /unknown field/);
+  assert.throws(() => check({ observed_at: "2026-02-01" }), /future/);
+  assert.equal(check({}, now + 400 * day).length, 1);
 });
 
-test("validates price, vendor, timestamp and COA policy", () => {
-  const check = (patch: object, coa_policy = "required") =>
-    validate({ ...fixture, vendors: [{ ...vendor, coa_policy }], offers: [{ ...offer, ...patch }] }, now);
-  for (const price_cents of ["10", 1.2, -1, Infinity]) assert.throws(() => check({ price_cents }), /cents/);
-  assert.throws(() => check({ vendor_id: "missing" }), /reference/);
-  assert.throws(() => check({ last_checked_at: "2026-02-30T00:00:00Z" }), /timestamp/);
-  assert.throws(() => check({ coa_url: null }), /coa_url/);
-  assert.deepEqual(check({ coa_url: null }, "none"), []);
-  assert.throws(() => check({ stale: false }), /unknown field/);
-});
-
-test("all nine fields required, reversed pairs rejected", () => {
+test("all eight fields required, reversed pairs rejected", () => {
   const fields = { mechanism_divergence: "a", dose_divergence: "b", overlap_score: 0,
-    cost_delta_pct: 0, evidence_delta: "c", half_life_delta: "d", stacking_notes: "e",
+    evidence_delta: "c", half_life_delta: "d", stacking_notes: "e",
     choose_a_if: "f", choose_b_if: "g" };
   const pair = { id: "test", slug: "fixture-a-vs-fixture-b", compound_a: compound_id,
     compound_b: "fixture-b", authored_by: "fixture", reviewed_at: "2026-01-01", differentiators: fields };

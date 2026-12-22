@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
  * Keep promotions, tracking parameters and preparation instructions out of
- * editorial copy. Only the structured comparison surface publishes offers.
+ * the site. The site publishes no seller offers; the synthesis cost page shows
+ * only general list-price ranges, each tied to a dated price_list source.
  *
  * Peptides.info is a neutral reference. FDA's August 2026 warning letters
  * cited "peptide guides" and "peptide calculators" sold alongside products
  * as evidence of human-use intent, so this check is deliberately strict.
  *
- * Scans every git-tracked text file. Structured vendor and offer records are
- * validated separately and are not published by this check.
+ * Scans every git-tracked text file, data/records.json included.
  *
  * A genuine, non-commercial use of a flagged phrase (FDA's own wording quoted
  * in a news story, say) goes in ALLOW below with the file and the exact text,
@@ -103,13 +103,7 @@ const neutralize = (line) => NEUTRAL.reduce((s, re) => s.replace(re, ""), line);
 
 const findings = [];
 for (const f of files) {
-  let content = readFileSync(join(root, f), "utf8");
-  if (f === "data/records.json") {
-    const records = JSON.parse(content);
-    delete records.vendors;
-    delete records.offers;
-    content = JSON.stringify(records, null, 2);
-  }
+  const content = readFileSync(join(root, f), "utf8");
   const lines = content.split("\n");
   lines.forEach((line, i) => {
     const rules = PUBLISHED.test(f) ? [...VENDOR_RULES, ...LANGUAGE_RULES] : VENDOR_RULES;

@@ -220,9 +220,9 @@ export default function Home() {
           </Link>
           .
         </p>
-        {records.offers.length > 0 && (
+        {records.price_ranges.length > 0 && (
           <Link href="/prices" className="mt-3 inline-block font-medium text-plum-500 underline underline-offset-4">
-            Compare vial costs per mg →
+            What peptide synthesis costs →
           </Link>
         )}
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
