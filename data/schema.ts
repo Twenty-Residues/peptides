@@ -43,14 +43,8 @@ function choice<const T extends string[]>(...values: T) {
 const text = field<string>("nonblank text", v => typeof v === "string" && !!v.trim());
 const id = field<string>("identifier", v => typeof v === "string" && /^[\w.:-]+$/.test(v));
 const slug = field<string>("slug", v => typeof v === "string" && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(v));
-const url = field<string>("HTTP(S) URL", v => typeof v === "string" &&
-  /^https?:\/\//.test(v) && URL.canParse(v));
 const date = field<string>("ISO calendar date", isIsoDate);
-const instant = field<string>("UTC timestamp", v => typeof v === "string" &&
-  /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d{3})?Z$/.test(v) &&
-  isIsoDate(v.slice(0, 10)) && Number.isFinite(Date.parse(v)));
 const bool = field<boolean>("boolean", v => typeof v === "boolean");
-const number = field<number>("finite number", Number.isFinite);
 const positive = field<number>("positive number", v => Number.isFinite(v) && v > 0);
 const integer = field<number>("positive integer", v => Number.isSafeInteger(v) && v > 0);
 
@@ -63,20 +57,10 @@ const reviewFields = {
   medically_reviewed_at: nullable(date), reviewer: nullable(text),
 };
 
-const matched = list(object({
-  currency: field<string>("currency code", v => typeof v === "string" && /^[A-Z]{3}$/.test(v)),
-  vial_mg: positive, delta_pct: number,
-}));
-const cost: Parser<number | "Not verified" | ReturnType<typeof matched>> = (v, path) => {
-  if (v === "Not verified") return v;
-  if (Array.isArray(v) && v.length) return matched(v, path);
-  return number(v, path);
-};
-
 const differentiators = object({
   mechanism_divergence: text, dose_divergence: text,
   overlap_score: field<number>("0–100", v => Number.isFinite(v) && v >= 0 && v <= 100),
-  cost_delta_pct: cost, evidence_delta: text, half_life_delta: text,
+  evidence_delta: text, half_life_delta: text,
   stacking_notes: text, choose_a_if: text, choose_b_if: text,
 });
 
@@ -89,7 +73,7 @@ export const parseData = object({
     ...reviewFields,
   })),
   sources: list(object({
-    id, kind: nullable(choice("label", "rct", "meta_analysis", "animal", "in_vitro", "registry", "monograph")),
+    id, kind: nullable(choice("label", "rct", "meta_analysis", "animal", "in_vitro", "registry", "monograph", "price_list")),
     title: nullable(text), authors: nullable(text), journal: nullable(text),
     year: nullable(integer), url: recordUrl, doi: nullable(text), retrieved_at: nullable(date),
   })),
@@ -108,15 +92,15 @@ export const parseData = object({
     id, compound_id: id, vial_mg: positive, diluent: text, diluent_ml: positive,
     formulation: text, resulting_mg_per_ml: positive, notes: nullable(text), source_id: id,
   })),
-  vendors: list(object({
-    id, slug, name: text, trust_notes: nullable(text), coa_policy: text, ships_from: text,
-    payment_methods: list(text), affiliate: bool, affiliate_tag: nullable(text),
-  })),
-  offers: list(object({
-    id, vendor_id: id, compound_id: id, vial_mg: positive,
-    price_cents: field<number>("nonnegative integer cents", v => Number.isSafeInteger(v) && v >= 0),
+  // General list-price ranges for catalog peptides and custom synthesis.
+  // Never per compound, never a seller's offer for a product on this site.
+  price_ranges: list(object({
+    id, category: choice("catalog", "custom"), item: text,
+    basis: choice("per_mg", "per_residue", "per_peptide"),
+    low: positive, high: positive,
     currency: field<string>("currency code", v => typeof v === "string" && /^[A-Z]{3}$/.test(v)),
-    in_stock: bool, coa_url: nullable(url), url, last_checked_at: instant,
+    purity: nullable(text), scale: nullable(text), length: nullable(text),
+    note: nullable(text), source_id: id, observed_at: date,
   })),
   comparisons: list(object({
     id, slug, compound_a: id, compound_b: id, compound_c: nullable(id), compound_d: nullable(id),

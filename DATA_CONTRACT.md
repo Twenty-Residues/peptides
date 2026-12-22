@@ -49,7 +49,7 @@ The two templates link directly to fixed references with `rel="noopener noreferr
 |---|---|
 | /compare/{a}-vs-{b} | Direct collision with /compare/[slug] for every existing pair. Extend the current loader and template. Preserve the seven URLs, pair order, canonicals and inbound links. Reject duplicate reversed pairs. |
 | /{compound}/dosage | No current match for the 28 slugs. Monographs live at /peptides/[slug]. Reserve existing root segments (peptides, compare, news, data, map, about, methodology, privacy, terms) and prices. A future /compare/dosage, for example, falls under the existing pair route. |
-| /prices and /prices/{compound} | Unclaimed. Reserve the index before accepting new compound slugs. |
+| /prices | Synthesis cost page (general list-price ranges). /prices/{compound} is retired and returns 404. Keep the segment reserved. |
 | Jurisdictions, categories and related links | Extend /peptides/[slug]. Current category links use /peptides?category={slug}. /compare is a grouped index. related.ts returns up to three entries. |
 
 Keep /news/[slug], /news/feed.xml, downloads and metadata routes intact. [sitemap.ts](src/app/sitemap.ts) enumerates content explicitly. Add only published URLs, then check actual HTML links independently of sitemap membership.
@@ -75,15 +75,14 @@ Every row requires a table-local unique string **id** (letters, digits, undersco
 | Collection | Fields beyond id |
 |---|---|
 | compounds | slug, name, aliases (text array), class, mechanism_summary? (text), half_life? (source wording including units and range), molecular_weight? (positive number in Da), cas? (text), pubchem_id? (positive integer CID), ruo_only? (boolean), regulatory_state? (catalog status), updated_at?, reviewed_at?, medically_reviewed_at?, reviewer?. |
-| sources | kind? (label, rct, meta_analysis, animal, in_vitro, registry or monograph), title?, authors?, journal? (text), year? (positive integer), url (unique fixed HTTPS record), doi? (text), retrieved_at? (date). A missing kind preserves an unclassified reference. Original labels remain at citation sites. |
+| sources | kind? (label, rct, meta_analysis, animal, in_vitro, registry, monograph or price_list), title?, authors?, journal? (text), year? (positive integer), url (unique fixed HTTPS record), doi? (text), retrieved_at? (date). A missing kind preserves an unclassified reference. Original labels remain at citation sites. |
 | dose_rows | compound_id, route (text), dose_low and dose_high (positive numbers in the recorded unit, low ≤ high), unit (literal text), basis (per_day, per_week, per_kg, single or cycle), frequency? (text, required for per_day), duration? (text), population (text), source_id, confidence (unverified, single_source, corroborated or contested), verified_at? (date). No automatic unit or basis conversion. |
 | reconstitution | compound_id, vial_mg and diluent_ml (positive numbers), diluent (text), resulting_mg_per_ml (positive recorded concentration), notes? (text), source_id. Source review must establish the final volume before deriving a concentration. |
-| vendors | slug, name, trust_notes? (text), coa_policy (text, only literal none waives the link), ships_from (text), payment_methods (text array), affiliate (boolean), affiliate_tag? (text). |
-| offers | vendor_id, compound_id, vial_mg (positive number), price_cents (nonnegative safe integer), currency (three uppercase letters), in_stock (boolean), coa_url? (required unless policy is none), url (offer page), last_checked_at (UTC timestamp with seconds and optional three-digit milliseconds, ending in Z). Both links require HTTP(S). stale is derived and cannot be supplied. |
+| price_ranges | category (catalog or custom), item (text), basis (per_mg, per_residue or per_peptide), low and high (positive, low ≤ high), currency (ISO 4217 code), purity?, scale?, length?, note? (text), source_id (a price_list source), observed_at (date, not in the future). No compound_id: a range never prices a compound reviewed on the site. |
 | comparisons | slug, compound_a, compound_b, compound_c?, compound_d? (distinct compound IDs in URL order, D requires C), differentiators (object below), authored_by (text), updated_at?, reviewed_at?, medically_reviewed_at?, reviewer?. |
 | jurisdictions | region (US, UK, EU, AU or CA), compound_id, status (unscheduled, prescription, ruo_only, banned or unknown), citation_url (fixed HTTPS record or regulator database for inconclusive reviews), checked_at (date), detail (product scope or historical context). One current row per compound and region. |
 
-Every structured comparison requires all nine differentiators. **overlap_score** is numeric from 0 to 100 inclusive. **cost_delta_pct** accepts a signed percentage, a nonempty list of matched vial differences or “Not verified”. **mechanism_divergence**, **dose_divergence**, **evidence_delta**, **half_life_delta**, **stacking_notes**, **choose_a_if** and **choose_b_if** require nonblank prose. Missing measurements use the explicit value “Not verified”. Zero is a measurement and cannot stand for an unknown.
+Every structured comparison requires all eight differentiators. **overlap_score** is numeric from 0 to 100 inclusive. **mechanism_divergence**, **dose_divergence**, **evidence_delta**, **half_life_delta**, **stacking_notes**, **choose_a_if** and **choose_b_if** require nonblank prose. Missing measurements use the explicit value “Not verified”. Zero is a measurement and cannot stand for an unknown.
 
 ### Validation and migration boundaries
 
@@ -93,9 +92,9 @@ Every structured comparison requires all nine differentiators. **overlap_score**
 - The byline shows each documented event separately. JSON-LD pairs the most recent review with its reviewer, preferring the named medical reviewer on the same day. Only explicit edits populate modification metadata.
 - Catalog IDs initially equal their slugs. Enrichment rows with that ID must exactly match the editorial name, slug, aliases, class, mechanism, status, review date and reviewer. Renames require an explicit ID and link migration. Existing citation IDs are ref- plus the first 20 hex characters of SHA-256 of the unchanged URL. Use sourceId(url) for enrichment. Search paths and term queries fail the fixed record check. Live availability and scientific accuracy require separate review.
 - [validate.ts](data/validate.ts) checks every relationship, duplicate ID, repeated source URL and slug collision. Compound names, aliases and slug lookups use Unicode NFKC, lower case and collapsed whitespace. Name and slug may coincide on one row. Aliases cannot repeat. Root routes listed above remain reserved.
-- Offer age is elapsed UTC time at validation, including out-of-stock records. More than 10 days warns and sets stale. Exactly 21 days still warns. Beyond 21 days or in the future fails. The vendors and offers arrays receive separate validation. See the 1C rules for disclosure and click data.
+- A price range observed more than 365 days ago warns, and the page marks it. A future observation date fails.
 - Comparison slugs join member slugs with -vs-. Reordering an existing set fails. All published pairs require structured records.
-- [similarity.ts](data/similarity.ts) compares pages within each template. It uses normalized lowercase Unicode letter/digit tokens, overlapping trigrams and cosine of raw counts. Short bodies use the whole token sequence. Empty bodies fail. Scores above 0.6 fail with both slugs. Monographs include hook, summary, mechanism, sequence note, regulatory detail, claims, safety, FAQs and open questions. Pairs use hook, summary, differences, FAQs and available differentiators. Shared navigation, bylines and citations are excluded. Add body extractors when new templates ship.
+- [similarity.ts](data/similarity.ts) compares pages within each template. It uses normalized lowercase Unicode letter/digit tokens, overlapping trigrams and cosine of raw counts. Short bodies use the whole token sequence. Empty bodies fail. Scores above 0.6 fail with both slugs. Monographs include hook, summary, mechanism, sequence note, regulatory detail, claims, safety, FAQs and open questions. Pairs use hook, summary, differences, FAQs and the four authored differentiators (mechanism, combination, and the two focus lines); generated dose, half-life and tier lines are excluded because pairs sharing a compound repeat them. Shared navigation, bylines and citations are excluded. Add body extractors when new templates ship.
 
 ## 1B publication rules
 
@@ -111,32 +110,22 @@ Additional fields and checks:
 - Each reconstitution row requires a formulation name and an official label. Different products remain separate. Different diluents for the same named product and vial strength trigger a warning on both records. The label supplies final concentration, since added diluent may differ from final volume.
 - checkCoverage applies the same similarity threshold within dosage pages using review text and variable table contents. The scheduled link check includes structured sources. The research tables carry no vendor links or personalized recommendations.
 
-## 1C price matrix
+## 1C synthesis cost page
 
-**Publication status.** No verified offers yet. Only the two owner-supplied sources in [feeds.json](data/feeds.json) are eligible. Power Peptides returned HTTP 403 during review. Amino Club's public catalog listed 55 starting prices without a corresponding vial weight, stock status or product certificate URL. Product pages require personal researcher verification. No incomplete or synthetic rows enter the published dataset. The three-vendor coverage target remains open.
+Retired 2026-12-22: the per-compound vendor price matrix, the vendors and offers arrays, the import script, feeds and overrides, the outbound click event, and the comparison cost field. The site takes no referral fees and publishes no seller offers.
 
-### Import and review
+[/prices](src/pages/prices/index.tsx) now shows general list-price ranges for **catalog peptides** (stock reference peptides in fixed packs) and **custom synthesis** (made to order from a sequence), with a short qualitative guide to what moves the price.
 
-1. Obtain a complete vendor-authorized single-vial export as a local JSON object with a single `vendor` object and a non-empty `offers` array using the 1A fields. Use the approved ID `power-peptides` or `amino-club` for vendor.id and each vendor_id. Supply globally unique, stable offer IDs for individual SKUs. A new identity, formulation or vial size requires a new ID. Keep credentials out of product and certificate URLs.
-2. Confirm identity, amount, currency, ship origin, stock, observation time and COA against the supplied records. Omit ambiguous matches, blends, multipacks, variant ranges and starting prices. An offer requires a separate HTTPS COA URL unless the vendor explicitly declares a no-COA policy (`coa_policy` exactly `none`). Missing policy is an error. A generic quality page cannot verify a product. Check product and batch correspondence manually.
-3. Run `npm run prices:refresh -- <vendor-id> <export.json>`. It replaces only that vendor's snapshot, validates the whole result before atomic replacement and never changes the supplied check dates. A failed import leaves the existing snapshot intact. An empty array cannot clear the matrix. Review any removed rows, including out-of-stock listings, before committing. Run `npm run data:validate` and `npm test` before publication.
-4. Keep corrections in [price-overrides.json](data/price-overrides.json). Each patch needs the exact offer id and its own last_checked_at. Only price_cents, in_stock and coa_url may change. Unknown or repeated IDs fail. Overrides apply after import, keep the earlier observation timestamp and never overwrite the raw export. Review and remove a correction once the feed agrees.
-5. `npm run prices:refresh -- amino-club` without a file checks the public starting-price index only. It never changes offers. The reader caches for 24 hours under .next/cache, spaces sequential requests by at least 2.5 seconds per origin, honors Retry-After and backs off on transient errors. Long delays end the run. Access denials do not trigger retries. The Power Peptides adapter accepts local exports only. No automated collection from access-controlled pages.
-
-### Publication and measurement
-
-- /prices and /prices/{compound} return 404 without corresponding offers. Sitemap and monograph links only appear for covered compounds. No vendor requests occur on page load. The Pages Router renders complete HTML on the server and supports both sort orders without JavaScript.
-- Compare single-vial list amounts only within a two-decimal currency. No exchange-rate conversion, additional tax or shipping calculation. Sort using exact ratios of integer cents to decimal vial mass. Round once to two decimals, half up. In either direction put unavailable rows last within each currency. Resolve exact ties by stable offer ID. Evaluate staleness at request time as well as in validation.
-- Vendor links suppress referrers. The optional outbound_click event records vendor ID, compound ID, vial in mg, one-based position in rendered order, numeric price_per_mg and currency. No identity, query string or medical profile is sent as an event property. The link renderer supports sponsored nofollow attribution. Existing public no-commission promises preclude activating affiliates until those disclosures change.
-- The intake tests use synthetic fixtures, including 2, 10 and 20 mg vials. They are excluded from shipped content. No vendor ranking or price claim may be inferred from them.
+- Each row in `price_ranges` cites a `price_list` source: a supplier's published price list, read on `observed_at`. Record the conditions the list states (purity, scale, length). Leave a condition null rather than guessing.
+- Ranges never name or price a compound reviewed on the site, and never come from a seller on the commerce denylist (the commerce check scans records.json).
+- With no ranges the page renders with `noindex` and nothing links to it. The home page, therapy map and sitemap link to it once a range exists.
+- Rows over a year old stay visible and are marked. Replace them with a fresh reading rather than editing the date.
 
 ## Phase 1D comparison pages
 
 [Reviews](data/reviews.ts) select 20 ordered pairs, including the seven existing URLs. Each has a distinct research question, a 40–80 word introduction and fixed source records. Shared uses include specific study endpoints and mechanistic questions. They do not imply approved indications, efficacy or identical study populations. The TB-500 tendon study uses ambiguous terminology and the page flags the unresolved molecular identity.
 
 [Comparison data](data/comparison.ts) derives the rounded overlap percentage from the intersection divided by the union of the two topic sets. At least two topics must match. The four-tier scale uses each monograph’s strongest efficacy claim. The study rows preserve route, basis and frequency and exclude unverified and preclinical amounts. Half-lives link to a label or pharmacokinetic study. Missing values on either side suppress the corresponding paired difference.
-
-Each matched cost record contains currency, vial_mg and delta_pct. Compare the median per mg for B against A as 100 × (B − A) / A within each size and currency. Exclude unavailable, future and older-than-ten-day observations. Skip groups with no match or a zero baseline. Round for display after calculating the change. The server checks freshness on each request. Link to each matrix page only when its compound has published offers.
 
 ## Phase 1E regional medicine status
 

@@ -159,29 +159,22 @@ export default function TherapyMapPage() {
         </p>
         <p className="mt-3 max-w-prose text-ink/75">
           <span className="font-semibold text-plum">What it costs.</span>{" "}
-          The price tables are kept away from the tier badges, deliberately.
-          For an approved drug the figure depends on the product, the pharmacy
-          and the insurer, so a number printed beside the evidence would be
-          wrong for most readers. For a research-only vial it is a
-          seller&apos;s figure for contents we cannot verify. A price sitting
-          next to a tier would read as part of the evidence. It is not.{" "}
-          {records.offers.length > 0 ? (
+          We don&apos;t print a price beside the evidence. For an approved
+          drug the figure depends on the product, the pharmacy and the
+          insurer, so they are the ones to ask. For a research-only compound
+          there is no reviewed product to price: a seller&apos;s vial is a
+          reagent whose contents we cannot verify. A price sitting next to a
+          tier would read as part of the evidence. It is not.
+          {records.price_ranges.length > 0 && (
             <>
-              So it lives in its own table, with a timestamp on every row and
-              its own disclosure.{" "}
+              {" "}For a sense of what making a peptide costs in a lab, see{" "}
               <Link
                 href="/prices"
                 className="font-semibold text-plum-500 underline-offset-4 hover:underline"
               >
-                Compare what sellers charge per milligram
+                general synthesis price ranges
               </Link>
               .
-            </>
-          ) : (
-            <>
-              So it will live in its own table, with a timestamp on every row
-              and its own disclosure, once enough sellers publish both a price
-              and a vial size.
             </>
           )}
         </p>

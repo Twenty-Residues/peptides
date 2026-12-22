@@ -17,10 +17,10 @@ type Props = ReturnType<typeof compare> & ReturnType<typeof pairEvidence> & { c:
 export const getServerSideProps: GetServerSideProps<Props> = async ({ params }) => {
   const c = getComparison(String(params?.slug));
   if (!c) return { notFound: true };
-  return { props: { c, ...pairEvidence(pairOf(c)), ...compare(loadData(), c, Date.now()) } };
+  return { props: { c, ...pairEvidence(pairOf(c)), ...compare(loadData(), c) } };
 };
 
-export default function ComparisonPage({ c, members, evidenceHtml, record, sides, costs, shared, total }: Props) {
+export default function ComparisonPage({ c, members, evidenceHtml, record, sides, shared, total }: Props) {
   const [a, b] = members;
   const [sa, sb] = sides;
   const d = record.differentiators;
@@ -230,21 +230,9 @@ export default function ComparisonPage({ c, members, evidenceHtml, record, sides
                 <Link href={"/" + s.slug + "/dosage"} className={link + " mt-3 block"}>Study details →</Link>
               </td>)}
             </tr>
-            {costs.map(row => <tr key={row.currency + row.vial_mg}>
-              <th scope="row" className="p-5 text-xs text-muted">{row.vial_mg} mg · {row.currency}/mg</th>
-              <td>{row.a}</td><td>{row.b} ({row.delta_pct > 0 ? "+" : ""}{row.delta_pct}%)</td>
-            </tr>)}
-            {!costs.length && stat("Median cost per mg, matched vials", "Not verified", "Not verified")}
-            {sides.some(s => s.listed) && <tr>
-              <th scope="row" className="p-5 text-xs text-muted">Listings</th>
-              {sides.map(s => <td key={s.slug}>{s.listed
-                ? <Link className={link} href={"/prices/" + s.slug}>View vial costs</Link> : "Not verified"}</td>)}
-            </tr>}
           </tbody>
         </table>
       </div>
-      <p className="mt-3 text-sm text-muted">Cost differences compare {b.name} with {a.name} using median
-        cost per mg for the same vial size and currency. Only available listings checked within ten days count.</p>
       <section className="mt-12">
         <h2 className="border-b border-line pb-2 text-2xl text-plum">Which research fits your question?</h2>
         <div className="mt-5 grid gap-6 sm:grid-cols-2">

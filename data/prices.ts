@@ -1,79 +1,53 @@
 import type { Data } from "./schema";
 
-type Offer = Data["offers"][number];
-type Quote = Pick<Offer, "price_cents" | "vial_mg">;
+type Range = Data["price_ranges"][number];
+type Source = Data["sources"][number];
 
-// Divide by the decimal vial weight as printed, rounding only at the end.
-// JS floating point would round some half-cent values down.
-function ratio({ price_cents, vial_mg }: Quote) {
-  if (!Number.isSafeInteger(price_cents) || price_cents < 0 ||
-      !Number.isFinite(vial_mg) || vial_mg <= 0) throw new Error("Invalid quote");
-  const [digits, exponent = "0"] = String(vial_mg).split("e");
-  const [whole, fraction = ""] = digits.split(".");
-  const scale = fraction.length - Number(exponent);
-  return {
-    cents: BigInt(price_cents) * 10n ** BigInt(Math.max(0, scale)),
-    weight: BigInt(whole + fraction) * 10n ** BigInt(Math.max(0, -scale)),
-  };
+const DAY = 86_400_000;
+
+export const CATEGORIES = {
+  catalog: {
+    title: "Catalog peptides",
+    blurb: "Stock reference peptides sold in fixed pack sizes, quoted per milligram or per pack.",
+  },
+  custom: {
+    title: "Custom synthesis",
+    blurb: "Made to order from a sequence, usually quoted per residue or per peptide.",
+  },
+} as const;
+
+const BASIS: Record<Range["basis"], string> = {
+  per_mg: "per mg",
+  per_residue: "per residue",
+  per_peptide: "per peptide",
+};
+
+export function formatRange(r: Pick<Range, "low" | "high" | "currency" | "basis">) {
+  // One decimal setting for both ends, so "$3.50–$12.00" never mixes styles.
+  const digits = Number.isInteger(r.low) && Number.isInteger(r.high) ? 0 : 2;
+  const money = (value: number) => new Intl.NumberFormat("en-US", {
+    style: "currency", currency: r.currency, minimumFractionDigits: digits, maximumFractionDigits: digits,
+  }).format(value);
+  const span = r.low === r.high ? money(r.low) : money(r.low) + "–" + money(r.high);
+  return span + " " + BASIS[r.basis];
 }
 
-export function perMg(quote: Quote) {
-  const { cents, weight } = ratio(quote);
-  const rounded = (2n * cents + weight) / (2n * weight);
-  return (rounded / 100n) + "." + String(rounded % 100n).padStart(2, "0");
-}
-
-export function sortOffers<T extends Quote & Pick<Offer, "id" | "in_stock">>(
-  offers: T[], descending = false,
-) {
-  return [...offers].sort((a, b) => {
-    if (a.in_stock !== b.in_stock) return a.in_stock ? -1 : 1;
-    const x = ratio(a), y = ratio(b);
-    const delta = x.cents * y.weight - y.cents * x.weight;
-    if (!delta) return a.id.localeCompare(b.id);
-    return (delta < 0n ? -1 : 1) * (descending ? -1 : 1);
+export function priceRanges(data: Pick<Data, "price_ranges" | "sources">, now: number) {
+  const sources = new Map<string, Source>(data.sources.map(s => [s.id, s]));
+  const rows = data.price_ranges.map(r => {
+    const source = sources.get(r.source_id);
+    if (!source) throw new Error(r.id + ": unknown source " + r.source_id);
+    return {
+      ...r,
+      range: formatRange(r),
+      source: { url: source.url, title: source.title ?? new URL(source.url).hostname },
+      dated: now - Date.parse(r.observed_at) > 365 * DAY,
+    };
   });
-}
-
-type Vendor = Data["vendors"][number];
-
-export function rowDetails(offer: Offer, vendor: Vendor, now: number) {
-  const age = now - Date.parse(offer.last_checked_at);
-  return {
-    ...offer,
-    vendor: vendor.name,
-    shipsFrom: vendor.ships_from,
-    affiliate: vendor.affiliate,
-    unit: perMg(offer),
-    stale: age > 10 * 86_400_000,
-    expired: age > 21 * 86_400_000,
-  };
-}
-
-export type PriceRow = ReturnType<typeof rowDetails>;
-
-export function priceGroups(data: Data, compound: string, descending: boolean, now: number) {
-  const vendors = new Map(data.vendors.map(v => [v.id, v]));
-  const byCurrency = new Map<string, PriceRow[]>();
-  for (const offer of data.offers) {
-    if (offer.compound_id !== compound) continue;
-    const vendor = vendors.get(offer.vendor_id);
-    if (!vendor) throw new Error("Unknown vendor " + offer.vendor_id);
-    const row = rowDetails(offer, vendor, now);
-    const group = byCurrency.get(offer.currency) ?? [];
-    group.push(row);
-    byCurrency.set(offer.currency, group);
-  }
-  let position = 0;
-  return [...byCurrency.keys()].sort().map(currency => ({
-    currency,
-    rows: sortOffers(byCurrency.get(currency)!, descending).map(row => ({ ...row, position: ++position })),
+  return (Object.keys(CATEGORIES) as Range["category"][]).map(category => ({
+    category,
+    ...CATEGORIES[category],
+    rows: rows.filter(r => r.category === category)
+      .sort((a, b) => a.item.localeCompare(b.item, "en") || a.currency.localeCompare(b.currency) || a.low - b.low),
   }));
-}
-
-export function outbound(row: PriceRow & { position: number }) {
-  return {
-    vendor: row.vendor_id, compound: row.compound_id, vial: row.vial_mg,
-    position: row.position, price_per_mg: Number(row.unit), currency: row.currency,
-  };
 }

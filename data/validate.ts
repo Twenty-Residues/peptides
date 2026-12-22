@@ -1,17 +1,11 @@
 import { editorialPairs, monographs } from "./catalog";
-import { parseData, type Data } from "./schema";
+import { parseData } from "./schema";
 import { studyGroup } from "./studies";
 import { checkSimilarity } from "./similarity";
 
 import { overlap } from "./comparison";
 
 const DAY = 86_400_000;
-
-export function offerAge(offer: Data["offers"][number], now: number) {
-  const age = now - Date.parse(offer.last_checked_at);
-  if (age < 0 || age > 21 * DAY) throw new Error(offer.id + ": future or expired last_checked_at");
-  return { ...offer, stale: age > 10 * DAY };
-}
 
 function unique(set: Set<string>, key: string, kind: string) {
   if (set.has(key)) throw new Error("duplicate " + kind + ": " + key);
@@ -33,7 +27,6 @@ export function validate(input: unknown, now = Date.now()) {
   }
   const compounds = new Map(data.compounds.map(c => [c.id, c]));
   const sources = new Map(data.sources.map(s => [s.id, s]));
-  const vendors = new Map(data.vendors.map(v => [v.id, v]));
   const urls = new Set<string>();
   for (const s of data.sources) unique(urls, s.url, "source URL");
 
@@ -46,8 +39,7 @@ export function validate(input: unknown, now = Date.now()) {
     for (const key of new Set([normalize(c.name), c.slug])) unique(names, key, "name or alias");
     for (const alias of c.aliases) unique(names, normalize(alias), "alias");
   }
-  for (const v of vendors.values()) unique(slugs, v.slug, "slug");
-  for (const row of [...data.dose_rows, ...data.reconstitution, ...data.offers, ...data.jurisdictions])
+  for (const row of [...data.dose_rows, ...data.reconstitution, ...data.jurisdictions])
     requireKey(compounds, row.compound_id, row.id);
   for (const row of [...data.dose_rows, ...data.reconstitution])
     requireKey(sources, row.source_id, row.id);
@@ -76,10 +68,14 @@ export function validate(input: unknown, now = Date.now()) {
     if (sources.get(r.source_id)?.kind !== "label")
       throw new Error(r.id + ": expected formulation label");
   }
-  for (const o of data.offers) {
-    const vendor = requireKey(vendors, o.vendor_id, o.id);
-    if (vendor.coa_policy !== "none" && !o.coa_url) throw new Error(o.id + ": missing coa_url");
-    if (offerAge(o, now).stale) warnings.push(o.id + ": price may have changed (>10 days)");
+  for (const r of data.price_ranges) {
+    if (r.low > r.high) throw new Error(r.id + ": inverted range");
+    if (requireKey(sources, r.source_id, r.id).kind !== "price_list")
+      throw new Error(r.id + ": expected a price_list source");
+    if (!Intl.supportedValuesOf("currency").includes(r.currency)) throw new Error(r.id + ": unknown currency");
+    const age = now - Date.parse(r.observed_at);
+    if (age < 0) throw new Error(r.id + ": observed_at in the future");
+    if (age > 365 * DAY) warnings.push(r.id + ": price range observed over a year ago");
   }
   const regions = new Set<string>();
   for (const j of data.jurisdictions) unique(regions, j.compound_id + "/" + j.region, "region");
@@ -122,7 +118,10 @@ export function validate(input: unknown, now = Date.now()) {
       unique(slugs, c.slug, "slug");
       unique(pairs, [...ids].sort().join("/"), "pair");
     }
-    pages.set(c.slug, [legacy?.body, ...Object.values(c.differentiators)].join(" "));
+    // Score authored text only. Dose, half-life and tier lines are generated
+    // from shared records, so two pairs with a common compound repeat them.
+    const { mechanism_divergence, stacking_notes, choose_a_if, choose_b_if } = c.differentiators;
+    pages.set(c.slug, [legacy?.body, mechanism_divergence, stacking_notes, choose_a_if, choose_b_if].join(" "));
   }
   checkSimilarity(monographs);
   checkSimilarity([...pages].map(([slug, body]) => ({ slug, body })));

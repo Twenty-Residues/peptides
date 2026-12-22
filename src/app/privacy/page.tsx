@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const UPDATED = "2026-12-21";
+const UPDATED = "2026-12-22";
 
 export default function PrivacyPage() {
   return (
@@ -30,13 +30,6 @@ export default function PrivacyPage() {
           you across sites. It records the page, the referrer, and coarse
           device and country information, and discards anything that could
           identify you.
-        </li>
-        <li>
-          <span className="font-semibold text-plum">Vendor link clicks.</span>{" "}
-          On the price tables, Vercel Web Analytics counts outbound vendor
-          clicks with the vendor, compound, vial size, listing position,
-          currency and cost per milligram. We send no reader identifiers with
-          this event. Certificate-of-analysis links are not counted.
         </li>
         <li>
           <span className="font-semibold text-plum">Standard server logs.</span>{" "}
@@ -65,7 +58,7 @@ export default function PrivacyPage() {
         <li>No advertising, no ad networks, no affiliate links.</li>
         <li>
           No tracking cookies and no cookie banner, because there is nothing
-          here to consent to. Once you follow a vendor link, that vendor&apos;s
+          here to consent to. Once you follow an outside link, that site&apos;s
           own cookie policy applies.
         </li>
         <li>
