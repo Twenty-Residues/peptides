@@ -9,6 +9,7 @@ type Timeline = NonNullable<ReturnType<typeof resolveTimeline>>;
 
 function timelineLabel(events: Timeline) {
   if (events.some(e => e.kind.startsWith("FDA "))) return "Selected publications and FDA actions";
+  if (events.some(e => e.kind === "Registry results")) return "Selected publications and registry results";
   if (events.some(e => e.kind === "Registry posting")) return "Selected publications and registry postings";
   if (events.every(e => ["Diagnostic study", "Volunteer study", "Surgical study"].includes(e.kind))) {
     return "Selected publications";

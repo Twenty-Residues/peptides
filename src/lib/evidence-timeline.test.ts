@@ -5,7 +5,7 @@ import { resolveTimeline, timelines } from "./evidence-timeline";
 import { monographReferences } from "./monograph-references";
 import { getPeptide, peptides } from "./peptides";
 
-test("only the eleven timelines replace D4 presentation, keeping each archive", () => {
+test("only selected timelines replace D4 presentation, keeping each archive", () => {
   const expected: Record<string, string[]> = {
     tirzepatide: ["2022", "2024", "2026-08", "2026-08"],
     liraglutide: ["2015", "2016", "2017", "2026-02"],
@@ -22,6 +22,11 @@ test("only the eleven timelines replace D4 presentation, keeping each archive", 
     "ghrp-2": ["1995", "1997", "2013", "2023-09-29"],
     "ghrp-6": ["1995-05", "1995-10", "2023-09-29"],
     hexarelin: ["1999", "2002-03", "2002-07"],
+    "thymosin-beta-4": ["2010", "2015", "2026-08-28"],
+    "mots-c": ["2015", "2018", "2026-04-01"],
+    "ghk-cu": ["2006", "2026-02-27"],
+    "tb-500": ["2024", "2026-03-23"],
+    "melanotan-ii": ["1996", "2000", "2013", "2026-02-27"],
     dihexa: ["2013", "2014", "2021", "2021", "2025"],
   };
   for (const p of peptides) {
@@ -32,6 +37,30 @@ test("only the eleven timelines replace D4 presentation, keeping each archive", 
     assert.doesNotMatch(html, /<script|onclick/);
   }
   assert.match(historySnapshot(getPeptide("ll-37")!)!.html, /Excluded study NCT05608187/);
+});
+
+test("E2C3 distinguishes first results from first registration after citation reordering", () => {
+  for (const [slug, ids] of Object.entries({
+    "thymosin-beta-4": ["20536472", "26056426", "NCT03937882"],
+    "mots-c": ["25738459", "29593067", "NCT07505745"],
+    "ghk-cu": ["16847171", "NCT07437586"],
+    "tb-500": ["38382158", "NCT07487363"],
+    "melanotan-ii": ["8637402", "11018622", "23537392", "NCT07437560"],
+  })) {
+    const p = getPeptide(slug)!;
+    const next = { ...p, claims: [...p.claims].reverse(), safety: [...p.safety!].reverse() };
+    const refs = monographReferences(next);
+    const rows = resolveTimeline(next)!;
+    assert.deepEqual(rows.map(r => refs[r.citations[0] - 1].href.split("/").filter(Boolean).at(-1)), ids);
+    assert.ok(rows.every(r => r.excerpt || r.safetyExcerpt));
+    const results = slug === "thymosin-beta-4";
+    const last = rows.at(-1)!;
+    assert.equal(last.kind, results ? "Registry results" : "Registry posting");
+    if (results) assert.match(last.title, /ARISE-3 results first posted/);
+    else assert.match(last.text, /At editorial review, the registry had no posted results/);
+    const kind = results ? "Registry posting" : "Registry results";
+    assert.throws(() => resolveTimeline(p, [...rows.slice(0, -1), { ...last, kind }]), /registry event/);
+  }
 });
 
 test("E2C2 follows exact sources after reordering and keeps diagnostic limits", () => {
