@@ -127,3 +127,12 @@ Journal years follow Europe PMC publication records. Registry dates use actual C
 | Thymosin β4 | Short-term IV safety | 2010 | [20536472](https://europepmc.org/article/MED/20536472) |
 | Thymosin β4 | Dry-eye trial | 2015 | [26056426](https://europepmc.org/article/MED/26056426) |
 | Thymosin β4 | ARISE-3 results posted | 2026-08-28 | [NCT03937882](https://clinicaltrials.gov/api/v2/studies/NCT03937882) |
+
+## E2C5 source dates
+
+| LL-37 study | Journal year | Verification |
+| --- | --- | --- |
+| [Venous leg ulcers](https://europepmc.org/article/MED/34687253) | 2021 | Online October 23, November 2021 issue. No significant improvement in the full group. Researchers examined larger wounds in a post hoc analysis. |
+| [Diabetic foot ulcers](https://europepmc.org/article/MED/37480520) | 2023 | Online July 22, November 2023 issue. The granulation index measured new tissue growth. It cannot establish complete wound closure. |
+
+The [excluded registry record](https://clinicaltrials.gov/study/NCT05608187) identifies ILP100-Topical as the intervention. Its termination applies to that study. Keep the registry link with the editorial correction and preserve the original December 15 and December 20 archive dates.

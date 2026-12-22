@@ -218,7 +218,11 @@ The [anatomy guide](src/lib/anatomy.tsx) uses the monograph’s existing server-
 
 The [timeline records](src/lib/evidence-timeline.ts) add source dates to semaglutide, thymosin alpha-1, Dihexa, retatrutide, bremelanotide and BPC-157. E2C1 adds tirzepatide, liraglutide, cagrilintide, afamelanotide and tesamorelin. Keep same-month publications distinct by source. Resolve each product label by its pinned URL and use its revision month. Match safety passages against their exact references. For a trial registration, use the first public posting date and keep the dated editorial status check separate from recruitment and study start. Use the [date verification table](docs/evidence-timeline.md) for precision and provenance. Source keys identify events within a monograph. Resolve references on the server after D4 validation. Link a superseded claim to its replacement and a journal notice to the exact affected paper. Retain the notice on the original row. The retracted mechanism paper is historical only.
 
-The page receives static history markup and archive metadata. Keep the original D4 card on all other pages and when timeline validation fails at request time. Preserve the archive, correction anchor and editorial dates. Recheck the pilot review lock when updating the monograph.
+The page receives static history markup and archive metadata. All 28 monographs have timelines. Keep the original D4 card when timeline validation fails at request time. Preserve the archive, correction anchor and editorial dates. Recheck the pilot review lock when updating the monograph.
+
+### E2C5 LL-37 correction
+
+Render the exclusion link in both the timeline and fallback layouts, outside the list of evidence. The December 15 archive note links back to the December 20 correction. Keep the ILP100-Topical registry outside the LL-37 bibliography and timeline. Preserve the overall venous ulcer result before the later subgroup finding. Distinguish granulation tissue from complete closure in the diabetic foot ulcer study.
 
 ### E2C4 publication dates and evidence limits
 

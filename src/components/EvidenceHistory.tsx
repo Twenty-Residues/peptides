@@ -93,15 +93,15 @@ function EvidenceHistory({ history, events }: { history: History; events: Timeli
               </li>
             ))}
           </ul>
-          {correction && (
-            <p className="mt-4 border-t border-line pt-3 text-sm text-muted">
-              {correction.reason} ·{" "}
-              <a className={link} href={`https://clinicaltrials.gov/study/${correction.excluded}`}>
-                Excluded study {correction.excluded}
-              </a>
-            </p>
-          )}
         </>}
+        {correction && (
+          <p className={`border-t border-line pt-3 text-sm text-muted ${events ? "lg:col-span-2" : "mt-4"}`}>
+            {correction.reason} ·{" "}
+            <a className={link} href={`https://clinicaltrials.gov/study/${correction.excluded}`}>
+              Excluded study {correction.excluded}
+            </a>
+          </p>
+        )}
       </div>
     </>
   );
