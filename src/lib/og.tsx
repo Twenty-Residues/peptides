@@ -15,6 +15,37 @@ const font = (file: string) =>
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
+export async function ogFonts() {
+  const [loraData, interData] = await Promise.all([
+    font("Lora-Medium.ttf"),
+    font("Inter-Regular.ttf"),
+  ]);
+  return [
+    { name: "Lora", data: loraData, weight: 500 as const, style: "normal" as const },
+    { name: "Inter", data: interData, weight: 400 as const, style: "normal" as const },
+  ];
+}
+
+export function OgMark() {
+  return (
+    <svg viewBox="0 0 64 64" width="52" height="52">
+      <rect width="64" height="64" rx="14" fill={BRAND.white} fillOpacity="0.08" />
+      <path
+        d="M14 38 L32 26 L50 38"
+        fill="none"
+        stroke={BRAND.white}
+        strokeOpacity="0.55"
+        strokeWidth="4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="14" cy="38" r="8" fill={BRAND.white} />
+      <circle cx="32" cy="26" r="9" fill={BRAND.gold} />
+      <circle cx="50" cy="38" r="8" fill={BRAND.white} />
+    </svg>
+  );
+}
+
 export type OgPill = { color: string; label: string };
 
 
@@ -29,10 +60,6 @@ export async function ogCard({
   sub?: string;
   pills: OgPill[];
 }) {
-  const [loraData, interData] = await Promise.all([
-    font("Lora-Medium.ttf"),
-    font("Inter-Regular.ttf"),
-  ]);
   return new ImageResponse(
     (
       <div
@@ -57,21 +84,7 @@ export async function ogCard({
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <svg viewBox="0 0 64 64" width="52" height="52">
-              <rect width="64" height="64" rx="14" fill={BRAND.white} fillOpacity="0.08" />
-              <path
-                d="M14 38 L32 26 L50 38"
-                fill="none"
-                stroke={BRAND.white}
-                strokeOpacity="0.55"
-                strokeWidth="4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <circle cx="14" cy="38" r="8" fill={BRAND.white} />
-              <circle cx="32" cy="26" r="9" fill={BRAND.gold} />
-              <circle cx="50" cy="38" r="8" fill={BRAND.white} />
-            </svg>
+            <OgMark />
             <div style={{ fontSize: 30, fontWeight: 600, fontFamily: "Lora" }}>
               Peptides.info
             </div>
@@ -153,10 +166,7 @@ export async function ogCard({
     ),
     {
       ...OG_SIZE,
-      fonts: [
-        { name: "Lora", data: loraData, weight: 500, style: "normal" },
-        { name: "Inter", data: interData, weight: 400, style: "normal" },
-      ],
+      fonts: await ogFonts(),
     },
   );
 }

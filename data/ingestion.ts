@@ -94,7 +94,7 @@ export function checkPriceSources(data: SnapshotData) {
   for (const vendor of data.vendors) {
     feedFor(vendor.id);
     if (vendor.affiliate || vendor.affiliate_tag)
-      throw new Error(vendor.id + ": review site-wide commission disclosures before enabling affiliate links");
+      throw new Error(vendor.id + ": affiliate links are not allowed; the site takes no referral fees");
   }
   for (const offer of data.offers) {
     checkProduct(offer.vendor_id, offer.url);
