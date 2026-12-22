@@ -7,6 +7,12 @@ import { isIsoDate, todayIso } from "./review";
 // Preserve the reviewed precision for each publication, label or registry posting.
 // See docs/evidence-timeline.md for locators and the online/issue distinction.
 const dates = {
+  "11146367": "2000", jem157w: "2013",
+  "16352683": "2006", "17018654": "2006",
+  "12195242": "2002", "12937682": "2003", "42884164": "2026",
+  "12750433": "2003", "18061177": "2008", "28143741": "2017",
+  "18454096": "2008", "28280289": "2017",
+  "16996037": "2006", "29798983": "2018",
   "35658024": "2022", "38078870": "2024", "217806": "2026-08", "215866": "2026-08",
   "26132939": "2015", "27295427": "2016", "28237263": "2017", "206321": "2026-02",
   "34798060": "2021", "40544433": "2025",
@@ -44,6 +50,60 @@ type Event = {
 };
 
 export const timelines: Partial<Record<string, Event[]>> = {
+  "aod-9604": [
+    { source: "11146367", kind: "Animal study", title: "Weight gain in rats with obesity",
+      excerpt: "Obese Zucker rats gained less weight",
+      text: "Rats given AOD-9604 gained less weight over 19 days. Slower weight gain in rats cannot establish weight loss in people." },
+    { source: "jem157w", kind: "Safety report", title: "Oral AOD-9604 in adults with obesity",
+      safetyExcerpt: "24-week oral trial, researchers randomized 502 adults",
+      text: "Across all groups, including placebo, 18 of 502 participants reported serious adverse events over 24 weeks. The authors attributed none to AOD-9604. Longer-term risks remain uncertain." },
+  ],
+  "cjc-1295": [
+    { source: "16352683", kind: "Volunteer study", title: "Long-acting CJC-1295 in healthy adults",
+      excerpt: "after a single dose in healthy adults",
+      text: "After one dose, growth hormone stayed elevated for at least six days and IGF-1 for nine to eleven days. These trials did not include ipamorelin." },
+    { source: "17018654", kind: "Volunteer study", title: "Overnight hormone pulses in healthy men",
+      excerpt: "GH levels between pulses rose",
+      text: "One week after exposure, growth hormone levels rose between pulses. Pulse frequency and size remained similar. These measurements cannot establish a clinical benefit." },
+  ],
+  epithalon: [
+    { source: "12195242", kind: "Clinical study", title: "Synthetic Epitalon in people with retinal disease",
+      excerpt: "study of retinitis pigmentosa reported improvement",
+      text: "Researchers reported improvement in people with retinitis pigmentosa. The abstract leaves unclear how researchers assigned treatment or defined improvement." },
+    { source: "12937682", kind: "Cell study", title: "Telomeres in cultured human cells",
+      excerpt: "lengthened telomeres in cultured human fibroblasts",
+      text: "Epithalon increased telomerase activity and lengthened telomeres in cultured fibroblasts. The experiment did not measure human lifespan." },
+    { source: "42884164", kind: "Narrative review", title: "Synthetic Epitalon and Epithalamin",
+      excerpt: "distinguished synthetic Epitalon from Epithalamin",
+      text: "The review considered the two preparations separately. It found too little evidence to establish long-term safety or longer life in people." },
+  ],
+  kpv: [
+    { source: "12750433", kind: "Animal study", title: "Inflammation in mice",
+      excerpt: "independently of melanocortin receptors",
+      text: "Mouse experiments suggested that KPV could reduce inflammation without acting through melanocortin receptors." },
+    { source: "18061177", kind: "Laboratory study", title: "Colitis in mice and inflammation in cultured cells",
+      excerpt: "two mouse models of colitis",
+      text: "KPV reduced inflammation in two mouse models of colitis. In cultured cells, it reduced activation of NF-κB, a protein that regulates inflammation." },
+    { source: "28143741", kind: "Animal study", title: "Two KPV formulations in mice",
+      excerpt: "two nanoparticle formulations carrying KPV in a hydrogel",
+      text: "Researchers compared two types of nanoparticles carrying KPV in a gel. Results varied with the formulation. The study cannot establish whether KPV treats colitis in people." },
+  ],
+  selank: [
+    { source: "18454096", kind: "Clinical study", title: "Selank versus medazepam in 62 patients",
+      excerpt: "similar anxiety relief with Selank and medazepam",
+      text: "Researchers reported similar anxiety relief with both treatments. The abstract gives no follow-up after treatment to assess withdrawal or dependence." },
+    { source: "28280289", kind: "Animal study", title: "Selank with diazepam in rats",
+      safetyExcerpt: "tested Selank with diazepam in rats under stress",
+      text: "Researchers studied the combination in rats under stress. The experiment cannot establish whether combining these drugs is safe in people." },
+  ],
+  semax: [
+    { source: "16996037", kind: "Animal study", title: "Brain signaling in rats",
+      excerpt: "BDNF and TrkB expression in the rat hippocampus",
+      text: "Semax changed expression of the growth factor BDNF and its receptor TrkB in the rat hippocampus. This finding cannot establish a cognitive benefit in people." },
+    { source: "29798983", kind: "Clinical study", title: "Rehabilitation in 110 people after stroke",
+      excerpt: "higher plasma BDNF correlated with better Barthel Index scores",
+      text: "Higher blood levels of BDNF correlated with better scores for daily activities. The association varied with rehabilitation timing and cannot show that Semax caused the improvement." },
+  ],
   tirzepatide: [
     { source: "35658024", kind: "Clinical trial", title: "SURMOUNT-1 measured weight change",
       excerpt: "72 weeks on the top dose vs ~3.1% on placebo (SURMOUNT-1)",

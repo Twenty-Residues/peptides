@@ -8,6 +8,7 @@ export function sourceId(url: string) {
 // Pin product documents to the reviewed URL. A replacement label requires
 // an explicit citation update even if its product name stays the same.
 const documents = new Map([
+  ["jem157w", "ref-b92281abeccd791a8d04"], // AOD-9604 human safety report
   ["215256", "ref-2be97cdf3c37c3d2f7b7"], // Wegovy
   ["217806", "ref-a4836867c35f23cbba7a"], // Zepbound
   ["215866", "ref-a9da0b0942a9cdf1096d"], // Mounjaro

@@ -11,10 +11,13 @@ function timelineLabel(events: Timeline) {
   if (events.some(e => e.kind.startsWith("FDA "))) return "Selected publications and FDA actions";
   if (events.some(e => e.kind === "Registry results")) return "Selected publications and registry results";
   if (events.some(e => e.kind === "Registry posting")) return "Selected publications and registry postings";
-  if (events.every(e => ["Diagnostic study", "Volunteer study", "Surgical study"].includes(e.kind))) {
-    return "Selected publications";
-  }
-  return "Selected publications and label revisions";
+  const publications = [
+    "Diagnostic study", "Volunteer study", "Surgical study", "Animal study",
+    "Safety report", "Clinical study", "Cell study", "Narrative review", "Laboratory study",
+  ];
+  return events.every(e => publications.includes(e.kind))
+    ? "Selected publications"
+    : "Selected publications and label revisions";
 }
 
 function TimelineList({ events }: { events: Timeline }) {
