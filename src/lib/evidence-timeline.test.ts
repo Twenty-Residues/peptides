@@ -5,8 +5,9 @@ import { resolveTimeline, timelines } from "./evidence-timeline";
 import { monographReferences } from "./monograph-references";
 import { getPeptide, peptides } from "./peptides";
 
-test("only selected timelines replace D4 presentation, keeping each archive", () => {
+test("all 28 timelines retain their editorial archives", () => {
   const expected: Record<string, string[]> = {
+    "ll-37": ["2021", "2023"],
     tirzepatide: ["2022", "2024", "2026-08", "2026-08"],
     liraglutide: ["2015", "2016", "2017", "2026-02"],
     cagrilintide: ["2021", "2025"],
@@ -38,11 +39,43 @@ test("only selected timelines replace D4 presentation, keeping each archive", ()
   for (const p of peptides) {
     const { html, date } = historySnapshot(p)!;
     assert.ok(html.includes("Entry updated") && p.changelog!.some(n => n.date === date));
-    assert.equal(html.includes("data-timeline"), !!expected[p.slug]);
+    assert.ok(html.includes("data-timeline"), p.slug);
     assert.deepEqual(resolveTimeline(p)?.map(e => e.date), expected[p.slug]);
     assert.doesNotMatch(html, /<script|onclick/);
   }
-  assert.match(historySnapshot(getPeptide("ll-37")!)!.html, /Excluded study NCT05608187/);
+});
+
+test("LL-37 links the archive to the correction and keeps ILP100 outside the evidence", async () => {
+  const { createElement } = await import("react");
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const { AppRouterContext } = await import("next/dist/shared/lib/app-router-context.shared-runtime");
+  const { default: Page, getServerSideProps } = await import("../pages/peptides/[slug]");
+  const { IncomingMessage, ServerResponse } = await import("node:http");
+  const { Socket } = await import("node:net");
+  const req = Object.assign(new IncomingMessage(new Socket()), { cookies: {} });
+  const result = await getServerSideProps({
+    params: { slug: "ll-37" }, query: {}, resolvedUrl: "/peptides/ll-37", req, res: new ServerResponse(req),
+  });
+  assert.ok(result.props);
+  const { history } = result.props;
+  assert.ok(history?.correction);
+  const html = renderToStaticMarkup(createElement(AppRouterContext.Provider,
+    { value: {} as NonNullable<React.ContextType<typeof AppRouterContext>> }, createElement(Page, result.props)));
+  assert.match(html, /id="evidence-history"/);
+  assert.match(html, /2026-12-15<\/span>[^<]*withdrawn on December 20\.<a [^>]*href="#evidence-history">See correction from 2026-12-20<\/a>/);
+  assert.match(history.html, /Different intervention.*href="https:\/\/clinicaltrials.gov\/study\/NCT05608187">Excluded study NCT05608187<\/a>/);
+  const list = history.html.match(/<ol data-timeline.*?<\/ol>/)?.[0];
+  assert.ok(list);
+  assert.doesNotMatch(list, /ILP100|NCT05608187/);
+  assert.match(list, /no significant improvement.*later analysis.*needs confirmation/);
+  assert.match(list, /granulation tissue.*cannot establish whether more wounds closed/);
+  const p = getPeptide("ll-37")!;
+  const next = { ...p, claims: [...p.claims].reverse() };
+  const refs = monographReferences(next);
+  assert.doesNotMatch(JSON.stringify(refs), /ILP100|NCT05608187/);
+  assert.deepEqual(resolveTimeline(next)!.map(e => refs[e.citations[0] - 1].href), [
+    "https://pubmed.ncbi.nlm.nih.gov/34687253/", "https://pubmed.ncbi.nlm.nih.gov/37480520/",
+  ]);
 });
 
 test("E2C3 distinguishes first results from first registration after citation reordering", () => {

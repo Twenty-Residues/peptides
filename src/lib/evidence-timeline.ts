@@ -7,6 +7,7 @@ import { isIsoDate, todayIso } from "./review";
 // Preserve the reviewed precision for each publication, label or registry posting.
 // See docs/evidence-timeline.md for locators and the online/issue distinction.
 const dates = {
+  "34687253": "2021", "37480520": "2023",
   "11146367": "2000", jem157w: "2013",
   "16352683": "2006", "17018654": "2006",
   "12195242": "2002", "12937682": "2003", "42884164": "2026",
@@ -50,6 +51,14 @@ type Event = {
 };
 
 export const timelines: Partial<Record<string, Event[]>> = {
+  "ll-37": [
+    { source: "34687253", kind: "Clinical study", title: "Venous leg ulcers",
+      excerpt: "Did not improve healing of hard-to-heal venous leg ulcers versus placebo in the full population",
+      text: "Overall, the phase 2b trial found no significant improvement in healing with topical LL-37 compared with placebo. A later analysis suggested a benefit for larger ulcers. That finding needs confirmation." },
+    { source: "37480520", kind: "Clinical study", title: "Diabetic foot ulcers",
+      excerpt: "Increased granulation tissue in mildly infected diabetic foot ulcers versus placebo cream",
+      text: "In a small trial of mildly infected ulcers, more granulation tissue formed with LL-37 cream than with placebo cream. This measure of new tissue growth cannot establish whether more wounds closed completely." },
+  ],
   "aod-9604": [
     { source: "11146367", kind: "Animal study", title: "Weight gain in rats with obesity",
       excerpt: "Obese Zucker rats gained less weight",
