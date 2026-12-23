@@ -5,7 +5,7 @@ import { checkGlances } from "../src/lib/resolve-glance";
 import { peptides } from "../src/lib/peptides";
 import { checkRegions } from "../data/regions";
 import { checkCoverage } from "../data/studies";
-import { loadData, editorialPairs } from "../data/catalog";
+import { loadData, loadEditorial, editorialPairs } from "../data/catalog";
 import { validate } from "../data/validate";
 
 const data = loadData();
@@ -17,4 +17,6 @@ checkHistory(peptides);
 for (const p of peptides) resolveTimeline(p);
 checkRegions(data);
 if (editorialPairs.length !== data.comparisons.length) throw new Error("Unreviewed comparison");
+const editorial = loadEditorial();
 console.log("Validated", Object.entries(data).map(([key, rows]) => rows.length + " " + key).join(", "));
+console.log("Editorial", Object.entries(editorial).map(([key, rows]) => rows.length + " " + key).join(", "));

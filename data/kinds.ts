@@ -1,0 +1,88 @@
+/**
+ * Editorial record kinds. Records live in src/data/<kind>/ as typed modules;
+ * these parsers define both the build-time check and the TS types.
+ */
+import { peptides, type CitationNeeded, type Source } from "../src/lib/peptides";
+import { reviewFields } from "../src/lib/review";
+import { choice, date, list, nullable, object, recordUrl, slug, text, type Parser } from "./schema";
+
+const source = object({ label: text, href: recordUrl });
+
+/** The gap a marker names, or null when the value is a real source. */
+export function citationGap(value: unknown): string | null {
+  return typeof value === "string" ? /^\[CITATION NEEDED: ([^\]]*[^\]\s])\]$/.exec(value)?.[1] ?? null : null;
+}
+
+/** A fixed record, or a marker naming the record still to be found. */
+export const citation: Parser<Source | CitationNeeded> = (value, path) => {
+  if (typeof value !== "string") return source(value, path);
+  if (!citationGap(value)) throw new Error(path + ": expected [CITATION NEEDED: <what to find>]");
+  return value as CitationNeeded;
+};
+
+const common = {
+  slug,
+  /** A draft is validated and projected, but never routed or listed. */
+  status: choice("draft", "published"),
+  updated: nullable(date), reviewed: nullable(date),
+};
+
+// A definition, not a claim, so there is no tier field and the parser rejects one.
+const glossary = object({
+  ...common, term: text, aka: list(text),
+  /** One line. Shown alone in lists and link previews. */
+  definition: text,
+  body: list(text), sources: list(source),
+  /** Monographs that use the term, and related terms. */
+  compounds: list(slug), related: list(slug),
+});
+
+export const parseEditorial = object({
+  glossary: list(glossary),
+});
+
+export type Editorial = ReturnType<typeof parseEditorial>;
+
+/** Authoring shape: a field that accepts null may be left out. */
+type Optional<T> = { [K in keyof T]-?: null extends T[K] ? K : never }[keyof T];
+type Authored<T> = T extends (infer U)[] ? Authored<U>[]
+  : T extends object ? { [K in Exclude<keyof T, Optional<T>>]: Authored<T[K]> } & { [K in Optional<T>]?: Authored<T[K]> }
+  : T;
+export type GlossaryRecord = Authored<Editorial["glossary"][number]>;
+
+const known = new Set(peptides.map(p => p.slug));
+
+function checkMembers(owner: string, values: string[], allowed: Set<string>, kind: string) {
+  if (new Set(values).size !== values.length) throw new Error(owner + ": repeated " + kind);
+  for (const value of values) if (!allowed.has(value)) throw new Error(`${owner}: unknown ${kind} ${value}`);
+}
+
+export function checkEditorial(data: Editorial) {
+  for (const [kind, rows] of Object.entries(data)) {
+    const slugs = new Set<string>();
+    for (const row of rows) {
+      const owner = kind + "/" + row.slug;
+      if (slugs.has(row.slug)) throw new Error("duplicate " + owner);
+      slugs.add(row.slug);
+      reviewFields({ slug: owner, updated: row.updated ?? undefined, reviewed: row.reviewed ?? undefined });
+      if (row.status === "published" && !row.reviewed) throw new Error(owner + ": published without an editorial review");
+      checkMembers(owner, row.compounds, known, "compound");
+    }
+  }
+
+  const terms = new Set(data.glossary.map(g => g.slug));
+  const names = new Map<string, string>();
+  for (const g of data.glossary) {
+    const owner = "glossary/" + g.slug;
+    checkMembers(owner, g.related, terms, "term");
+    if (g.related.includes(g.slug)) throw new Error(owner + ": related to itself");
+    if (/\n/.test(g.definition) || g.definition.split(/\s+/).length > 30)
+      throw new Error(owner + ": definition must be one line, 30 words or fewer");
+    // Two terms with one name would make every automatic link ambiguous.
+    for (const name of [g.term, ...g.aka].map(n => n.toLowerCase())) {
+      if (names.has(name)) throw new Error(`${owner}: "${name}" already names ${names.get(name)}`);
+      names.set(name, g.slug);
+    }
+  }
+  return data;
+}

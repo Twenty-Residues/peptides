@@ -4,6 +4,9 @@ import type { Tier } from "./evidence";
  *  label), never a search query. */
 export type Source = { label: string; href: string };
 
+/** An open hole, in place of a source. Names what to find. Never invent a record to close one. */
+export type CitationNeeded = `[CITATION NEEDED: ${string}]`;
+
 export type Claim = {
   text: string;
   tier: Tier;

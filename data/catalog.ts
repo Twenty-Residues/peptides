@@ -4,6 +4,8 @@ import { halfLives } from "./reviews";
 import { sourceId } from "./sources";
 import { peptides, type Peptide, type Source } from "../src/lib/peptides";
 import { comparisons } from "../src/lib/comparisons";
+import { checkEditorial, parseEditorial } from "./kinds";
+import * as drafts from "../src/data";
 import records from "./records.json";
 import { parseData, type Data } from "./schema";
 
@@ -59,6 +61,14 @@ export function loadData(input: unknown = records): Data {
   }, "data");
   data.comparisons.push(...comparisons.map(c => compare(data, c).record));
   return data;
+}
+
+/**
+ * Glossary terms and the other editorial records. Kept apart from the
+ * records.json tables, so neither the table set nor the public exports change.
+ */
+export function loadEditorial(input: unknown = drafts) {
+  return checkEditorial(parseEditorial(input, "editorial"));
 }
 
 export function body(p: Peptide) {
