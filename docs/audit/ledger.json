@@ -164,7 +164,7 @@
   {"id":"compare-melanotan-ii-vs-afamelanotide","wave":7,"kind":"comparison","path":"data/reviews.ts","leverage":4,"blocked_by":[],"state":"todo","note":"Needs reviewed research uses in data/reviews.ts. A pair must share at least two, and this one does not yet."},
   {"id":"search-synonyms","wave":11,"kind":"search","path":"src/lib/synonyms.ts","leverage":4,"blocked_by":[],"state":"todo"},
   {"id":"search-misspellings","wave":11,"kind":"search","path":"src/lib/synonyms.ts","leverage":4,"blocked_by":[],"state":"todo"},
-  {"id":"route-citation-needed","wave":2,"kind":"route","path":"src/components/CitationNeeded.tsx","leverage":3,"blocked_by":["schema-glossary"],"state":"todo"},
+  {"id":"route-citation-needed","wave":2,"kind":"route","path":"src/components/CitationNeeded.tsx","leverage":3,"blocked_by":["schema-glossary"],"state":"done"},
   {"id":"contraindications-semaglutide","wave":6,"kind":"contraindications","path":"src/lib/peptides.ts","leverage":3,"blocked_by":["schema-contraindications"],"state":"todo"},
   {"id":"contraindications-tirzepatide","wave":6,"kind":"contraindications","path":"src/lib/peptides.ts","leverage":3,"blocked_by":["schema-contraindications"],"state":"todo"},
   {"id":"contraindications-retatrutide","wave":6,"kind":"contraindications","path":"src/lib/peptides.ts","leverage":3,"blocked_by":["schema-contraindications"],"state":"todo"},
