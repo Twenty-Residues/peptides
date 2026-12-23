@@ -13,7 +13,8 @@ import records from "./records.json";
 import { parseData, type Data } from "./schema";
 
 function references(p: Peptide) {
-  return [...p.claims, p.sequence, p.regulatory, ...(p.safety ?? [])].map(r => r?.source);
+  return [...p.claims, p.sequence, p.regulatory, ...(p.safety ?? []), ...(p.contraindications ?? [])]
+    .map(r => r?.source).filter(s => typeof s === "object");
 }
 
 export { sourceId };
@@ -23,7 +24,7 @@ function migrateSources(extra: Data["sources"]) {
   const refs = [...peptides.flatMap(references),
     ...comparisons.flatMap(c => c.sources)];
   const migrated = new Map<string, Source>();
-  for (const ref of refs) if (ref) migrated.set(ref.href, ref);
+  for (const ref of refs) migrated.set(ref.href, ref);
   const byUrl = new Map(extra.map(s => [s.url, s]));
   return [...extra, ...Array.from(migrated.keys()).flatMap(url => {
     const id = sourceId(url);
@@ -103,7 +104,7 @@ export type RegisterEntry = Pick<Editorial["register"][number], "slug" | "status
 export function noticeRegister(authored: Editorial["register"]): RegisterEntry[] {
   const entries = new Map<string, RegisterEntry>();
   for (const g of glances) {
-    const refs = references(peptides.find(p => p.slug === g.slug)!).filter(s => s !== undefined);
+    const refs = references(peptides.find(p => p.slug === g.slug)!);
     for (const n of g.notices ?? []) {
       const slug = noticeSlug(n.kind, n.affected);
       const shared = entries.get(slug);

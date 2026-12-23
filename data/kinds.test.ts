@@ -2,8 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import * as drafts from "../src/data";
 import { glances } from "../src/lib/glances";
+import { peptides, type Contraindication } from "../src/lib/peptides";
 import { loadEditorial, weakestTier } from "./catalog";
-import { citation, citationGap } from "./kinds";
+import { checkContraindications, citation, citationGap } from "./kinds";
 
 const HOLE = "[CITATION NEEDED: a dated registry search]";
 const term = drafts.glossary[0];
@@ -95,4 +96,24 @@ test("an authored notice is new, separately cited and named after its paper", ()
   assert.throws(() => load({ register: [{ ...entry, slug: "other" }] }), /expected slug/);
   assert.throws(() => load({ register: [{ ...entry, notices: [] }] }), /no notice/);
   assert.throws(() => load({ register: [{ ...entry, notices: [entry.affected] }] }), /own notice/);
+});
+
+// The fixture stays here: adding the block to a live monograph changes signed-off content.
+test("contraindications cite a record or name the gap", () => {
+  const label = peptides.find(p => p.slug === "semaglutide")!.safety![0].source!;
+  const listed: Contraindication = {
+    basis: "label", source: label,
+    text: "The label lists a personal or family history of medullary thyroid carcinoma, and MEN 2.",
+  };
+  const silent: Contraindication = {
+    basis: "unresolved", source: "[CITATION NEEDED: any human study reporting who was excluded]",
+    text: "No record cited here says who should avoid it.",
+  };
+  const check = (rows: unknown) => checkContraindications([{ slug: "fixture", contraindications: rows as Contraindication[] }]);
+  check([listed, silent]);
+  check(undefined);
+  assert.throws(() => check([]), /empty/);
+  assert.throws(() => check([{ ...listed, source: silent.source }]), /go together/);
+  assert.throws(() => check([{ ...silent, source: label }]), /go together/);
+  assert.throws(() => check([{ ...listed, source: undefined }]), /source/);
 });

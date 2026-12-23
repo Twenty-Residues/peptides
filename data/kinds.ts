@@ -2,7 +2,7 @@
  * Editorial record kinds. Records live in src/data/<kind>/ as typed modules;
  * these parsers define both the build-time check and the TS types.
  */
-import { peptides, type CitationNeeded, type Source } from "../src/lib/peptides";
+import { peptides, type CitationNeeded, type Peptide, type Source } from "../src/lib/peptides";
 import { reviewFields, todayIso } from "../src/lib/review";
 import { choice, date, list, nullable, object, recordUrl, slug, text, type Parser } from "./schema";
 
@@ -98,6 +98,23 @@ const known = new Set(peptides.map(p => p.slug));
 function checkMembers(owner: string, values: string[], allowed: Set<string>, kind: string) {
   if (new Set(values).size !== values.length) throw new Error(owner + ": repeated " + kind);
   for (const value of values) if (!allowed.has(value)) throw new Error(`${owner}: unknown ${kind} ${value}`);
+}
+
+const contraindications = list(object({
+  text, basis: choice("label", "trial-exclusion", "reported-harm", "unresolved"), source: citation,
+}));
+
+export function checkContraindications(entries: Pick<Peptide, "slug" | "contraindications">[]) {
+  for (const p of entries) {
+    if (p.contraindications === undefined) continue;
+    const owner = p.slug + ".contraindications";
+    const rows = contraindications(p.contraindications, owner);
+    if (!rows.length) throw new Error(owner + ": empty, use an unresolved entry with a citation marker");
+    for (const [i, row] of rows.entries()) {
+      if ((row.basis === "unresolved") !== (citationGap(row.source) !== null))
+        throw new Error(`${owner}[${i}]: a citation marker and the unresolved basis go together`);
+    }
+  }
 }
 
 export function checkEditorial(data: Editorial) {
