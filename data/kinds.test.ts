@@ -37,3 +37,12 @@ test("nothing is published without an editorial review", () => {
   assert.throws(() => load({ glossary: [{ ...published, updated: "2026-01-02", reviewed: "2026-01-01" }] }), /predates/);
   assert.equal(load({ glossary: [{ ...published, updated: "2026-01-01", reviewed: "2026-01-02" }] }).glossary[0].status, "published");
 });
+
+test("a guide needs content under every heading and unique anchors", () => {
+  const guide = drafts.guides[0];
+  const [section] = guide.sections;
+  assert.throws(() => load({ guides: [{ ...guide, sections: [] }] }), /empty section/);
+  assert.throws(() => load({ guides: [{ ...guide, sections: [{ ...section, paragraphs: [] }] }] }), /empty section/);
+  assert.throws(() => load({ guides: [{ ...guide, sections: [section, section] }] }), /repeated section id/);
+  assert.throws(() => load({ guides: [{ ...guide, glossary: ["missing"] }] }), /unknown term/);
+});

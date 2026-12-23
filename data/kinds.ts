@@ -37,18 +37,28 @@ const glossary = object({
   compounds: list(slug), related: list(slug),
 });
 
+/** One paragraph. Source is null only when the text makes no claim about the evidence. */
+const passage = object({ text, source: nullable(citation) });
+
+const guide = object({
+  ...common, title: text, deck: text,
+  sections: list(object({ id: slug, heading: text, paragraphs: list(passage) })),
+  compounds: list(slug), glossary: list(slug),
+});
+
 export const parseEditorial = object({
-  glossary: list(glossary),
+  glossary: list(glossary), guides: list(guide),
 });
 
 export type Editorial = ReturnType<typeof parseEditorial>;
 
 /** Authoring shape: a field that accepts null may be left out. */
 type Optional<T> = { [K in keyof T]-?: null extends T[K] ? K : never }[keyof T];
-type Authored<T> = T extends (infer U)[] ? Authored<U>[]
+type Authored<T> = T extends string ? T : T extends (infer U)[] ? Authored<U>[]
   : T extends object ? { [K in Exclude<keyof T, Optional<T>>]: Authored<T[K]> } & { [K in Optional<T>]?: Authored<T[K]> }
   : T;
 export type GlossaryRecord = Authored<Editorial["glossary"][number]>;
+export type GuideRecord = Authored<Editorial["guides"][number]>;
 
 const known = new Set(peptides.map(p => p.slug));
 
@@ -83,6 +93,14 @@ export function checkEditorial(data: Editorial) {
       if (names.has(name)) throw new Error(`${owner}: "${name}" already names ${names.get(name)}`);
       names.set(name, g.slug);
     }
+  }
+
+  for (const g of data.guides) {
+    const owner = "guide/" + g.slug;
+    checkMembers(owner, g.glossary, terms, "term");
+    if (!g.sections.length || g.sections.some(s => !s.paragraphs.length)) throw new Error(owner + ": empty section");
+    // Section ids are the page's anchors.
+    if (new Set(g.sections.map(s => s.id)).size !== g.sections.length) throw new Error(owner + ": repeated section id");
   }
   return data;
 }
