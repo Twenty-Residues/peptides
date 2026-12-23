@@ -1,6 +1,6 @@
 [
   {"id":"input-audit-brief","wave":0,"kind":"input","path":"docs/audit/brief.md","leverage":5,"blocked_by":[],"state":"blocked","note":"The audit gap list (§2 A–E) and copy drafts (§3.1–3.10) are not in the repository or the session. AUDIT.md is a different, earlier document."},
-  {"id":"decision-data-contract","wave":0,"kind":"decision","path":"DATA_CONTRACT.md","leverage":5,"blocked_by":[],"state":"blocked","note":"Editing DATA_CONTRACT.md is a hard stop. The proposed text is in docs/audit/data-contract-proposal.md."},
+  {"id":"decision-data-contract","wave":0,"kind":"decision","path":"DATA_CONTRACT.md","leverage":5,"blocked_by":[],"state":"done","note":"Approved by the site owner on 2026-12-23. See \"Editorial record kinds\" in DATA_CONTRACT.md."},
   {"id":"schema-glossary","wave":1,"kind":"schema","path":"data/kinds.ts","leverage":5,"blocked_by":[],"state":"done"},
   {"id":"schema-guide","wave":1,"kind":"schema","path":"data/kinds.ts","leverage":5,"blocked_by":["schema-glossary"],"state":"done"},
   {"id":"schema-stack","wave":1,"kind":"schema","path":"data/kinds.ts","leverage":5,"blocked_by":["schema-glossary"],"state":"done"},
