@@ -64,3 +64,11 @@ test("a stack states its evidence gap and cannot set its own tier", () => {
   assert.throws(() => load({ stacks: [{ ...stack, compounds: ["bpc-157"] }] }), /two compounds/);
   assert.throws(() => load({ stacks: [stack, { ...stack, slug: "other", compounds: [...stack.compounds].reverse() }] }), /same compounds/);
 });
+
+test("a jurisdiction record cites every fact and dates its check", () => {
+  const rule = drafts.jurisdictions[0];
+  assert.throws(() => load({ jurisdictions: [{ ...rule, facts: [] }] }), /no cited facts/);
+  assert.throws(() => load({ jurisdictions: [{ ...rule, facts: [{ text: "Uncited." }] }] }), /source/);
+  assert.throws(() => load({ jurisdictions: [{ ...rule, checked: "2999-01-01" }] }), /future/);
+  assert.throws(() => load({ jurisdictions: [{ ...rule, region: "Mars" }] }), /region/);
+});

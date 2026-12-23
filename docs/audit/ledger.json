@@ -4,7 +4,7 @@
   {"id":"schema-glossary","wave":1,"kind":"schema","path":"data/kinds.ts","leverage":5,"blocked_by":[],"state":"done"},
   {"id":"schema-guide","wave":1,"kind":"schema","path":"data/kinds.ts","leverage":5,"blocked_by":["schema-glossary"],"state":"done"},
   {"id":"schema-stack","wave":1,"kind":"schema","path":"data/kinds.ts","leverage":5,"blocked_by":["schema-glossary"],"state":"done"},
-  {"id":"schema-jurisdiction","wave":1,"kind":"schema","path":"data/kinds.ts","leverage":5,"blocked_by":["schema-glossary"],"state":"todo"},
+  {"id":"schema-jurisdiction","wave":1,"kind":"schema","path":"data/kinds.ts","leverage":5,"blocked_by":["schema-glossary"],"state":"done"},
   {"id":"schema-register","wave":1,"kind":"schema","path":"data/kinds.ts","leverage":5,"blocked_by":["schema-glossary"],"state":"todo"},
   {"id":"schema-contraindications","wave":1,"kind":"schema","path":"src/lib/peptides.ts","leverage":5,"blocked_by":["schema-glossary"],"state":"todo"},
   {"id":"route-glossary","wave":2,"kind":"route","path":"src/app/glossary/[slug]/page.tsx","leverage":5,"blocked_by":["schema-glossary","decision-data-contract"],"state":"todo"},

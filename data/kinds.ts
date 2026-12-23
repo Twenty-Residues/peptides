@@ -3,7 +3,7 @@
  * these parsers define both the build-time check and the TS types.
  */
 import { peptides, type CitationNeeded, type Source } from "../src/lib/peptides";
-import { reviewFields } from "../src/lib/review";
+import { reviewFields, todayIso } from "../src/lib/review";
 import { choice, date, list, nullable, object, recordUrl, slug, text, type Parser } from "./schema";
 
 const source = object({ label: text, href: recordUrl });
@@ -53,8 +53,19 @@ const stack = object({
   evidenceGap: list(passage),
 });
 
+// A rule or register, not a compound's status: records.json jurisdictions own that.
+const jurisdiction = object({
+  ...common, region: choice("US", "UK", "EU", "AU", "CA"),
+  title: text, authority: text, summary: text,
+  facts: list(object({ text, source: citation })),
+  compounds: list(slug),
+  /** When an editor last read the cited record. */
+  checked: date,
+});
+
 export const parseEditorial = object({
   glossary: list(glossary), guides: list(guide), stacks: list(stack),
+  jurisdictions: list(jurisdiction),
 });
 
 export type Editorial = ReturnType<typeof parseEditorial>;
@@ -66,6 +77,7 @@ type Authored<T> = T extends string ? T : T extends (infer U)[] ? Authored<U>[]
   : T;
 export type GlossaryRecord = Authored<Editorial["glossary"][number]>;
 export type StackRecord = Authored<Editorial["stacks"][number]>;
+export type JurisdictionRecord = Authored<Editorial["jurisdictions"][number]>;
 export type GuideRecord = Authored<Editorial["guides"][number]>;
 
 const known = new Set(peptides.map(p => p.slug));
@@ -119,6 +131,12 @@ export function checkEditorial(data: Editorial) {
     const key = [...s.compounds].sort().join("+");
     if (members.has(key)) throw new Error(`${owner}: same compounds as ${members.get(key)}`);
     members.set(key, s.slug);
+  }
+
+  for (const j of data.jurisdictions) {
+    const owner = "jurisdiction/" + j.slug;
+    if (!j.facts.length) throw new Error(owner + ": no cited facts");
+    if (j.checked > todayIso()) throw new Error(owner + ": checked in the future");
   }
   return data;
 }
