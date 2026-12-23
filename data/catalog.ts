@@ -3,8 +3,11 @@ import { reviewFields } from "../src/lib/review";
 import { halfLives } from "./reviews";
 import { sourceId } from "./sources";
 import { peptides, type Peptide, type Source } from "../src/lib/peptides";
+import { compareRank } from "../src/lib/compare";
 import { comparisons } from "../src/lib/comparisons";
-import { checkEditorial, parseEditorial } from "./kinds";
+import type { Tier } from "../src/lib/evidence";
+import { glances } from "../src/lib/glances";
+import { checkEditorial, parseEditorial, type Editorial } from "./kinds";
 import * as drafts from "../src/data";
 import records from "./records.json";
 import { parseData, type Data } from "./schema";
@@ -68,7 +71,26 @@ export function loadData(input: unknown = records): Data {
  * records.json tables, so neither the table set nor the public exports change.
  */
 export function loadEditorial(input: unknown = drafts) {
-  return checkEditorial(parseEditorial(input, "editorial"));
+  const data = checkEditorial(parseEditorial(input, "editorial"));
+  return { ...data, stacks: data.stacks.map(gradeStack) };
+}
+
+/**
+ * A stack is graded by its weakest part: the numerically highest of its
+ * members' current best tiers. One ungraded member leaves the stack ungraded.
+ */
+export function weakestTier(tiers: (Tier | null)[]): Tier | null {
+  const graded = tiers.filter(t => t !== null);
+  return graded.length && graded.length === tiers.length ? Math.max(...graded) as Tier : null;
+}
+
+function gradeStack(stack: Editorial["stacks"][number]) {
+  const parts = stack.compounds.map(slug => {
+    const p = peptides.find(p => p.slug === slug)!;
+    const tier = p.supersededBy ? null : compareRank(p, glances.find(g => g.slug === slug)?.notices).floor;
+    return { slug, name: p.name, tier };
+  });
+  return { ...stack, parts, tier: weakestTier(parts.map(p => p.tier)) };
 }
 
 export function body(p: Peptide) {

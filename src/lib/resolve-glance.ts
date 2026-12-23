@@ -1,4 +1,4 @@
-import { sourceId } from "../../data/catalog";
+import { sourceId } from "../../data/sources";
 import { glances, type Glance, type Line, type Support } from "./glances";
 import { monographReferences } from "./monograph-references";
 import type { Peptide } from "./peptides";

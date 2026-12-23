@@ -46,8 +46,15 @@ const guide = object({
   compounds: list(slug), glossary: list(slug),
 });
 
+// No tier field: a stack is graded from its parts (see loadEditorial).
+const stack = object({
+  ...common, name: text, aka: list(text), compounds: list(slug),
+  /** What is not known about the combination. Every page opens with it. */
+  evidenceGap: list(passage),
+});
+
 export const parseEditorial = object({
-  glossary: list(glossary), guides: list(guide),
+  glossary: list(glossary), guides: list(guide), stacks: list(stack),
 });
 
 export type Editorial = ReturnType<typeof parseEditorial>;
@@ -58,6 +65,7 @@ type Authored<T> = T extends string ? T : T extends (infer U)[] ? Authored<U>[]
   : T extends object ? { [K in Exclude<keyof T, Optional<T>>]: Authored<T[K]> } & { [K in Optional<T>]?: Authored<T[K]> }
   : T;
 export type GlossaryRecord = Authored<Editorial["glossary"][number]>;
+export type StackRecord = Authored<Editorial["stacks"][number]>;
 export type GuideRecord = Authored<Editorial["guides"][number]>;
 
 const known = new Set(peptides.map(p => p.slug));
@@ -101,6 +109,16 @@ export function checkEditorial(data: Editorial) {
     if (!g.sections.length || g.sections.some(s => !s.paragraphs.length)) throw new Error(owner + ": empty section");
     // Section ids are the page's anchors.
     if (new Set(g.sections.map(s => s.id)).size !== g.sections.length) throw new Error(owner + ": repeated section id");
+  }
+
+  const members = new Map<string, string>();
+  for (const s of data.stacks) {
+    const owner = "stack/" + s.slug;
+    if (s.compounds.length < 2) throw new Error(owner + ": needs at least two compounds");
+    if (!s.evidenceGap.length) throw new Error(owner + ": missing evidence gap");
+    const key = [...s.compounds].sort().join("+");
+    if (members.has(key)) throw new Error(`${owner}: same compounds as ${members.get(key)}`);
+    members.set(key, s.slug);
   }
   return data;
 }

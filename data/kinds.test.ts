@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import * as drafts from "../src/data";
-import { loadEditorial } from "./catalog";
+import { loadEditorial, weakestTier } from "./catalog";
 import { citation, citationGap } from "./kinds";
 
 const HOLE = "[CITATION NEEDED: a dated registry search]";
@@ -45,4 +45,22 @@ test("a guide needs content under every heading and unique anchors", () => {
   assert.throws(() => load({ guides: [{ ...guide, sections: [{ ...section, paragraphs: [] }] }] }), /empty section/);
   assert.throws(() => load({ guides: [{ ...guide, sections: [section, section] }] }), /repeated section id/);
   assert.throws(() => load({ guides: [{ ...guide, glossary: ["missing"] }] }), /unknown term/);
+});
+
+test("a stack takes the tier of its weakest part", () => {
+  assert.equal(weakestTier([2, 3]), 3);
+  assert.equal(weakestTier([1, 1]), 1);
+  assert.equal(weakestTier([1, null]), null);
+  assert.equal(weakestTier([]), null);
+  const [stack] = load({ stacks: [{ ...drafts.stacks[0], compounds: ["semaglutide", "bpc-157"] }] }).stacks;
+  assert.deepEqual(stack.parts.map(p => p.tier), [1, 3]);
+  assert.equal(stack.tier, 3);
+});
+
+test("a stack states its evidence gap and cannot set its own tier", () => {
+  const stack = drafts.stacks[0];
+  assert.throws(() => load({ stacks: [{ ...stack, evidenceGap: [] }] }), /evidence gap/);
+  assert.throws(() => load({ stacks: [{ ...stack, tier: 1 }] }), /unknown field/);
+  assert.throws(() => load({ stacks: [{ ...stack, compounds: ["bpc-157"] }] }), /two compounds/);
+  assert.throws(() => load({ stacks: [stack, { ...stack, slug: "other", compounds: [...stack.compounds].reverse() }] }), /same compounds/);
 });

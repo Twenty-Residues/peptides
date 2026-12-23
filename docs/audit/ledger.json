@@ -3,7 +3,7 @@
   {"id":"decision-data-contract","wave":0,"kind":"decision","path":"DATA_CONTRACT.md","leverage":5,"blocked_by":[],"state":"blocked","note":"Editing DATA_CONTRACT.md is a hard stop. The proposed text is in docs/audit/data-contract-proposal.md."},
   {"id":"schema-glossary","wave":1,"kind":"schema","path":"data/kinds.ts","leverage":5,"blocked_by":[],"state":"done"},
   {"id":"schema-guide","wave":1,"kind":"schema","path":"data/kinds.ts","leverage":5,"blocked_by":["schema-glossary"],"state":"done"},
-  {"id":"schema-stack","wave":1,"kind":"schema","path":"data/kinds.ts","leverage":5,"blocked_by":["schema-glossary"],"state":"todo"},
+  {"id":"schema-stack","wave":1,"kind":"schema","path":"data/kinds.ts","leverage":5,"blocked_by":["schema-glossary"],"state":"done"},
   {"id":"schema-jurisdiction","wave":1,"kind":"schema","path":"data/kinds.ts","leverage":5,"blocked_by":["schema-glossary"],"state":"todo"},
   {"id":"schema-register","wave":1,"kind":"schema","path":"data/kinds.ts","leverage":5,"blocked_by":["schema-glossary"],"state":"todo"},
   {"id":"schema-contraindications","wave":1,"kind":"schema","path":"src/lib/peptides.ts","leverage":5,"blocked_by":["schema-glossary"],"state":"todo"},
