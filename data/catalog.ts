@@ -3,12 +3,18 @@ import { reviewFields } from "../src/lib/review";
 import { halfLives } from "./reviews";
 import { sourceId } from "./sources";
 import { peptides, type Peptide, type Source } from "../src/lib/peptides";
+import { compareRank } from "../src/lib/compare";
 import { comparisons } from "../src/lib/comparisons";
+import type { Tier } from "../src/lib/evidence";
+import { glances } from "../src/lib/glances";
+import { checkEditorial, noticeSlug, parseEditorial, type Editorial } from "./kinds";
+import * as drafts from "../src/data";
 import records from "./records.json";
 import { parseData, type Data } from "./schema";
 
 function references(p: Peptide) {
-  return [...p.claims, p.sequence, p.regulatory, ...(p.safety ?? [])].map(r => r?.source);
+  return [...p.claims, p.sequence, p.regulatory, ...(p.safety ?? []), ...(p.contraindications ?? [])]
+    .map(r => r?.source).filter(s => typeof s === "object");
 }
 
 export { sourceId };
@@ -18,7 +24,7 @@ function migrateSources(extra: Data["sources"]) {
   const refs = [...peptides.flatMap(references),
     ...comparisons.flatMap(c => c.sources)];
   const migrated = new Map<string, Source>();
-  for (const ref of refs) if (ref) migrated.set(ref.href, ref);
+  for (const ref of refs) migrated.set(ref.href, ref);
   const byUrl = new Map(extra.map(s => [s.url, s]));
   return [...extra, ...Array.from(migrated.keys()).flatMap(url => {
     const id = sourceId(url);
@@ -59,6 +65,69 @@ export function loadData(input: unknown = records): Data {
   }, "data");
   data.comparisons.push(...comparisons.map(c => compare(data, c).record));
   return data;
+}
+
+/**
+ * Glossary terms and the other editorial records. Kept apart from the
+ * records.json tables, so neither the table set nor the public exports change.
+ */
+export function loadEditorial(input: unknown = drafts) {
+  const data = checkEditorial(parseEditorial(input, "editorial"));
+  return { ...data, stacks: data.stacks.map(gradeStack), register: noticeRegister(data.register) };
+}
+
+/**
+ * A stack is graded by its weakest part: the numerically highest of its
+ * members' current best tiers. One ungraded member leaves the stack ungraded.
+ */
+export function weakestTier(tiers: (Tier | null)[]): Tier | null {
+  const graded = tiers.filter(t => t !== null);
+  return graded.length && graded.length === tiers.length ? Math.max(...graded) as Tier : null;
+}
+
+function gradeStack(stack: Editorial["stacks"][number]) {
+  const parts = stack.compounds.map(slug => {
+    const p = peptides.find(p => p.slug === slug)!;
+    const tier = p.supersededBy ? null : compareRank(p, glances.find(g => g.slug === slug)?.notices).floor;
+    return { slug, name: p.name, tier };
+  });
+  return { ...stack, parts, tier: weakestTier(parts.map(p => p.tier)) };
+}
+
+export type RegisterEntry = Pick<Editorial["register"][number], "slug" | "status" | "kind" | "notices" | "text" | "compounds"> & {
+  affected: { label: string | null; href: string };
+  /** Which record owns the wording. */
+  from: "monograph" | "register";
+};
+
+/** Every monograph publication notice, plus authored entries no monograph carries. */
+export function noticeRegister(authored: Editorial["register"]): RegisterEntry[] {
+  const entries = new Map<string, RegisterEntry>();
+  for (const g of glances) {
+    const refs = references(peptides.find(p => p.slug === g.slug)!);
+    for (const n of g.notices ?? []) {
+      const slug = noticeSlug(n.kind, n.affected);
+      const shared = entries.get(slug);
+      if (shared) {
+        shared.compounds.push(g.slug);
+        continue;
+      }
+      entries.set(slug, {
+        slug, status: "published", kind: n.kind, text: n.text, compounds: [g.slug], from: "monograph",
+        affected: { label: refs.find(s => s.href === n.affected)?.label ?? null, href: n.affected },
+        notices: n.support.map(({ sourceId: id }) => {
+          const ref = refs.find(s => sourceId(s.href) === id);
+          if (!ref) throw new Error(`${g.slug}: unresolved notice ${id}`);
+          return ref;
+        }),
+      });
+    }
+  }
+  for (const { slug, status, kind, affected, notices, text, compounds } of authored) {
+    if (entries.has(slug)) throw new Error(`register/${slug}: already recorded by a monograph`);
+    entries.set(slug, { slug, status, kind, affected, notices, text, compounds, from: "register" });
+  }
+  return [...entries.values()];
 }
 
 export function body(p: Peptide) {

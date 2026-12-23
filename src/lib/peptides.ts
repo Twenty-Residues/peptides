@@ -4,6 +4,9 @@ import type { Tier } from "./evidence";
  *  label), never a search query. */
 export type Source = { label: string; href: string };
 
+/** An open hole, in place of a source. Names what to find. Never invent a record to close one. */
+export type CitationNeeded = `[CITATION NEEDED: ${string}]`;
+
 export type Claim = {
   text: string;
   tier: Tier;
@@ -36,6 +39,16 @@ export type Sequence = {
 };
 
 export type Safety = { text: string; source?: Source };
+
+/**
+ * Who a record says should not take this. States what the record excludes,
+ * never advice. "unresolved" means the literature is silent, and only that
+ * basis carries a citation marker.
+ */
+export type Contraindication = { text: string } & (
+  | { basis: "label" | "trial-exclusion" | "reported-harm"; source: Source }
+  | { basis: "unresolved"; source: CitationNeeded }
+);
 export type FAQ = { q: string; a: string };
 export type ChangeLogEntry = { date: string; note: string };
 
@@ -108,6 +121,8 @@ export type Peptide = {
   sequence?: Sequence;
   regulatory?: Regulatory;
   safety?: Safety[];
+  /** Unset until reviewed. An empty list fails the build: silence needs a marker. */
+  contraindications?: Contraindication[];
   faqs?: FAQ[];
   /**
    * Open questions — what the record cannot yet answer, phrased so an

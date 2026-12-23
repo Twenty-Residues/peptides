@@ -11,7 +11,7 @@
  * say nothing about whether the record exists.
  */
 import { pathToFileURL, fileURLToPath } from "node:url";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -55,6 +55,13 @@ for (const story of news) {
 }
 for (const m of comparisonsSrc.matchAll(/href:\s*"([^"]+)"/g))
   note("comparisons", { href: m[1] });
+
+// Editorial records import nothing at runtime but are typed TS, so scan them too.
+for (const path of readdirSync(join(root, "src/data"), { recursive: true })) {
+  if (!path.endsWith(".ts")) continue;
+  for (const m of readFileSync(join(root, "src/data", path), "utf8").matchAll(/"(https:\/\/[^"]+)"/g))
+    note("data/" + path, { href: m[1] });
+}
 
 const records = JSON.parse(readFileSync(join(root, "data/records.json"), "utf8"));
 for (const source of records.sources) note(source.id, { href: source.url });

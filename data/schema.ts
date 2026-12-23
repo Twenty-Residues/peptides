@@ -1,7 +1,7 @@
 // One set of parsers defines both the runtime JSON boundary and its TS types.
 import { isIsoDate } from "../src/lib/review";
 
-type Parser<T> = (value: unknown, path: string) => T;
+export type Parser<T> = (value: unknown, path: string) => T;
 type Shape = Record<string, Parser<unknown>>;
 type Parsed<S extends Shape> = { [K in keyof S]: ReturnType<S[K]> };
 
@@ -12,7 +12,7 @@ function field<T>(kind: string, valid: (v: T) => boolean): Parser<T> {
   };
 }
 
-function object<S extends Shape>(shape: S): Parser<Parsed<S>> {
+export function object<S extends Shape>(shape: S): Parser<Parsed<S>> {
   return (value, path) => {
     if (!value || typeof value !== "object" || Array.isArray(value))
       throw new Error(`${path}: expected object`);
@@ -25,30 +25,30 @@ function object<S extends Shape>(shape: S): Parser<Parsed<S>> {
   };
 }
 
-function list<T>(parse: Parser<T>): Parser<T[]> {
+export function list<T>(parse: Parser<T>): Parser<T[]> {
   return (value, path) => {
     if (!Array.isArray(value)) throw new Error(path + ": expected array");
     return value.map((v, i) => parse(v, path + "[" + i + "]"));
   };
 }
 
-function nullable<T>(parse: Parser<T>): Parser<T | null> {
+export function nullable<T>(parse: Parser<T>): Parser<T | null> {
   return (v, path) => v == null ? null : parse(v, path);
 }
 
-function choice<const T extends string[]>(...values: T) {
+export function choice<const T extends string[]>(...values: T) {
   return field<T[number]>(values.join("|"), v => values.includes(v));
 }
 
-const text = field<string>("nonblank text", v => typeof v === "string" && !!v.trim());
+export const text = field<string>("nonblank text", v => typeof v === "string" && !!v.trim());
 const id = field<string>("identifier", v => typeof v === "string" && /^[\w.:-]+$/.test(v));
-const slug = field<string>("slug", v => typeof v === "string" && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(v));
-const date = field<string>("ISO calendar date", isIsoDate);
+export const slug = field<string>("slug", v => typeof v === "string" && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(v));
+export const date = field<string>("ISO calendar date", isIsoDate);
 const bool = field<boolean>("boolean", v => typeof v === "boolean");
 const positive = field<number>("positive number", v => Number.isFinite(v) && v > 0);
 const integer = field<number>("positive integer", v => Number.isSafeInteger(v) && v > 0);
 
-const recordUrl = field<string>("fixed HTTPS record", v =>
+export const recordUrl = field<string>("fixed HTTPS record", v =>
   typeof v === "string" && v.startsWith("https://") && URL.canParse(v) &&
   !/([?&]term=|\/search\b)/i.test(v));
 
