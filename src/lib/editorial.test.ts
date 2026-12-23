@@ -4,6 +4,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { GlossaryEntry } from "@/components/GlossaryEntry";
 import { GuideArticle } from "@/components/GuideArticle";
+import { JurisdictionRecord } from "@/components/JurisdictionRecord";
 import { RetractionRegister } from "@/components/RetractionRegister";
 import { StackRecord } from "@/components/StackRecord";
 import * as drafts from "../data";
@@ -84,4 +85,13 @@ test("a stack page states the gap before any tier", () => {
   for (const p of record.parts) assert.ok(html.includes(`href="/peptides/${p.slug}"`));
   const ungraded = { ...record, tier: null, parts: record.parts.map(p => ({ ...p, tier: null })) };
   assert.doesNotMatch(renderToStaticMarkup(createElement(StackRecord, { record: ungraded })), /Tier \d/);
+});
+
+test("a jurisdiction page names the region, the authority and the date it was checked", () => {
+  const [record] = loadEditorial().jurisdictions;
+  const html = renderToStaticMarkup(createElement(JurisdictionRecord, { record }));
+  assert.match(html, /United States · FDA/);
+  assert.ok(html.includes(`dateTime="${record.checked}"`));
+  assert.match(html, /not legal advice/);
+  assert.equal(html.match(/href="#ref-1"/g)?.length, record.facts.length);
 });

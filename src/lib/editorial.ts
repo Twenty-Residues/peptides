@@ -52,6 +52,9 @@ export function sections(view: View = published): Section[] {
     listed("/stacks", "Stacks",
       "Peptides often discussed together. Each page starts with what nobody has tested.",
       view.stacks.map(s => ({ ...s, title: s.name, line: s.evidenceGap[0].text }))),
+    listed("/jurisdictions", "Jurisdictions",
+      "The rules and registers that govern peptides, by region, each tied to the regulator’s own record.",
+      view.jurisdictions.map(j => ({ ...j, title: `${j.title} (${j.region})`, line: j.summary }))),
     {
       path: "/retractions", title: "Retractions and notices",
       description: "Papers behind claims on this site that a journal has retracted, questioned or corrected.",
