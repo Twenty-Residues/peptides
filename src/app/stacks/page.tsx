@@ -7,8 +7,8 @@ export const metadata = sectionMetadata(page);
 export default function Page() {
   return (
     <SectionIndex section={page}>
-      Most combinations have never been tested in people as a combination.
-      Each page starts with what is not known.
+      Evidence for each part is not evidence for the combination. Each page
+      starts with what is not known.
     </SectionIndex>
   );
 }

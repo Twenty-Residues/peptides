@@ -50,7 +50,7 @@ export function sections(view: View = published): Section[] {
       "How to read the evidence on this site: tiers, monographs and the documents behind them.",
       view.guides.map(g => ({ ...g, line: g.deck }))),
     listed("/stacks", "Stacks",
-      "Peptides often discussed together. Each page starts with what nobody has tested.",
+      "Peptides discussed together, graded by the weakest part. Each page starts with what is not known.",
       view.stacks.map(s => ({ ...s, title: s.name, line: s.evidenceGap[0].text }))),
     listed("/jurisdictions", "Jurisdictions",
       "The rules and registers that govern peptides, by region, each tied to the regulator’s own record.",
