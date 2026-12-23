@@ -22,6 +22,7 @@ class Page(HTMLParser):
         self.in_main = self.in_trail = self.current = False
         self.sections = []
         self.ld = None
+        self.noindex = False
         self.feed(html)
         self.close()
 
@@ -48,6 +49,8 @@ class Page(HTMLParser):
             self.current = True
         if tag == "link" and a.get("rel") == "canonical":
             self.canonicals.append(a.get("href"))
+        if tag == "meta" and a.get("name") == "robots" and "noindex" in (a.get("content") or ""):
+            self.noindex = True
         if tag == "script" and a.get("type") == "application/ld+json":
             self.ld = ""
         if tag == "a" and a.get("href"):
@@ -153,6 +156,15 @@ def audit(get, inventory, static_pages):
         trails["/news/" + slug] = ["/", "/news"]
     pages.update(trails)
     issues = []
+    # With no price ranges the page is served but unlisted (DATA_CONTRACT.md, 1C).
+    # A sitemap row or an inbound link still fails below.
+    unlisted = {"/prices"} & pages if inventory.get("prices") is False else set()
+    pages -= unlisted
+    for path in sorted(unlisted):
+        doc = Page(get(path))
+        doc.check_canonical(origin, path, issues)
+        if not doc.noindex:
+            issues.append(f"{path} is unlisted but indexable")
     locs = [n.text for n in ElementTree.fromstring(get("/sitemap.xml")).findall(".//{*}loc")]
     expected = {origin + (path if path != "/" else "") for path in pages}
     if set(locs) != expected or len(locs) != len(expected):

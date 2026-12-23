@@ -221,5 +221,5 @@
   {"id":"trust-claim-counter","wave":10,"kind":"trust","path":"src/app/page.tsx","leverage":3,"blocked_by":[],"state":"todo"},
   {"id":"search-fuzzy","wave":11,"kind":"search","path":"src/lib/searchScoring.ts","leverage":3,"blocked_by":[],"state":"todo"},
   {"id":"search-top-hit-tests","wave":11,"kind":"search","path":"src/lib/search.test.ts","leverage":3,"blocked_by":["search-synonyms","search-misspellings","search-fuzzy"],"state":"todo"},
-  {"id":"baseline-graph-prices","wave":0,"kind":"housekeeping","path":"scripts/check_graph.py","leverage":1,"blocked_by":[],"state":"todo","note":"check:graph was already red on main: /prices has no ranges, so it is unlinked by contract, and the crawler reported it as an orphan."}
+  {"id":"baseline-graph-prices","wave":0,"kind":"housekeeping","path":"scripts/check_graph.py","leverage":1,"blocked_by":[],"state":"done","note":"check:graph was already red on main: /prices has no ranges, so it is unlinked by contract, and the crawler reported it as an orphan."}
 ]

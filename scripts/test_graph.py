@@ -5,13 +5,15 @@ from check_graph import audit, Page
 
 
 class GraphTests(unittest.TestCase):
-    def check(self, links, omit=None, canonicals=None, ids=None):
-        inventory = dict(origin="https://example.org", compounds=[], pairs=[], news=[])
+    def check(self, links, omit=None, canonicals=None, ids=None, noindex=(), **extra):
+        inventory = dict(origin="https://example.org", compounds=[], pairs=[], news=[], **extra)
         html = {path: "".join(f'<a href="{h}">link</a>' for h in targets)
                 for path, targets in links.items()}
         for path in html:
             for target in (ids or {}).get(path, []):
                 html[path] += f'<section id="{target}"></section>'
+            if path in noindex:
+                html[path] += '<meta name="robots" content="noindex">'
             default = ["https://example.org" + path.rstrip("/")]
             for url in (canonicals or {}).get(path, default):
                 html[path] += f'<link rel="canonical" href="{url}">'
@@ -72,6 +74,17 @@ class GraphTests(unittest.TestCase):
         self.assertIn("unexpected page /missing", errors)
         self.assertIn("Unreachable from home /a", errors)
         self.assertIn("Unreachable from home /b", errors)
+
+    def test_empty_price_page_is_unlisted(self):
+        links = {"/": [], "/prices": ["/"]}
+        empty = dict(omit="/prices", prices=False)
+        self.assertEqual(self.check(links, noindex=["/prices"], **empty), "")
+        self.assertIn("/prices is unlisted but indexable", self.check(links, **empty))
+        self.assertIn("Sitemap differs", self.check(links, noindex=["/prices"], prices=False))
+        linked = {"/": ["/prices"], "/prices": []}
+        self.assertIn("unexpected page /prices", self.check(linked, noindex=["/prices"], **empty))
+        # Without the empty-ranges flag the page is still an orphan.
+        self.assertIn("Unreachable from home /prices", self.check(links))
 
     def test_only_real_links_in_the_right_section_count(self):
         doc = Page('''<main><script>const html = '<a href="/fake">';</script>
