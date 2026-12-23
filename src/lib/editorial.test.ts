@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { GlossaryEntry } from "@/components/GlossaryEntry";
+import { GuideArticle } from "@/components/GuideArticle";
 import { RetractionRegister } from "@/components/RetractionRegister";
 import * as drafts from "../data";
 import { loadEditorial } from "../../data/catalog";
@@ -62,4 +63,13 @@ test("a glossary page gives the definition and links, with no tier", () => {
   assert.match(html, /href="\/glossary\/other"/);
   for (const c of record.compounds) assert.ok(html.includes(`href="/peptides/${c}"`));
   assert.doesNotMatch(html, /Tier \d|>T\d</);
+});
+
+test("a guide page anchors every heading and shows open citations", () => {
+  const [guide] = loadEditorial().guides;
+  const record = { ...guide, sections: ["a", "b", "c"].map(id => ({ id, heading: "Heading " + id,
+    paragraphs: [{ text: "Text.", source: "[CITATION NEEDED: a source]" as const }] })) };
+  const html = renderToStaticMarkup(createElement(GuideArticle, { record }));
+  for (const { id } of record.sections) assert.ok(html.includes(`href="#${id}"`) && html.includes(`id="${id}"`));
+  assert.equal(html.match(/Citation needed: a source/g)?.length, 3);
 });

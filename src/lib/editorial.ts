@@ -46,6 +46,9 @@ export function sections(view: View = published): Section[] {
     listed("/glossary", "Glossary",
       "Plain definitions of the terms used across the monographs. Definitions, not claims, so no tiers.",
       view.glossary.map(g => ({ ...g, title: g.term, line: g.definition }))),
+    listed("/guides", "Guides",
+      "How to read the evidence on this site: tiers, monographs and the documents behind them.",
+      view.guides.map(g => ({ ...g, line: g.deck }))),
     {
       path: "/retractions", title: "Retractions and notices",
       description: "Papers behind claims on this site that a journal has retracted, questioned or corrected.",
