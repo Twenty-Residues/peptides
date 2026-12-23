@@ -5,9 +5,13 @@ import { categoriesFor } from "../src/lib/categories";
 import { news } from "../src/lib/news";
 import { sharedTopics } from "../src/lib/related";
 import { site } from "../src/lib/site";
-import { loadData } from "../data/catalog";
+import { sections } from "../src/lib/editorial";
+import { loadData, loadEditorial } from "../data/catalog";
 
 const { price_ranges } = loadData();
+const editorial = loadEditorial();
+// Kinds with a page per record. A draft here must answer 404.
+const PATHS = { glossary: "/glossary", guides: "/guides", stacks: "/stacks", jurisdictions: "/jurisdictions" } as const;
 const compounds = peptides.map(p => ({
   slug: p.slug,
   categories: categoriesFor(p).map(c => c.slug),
@@ -16,4 +20,10 @@ const compounds = peptides.map(p => ({
 
 console.log(JSON.stringify({
   origin: site.url, prices: price_ranges.length > 0, compounds, pairs: comparisons.map(c => c.pair), news: news.map(n => n.slug),
+  sections: sections().map(s => ({
+    path: s.path, live: s.count > 0, compounds: s.compounds,
+    entries: s.entries.map(e => ({ path: s.path + "/" + e.slug, compounds: e.compounds })),
+  })),
+  drafts: Object.entries(PATHS).flatMap(([kind, path]) =>
+    editorial[kind as keyof typeof PATHS].filter(r => r.status === "draft").map(r => path + "/" + r.slug)),
 }));

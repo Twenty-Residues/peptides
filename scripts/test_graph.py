@@ -86,6 +86,35 @@ class GraphTests(unittest.TestCase):
         # Without the empty-ranges flag the page is still an orphan.
         self.assertIn("Unreachable from home /prices", self.check(links))
 
+    def test_sections_link_their_records_and_hide_drafts(self):
+        crumb = lambda path, name: ('<nav aria-label="Breadcrumb"><a href="/">Home</a><span aria-current="page"></span></nav>'
+            '<script type="application/ld+json">{"@type":"BreadcrumbList","itemListElement":['
+            '{"position":1,"item":"https://example.org"},{"position":2,"item":"https://example.org/s"}]}</script>')
+        def run(home, page, robots="", listed=True, **extra):
+            html = {"/": f'{home}<link rel="canonical" href="https://example.org">',
+                    "/s": f'{page}{robots}<link rel="canonical" href="https://example.org/s">',
+                    "/sitemap.xml": "<urlset><url><loc>https://example.org</loc></url>"
+                                    + ("<url><loc>https://example.org/s</loc></url>" if listed else "") + "</urlset>"}
+            def get(path):
+                if path not in html:
+                    raise RuntimeError(f"{path} returned HTTP 404")
+                return html[path]
+            inventory = dict(origin="https://example.org", compounds=[], pairs=[], news=[],
+                             sections=[dict(path="/s", live=listed, entries=[], compounds=[])], **extra)
+            errors = io.StringIO()
+            with redirect_stdout(io.StringIO()), redirect_stderr(errors):
+                audit(get, inventory, ["/", "/s"])
+            return errors.getvalue()
+        link, trail = '<a href="/s">S</a>', crumb("/s", "S")
+        noindex = '<meta name="robots" content="noindex, follow">'
+        self.assertEqual(run(link, trail, drafts=["/s/draft"]), "")
+        self.assertIn("/s missing visible breadcrumb", run(link, ""))
+        self.assertIn("Unreachable from home /s", run("", trail))
+        self.assertIn("/s is a draft but is served", run(link, trail, drafts=["/s"]))
+        self.assertEqual(run("", "", noindex, listed=False), "")
+        self.assertIn("unlisted but indexable", run("", "", listed=False))
+        self.assertIn("unexpected page /s", run(link, "", noindex, listed=False))
+
     def test_only_real_links_in_the_right_section_count(self):
         doc = Page('''<main><script>const html = '<a href="/fake">';</script>
           <section id="related"><a href="/a">A</a></section><a href="/b">B</a></main>

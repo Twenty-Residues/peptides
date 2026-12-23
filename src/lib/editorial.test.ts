@@ -1,0 +1,55 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { RetractionRegister } from "@/components/RetractionRegister";
+import * as drafts from "../data";
+import { loadEditorial } from "../../data/catalog";
+import { publish, published, sectionMetadata, sections } from "./editorial";
+import { footerNav } from "./site";
+
+test("the footer lists exactly the sections with published records", () => {
+  const all = new Set(sections().map(s => s.path));
+  assert.deepEqual(
+    footerNav.map(f => f.href).filter(href => all.has(href)).sort(),
+    sections().filter(s => s.count).map(s => s.path).sort(),
+  );
+});
+
+test("a section without published records is noindex", () => {
+  for (const s of sections()) assert.equal(!!sectionMetadata(s).robots, s.count === 0);
+  assert.deepEqual(sectionMetadata({ ...sections()[0], count: 0 }).robots, { index: false, follow: true });
+});
+
+test("drafts never publish", () => {
+  const all = loadEditorial();
+  for (const [kind, rows] of Object.entries(all)) {
+    const live = new Set((published[kind as keyof typeof published] as { slug: string }[]).map(r => r.slug));
+    for (const r of rows) assert.equal(live.has(r.slug), r.status === "published", `${kind}/${r.slug}`);
+  }
+});
+
+test("published records do not link to drafts", () => {
+  const [term] = drafts.glossary;
+  const live = { ...term, status: "published", reviewed: "2026-01-01" };
+  const view = publish(loadEditorial({
+    ...drafts,
+    glossary: [{ ...live, related: ["other"] }, { ...term, slug: "other", term: "Other", aka: [] }],
+    guides: [{ ...drafts.guides[0], status: "published", reviewed: "2026-01-01", glossary: [term.slug, "other"] }],
+  }));
+  assert.deepEqual(view.glossary.map(g => g.related), [[]]);
+  assert.deepEqual(view.guides.map(g => g.glossary), [[term.slug]]);
+});
+
+test("the register shows each notice once, at its own anchor, with both links", () => {
+  const { register } = loadEditorial();
+  const html = renderToStaticMarkup(createElement(RetractionRegister, { entries: register }));
+  for (const r of register) {
+    const row = html.split(`id="${r.slug}"`);
+    assert.equal(row.length, 2);
+    const item = row[1].slice(0, row[1].indexOf("</li>"));
+    for (const href of [r.affected.href, ...r.notices.map(n => n.href), ...r.compounds.map(c => "/peptides/" + c)]) {
+      assert.ok(item.includes(`href="${href}"`), r.slug + " " + href);
+    }
+  }
+});

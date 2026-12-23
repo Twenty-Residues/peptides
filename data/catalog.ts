@@ -114,7 +114,8 @@ export function noticeRegister(authored: Editorial["register"]): RegisterEntry[]
       }
       entries.set(slug, {
         slug, status: "published", kind: n.kind, text: n.text, compounds: [g.slug], from: "monograph",
-        affected: { label: refs.find(s => s.href === n.affected)?.label ?? null, href: n.affected },
+        affected: { label: refs.find(s => s.href === n.affected)?.label
+          ?? authored.find(r => r.affected.href === n.affected)?.affected.label ?? null, href: n.affected },
         notices: n.support.map(({ sourceId: id }) => {
           const ref = refs.find(s => sourceId(s.href) === id);
           if (!ref) throw new Error(`${g.slug}: unresolved notice ${id}`);

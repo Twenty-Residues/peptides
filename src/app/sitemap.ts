@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { peptides } from "@/lib/peptides";
 import { comparisons } from "@/lib/comparisons";
 import { news } from "@/lib/news";
+import { sections } from "@/lib/editorial";
 import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -43,8 +44,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  const reference: MetadataRoute.Sitemap = sections().filter(s => s.count).flatMap(s => [
+    { url: base + s.path, changeFrequency: "monthly" as const, priority: 0.6 },
+    ...s.entries.map(e => ({
+      url: `${base}${s.path}/${e.slug}`,
+      lastModified: e.updated ? new Date(e.updated) : undefined,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+  ]);
+
   return [
     ...staticRoutes,
+    ...reference,
     ...(records.price_ranges.length ? [{ url: base + "/prices" }] : []),
     ...monographs,
     ...peptides.map(p => ({ url: base + "/" + p.slug + "/dosage" })),
