@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { GlossaryEntry } from "@/components/GlossaryEntry";
 import { GuideArticle } from "@/components/GuideArticle";
 import { RetractionRegister } from "@/components/RetractionRegister";
+import { StackRecord } from "@/components/StackRecord";
 import * as drafts from "../data";
 import { loadEditorial } from "../../data/catalog";
 import { publish, published, sectionMetadata, sections } from "./editorial";
@@ -72,4 +73,15 @@ test("a guide page anchors every heading and shows open citations", () => {
   const html = renderToStaticMarkup(createElement(GuideArticle, { record }));
   for (const { id } of record.sections) assert.ok(html.includes(`href="#${id}"`) && html.includes(`id="${id}"`));
   assert.equal(html.match(/Citation needed: a source/g)?.length, 3);
+});
+
+test("a stack page states the gap before any tier", () => {
+  const [record] = loadEditorial().stacks;
+  const html = renderToStaticMarkup(createElement(StackRecord, { record }));
+  const gap = html.indexOf(record.evidenceGap[0].text);
+  assert.ok(gap > 0 && gap < html.search(/Tier \d/));
+  assert.match(html, /weakest part/);
+  for (const p of record.parts) assert.ok(html.includes(`href="/peptides/${p.slug}"`));
+  const ungraded = { ...record, tier: null, parts: record.parts.map(p => ({ ...p, tier: null })) };
+  assert.doesNotMatch(renderToStaticMarkup(createElement(StackRecord, { record: ungraded })), /Tier \d/);
 });

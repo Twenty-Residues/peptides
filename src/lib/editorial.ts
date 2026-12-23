@@ -49,6 +49,9 @@ export function sections(view: View = published): Section[] {
     listed("/guides", "Guides",
       "How to read the evidence on this site: tiers, monographs and the documents behind them.",
       view.guides.map(g => ({ ...g, line: g.deck }))),
+    listed("/stacks", "Stacks",
+      "Peptides often discussed together. Each page starts with what nobody has tested.",
+      view.stacks.map(s => ({ ...s, title: s.name, line: s.evidenceGap[0].text }))),
     {
       path: "/retractions", title: "Retractions and notices",
       description: "Papers behind claims on this site that a journal has retracted, questioned or corrected.",

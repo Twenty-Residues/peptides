@@ -94,6 +94,8 @@ function gradeStack(stack: Editorial["stacks"][number]) {
   return { ...stack, parts, tier: weakestTier(parts.map(p => p.tier)) };
 }
 
+export type StackView = ReturnType<typeof gradeStack>;
+
 export type RegisterEntry = Pick<Editorial["register"][number], "slug" | "status" | "kind" | "notices" | "text" | "compounds"> & {
   affected: { label: string | null; href: string };
   /** Which record owns the wording. */
