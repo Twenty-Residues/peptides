@@ -119,7 +119,7 @@ export function RecordPage({ trail, title, eyebrow, children }: {
       {eyebrow && (
         <p className="mt-8 text-xs font-semibold tracking-widest text-plum-500 uppercase">{eyebrow}</p>
       )}
-      <h1 className={`${eyebrow ? "mt-3" : "mt-8"} text-4xl font-medium text-plum`}>{title}</h1>
+      <h1 className={`${eyebrow ? "mt-3" : "mt-8"} text-4xl font-medium text-balance text-plum`}>{title}</h1>
       {children}
     </main>
   );

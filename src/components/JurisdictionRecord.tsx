@@ -16,7 +16,7 @@ export function JurisdictionRecord({ record: j }: { record: Editorial["jurisdict
       </p>
       <Heading>What the record says</Heading>
       <Passages items={j.facts} refs={refs} />
-      <CompoundLinks slugs={j.compounds} label="Names" />
+      <CompoundLinks slugs={j.compounds} label="Covers" />
       <SourceList refs={refs} />
       <div className="mt-10 text-sm text-muted">
         <ReviewByline entry={{ updated: j.updated ?? undefined, reviewed: j.reviewed ?? undefined }} />

@@ -34,12 +34,12 @@ test("drafts never publish", () => {
 });
 
 test("published records do not link to drafts", () => {
-  const [term] = drafts.glossary;
+  const term = { ...drafts.glossary[0], status: "draft", updated: null, reviewed: null };
   const live = { ...term, status: "published", reviewed: "2026-01-01" };
   const view = publish(loadEditorial({
     ...drafts,
     glossary: [{ ...live, related: ["other"] }, { ...term, slug: "other", term: "Other", aka: [] }],
-    guides: [{ ...drafts.guides[0], status: "published", reviewed: "2026-01-01", glossary: [term.slug, "other"] }],
+    guides: [{ ...drafts.guides[0], status: "published", updated: null, reviewed: "2026-01-01", glossary: [term.slug, "other"] }],
   }));
   assert.deepEqual(view.glossary.map(g => g.related), [[]]);
   assert.deepEqual(view.guides.map(g => g.glossary), [[term.slug]]);

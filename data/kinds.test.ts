@@ -7,7 +7,8 @@ import { loadEditorial, weakestTier } from "./catalog";
 import { checkContraindications, citation, citationGap } from "./kinds";
 
 const HOLE = "[CITATION NEEDED: a dated registry search]";
-const term = drafts.glossary[0];
+// Fixed here so publishing a fixture cannot change what the tests assert.
+const term = { ...drafts.glossary[0], status: "draft", updated: null, reviewed: null };
 const load = (patch: object) => loadEditorial({ ...drafts, ...patch });
 
 test("a citation is a fixed record or a marker that names the gap", () => {
