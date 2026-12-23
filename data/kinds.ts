@@ -63,9 +63,21 @@ const jurisdiction = object({
   checked: date,
 });
 
+// Only for notices no monograph carries. The rest come from src/lib/glances.ts.
+const registerEntry = object({
+  ...common, kind: choice("concern", "correction", "retraction"),
+  /** The original paper, never the notice. */
+  affected: source, notices: list(source), text, compounds: list(slug),
+});
+
+/** One notice per paper and kind, so the slug follows from the record. */
+export function noticeSlug(kind: string, affected: string) {
+  return kind + "-" + new URL(affected).pathname.split("/").filter(Boolean).at(-1)!.toLowerCase();
+}
+
 export const parseEditorial = object({
   glossary: list(glossary), guides: list(guide), stacks: list(stack),
-  jurisdictions: list(jurisdiction),
+  jurisdictions: list(jurisdiction), register: list(registerEntry),
 });
 
 export type Editorial = ReturnType<typeof parseEditorial>;
@@ -78,6 +90,7 @@ type Authored<T> = T extends string ? T : T extends (infer U)[] ? Authored<U>[]
 export type GlossaryRecord = Authored<Editorial["glossary"][number]>;
 export type StackRecord = Authored<Editorial["stacks"][number]>;
 export type JurisdictionRecord = Authored<Editorial["jurisdictions"][number]>;
+export type RegisterRecord = Authored<Editorial["register"][number]>;
 export type GuideRecord = Authored<Editorial["guides"][number]>;
 
 const known = new Set(peptides.map(p => p.slug));
@@ -137,6 +150,13 @@ export function checkEditorial(data: Editorial) {
     const owner = "jurisdiction/" + j.slug;
     if (!j.facts.length) throw new Error(owner + ": no cited facts");
     if (j.checked > todayIso()) throw new Error(owner + ": checked in the future");
+  }
+
+  for (const r of data.register) {
+    const owner = "register/" + r.slug;
+    if (r.slug !== noticeSlug(r.kind, r.affected.href)) throw new Error(`${owner}: expected slug ${noticeSlug(r.kind, r.affected.href)}`);
+    if (!r.notices.length) throw new Error(owner + ": no notice cited");
+    if (r.notices.some(n => n.href === r.affected.href)) throw new Error(owner + ": the affected paper cannot be its own notice");
   }
   return data;
 }

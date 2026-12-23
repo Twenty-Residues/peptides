@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import * as drafts from "../src/data";
+import { glances } from "../src/lib/glances";
 import { loadEditorial, weakestTier } from "./catalog";
 import { citation, citationGap } from "./kinds";
 
@@ -71,4 +72,27 @@ test("a jurisdiction record cites every fact and dates its check", () => {
   assert.throws(() => load({ jurisdictions: [{ ...rule, facts: [{ text: "Uncited." }] }] }), /source/);
   assert.throws(() => load({ jurisdictions: [{ ...rule, checked: "2999-01-01" }] }), /future/);
   assert.throws(() => load({ jurisdictions: [{ ...rule, region: "Mars" }] }), /region/);
+});
+
+test("the register carries every monograph notice without a second copy", () => {
+  const { register } = loadEditorial();
+  const notices = glances.flatMap(g => (g.notices ?? []).map(n => ({ ...n, slug: g.slug })));
+  assert.ok(notices.length);
+  for (const n of notices) {
+    const row = register.find(r => r.kind === n.kind && r.affected.href === n.affected)!;
+    assert.equal(row.from, "monograph");
+    assert.ok(row.compounds.includes(n.slug));
+    assert.ok(row.notices.length && row.notices.every(s => s.href !== n.affected));
+  }
+  assert.equal(new Set(register.map(r => r.slug)).size, register.length);
+});
+
+test("an authored notice is new, separately cited and named after its paper", () => {
+  const entry = drafts.register[0];
+  const { kind, affected } = glances.flatMap(g => g.notices ?? [])[0];
+  const copy = { ...entry, kind, affected: { label: "Paper", href: affected }, slug: `${kind}-${affected.match(/(\w+)\/?$/)![1].toLowerCase()}` };
+  assert.throws(() => load({ register: [copy] }), /already recorded/);
+  assert.throws(() => load({ register: [{ ...entry, slug: "other" }] }), /expected slug/);
+  assert.throws(() => load({ register: [{ ...entry, notices: [] }] }), /no notice/);
+  assert.throws(() => load({ register: [{ ...entry, notices: [entry.affected] }] }), /own notice/);
 });

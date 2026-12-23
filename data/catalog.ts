@@ -7,7 +7,7 @@ import { compareRank } from "../src/lib/compare";
 import { comparisons } from "../src/lib/comparisons";
 import type { Tier } from "../src/lib/evidence";
 import { glances } from "../src/lib/glances";
-import { checkEditorial, parseEditorial, type Editorial } from "./kinds";
+import { checkEditorial, noticeSlug, parseEditorial, type Editorial } from "./kinds";
 import * as drafts from "../src/data";
 import records from "./records.json";
 import { parseData, type Data } from "./schema";
@@ -72,7 +72,7 @@ export function loadData(input: unknown = records): Data {
  */
 export function loadEditorial(input: unknown = drafts) {
   const data = checkEditorial(parseEditorial(input, "editorial"));
-  return { ...data, stacks: data.stacks.map(gradeStack) };
+  return { ...data, stacks: data.stacks.map(gradeStack), register: noticeRegister(data.register) };
 }
 
 /**
@@ -91,6 +91,42 @@ function gradeStack(stack: Editorial["stacks"][number]) {
     return { slug, name: p.name, tier };
   });
   return { ...stack, parts, tier: weakestTier(parts.map(p => p.tier)) };
+}
+
+export type RegisterEntry = Pick<Editorial["register"][number], "slug" | "status" | "kind" | "notices" | "text" | "compounds"> & {
+  affected: { label: string | null; href: string };
+  /** Which record owns the wording. */
+  from: "monograph" | "register";
+};
+
+/** Every monograph publication notice, plus authored entries no monograph carries. */
+export function noticeRegister(authored: Editorial["register"]): RegisterEntry[] {
+  const entries = new Map<string, RegisterEntry>();
+  for (const g of glances) {
+    const refs = references(peptides.find(p => p.slug === g.slug)!).filter(s => s !== undefined);
+    for (const n of g.notices ?? []) {
+      const slug = noticeSlug(n.kind, n.affected);
+      const shared = entries.get(slug);
+      if (shared) {
+        shared.compounds.push(g.slug);
+        continue;
+      }
+      entries.set(slug, {
+        slug, status: "published", kind: n.kind, text: n.text, compounds: [g.slug], from: "monograph",
+        affected: { label: refs.find(s => s.href === n.affected)?.label ?? null, href: n.affected },
+        notices: n.support.map(({ sourceId: id }) => {
+          const ref = refs.find(s => sourceId(s.href) === id);
+          if (!ref) throw new Error(`${g.slug}: unresolved notice ${id}`);
+          return ref;
+        }),
+      });
+    }
+  }
+  for (const { slug, status, kind, affected, notices, text, compounds } of authored) {
+    if (entries.has(slug)) throw new Error(`register/${slug}: already recorded by a monograph`);
+    entries.set(slug, { slug, status, kind, affected, notices, text, compounds, from: "register" });
+  }
+  return [...entries.values()];
 }
 
 export function body(p: Peptide) {
