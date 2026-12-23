@@ -36,8 +36,16 @@ export type Section = {
   compounds: string[];
 };
 
+function listed(path: string, title: string, description: string, rows: SectionEntry[]): Section {
+  const entries = rows.map(({ slug, title, line, updated, compounds }) => ({ slug, title, line, updated, compounds }));
+  return { path, title, description, entries, count: entries.length, compounds: [] };
+}
+
 export function sections(view: View = published): Section[] {
   return [
+    listed("/glossary", "Glossary",
+      "Plain definitions of the terms used across the monographs. Definitions, not claims, so no tiers.",
+      view.glossary.map(g => ({ ...g, title: g.term, line: g.definition }))),
     {
       path: "/retractions", title: "Retractions and notices",
       description: "Papers behind claims on this site that a journal has retracted, questioned or corrected.",
@@ -62,4 +70,9 @@ export function pageMetadata(title: string, description: string, path: string, i
     openGraph: { title: `${title} · Peptides.info`, description },
     ...(index ? {} : { robots: { index: false, follow: true } }),
   };
+}
+
+export function recordMetadata(s: Section, slug: string): Metadata {
+  const entry = s.entries.find(e => e.slug === slug);
+  return entry ? pageMetadata(entry.title, entry.line, `${s.path}/${slug}`) : {};
 }

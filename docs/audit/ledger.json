@@ -8,7 +8,7 @@
   {"id":"schema-register","wave":1,"kind":"schema","path":"data/kinds.ts","leverage":5,"blocked_by":["schema-glossary"],"state":"done"},
   {"id":"schema-contraindications","wave":1,"kind":"schema","path":"src/lib/peptides.ts","leverage":5,"blocked_by":["schema-glossary"],"state":"done"},
   {"id":"citation-stacks-bpc-157-tb-500-1","wave":2,"kind":"citation","path":"src/data/stacks/bpc-157-tb-500.ts","leverage":5,"blocked_by":[],"state":"todo","note":"a dated PubMed and ClinicalTrials.gov search for BPC-157 given with TB-500"},
-  {"id":"route-glossary","wave":2,"kind":"route","path":"src/app/glossary/[slug]/page.tsx","leverage":5,"blocked_by":["schema-glossary","decision-data-contract"],"state":"todo"},
+  {"id":"route-glossary","wave":2,"kind":"route","path":"src/app/glossary/[slug]/page.tsx","leverage":5,"blocked_by":["schema-glossary","decision-data-contract"],"state":"done"},
   {"id":"route-guide","wave":2,"kind":"route","path":"src/app/guides/[slug]/page.tsx","leverage":5,"blocked_by":["schema-guide","decision-data-contract"],"state":"todo"},
   {"id":"route-stack","wave":2,"kind":"route","path":"src/app/stacks/[slug]/page.tsx","leverage":5,"blocked_by":["schema-stack","decision-data-contract"],"state":"todo"},
   {"id":"route-jurisdiction","wave":2,"kind":"route","path":"src/app/jurisdictions/[slug]/page.tsx","leverage":5,"blocked_by":["schema-jurisdiction","decision-data-contract"],"state":"todo"},

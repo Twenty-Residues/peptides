@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { GlossaryEntry } from "@/components/GlossaryEntry";
 import { RetractionRegister } from "@/components/RetractionRegister";
 import * as drafts from "../data";
 import { loadEditorial } from "../../data/catalog";
@@ -52,4 +53,13 @@ test("the register shows each notice once, at its own anchor, with both links", 
       assert.ok(item.includes(`href="${href}"`), r.slug + " " + href);
     }
   }
+});
+
+test("a glossary page gives the definition and links, with no tier", () => {
+  const [record] = loadEditorial().glossary;
+  const html = renderToStaticMarkup(createElement(GlossaryEntry, { record, terms: [{ slug: "other", term: "Other" }] }));
+  assert.ok(html.includes(record.definition));
+  assert.match(html, /href="\/glossary\/other"/);
+  for (const c of record.compounds) assert.ok(html.includes(`href="/peptides/${c}"`));
+  assert.doesNotMatch(html, /Tier \d|>T\d</);
 });
