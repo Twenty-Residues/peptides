@@ -106,6 +106,9 @@ import { clinicalTrialRegistry } from "./clinical-trial-registry";
 import { evidenceTier } from "./evidence-tier";
 import { offLabel } from "./off-label";
 import { investigationalNewDrug } from "./investigational-new-drug";
+import { newDrugApplication } from "./new-drug-application";
+import { orphanDrug } from "./orphan-drug";
+import { boxedWarning } from "./boxed-warning";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -217,4 +220,7 @@ export const glossary: GlossaryRecord[] = [
   evidenceTier,
   offLabel,
   investigationalNewDrug,
+  newDrugApplication,
+  orphanDrug,
+  boxedWarning,
 ];
