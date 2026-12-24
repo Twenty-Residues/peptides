@@ -30,7 +30,6 @@ Named medical reviewer: 0 / 32 entries.
 | semaglutide | 2026-12-21 | 3 | 2026-12-21 | ok | pending |
 | semax | 2026-12-21 | 3 | 2026-12-21 | ok | pending |
 | sermorelin | 2026-12-21 | 3 | 2026-12-21 | ok | pending |
-| tb-500 | 2026-12-21 | 3 | 2026-12-21 | ok | pending |
 | tesamorelin | 2026-12-21 | 3 | 2026-12-21 | ok | pending |
 | thymosin-alpha-1 | 2026-12-21 | 3 | 2026-12-21 | ok | pending |
 | thymosin-beta-4 | 2026-12-21 | 3 | 2026-12-21 | ok | pending |
@@ -40,3 +39,4 @@ Named medical reviewer: 0 / 32 entries.
 | humanin | 2026-12-24 | 0 | 2026-12-24 | ok | pending |
 | kisspeptin | 2026-12-24 | 0 | 2026-12-24 | ok | pending |
 | ss-31 | 2026-12-24 | 0 | 2026-12-24 | ok | pending |
+| tb-500 | 2026-12-24 | 0 | 2026-12-24 | ok | pending |

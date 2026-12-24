@@ -37,7 +37,7 @@ const direct: Record<string, Source> = {
   "9849822": fromCatalog("ipamorelin", "9849822"),
   "35015037": { label: "Rubino et al., 2022 · STEP 8", href: "https://pubmed.ncbi.nlm.nih.gov/35015037/" },
   "26811125": { label: "Ferro et al., 2017 · GHSR1a binding", href: "https://pubmed.ncbi.nlm.nih.gov/26811125/" },
-  "42542926": { label: "Biçer et al., 2026 · Achilles tendon repair in rats", href: "https://pubmed.ncbi.nlm.nih.gov/42542926/" },
+  "42542926": fromCatalog("bpc-157", "42542926"),
   "32342318": { label: "Panikratova et al., 2020 · functional connectivity", href: "https://pubmed.ncbi.nlm.nih.gov/32342318/" },
   "28702721": { label: "Slominsky et al., 2017 · behavior in rats", href: "https://pubmed.ncbi.nlm.nih.gov/28702721/" },
 };
@@ -202,8 +202,8 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
       },
       {
         aspect: "Preclinical signal",
-        a: "Investigators reported early changes in tendon histology in rats.",
-        b: "Mechanical strength improved in the arm called TB-500. The abstract also calls it synthetic thymosin beta-4.",
+        a: "In rats, tendon strength and overall tissue scores did not differ significantly from controls.",
+        b: "Tendon strength and tissue scores improved in the arm called TB-500. The paper also calls it synthetic thymosin beta-4 and gives no sequence.",
         source: direct["42542926"],
       },
       {
@@ -232,7 +232,7 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
       faq(
         "Has the “Wolverine” pair of BPC-157 and TB-500 been tested in people?",
         cite("Our search found no controlled human trial of the two together.", "42542926", "34324435"),
-        cite("In rats with a repaired Achilles tendon, the pair did no better than either peptide alone.", "42542926"),
+        cite("In rats with a repaired Achilles tendon, the pair did no better than either peptide alone. Each test used four tendons per group.", "42542926"),
         cite("The closest human record is a phone survey about knee pain with no control group. Four patients received BPC-157 with thymosin β4, the full-length protein and not the TB-500 fragment.", "34324435"),
       ),
     ],

@@ -1178,6 +1178,13 @@ export const peptides: Peptide[] = [
         },
       },
       {
+        text: "The gummies study excluded people who were pregnant, breastfeeding or trying to conceive. It also excluded people with low blood pressure and people taking blood pressure medicine. Exclusion does not prove harm.",
+        source: {
+          label: "ClinicalTrials.gov – BPC-157 gummies (NCT07752381)",
+          href: "https://clinicaltrials.gov/study/NCT07752381",
+        },
+      },
+      {
         text: "FDA flags possible immune reactions and uncertainty about peptide impurities in compounded BPC-157.",
         source: {
           label: "FDA – Compounding safety risks for bulk drug substances",
@@ -1218,6 +1225,15 @@ export const peptides: Peptide[] = [
         },
       },
       {
+        // Weak: four tendons per group in each test, one time point, male rats only.
+        text: "In rats with a repaired Achilles tendon, tendons treated with BPC-157 were not significantly stronger than controls. Adding TB-500 gave no further benefit. Each strength test used four tendons per group.",
+        tier: 3,
+        source: {
+          label: "Biçer et al., 2026 · Achilles tendon repair in rats",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42542926/",
+        },
+      },
+      {
         text: "The rotator cuff repair study has not started recruiting and has no posted results.",
         tier: 4,
         source: {
@@ -1231,6 +1247,15 @@ export const peptides: Peptide[] = [
         source: {
           label: "ClinicalTrials.gov – hamstring injury (NCT07437547)",
           href: "https://clinicaltrials.gov/study/NCT07437547",
+        },
+      },
+      {
+        // Open: registration is not a result. Record checked 2026-12-24.
+        text: "A study of BPC-157 gummies in 40 active adults is listed as completed, with no posted results. It had no control group. It was registered nine months after it ended.",
+        tier: 4,
+        source: {
+          label: "ClinicalTrials.gov – BPC-157 gummies (NCT07752381)",
+          href: "https://clinicaltrials.gov/study/NCT07752381",
         },
       },
       {
@@ -1251,6 +1276,7 @@ export const peptides: Peptide[] = [
       { date: HEALTH_REVIEW, id: "hamstring-registry", note: "Added knee and bladder reports, mixed exposure in the knee survey and the hamstring registry." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-24", note: "Replaced a mislabeled citation for animal healing. A systematic review now supports the muscle and tendon claim, and a rat study supports a separate stomach ulcer claim." },
+      { date: "2026-12-24", note: "Added a rat tendon study that tested BPC-157 alone and with TB-500, and a completed gummies study with no posted results." },
     ],
   },
   {
@@ -1317,6 +1343,16 @@ export const peptides: Peptide[] = [
         },
       },
       {
+        // Weak: four tendons per group in each test. The paper reports no sequence
+        // for its TB-500, so this may not describe the Ac-LKKTETQ fragment.
+        text: "In rats with a repaired Achilles tendon, tendons treated with material called TB-500 were stronger than controls. Adding BPC-157 gave no further benefit. The paper gives no sequence for the material, so its identity is uncertain.",
+        tier: 3,
+        source: {
+          label: "Biçer et al., 2026 · Achilles tendon repair in rats",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42542926/",
+        },
+      },
+      {
         text: "A registered phase 1/2 trial in stable atherosclerotic cardiovascular disease is recruiting. Its endpoints do not measure tendon or muscle repair.",
         tier: 4,
         source: {
@@ -1325,8 +1361,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
+    updated: "2026-12-24",
+    reviewed: "2026-12-24",
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -1336,6 +1372,7 @@ export const peptides: Peptide[] = [
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the first registered trial of the fragment (NCT07487363, no results). Removed a sequence-identity statement from the evidence claims (it stays under Sequence), so the evidence badge reflects the preclinical record." },
       { date: C1A_REVIEW, id: "fragment-evidence", note: "Removed two citations to an unrelated fungal identification paper. Separated the acetylated fragment from its metabolites and the full protein." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
+      { date: "2026-12-24", note: "Added a rat tendon study of material called TB-500, alone and with BPC-157. The paper does not identify the molecule by sequence." },
     ],
   },
   {

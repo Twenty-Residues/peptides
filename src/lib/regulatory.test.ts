@@ -61,3 +61,13 @@ test("the BPC-157 and TB-500 page says the pair lacks controlled human data", ()
   assert.match(faq, /no controlled human trial of the two together/);
   assert.match(faq, /no better than either peptide alone/);
 });
+
+test("both monographs report the rat study of the pair and its limits", () => {
+  const rat = (slug: string) => getPeptide(slug)!.claims.find(c => c.source?.href.endsWith("/42542926/"))!;
+  assert.match(rat("bpc-157").text, /not significantly stronger.*no further benefit.*four tendons per group/);
+  assert.match(rat("tb-500").text, /no further benefit.*no sequence.*identity is uncertain/);
+  for (const slug of ["bpc-157", "tb-500"]) assert.equal(rat(slug).tier, 3);
+  const gummies = getPeptide("bpc-157")!.claims.find(c => c.source?.href.endsWith("NCT07752381"))!;
+  assert.equal(gummies.tier, 4);
+  assert.match(gummies.text, /no posted results.*no control group/);
+});

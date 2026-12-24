@@ -336,7 +336,7 @@ const authored: (Pair & Record<Field, Passage>)[] = [
     summary: [
       cite("A rat study compared BPC-157 with material the authors called synthetic thymosin beta-4 or TB-500.", "42542926"),
       cite("That wording matters because the catalog distinguishes a seven-residue fragment from the full protein.", "38382158", "P62328"),
-      cite("The report describes tendon strength and collagen organization, but its abstract alone cannot settle which molecular form the researchers tested.", "42542926", "38382158"),
+      cite("The report describes tendon strength and collagen organization. It gives no sequence for the TB-500 material, so it cannot settle which molecular form the researchers tested.", "42542926", "38382158"),
     ],
     mechanism: [
       cite("The BPC-157 injury model examines matrix repair.", "42542926"),

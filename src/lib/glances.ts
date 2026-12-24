@@ -892,7 +892,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "tb-500",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-24",
     human: {
       basis: "unresolved",
       text: "FDA found no human exposure data for products containing this fragment in its compounding review.",
