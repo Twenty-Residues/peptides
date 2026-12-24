@@ -52,6 +52,9 @@ import { trifluoroacetate } from "./trifluoroacetate";
 import { glp1 } from "./glp-1";
 import { gip } from "./gip";
 import { glucagonReceptor } from "./glucagon-receptor";
+import { amylin } from "./amylin";
+import { incretin } from "./incretin";
+import { ghrh } from "./ghrh";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -109,4 +112,7 @@ export const glossary: GlossaryRecord[] = [
   glp1,
   gip,
   glucagonReceptor,
+  amylin,
+  incretin,
+  ghrh,
 ];
