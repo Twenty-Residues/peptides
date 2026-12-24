@@ -49,6 +49,9 @@ import { albuminBinding } from "./albumin-binding";
 import { copperComplex } from "./copper-complex";
 import { acetateSalt } from "./acetate-salt";
 import { trifluoroacetate } from "./trifluoroacetate";
+import { glp1 } from "./glp-1";
+import { gip } from "./gip";
+import { glucagonReceptor } from "./glucagon-receptor";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -103,4 +106,7 @@ export const glossary: GlossaryRecord[] = [
   copperComplex,
   acetateSalt,
   trifluoroacetate,
+  glp1,
+  gip,
+  glucagonReceptor,
 ];
