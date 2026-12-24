@@ -100,6 +100,9 @@ import { preclinical } from "./preclinical";
 import { inVitro } from "./in-vitro";
 import { inVivo } from "./in-vivo";
 import { animalModel } from "./animal-model";
+import { retraction } from "./retraction";
+import { expressionOfConcern } from "./expression-of-concern";
+import { clinicalTrialRegistry } from "./clinical-trial-registry";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -205,4 +208,7 @@ export const glossary: GlossaryRecord[] = [
   inVitro,
   inVivo,
   animalModel,
+  retraction,
+  expressionOfConcern,
+  clinicalTrialRegistry,
 ];
