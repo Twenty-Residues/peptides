@@ -115,6 +115,9 @@ import { compoundingPharmacy } from "./compounding-pharmacy";
 import { section503a } from "./503a";
 import { section503b } from "./503b";
 import { bulkDrugSubstance } from "./bulk-drug-substance";
+import { importAlert } from "./import-alert";
+import { researchUseOnly } from "./research-use-only";
+import { certificateOfAnalysis } from "./certificate-of-analysis";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -235,4 +238,7 @@ export const glossary: GlossaryRecord[] = [
   section503a,
   section503b,
   bulkDrugSubstance,
+  importAlert,
+  researchUseOnly,
+  certificateOfAnalysis,
 ];
