@@ -11,6 +11,6 @@ export const agonist: GlossaryRecord = {
     "Binding is not enough. A molecule that sits on a receptor without activating it, and keeps others off, is an antagonist.",
   ],
   sources: [],
-  compounds: ["semaglutide", "tirzepatide", "ipamorelin"],
+  compounds: ["tirzepatide", "retatrutide", "ipamorelin", "mots-c", "melanotan-ii", "liraglutide"],
   related: [],
 };
