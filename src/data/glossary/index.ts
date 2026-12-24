@@ -79,6 +79,9 @@ import { doubleBlind } from "./double-blind";
 import { openLabel } from "./open-label";
 import { crossoverTrial } from "./crossover-trial";
 import { phase1 } from "./phase-1";
+import { phase2 } from "./phase-2";
+import { phase3 } from "./phase-3";
+import { pivotalTrial } from "./pivotal-trial";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -163,4 +166,7 @@ export const glossary: GlossaryRecord[] = [
   openLabel,
   crossoverTrial,
   phase1,
+  phase2,
+  phase3,
+  pivotalTrial,
 ];
