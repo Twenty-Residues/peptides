@@ -61,6 +61,9 @@ import { igf1 } from "./igf-1";
 import { somatostatin } from "./somatostatin";
 import { melanocortin } from "./melanocortin";
 import { alphaMsh } from "./alpha-msh";
+import { mc1r } from "./mc1r";
+import { mc4r } from "./mc4r";
+import { bdnf } from "./bdnf";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -127,4 +130,7 @@ export const glossary: GlossaryRecord[] = [
   somatostatin,
   melanocortin,
   alphaMsh,
+  mc1r,
+  mc4r,
+  bdnf,
 ];
