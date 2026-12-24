@@ -37,6 +37,9 @@ import { cyclization } from "./cyclization";
 import { disulfideBond } from "./disulfide-bond";
 import { acetylation } from "./acetylation";
 import { amidation } from "./amidation";
+import { lipidation } from "./lipidation";
+import { pegylation } from "./pegylation";
+import { acylation } from "./acylation";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -79,4 +82,7 @@ export const glossary: GlossaryRecord[] = [
   disulfideBond,
   acetylation,
   amidation,
+  lipidation,
+  pegylation,
+  acylation,
 ];
