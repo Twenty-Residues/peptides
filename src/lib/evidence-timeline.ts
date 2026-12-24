@@ -3,6 +3,7 @@ import { selections } from "./evidence-history";
 import { monographReferences } from "./monograph-references";
 import type { Peptide } from "./peptides";
 import { isIsoDate, todayIso } from "./review";
+import { reviewLock } from "./review-locks";
 
 // Preserve the reviewed precision for each publication, label or registry posting.
 // See docs/evidence-timeline.md for locators and the online/issue distinction.
@@ -36,6 +37,10 @@ const dates = {
   "38382158": "2024", NCT07487363: "2026-03-23",
   "8637402": "1996", "11018622": "2000", "23537392": "2013", NCT07437560: "2026-02-27",
   "23055539": "2013", "25187433": "2014", "34551989": "2021", "34827486": "2021", "40312093": "2025",
+  "23813215": "2013", "33077895": "2021", "37268435": "2023", "39605874": "2025", NCT07531251: "2026-04-15",
+  "11371646": "2001", "19623253": "2009", "32444831": "2020", "34351816": "2021",
+  "265572": "1977", "3622582": "1987", "1299794": "1992", "16539679": "2006",
+  "16174713": "2005", "19820030": "2009", "28854728": "2017", "36287566": "2022", NCT07224438: "2025-11-04",
 };
 type Key = keyof typeof dates;
 type Event = {
@@ -349,6 +354,68 @@ export const timelines: Partial<Record<string, Event[]>> = {
       action: "retraction", target: "25187433",
       text: "The retraction applies to the mechanism paper by Benoist and colleagues." },
   ],
+  "ss-31": [
+    { source: "23813215", kind: "Animal study", title: "Cardiolipin binding in injured rat kidneys",
+      excerpt: "SS-31 bound cardiolipin",
+      text: "SS-31 bound a fat in the inner mitochondrial membrane and protected that membrane during interrupted blood flow. The experiment used rats." },
+    { source: "33077895", kind: "Clinical study", title: "TAZPOWER in Barth syndrome",
+      excerpt: "neither primary endpoint was met",
+      text: "In 12 randomized participants, walking distance and fatigue did not improve significantly over placebo." },
+    { source: "37268435", kind: "Clinical study", title: "MMPOWER-3 in mitochondrial myopathy",
+      excerpt: "missed both primary endpoints",
+      text: "The phase 3 trial in 218 people found no significant difference from placebo in walking distance or fatigue at 24 weeks." },
+    { source: "39605874", kind: "Clinical study", title: "ReCLAIM-2 in dry macular degeneration",
+      excerpt: "phase 2 ReCLAIM-2 trial missed both primary endpoints",
+      text: "The trial missed both primary endpoints. Slower loss of the ellipsoid zone was an additional measure, which a phase 3 trial is now testing." },
+    { source: "NCT07531251", kind: "Registry posting", title: "Barth syndrome trial first listed",
+      excerpt: "plans to assess its primary endpoint at 72 weeks",
+      text: "The randomized trial was recruiting at editorial review, with a primary endpoint planned for 72 weeks. Registration is not a result." },
+  ],
+  humanin: [
+    { source: "11371646", kind: "Cell study", title: "Nerve cells and Alzheimer’s-linked genes",
+      excerpt: "prevented death of cultured nerve cells",
+      text: "Humanin prevented cell death in culture. The experiment did not test treatment of Alzheimer’s disease." },
+    { source: "19623253", kind: "Animal study", title: "Insulin sensitivity in rodents",
+      excerpt: "improved insulin sensitivity in rodents",
+      text: "Humanin infused into the brain improved insulin sensitivity in rodents. The study cannot establish the same effect in people." },
+    { source: "32444831", kind: "Animal study", title: "Tumor growth in mice",
+      excerpt: "accelerated tumor growth",
+      text: "In mice with triple-negative breast tumors, humanin sped up growth and weakened chemotherapy." },
+    { source: "34351816", kind: "Observational study", title: "Natural humanin after exercise",
+      excerpt: "natural humanin levels in blood rose",
+      text: "Levels rose after endurance exercise in a study of 30 people. Participants did not receive humanin." },
+  ],
+  dsip: [
+    { source: "265572", kind: "Animal study", title: "Isolation from rabbit blood",
+      excerpt: "increased slow-wave activity",
+      text: "Researchers reported the nine-residue sequence and found more slow-wave brain activity in rabbits after infusion into the brain." },
+    { source: "3622582", kind: "Clinical study", title: "Seven nights in 14 people with insomnia",
+      excerpt: "reported better sleep and daytime alertness",
+      text: "The placebo-controlled study reported better sleep and alertness. Its small size limits what it can show." },
+    { source: "1299794", kind: "Clinical study", title: "Sixteen people with chronic insomnia",
+      excerpt: "Subjective sleep quality did not change",
+      text: "Two sleep measures improved slightly. The authors said part of the effect could reflect a chance change in the placebo group." },
+    { source: "16539679", kind: "Narrative review", title: "A review questions the sleep hypothesis",
+      excerpt: "extremely poorly documented",
+      text: "The review found that no gene, precursor protein or receptor had been isolated. It called the link with sleep weak." },
+  ],
+  kisspeptin: [
+    { source: "16174713", kind: "Volunteer study", title: "Hormone release in six healthy men",
+      excerpt: "raised LH, FSH and testosterone",
+      text: "An infusion of kisspeptin-54 raised three reproductive hormones compared with saline. The study did not test a treatment." },
+    { source: "19820030", kind: "Clinical study", title: "Repeated injections in absent periods",
+      excerpt: "much smaller after two weeks",
+      text: "The hormone response faded over two weeks of repeated injections. Each group had five participants." },
+    { source: "28854728", kind: "Clinical study", title: "A second injection during IVF",
+      excerpt: "71% reached the target egg yield",
+      text: "More women reached the target egg yield with a second injection than with saline. The trial did not include an established trigger." },
+    { source: "36287566", kind: "Clinical study", title: "Brain responses in women with low desire",
+      excerpt: "changed brain responses to sexual images in 32 women",
+      text: "One infusion changed brain responses on imaging. The trial did not test whether desire improves with ongoing treatment." },
+    { source: "NCT07224438", kind: "Registry posting", title: "Hypothalamic amenorrhea trial first listed",
+      excerpt: "has a single group",
+      text: "The trial was recruiting at editorial review. Without a comparison group, it cannot isolate the effect of kisspeptin." },
+  ],
 };
 
 // Resolve after D4 has validated the active passages, notices and replacement.
@@ -361,7 +428,7 @@ export function resolveTimeline(p: Peptide, events = timelines[p.slug]) {
   function invalid(reason: string): never {
     throw new Error(p.slug + ": invalid timeline " + reason);
   }
-  if (p.reviewed !== "2026-12-21" || p.supersededBy || keys.length < 2 || new Set(keys).size !== keys.length) {
+  if (p.reviewed !== reviewLock(p.slug) || p.supersededBy || keys.length < 2 || new Set(keys).size !== keys.length) {
     invalid("review or duplicate source");
   }
   const actions = events.filter(e => e.action);

@@ -1,4 +1,5 @@
 import type { ReviewDates } from "../src/lib/review";
+import { FORZINITY } from "./sources";
 
 // These describe research questions, including mechanistic endpoints. They
 // do not imply the same clinical indication or a positive trial result.
@@ -31,6 +32,8 @@ export const researchUses: Record<string, readonly string[]> = {
   semax: ["Anxiety behavior", "Brain connectivity", "Stroke rehabilitation"],
   bremelanotide: ["Sexual response", "Pigmentation", "Low sexual desire"],
   "melanotan-ii": ["Sexual response", "Pigmentation", "Toxicity reports"],
+  "ss-31": ["Physical performance in aged mice", "Skeletal muscle metabolism", "Barth syndrome", "Mitochondrial myopathy", "Dry macular degeneration"],
+  "mots-c": ["Physical performance in aged mice", "Skeletal muscle metabolism", "Insulin sensitivity", "Response to exercise"],
 };
 
 export const narrativeFields = ["hook", "summary", "mechanism", "combination", "focusA", "focusB"] as const;
@@ -328,7 +331,7 @@ const authored: (Pair & Record<Field, Passage>)[] = [
   },
   {
     pair: ["bpc-157", "tb-500"],
-    updated: "2026-12-20",
+    updated: "2026-12-24",
     hook: [cite("An Achilles tendon experiment leaves a molecular identity question.", "42542926", "38382158")],
     summary: [
       cite("A rat study compared BPC-157 with material the authors called synthetic thymosin beta-4 or TB-500.", "42542926"),
@@ -383,6 +386,27 @@ const authored: (Pair & Record<Field, Passage>)[] = [
     focusA: [cite("The two randomized trials measured desire and distress over 24 weeks. Adverse reactions led 18% on bremelanotide and 2% on placebo to stop.", "210557")],
     focusB: [cite("A separate crossover trial measured desire and erections in 10 men with erectile dysfunction. That study cannot establish effects on distress in women with HSDD.", "11018622")],
     records: ["210557", "8637402", "23121206", "23537392", "24355990", "11018622"],
+  },
+  {
+    // The evidence is lopsided: controlled trials of SS-31 in people, against
+    // none with results for injected MOTS-c. No cited study tests the pair.
+    pair: ["ss-31", "mots-c"],
+    updated: "2026-12-24",
+    hook: [cite("One has completed controlled trials; the other has a trial without results.", "37268435", "NCT07505745")],
+    summary: [
+      cite("SS-31 has reached a phase 3 trial, which found no significant improvement in walking distance or fatigue in mitochondrial myopathy.", "37268435"),
+      cite("Its accelerated approval covers Barth syndrome alone.", FORZINITY),
+      cite("MOTS-c has a randomized trial under way in prediabetes, with no results posted.", "NCT07505745"),
+      cite("Both improved physical performance in older mice, in separate experiments that cannot be ranked against each other.", "30597195", "33473109"),
+    ],
+    mechanism: [
+      cite("SS-31 is a synthetic four-residue peptide that binds cardiolipin in the inner mitochondrial membrane.", FORZINITY),
+      cite("MOTS-c is a natural 16-residue peptide encoded in mitochondrial DNA. In mice it influenced insulin resistance.", "25738459"),
+    ],
+    combination: [cite("The records cited here include no test of SS-31 and MOTS-c together. Safety and effect of the combination are unknown.", "37268435", "NCT07505745")],
+    focusA: [cite("The SS-31 question is whether binding cardiolipin improves function in a defined disease. Trials in 218 people with myopathy and 12 with Barth syndrome missed their primary endpoints.", "37268435", "33077895")],
+    focusB: [cite("The MOTS-c question is whether injections change insulin sensitivity in a planned 120 adults with prediabetes. Earlier human studies only measured natural levels.", "NCT07505745", "29593067")],
+    records: [FORZINITY, "37268435", "33077895", "30597195", "NCT07505745", "25738459", "29593067", "33473109"],
   },
 ];
 

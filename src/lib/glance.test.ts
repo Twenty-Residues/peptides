@@ -254,7 +254,7 @@ test("E1C keeps each D1 passage and scopes its interpretation to those reference
     assert.deepEqual(new Set(map.findings[0].citations),
       new Set(map.studies.flatMap(s => s.line.citations)));
   }
-  assert.equal(count, 20);
+  assert.equal(count, 24);
   assert.match(render("thymosin-alpha-1").html, /Correction.*BMJ corrected.*23.4%.*no clear survival/);
   assert.match(render("tb-500").html, /Registered trial.*no posted results/);
   assert.match(render("kpv").html, /Preclinical research.*K\(D\)PT/);

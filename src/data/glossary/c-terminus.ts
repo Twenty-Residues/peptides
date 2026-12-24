@@ -13,6 +13,6 @@ export const cTerminus: GlossaryRecord = {
   sources: [
     { label: "IUPAC-IUB, 1984 (amino acid and peptide nomenclature)", href: "https://pubmed.ncbi.nlm.nih.gov/6743224/" },
   ],
-  compounds: ["kpv", "bremelanotide", "melanotan-ii", "dihexa"],
+  compounds: ["kpv", "bremelanotide", "melanotan-ii", "dihexa", "ss-31", "kisspeptin"],
   related: ["n-terminus", "residue"],
 };

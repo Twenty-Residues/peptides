@@ -279,6 +279,39 @@ export const selections: Record<string, Selection> = {
       { id: "ref-0d94e4f4e090a30b166a", label: "IV study" },
     ],
   },
+  "ss-31": {
+    id: "approval-basis", kind: "Trial findings",
+    title: "The approval and the randomized trials point in different directions",
+    summary: "The editors separated the accelerated approval, which rests on an open-label extension, from the trials that missed their primary endpoints.",
+    records: [
+      { id: "ref-0d5f95aab6c3d5369134", label: "MMPOWER-3" },
+    ],
+  },
+  "humanin": {
+    id: "human-exposure", kind: "Evidence scope",
+    title: "Measuring humanin is not the same as giving it",
+    summary: "The editors separated studies of natural humanin levels from experiments that gave humanin or its analog HNG to animals.",
+    records: [
+      { id: "ref-2532bd519972fc067de2", label: "Registered humanin study" },
+      { id: "ref-eddf5af7fb2cb9a0c3eb", label: "Insulin study in rodents" },
+    ],
+  },
+  "dsip": {
+    id: "insomnia-studies", kind: "Trial findings",
+    title: "Small insomnia studies reached different conclusions",
+    summary: "The editors recorded why the insomnia studies disagree and which findings lacked a placebo group.",
+    records: [
+      { id: "ref-425361efbf838585b35b", label: "Trial in 16 people" },
+    ],
+  },
+  "kisspeptin": {
+    id: "trial-endpoints", kind: "Trial findings",
+    title: "Two forms of kisspeptin need separate evidence",
+    summary: "The editors distinguished kisspeptin-54, used in most trials, from kisspeptin-10, the form named in the FDA listing.",
+    records: [
+      { id: "ref-eec55c86efa6ea227a83", label: "IVF trial" },
+    ],
+  },
 };
 
 export function resolveHistory(p: Peptide, event = selections[p.slug]) {

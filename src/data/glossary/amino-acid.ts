@@ -13,6 +13,6 @@ export const aminoAcid: GlossaryRecord = {
   sources: [
     { label: "IUPAC-IUB, 1984 (amino acid and peptide nomenclature)", href: "https://pubmed.ncbi.nlm.nih.gov/6743224/" },
   ],
-  compounds: ["ghk-cu", "kpv", "epithalon", "selank", "ghrp-2", "ghrp-6"],
+  compounds: ["ghk-cu", "kpv", "epithalon", "selank", "ghrp-2", "ghrp-6", "humanin"],
   related: ["peptide", "protein"],
 };

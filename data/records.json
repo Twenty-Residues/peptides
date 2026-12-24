@@ -2080,6 +2080,172 @@
       "status": "unknown",
       "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
       "checked_at": "2026-12-16"
+    },
+    {
+      "id": "ss-31-US",
+      "compound_id": "ss-31",
+      "region": "US",
+      "status": "prescription",
+      "citation_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=146bf34c-76f2-48db-ac07-fb29cce2cd75",
+      "checked_at": "2026-12-24",
+      "detail": "Forzinity injection for Barth syndrome, under accelerated approval."
+    },
+    {
+      "id": "ss-31-UK",
+      "compound_id": "ss-31",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "ss-31-EU",
+      "compound_id": "ss-31",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/human/orphan-designations/eu-3-21-2430",
+      "checked_at": "2026-12-24",
+      "detail": "The EMA records an orphan designation for Barth syndrome. A designation is not a marketing authorization."
+    },
+    {
+      "id": "ss-31-AU",
+      "compound_id": "ss-31",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-24",
+      "detail": "The Australian register did not respond during this review, so its status was not checked."
+    },
+    {
+      "id": "ss-31-CA",
+      "compound_id": "ss-31",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "humanin-US",
+      "compound_id": "humanin",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "humanin-UK",
+      "compound_id": "humanin",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "humanin-EU",
+      "compound_id": "humanin",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "humanin-AU",
+      "compound_id": "humanin",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-24",
+      "detail": "The Australian register did not respond during this review, so its status was not checked."
+    },
+    {
+      "id": "humanin-CA",
+      "compound_id": "humanin",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "dsip-US",
+      "compound_id": "dsip",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "dsip-UK",
+      "compound_id": "dsip",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "dsip-EU",
+      "compound_id": "dsip",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "dsip-AU",
+      "compound_id": "dsip",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-24",
+      "detail": "The Australian register did not respond during this review, so its status was not checked."
+    },
+    {
+      "id": "dsip-CA",
+      "compound_id": "dsip",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "kisspeptin-US",
+      "compound_id": "kisspeptin",
+      "region": "US",
+      "status": "unknown",
+      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "kisspeptin-UK",
+      "compound_id": "kisspeptin",
+      "region": "UK",
+      "status": "unknown",
+      "citation_url": "https://products.mhra.gov.uk/",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "kisspeptin-EU",
+      "compound_id": "kisspeptin",
+      "region": "EU",
+      "status": "unknown",
+      "citation_url": "https://www.ema.europa.eu/en/medicines/download-medicine-data",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "id": "kisspeptin-AU",
+      "compound_id": "kisspeptin",
+      "region": "AU",
+      "status": "unknown",
+      "citation_url": "https://www.ebs.tga.gov.au/",
+      "checked_at": "2026-12-24",
+      "detail": "The Australian register did not respond during this review, so its status was not checked."
+    },
+    {
+      "id": "kisspeptin-CA",
+      "compound_id": "kisspeptin",
+      "region": "CA",
+      "status": "unknown",
+      "citation_url": "https://health-products.canada.ca/dpd-bdpp/index-eng.jsp",
+      "checked_at": "2026-12-24"
     }
   ]
 }

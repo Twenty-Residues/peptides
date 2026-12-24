@@ -13,6 +13,6 @@ export const compoundingPharmacy: GlossaryRecord = {
   sources: [
     { label: "21 USC 353a (pharmacy compounding)", href: "https://www.govinfo.gov/link/uscode/21/353a" },
   ],
-  compounds: ["retatrutide", "aod-9604", "cjc-1295", "bpc-157", "tb-500", "ghk-cu", "kpv", "mots-c", "epithalon", "selank", "semax", "sermorelin", "ghrp-2", "ghrp-6", "ll-37", "dihexa"],
+  compounds: ["retatrutide", "aod-9604", "cjc-1295", "bpc-157", "tb-500", "ghk-cu", "kpv", "mots-c", "epithalon", "selank", "semax", "sermorelin", "ghrp-2", "ghrp-6", "ll-37", "dihexa", "dsip", "kisspeptin"],
   related: ["new-drug-application"],
 };

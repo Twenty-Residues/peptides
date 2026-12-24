@@ -1,0 +1,17 @@
+/**
+ * The review date each study map and timeline was checked against. An entry
+ * whose `reviewed` date moves on without its lock fails the build, so the
+ * short copy is always re-read along with the monograph.
+ */
+const DEFAULT_LOCK = "2026-12-21";
+
+const LOCKS: Readonly<Record<string, string>> = {
+  "ss-31": "2026-12-24",
+  humanin: "2026-12-24",
+  dsip: "2026-12-24",
+  kisspeptin: "2026-12-24",
+};
+
+export function reviewLock(slug: string): string {
+  return Object.hasOwn(LOCKS, slug) ? LOCKS[slug] : DEFAULT_LOCK;
+}

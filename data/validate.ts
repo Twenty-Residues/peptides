@@ -30,7 +30,7 @@ export function validate(input: unknown, now = Date.now()) {
   const urls = new Set<string>();
   for (const s of data.sources) unique(urls, s.url, "source URL");
 
-  const slugs = new Set(["peptides", "compare", "news", "data", "map", "about",
+  const slugs = new Set(["peptides", "compare", "regulatory", "news", "data", "map", "about",
     "methodology", "privacy", "terms", "prices",
     "glossary", "guides", "stacks", "jurisdictions", "retractions"]);
   const names = new Set<string>();

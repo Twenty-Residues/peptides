@@ -118,6 +118,7 @@ import { bulkDrugSubstance } from "./bulk-drug-substance";
 import { importAlert } from "./import-alert";
 import { researchUseOnly } from "./research-use-only";
 import { certificateOfAnalysis } from "./certificate-of-analysis";
+import { secretagogue } from "./secretagogue";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -241,4 +242,5 @@ export const glossary: GlossaryRecord[] = [
   importAlert,
   researchUseOnly,
   certificateOfAnalysis,
+  secretagogue,
 ];

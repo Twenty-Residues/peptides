@@ -11,6 +11,6 @@ export const analog: GlossaryRecord = {
     "Evidence does not transfer from one analog to the next. Each has to be tested as itself.",
   ],
   sources: [],
-  compounds: ["semaglutide", "ipamorelin", "mots-c", "cagrilintide", "afamelanotide", "dihexa"],
+  compounds: ["semaglutide", "ipamorelin", "mots-c", "cagrilintide", "afamelanotide", "dihexa", "humanin"],
   related: [],
 };

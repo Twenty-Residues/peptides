@@ -40,7 +40,7 @@ export const categories: Category[] = [
   {
     slug: "neuro",
     label: "Mind & mood",
-    blurb: "Nootropics and anxiolytics; the clinical data are mostly Russian and unreplicated.",
+    blurb: "Nootropics, anxiolytics and a sleep peptide; the clinical data are small and mostly unreplicated.",
     tags: ["neuro"],
   },
   {
@@ -52,14 +52,14 @@ export const categories: Category[] = [
   {
     slug: "longevity",
     label: "Longevity",
-    blurb: "Mitochondrial and telomere peptides; the human evidence is associative or unreplicated.",
+    blurb: "Mitochondrial and telomere peptides. One is FDA-approved, for a rare disease; none is approved for aging.",
     tags: ["longevity"],
   },
   {
     slug: "sexual-health",
     label: "Sexual health & pigmentation",
-    blurb: "Melanocortin agonists: two FDA-approved, one never approved.",
-    tags: ["melanocortin"],
+    blurb: "Melanocortin agonists, two of them FDA-approved, and kisspeptin, which remains investigational.",
+    tags: ["melanocortin", "reproductive"],
   },
 ];
 

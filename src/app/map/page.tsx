@@ -288,7 +288,11 @@ export default function TherapyMapPage() {
             <span className="font-medium text-ink/70">{v}</span>
           </span>
         ))}
-        . They describe a legal posture, not an endorsement or a warning.
+        . They describe a legal posture, not an endorsement or a warning.{" "}
+        <Link href="/regulatory" className="font-medium text-plum-500 underline-offset-4 hover:underline">
+          See every peptide’s status in one table
+        </Link>
+        .
       </p>
     </main>
   );

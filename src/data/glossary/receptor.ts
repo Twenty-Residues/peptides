@@ -13,6 +13,6 @@ export const receptor: GlossaryRecord = {
   sources: [
     { label: "Rang, 2006 (the receptor concept)", href: "https://pubmed.ncbi.nlm.nih.gov/16402126/" },
   ],
-  compounds: ["semaglutide", "tirzepatide", "retatrutide", "ipamorelin", "kpv", "mots-c", "selank", "semax", "bremelanotide", "melanotan-ii", "liraglutide", "cagrilintide", "ghrp-2", "ghrp-6", "hexarelin", "afamelanotide", "dihexa"],
+  compounds: ["semaglutide", "tirzepatide", "retatrutide", "ipamorelin", "kpv", "mots-c", "selank", "semax", "bremelanotide", "melanotan-ii", "liraglutide", "cagrilintide", "ghrp-2", "ghrp-6", "hexarelin", "afamelanotide", "dihexa", "dsip", "kisspeptin"],
   related: ["agonist"],
 };

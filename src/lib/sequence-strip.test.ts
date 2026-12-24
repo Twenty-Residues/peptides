@@ -60,7 +60,7 @@ test("the anatomy guide covers each linear chain and keeps local numbering", () 
     assert.equal(html.match(/checked=""/g)?.length, 1);
     assert.doesNotMatch(html, /undefined|<script|onclick/);
   }
-  assert.equal(linear, 19);
+  assert.equal(linear, 22);
   assert.match(sequenceStrip("GEPPPGKPADDAGLV", 3)!, /Proline · 3–5 of 15/);
   assert.match(sequenceStrip("Ac-LKKTETQ", 3)!, /Acetyl cap.*Leucine · 1 of 7/);
   assert.match(sequenceStrip("His-D-2-Me-Trp-Ala-NH₂", 3)!, /D-2-Methyltryptophan · 2 of 3.*C-terminal amide/);

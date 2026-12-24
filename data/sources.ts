@@ -5,6 +5,9 @@ export function sourceId(url: string) {
   return "ref-" + createHash("sha256").update(url).digest("hex").slice(0, 20);
 }
 
+/** DailyMed addresses a label by set id, so the citation key is part of that URL. */
+export const FORZINITY = "drugInfo.cfm?setid=146bf34c";
+
 // Pin product documents to the reviewed URL. A replacement label requires
 // an explicit citation update even if its product name stays the same.
 const documents = new Map([
@@ -14,6 +17,7 @@ const documents = new Map([
   ["215866", "ref-a9da0b0942a9cdf1096d"], // Mounjaro
   ["210797", "ref-aad23118508618acf12f"], // Scenesse
   ["206321", "ref-8e1ca6b9b83396c7fd04"], // Saxenda
+  [FORZINITY, "ref-8c4d7360f96b375d4d1d"], // Forzinity (elamipretide, SS-31)
   ["022505s018", "ref-f29684d6eb508d3309b2"], // Egrifta SV
   ["022505s020", "ref-8a5393e89b18ffc000c0"], // Egrifta WR
   ["210557", "ref-d47e61d33dfe11875176"], // Vyleesi

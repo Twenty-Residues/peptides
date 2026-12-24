@@ -343,8 +343,9 @@ export const news: NewsStory[] = [
       "The firms' responses, a follow-up FDA action (seizure, injunction, consent decree), or a court ruling on whether the 'intended use' reading holds would each move this story.",
     openQuestion:
       "FDA's position is that a 'research use only' label is irrelevant if the surrounding context implies human use. If that reading stands, is there any way to sell a research peptide online that FDA would accept?",
-    compounds: ["tirzepatide", "semaglutide", "retatrutide", "tesamorelin", "bremelanotide"],
+    compounds: ["tirzepatide", "semaglutide", "retatrutide", "tesamorelin", "bremelanotide", "ss-31"],
     newsReflected: {
+      "ss-31": "Action against sellers; the entry separates approved Forzinity from material labeled SS-31 for research.",
       tirzepatide: "Action against sellers, not against the approved product; the entry's status and evidence are unchanged.",
       semaglutide: "Action against sellers, not against the approved product; the entry's status and evidence are unchanged.",
       retatrutide: "Letters to sellers; the entry covers US approval status and the uncertain quality of products marketed for research.",
@@ -476,7 +477,7 @@ export const news: NewsStory[] = [
       "FDA posting the official meeting minutes or vote summary, a proposed rule adding any of the six, or a public FDA statement declining to follow the committee.",
     openQuestion:
       "An advisory panel voted narrowly to let pharmacists compound peptides that FDA's own scientists said lacked human efficacy data. Is this access winning over evidence, or evidence standards failing to keep up with what people are already using? Both camps claim this vote.",
-    compounds: ["bpc-157", "kpv", "tb-500", "mots-c", "semax", "epithalon"],
+    compounds: ["bpc-157", "kpv", "tb-500", "mots-c", "semax", "epithalon", "dsip"],
     sources: [
       {
         grade: "primary",

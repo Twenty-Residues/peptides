@@ -1323,4 +1323,177 @@ export const glances: readonly Glance[] = [
       ],
     },
   },
+  {
+    slug: "ss-31",
+    reviewedWith: "2026-12-24",
+    human: {
+      basis: "intervention",
+      text: "Trials enrolled people with Barth syndrome, mitochondrial myopathy, dry macular degeneration and heart failure.",
+      support: [
+        { from: "claim", sourceId: "ref-f371199eb3d7e58f041f", excerpt: "In a randomized crossover trial of 12 people with Barth syndrome" },
+        { from: "claim", sourceId: "ref-0d5f95aab6c3d5369134", excerpt: "The phase 3 MMPOWER-3 trial in 218 people" },
+        { from: "claim", sourceId: "ref-8c08b55cf10d8376343d", excerpt: "In 176 people with dry macular degeneration" },
+        { from: "claim", sourceId: "ref-9ac690a6455f2fcdd324", excerpt: "In 71 people with heart failure" },
+      ],
+    },
+    trial: {
+      state: "reported",
+      text: "In 218 people with mitochondrial myopathy, walking distance and fatigue did not improve significantly over placebo at 24 weeks.",
+      support: [
+        { from: "claim", sourceId: "ref-0d5f95aab6c3d5369134", excerpt: "walking distance and fatigue did not differ significantly from placebo" },
+      ],
+    },
+    longTerm: {
+      basis: "label",
+      text: "Ten people entered the Barth syndrome extension. Eight reached week 168. Uncommon harms remain uncertain.",
+      support: [
+        { from: "safety", sourceId: "ref-8c4d7360f96b375d4d1d", excerpt: "Ten people entered the open-label extension in Barth syndrome" },
+      ],
+    },
+    reproduction: {
+      basis: "label",
+      text: "The label has no pregnancy or breastfeeding data. Animal studies found no adverse developmental effects.",
+      support: [
+        { from: "safety", sourceId: "ref-8c4d7360f96b375d4d1d", excerpt: "The label has no data on use in pregnancy or breastfeeding" },
+      ],
+    },
+    interactions: {
+      basis: "label",
+      text: "Short studies found no meaningful effect on aspirin or clopidogrel. Drug exposure rises as kidney function falls.",
+      support: [
+        { from: "safety", sourceId: "ref-8c4d7360f96b375d4d1d", excerpt: "Short interaction studies found no meaningful effect on aspirin or clopidogrel." },
+      ],
+    },
+    context: {
+      scope: "US",
+      text: "The accelerated approval covers Barth syndrome only. Continued approval may depend on a confirmatory trial.",
+      support: [
+        { from: "regulatory", sourceId: "ref-8c4d7360f96b375d4d1d", excerpt: "The label says continued approval may depend on a confirmatory trial." },
+      ],
+    },
+  },
+  {
+    slug: "humanin",
+    reviewedWith: "2026-12-24",
+    human: {
+      basis: "observational",
+      text: "Researchers measured natural humanin in people. No study cited here gave them the peptide.",
+      support: [
+        { from: "claim", sourceId: "ref-cf667e7ff981259c0346", excerpt: "Participants did not receive humanin." },
+        { from: "claim", sourceId: "ref-aa2bc98965c6c320eb59", excerpt: "The study was observational." },
+      ],
+    },
+    trial: {
+      state: "unverified",
+      text: "Our review found no registered trial of humanin as a treatment. Results in animals cannot establish a benefit in people.",
+      support: [
+        { from: "regulatory", sourceId: "ref-2532bd519972fc067de2", excerpt: "found no trial testing humanin as a treatment" },
+        { from: "claim", sourceId: "ref-eddf5af7fb2cb9a0c3eb", excerpt: "improved insulin sensitivity in rodents" },
+      ],
+    },
+    longTerm: {
+      basis: "unresolved",
+      text: "Humanin sped up tumor growth in mice with breast cancer. Long-term risks in people are unknown.",
+      support: [
+        { from: "safety", sourceId: "ref-bb82fbe98b302f62be6a", excerpt: "Cancer risk in people is unknown." },
+      ],
+    },
+    reproduction: {
+      basis: "unresolved",
+      text: "The cited experiments did not test pregnancy, breastfeeding or human fertility.",
+      support: [
+        { from: "safety", sourceId: "ref-cd329eb68ceea9ca2c30", excerpt: "did not test pregnancy, breastfeeding or human fertility" },
+      ],
+    },
+    interactions: {
+      basis: "unresolved",
+      text: "An analog lowered blood glucose in rats. Combined use with glucose-lowering medicines is untested.",
+      support: [
+        { from: "safety", sourceId: "ref-eddf5af7fb2cb9a0c3eb", excerpt: "A humanin analog lowered blood glucose in diabetic rats." },
+      ],
+    },
+  },
+  {
+    slug: "dsip",
+    reviewedWith: "2026-12-24",
+    human: {
+      basis: "intervention",
+      text: "Small placebo-controlled studies gave DSIP to people with chronic insomnia. All date from 1987 to 1992.",
+      support: [
+        { from: "claim", sourceId: "ref-425361efbf838585b35b", excerpt: "In a double-blind trial of 16 people with chronic insomnia" },
+        { from: "claim", sourceId: "ref-497ff6b5b6422c4797d1", excerpt: "In a crossover study of people with insomnia" },
+        { from: "claim", sourceId: "ref-8fe2982b95c6ab464c59", excerpt: "In a placebo-controlled study of 14 people" },
+      ],
+    },
+    trial: {
+      state: "reported",
+      text: "In 16 people with insomnia, some sleep measures improved slightly. Subjective sleep quality did not change.",
+      support: [
+        { from: "claim", sourceId: "ref-425361efbf838585b35b", excerpt: "Subjective sleep quality did not change." },
+      ],
+    },
+    longTerm: {
+      basis: "observed",
+      text: "The 16-person trial gave DSIP on three days. Long-term safety is unknown.",
+      support: [
+        { from: "safety", sourceId: "ref-425361efbf838585b35b", excerpt: "It cannot establish long-term safety." },
+      ],
+    },
+    reproduction: {
+      basis: "unresolved",
+      text: "The cited insomnia study does not address pregnancy, breastfeeding or fertility.",
+      support: [
+        { from: "safety", sourceId: "ref-8fe2982b95c6ab464c59", excerpt: "does not address pregnancy, breastfeeding or fertility" },
+      ],
+    },
+    interactions: {
+      basis: "unresolved",
+      text: "Investigators proposed an effect on opiate receptors. Interactions with opioids, alcohol or sedatives are unresolved.",
+      support: [
+        { from: "safety", sourceId: "ref-382abc3ed3c1594a6ddd", excerpt: "Investigators proposed that DSIP acts on opiate receptors" },
+      ],
+    },
+  },
+  {
+    slug: "kisspeptin",
+    reviewedWith: "2026-12-24",
+    human: {
+      basis: "intervention",
+      text: "Small trials enrolled women having IVF, women with absent periods and adults with low sexual desire.",
+      support: [
+        { from: "claim", sourceId: "ref-eec55c86efa6ea227a83", excerpt: "In a phase 2 trial of 62 women having IVF" },
+        { from: "claim", sourceId: "ref-f1b25eaa6616be93d035", excerpt: "In women with absent periods, LH rose" },
+        { from: "claim", sourceId: "ref-02850090a0e8624fc025", excerpt: "32 women with low sexual desire" },
+        { from: "claim", sourceId: "ref-e9834057e6660da3b740", excerpt: "32 men with low sexual desire" },
+      ],
+    },
+    trial: {
+      state: "reported",
+      text: "In IVF, 71% reached the target egg yield with a second injection and 45% without it. No established trigger was compared.",
+      support: [
+        { from: "claim", sourceId: "ref-eec55c86efa6ea227a83", excerpt: "71% reached the target egg yield" },
+      ],
+    },
+    longTerm: {
+      basis: "observed",
+      text: "The longest treatment study cited here lasted eight weeks. Longer-term risks remain unknown.",
+      support: [
+        { from: "safety", sourceId: "ref-f61b09e4d49c3b128c72", excerpt: "The longest treatment study cited here lasted eight weeks" },
+      ],
+    },
+    reproduction: {
+      basis: "protocol",
+      text: "A current trial excludes pregnancy, breastfeeding and trying to conceive.",
+      support: [
+        { from: "safety", sourceId: "ref-c0f1413bfb65d7d29270", excerpt: "A current trial excludes women who are pregnant" },
+      ],
+    },
+    interactions: {
+      basis: "protocol",
+      text: "The trial requires a pause in medicines that affect reproductive hormones. Interactions remain unresolved.",
+      support: [
+        { from: "safety", sourceId: "ref-c0f1413bfb65d7d29270", excerpt: "The same trial requires participants to stop medicines" },
+      ],
+    },
+  },
 ];
