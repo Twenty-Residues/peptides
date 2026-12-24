@@ -1202,11 +1202,19 @@ export const peptides: Peptide[] = [
     tags: ["repair", "gut", "investigational"],
     claims: [
       {
-        text: "Accelerated tendon, muscle, and gut-lining healing in rodent injury models.",
+        text: "In animal studies of muscle and tendon injury, BPC-157 improved measures of function, structure and biomechanics. The systematic review included 35 preclinical studies and one clinical study.",
         tier: 3,
         source: {
-          label: "Chang et al., 2011 (J Appl Physiol) – via PMC",
-          href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6271067/",
+          label: "Vasireddi et al., 2025 (orthopedic systematic review)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/40756949/",
+        },
+      },
+      {
+        text: "In rats with induced stomach ulcers, BPC-157 reduced ulcer area and sped healing compared with controls.",
+        tier: 3,
+        source: {
+          label: "Xue et al., 2004 (stomach ulcers in rats)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/15052688/",
         },
       },
       {
