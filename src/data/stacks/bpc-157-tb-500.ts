@@ -11,7 +11,7 @@ export const bpc157Tb500: StackRecord = {
   evidenceGap: [
     { text: "This page cites no human study of BPC-157 and TB-500 given together.", source: null },
     {
-      text: "One rat study did test the pair, after Achilles tendon repair. The combination did no better than either peptide alone. The abstract also calls its TB-500 synthetic thymosin beta-4, so which molecule the rats received is unclear.",
+      text: "One rat study did test the pair, after Achilles tendon repair. The combination did no better than either peptide alone, and each test used four tendons per group. The paper calls its TB-500 synthetic thymosin beta-4 and gives no sequence, so which molecule the rats received is unclear.",
       source: { label: "Biçer et al., 2026 · Achilles tendon repair in rats", href: "https://pubmed.ncbi.nlm.nih.gov/42542926/" },
     },
     {
