@@ -94,6 +94,9 @@ import { confidenceInterval } from "./confidence-interval";
 import { pValue } from "./p-value";
 import { relativeRisk } from "./relative-risk";
 import { absoluteRisk } from "./absolute-risk";
+import { hazardRatio } from "./hazard-ratio";
+import { publicationBias } from "./publication-bias";
+import { preclinical } from "./preclinical";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -193,4 +196,7 @@ export const glossary: GlossaryRecord[] = [
   pValue,
   relativeRisk,
   absoluteRisk,
+  hazardRatio,
+  publicationBias,
+  preclinical,
 ];
