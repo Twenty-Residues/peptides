@@ -13,6 +13,9 @@ import { halfLife } from "./half-life";
 import { bioavailability } from "./bioavailability";
 import { pharmacokinetics } from "./pharmacokinetics";
 import { pharmacodynamics } from "./pharmacodynamics";
+import { clearance } from "./clearance";
+import { volumeOfDistribution } from "./volume-of-distribution";
+import { steadyState } from "./steady-state";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -31,4 +34,7 @@ export const glossary: GlossaryRecord[] = [
   bioavailability,
   pharmacokinetics,
   pharmacodynamics,
+  clearance,
+  volumeOfDistribution,
+  steadyState,
 ];
