@@ -1243,13 +1243,14 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
+    updated: "2026-12-24",
+    reviewed: "2026-12-24",
     changelog: [
       ...VERIFIED_LOG,
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the registered rotator-cuff Phase 1 trial. No new published human trial." },
       { date: HEALTH_REVIEW, id: "hamstring-registry", note: "Added knee and bladder reports, mixed exposure in the knee survey and the hamstring registry." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
+      { date: "2026-12-24", note: "Replaced a mislabeled citation for animal healing. A systematic review now supports the muscle and tendon claim, and a rat study supports a separate stomach ulcer claim." },
     ],
   },
   {
