@@ -10,7 +10,6 @@ Named medical reviewer: 0 / 32 entries.
 |---|---|---|---|---|---|
 | afamelanotide | 2026-12-21 | 3 | 2026-12-21 | ok | pending |
 | aod-9604 | 2026-12-21 | 3 | 2026-12-21 | ok | pending |
-| bpc-157 | 2026-12-21 | 3 | 2026-12-21 | ok | pending |
 | bremelanotide | 2026-12-21 | 3 | 2026-12-21 | ok | pending |
 | cagrilintide | 2026-12-21 | 3 | 2026-12-21 | ok | pending |
 | cjc-1295 | 2026-12-21 | 3 | 2026-12-21 | ok | pending |
@@ -36,6 +35,7 @@ Named medical reviewer: 0 / 32 entries.
 | thymosin-alpha-1 | 2026-12-21 | 3 | 2026-12-21 | ok | pending |
 | thymosin-beta-4 | 2026-12-21 | 3 | 2026-12-21 | ok | pending |
 | tirzepatide | 2026-12-21 | 3 | 2026-12-21 | ok | pending |
+| bpc-157 | 2026-12-24 | 0 | 2026-12-24 | ok | pending |
 | dsip | 2026-12-24 | 0 | 2026-12-24 | ok | pending |
 | humanin | 2026-12-24 | 0 | 2026-12-24 | ok | pending |
 | kisspeptin | 2026-12-24 | 0 | 2026-12-24 | ok | pending |
