@@ -43,6 +43,9 @@ import { acylation } from "./acylation";
 import { analog } from "./analog";
 import { fragment } from "./fragment";
 import { prohormone } from "./prohormone";
+import { peptidase } from "./peptidase";
+import { dpp4 } from "./dpp-4";
+import { albuminBinding } from "./albumin-binding";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -91,4 +94,7 @@ export const glossary: GlossaryRecord[] = [
   analog,
   fragment,
   prohormone,
+  peptidase,
+  dpp4,
+  albuminBinding,
 ];
