@@ -73,6 +73,9 @@ import { mitochondrialPeptide } from "./mitochondrial-peptide";
 import { telomerase } from "./telomerase";
 import { cathelicidin } from "./cathelicidin";
 import { thymosin } from "./thymosin";
+import { randomizedControlledTrial } from "./randomized-controlled-trial";
+import { placebo } from "./placebo";
+import { doubleBlind } from "./double-blind";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -151,4 +154,7 @@ export const glossary: GlossaryRecord[] = [
   telomerase,
   cathelicidin,
   thymosin,
+  randomizedControlledTrial,
+  placebo,
+  doubleBlind,
 ];
