@@ -91,6 +91,9 @@ import { surrogateEndpoint } from "./surrogate-endpoint";
 import { secondaryEndpoint } from "./secondary-endpoint";
 import { intentionToTreat } from "./intention-to-treat";
 import { confidenceInterval } from "./confidence-interval";
+import { pValue } from "./p-value";
+import { relativeRisk } from "./relative-risk";
+import { absoluteRisk } from "./absolute-risk";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -187,4 +190,7 @@ export const glossary: GlossaryRecord[] = [
   secondaryEndpoint,
   intentionToTreat,
   confidenceInterval,
+  pValue,
+  relativeRisk,
+  absoluteRisk,
 ];
