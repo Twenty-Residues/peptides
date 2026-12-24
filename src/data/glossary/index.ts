@@ -109,6 +109,9 @@ import { investigationalNewDrug } from "./investigational-new-drug";
 import { newDrugApplication } from "./new-drug-application";
 import { orphanDrug } from "./orphan-drug";
 import { boxedWarning } from "./boxed-warning";
+import { contraindication } from "./contraindication";
+import { adverseEvent } from "./adverse-event";
+import { compoundingPharmacy } from "./compounding-pharmacy";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -223,4 +226,7 @@ export const glossary: GlossaryRecord[] = [
   newDrugApplication,
   orphanDrug,
   boxedWarning,
+  contraindication,
+  adverseEvent,
+  compoundingPharmacy,
 ];
