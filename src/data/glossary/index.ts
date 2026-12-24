@@ -85,6 +85,9 @@ import { pivotalTrial } from "./pivotal-trial";
 import { cohortStudy } from "./cohort-study";
 import { caseSeries } from "./case-series";
 import { systematicReview } from "./systematic-review";
+import { metaAnalysis } from "./meta-analysis";
+import { primaryEndpoint } from "./primary-endpoint";
+import { surrogateEndpoint } from "./surrogate-endpoint";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -175,4 +178,7 @@ export const glossary: GlossaryRecord[] = [
   cohortStudy,
   caseSeries,
   systematicReview,
+  metaAnalysis,
+  primaryEndpoint,
+  surrogateEndpoint,
 ];
