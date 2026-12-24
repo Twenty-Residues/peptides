@@ -143,7 +143,7 @@
   {"id":"guide-certificate-of-analysis","wave":4,"kind":"guide","path":"src/data/guides/certificate-of-analysis.ts","leverage":4,"blocked_by":["route-guide","input-audit-brief"],"state":"todo"},
   {"id":"guide-handling-and-storage","wave":4,"kind":"guide","path":"src/data/guides/handling-and-storage.ts","leverage":4,"blocked_by":["route-guide","input-audit-brief","decision-preparation-language"],"state":"todo"},
   {"id":"stack-bpc-157-tb-500","wave":5,"kind":"stack","path":"src/data/stacks/bpc-157-tb-500.ts","leverage":4,"blocked_by":["route-stack"],"state":"done"},
-  {"id":"stack-cjc-1295-ipamorelin","wave":5,"kind":"stack","path":"src/data/stacks/cjc-1295-ipamorelin.ts","leverage":4,"blocked_by":["route-stack"],"state":"todo","note":"Lead: the abstract of PMID 41476424 describes a mouse study of CJC-1295 with ipamorelin. Find and read the primary paper."},
+  {"id":"stack-cjc-1295-ipamorelin","wave":5,"kind":"stack","path":"src/data/stacks/cjc-1295-ipamorelin.ts","leverage":4,"blocked_by":["route-stack"],"state":"done","note":"The mouse claim in PMID 41476424 has no traceable experiment. Its closest reference, 11735244, gave rats ipamorelin and a steroid. PMID 42021992 cites a dengue paper for it."},
   {"id":"stack-ghk-cu-bpc-157-tb-500","wave":5,"kind":"stack","path":"src/data/stacks/ghk-cu-bpc-157-tb-500.ts","leverage":4,"blocked_by":["route-stack"],"state":"todo"},
   {"id":"jurisdiction-us-503a","wave":6,"kind":"jurisdiction","path":"src/data/jurisdictions/us-503a.ts","leverage":4,"blocked_by":["route-jurisdiction"],"state":"todo"},
   {"id":"jurisdiction-us-503b","wave":6,"kind":"jurisdiction","path":"src/data/jurisdictions/us-503b.ts","leverage":4,"blocked_by":["route-jurisdiction"],"state":"todo"},
