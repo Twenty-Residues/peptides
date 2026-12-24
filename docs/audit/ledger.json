@@ -138,7 +138,7 @@
   {"id":"guide-evidence-tiers","wave":4,"kind":"guide","path":"src/data/guides/evidence-tiers.ts","leverage":5,"blocked_by":["route-guide"],"state":"done"},
   {"id":"register-populate","wave":6,"kind":"register","path":"src/data/register/index.ts","leverage":5,"blocked_by":["route-register"],"state":"todo"},
   {"id":"decision-preparation-language","wave":0,"kind":"decision","path":"scripts/check-commerce.mjs","leverage":4,"blocked_by":[],"state":"blocked","note":"The commerce check blocks preparation and combination vocabulary in src/ and public/, and CONTRIBUTING.md excludes preparation steps. The handling guide cannot pass without a reviewed exception."},
-  {"id":"guide-peptide-vs-protein","wave":4,"kind":"guide","path":"src/data/guides/peptide-vs-protein.ts","leverage":4,"blocked_by":["route-guide"],"state":"todo"},
+  {"id":"guide-peptide-vs-protein","wave":4,"kind":"guide","path":"src/data/guides/peptide-vs-protein.ts","leverage":4,"blocked_by":["route-guide"],"state":"done"},
   {"id":"guide-certificate-of-analysis","wave":4,"kind":"guide","path":"src/data/guides/certificate-of-analysis.ts","leverage":4,"blocked_by":["route-guide","input-audit-brief"],"state":"todo"},
   {"id":"guide-handling-and-storage","wave":4,"kind":"guide","path":"src/data/guides/handling-and-storage.ts","leverage":4,"blocked_by":["route-guide","input-audit-brief","decision-preparation-language"],"state":"todo"},
   {"id":"stack-bpc-157-tb-500","wave":5,"kind":"stack","path":"src/data/stacks/bpc-157-tb-500.ts","leverage":4,"blocked_by":["route-stack"],"state":"todo"},
