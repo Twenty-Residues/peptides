@@ -76,6 +76,9 @@ import { thymosin } from "./thymosin";
 import { randomizedControlledTrial } from "./randomized-controlled-trial";
 import { placebo } from "./placebo";
 import { doubleBlind } from "./double-blind";
+import { openLabel } from "./open-label";
+import { crossoverTrial } from "./crossover-trial";
+import { phase1 } from "./phase-1";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -157,4 +160,7 @@ export const glossary: GlossaryRecord[] = [
   randomizedControlledTrial,
   placebo,
   doubleBlind,
+  openLabel,
+  crossoverTrial,
+  phase1,
 ];
