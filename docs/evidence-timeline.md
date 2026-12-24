@@ -82,6 +82,7 @@ The retatrutide trials use online publication months to distinguish reports rele
 | [Vyleesi prescribing information](https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf) | October 2026 | Highlights revision stamp 10/2026. Section 14, Table 4 covers the secondary endpoint. |
 | [Knee pain report](https://europepmc.org/article/MED/34324435) | 2021 | Europe PMC publication year, volume 27, issue 4 |
 | [Hamstring injury trial](https://clinicaltrials.gov/study/NCT07437547) | February 27, 2026 | [ClinicalTrials.gov record](https://clinicaltrials.gov/api/v2/studies/NCT07437547), statusModule.studyFirstPostDateStruct, actual. The registry lists February 2 as study start. The December 20 editorial check records recruitment and absence of posted results separately. |
+| [Rat Achilles tendon study](https://pubmed.ncbi.nlm.nih.gov/42542926/) | July 23, 2026 | PubMed online date, Jt Dis Relat Surg 37(3). Cited by BPC-157 and TB-500. |
 | [BPC-157 systematic review](https://europepmc.org/article/MED/42885452) | October 2026 | [Crossref](https://api.crossref.org/works/10.52628/92.3.15837) online month and Europe PMC first publication month agree. |
 
 ## E2C1 source dates
@@ -124,6 +125,7 @@ Journal years follow Europe PMC publication records. Registry dates use actual C
 | MOTS-c | MOTS-MET first posted | 2026-04-01 | [NCT07505745](https://clinicaltrials.gov/api/v2/studies/NCT07505745) |
 | TB-500 | Fragment and metabolite assay | 2024 | [38382158](https://europepmc.org/article/MED/38382158) |
 | TB-500 | TBRIDGE-CV first posted | 2026-03-23 | [NCT07487363](https://clinicaltrials.gov/api/v2/studies/NCT07487363) |
+| TB-500 | Rat Achilles tendon study | 2026-07-23 | [42542926](https://pubmed.ncbi.nlm.nih.gov/42542926/) |
 | Thymosin β4 | Short-term IV safety | 2010 | [20536472](https://europepmc.org/article/MED/20536472) |
 | Thymosin β4 | Dry-eye trial | 2015 | [26056426](https://europepmc.org/article/MED/26056426) |
 | Thymosin β4 | ARISE-3 results posted | 2026-08-28 | [NCT03937882](https://clinicaltrials.gov/api/v2/studies/NCT03937882) |

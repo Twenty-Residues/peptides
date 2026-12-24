@@ -15,7 +15,7 @@ test("all 32 timelines retain their editorial archives", () => {
     tesamorelin: ["2024-02", "2025-03"],
     retatrutide: ["2023-06", "2026-09", "2026-10", "2026-11"],
     bremelanotide: ["2019-11", "2019-11", "2026-10"],
-    "bpc-157": ["2021", "2026-02-27", "2026-10"],
+    "bpc-157": ["2021", "2026-02-27", "2026-07-23", "2026-10"],
     "aod-9604": ["2000", "2013"],
     "cjc-1295": ["2006", "2006"],
     epithalon: ["2002", "2003", "2026"],
@@ -32,7 +32,7 @@ test("all 32 timelines retain their editorial archives", () => {
     "thymosin-beta-4": ["2010", "2015", "2026-08-28"],
     "mots-c": ["2015", "2018", "2026-04-01"],
     "ghk-cu": ["2006", "2026-02-27"],
-    "tb-500": ["2024", "2026-03-23"],
+    "tb-500": ["2024", "2026-03-23", "2026-07-23"],
     "melanotan-ii": ["1996", "2000", "2013", "2026-02-27"],
     dihexa: ["2013", "2014", "2021", "2021", "2025"],
     "ss-31": ["2013", "2021", "2023", "2025", "2026-04-15"],
@@ -87,7 +87,7 @@ test("E2C3 distinguishes first results from first registration after citation re
     "thymosin-beta-4": ["20536472", "26056426", "NCT03937882"],
     "mots-c": ["25738459", "29593067", "NCT07505745"],
     "ghk-cu": ["16847171", "NCT07437586"],
-    "tb-500": ["38382158", "NCT07487363"],
+    "tb-500": ["38382158", "NCT07487363", "42542926"],
     "melanotan-ii": ["8637402", "11018622", "23537392", "NCT07437560"],
   })) {
     const p = getPeptide(slug)!;
@@ -97,12 +97,14 @@ test("E2C3 distinguishes first results from first registration after citation re
     assert.deepEqual(rows.map(r => refs[r.citations[0] - 1].href.split("/").filter(Boolean).at(-1)), ids);
     assert.ok(rows.every(r => r.excerpt || r.safetyExcerpt));
     const results = slug === "thymosin-beta-4";
-    const last = rows.at(-1)!;
+    const registry = rows.filter(r => r.kind.startsWith("Registry"));
+    assert.equal(registry.length, 1);
+    const [last] = registry;
     assert.equal(last.kind, results ? "Registry results" : "Registry posting");
     if (results) assert.match(last.title, /ARISE-3 results first posted/);
     else assert.match(last.text, /At editorial review, the registry had no posted results/);
     const kind = results ? "Registry posting" : "Registry results";
-    assert.throws(() => resolveTimeline(p, [...rows.slice(0, -1), { ...last, kind }]), /registry event/);
+    assert.throws(() => resolveTimeline(p, rows.map(r => r === last ? { ...last, kind } : r)), /registry event/);
   }
 });
 
@@ -197,7 +199,7 @@ test("E2B citations follow source identity across same-month studies and reorder
   for (const [slug, ids] of Object.entries({
     retatrutide: ["37366315", "42814954", "42904878", "43001755"],
     bremelanotide: ["PMC6819021", "31599847", "210557s005lbl.pdf"],
-    "bpc-157": ["34324435", "NCT07437547", "42885452"],
+    "bpc-157": ["34324435", "NCT07437547", "42542926", "42885452"],
   })) {
     const p = getPeptide(slug)!;
     const next = { ...p, claims: [...p.claims].reverse(), safety: [...p.safety!].reverse() };

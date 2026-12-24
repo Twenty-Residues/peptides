@@ -10,7 +10,7 @@ test("Australian tirzepatide cites the verified ARTG 439690 public summary", () 
   assert.match(row.detail ?? "", /ARTG 439690/);
   const url = new URL(row.citation_url);
   assert.equal(url.origin + url.pathname, "https://www.ebs.tga.gov.au/servlet/xmlmillr6");
-  assert.equal(url.searchParams.get("docid"), "0fd3cba78da49775ca258ed0003d33c6");
+  assert.equal(url.searchParams.get("docid"), "439690");
   assert.equal(url.searchParams.get("agid"), "(PrintDetailsPublic)");
 });
 
