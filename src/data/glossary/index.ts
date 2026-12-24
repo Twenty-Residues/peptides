@@ -64,6 +64,9 @@ import { alphaMsh } from "./alpha-msh";
 import { mc1r } from "./mc1r";
 import { mc4r } from "./mc4r";
 import { bdnf } from "./bdnf";
+import { hgfCMet } from "./hgf-c-met";
+import { nfKb } from "./nf-kb";
+import { angiogenesis } from "./angiogenesis";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -133,4 +136,7 @@ export const glossary: GlossaryRecord[] = [
   mc1r,
   mc4r,
   bdnf,
+  hgfCMet,
+  nfKb,
+  angiogenesis,
 ];

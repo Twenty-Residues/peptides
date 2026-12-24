@@ -1,0 +1,18 @@
+import type { GlossaryRecord } from "../../../data/kinds";
+
+export const nfKb: GlossaryRecord = {
+  slug: "nf-kb",
+  status: "draft",
+  term: "NF-κB",
+  aka: ["nuclear factor kappa B"],
+  definition: "A protein complex that switches on genes involved in inflammation and immune defense.",
+  body: [
+    "KPV reduced its activation in cultured cells.",
+    "It also has a normal role in immunity and cell survival, so less activity is not simply better.",
+  ],
+  sources: [
+    { label: "Liu et al., 2017 (NF-κB in inflammation)", href: "https://pubmed.ncbi.nlm.nih.gov/29158945/" },
+  ],
+  compounds: ["kpv"],
+  related: ["protein"],
+};
