@@ -70,6 +70,9 @@ import { angiogenesis } from "./angiogenesis";
 import { collagen } from "./collagen";
 import { extracellularMatrix } from "./extracellular-matrix";
 import { mitochondrialPeptide } from "./mitochondrial-peptide";
+import { telomerase } from "./telomerase";
+import { cathelicidin } from "./cathelicidin";
+import { thymosin } from "./thymosin";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -145,4 +148,7 @@ export const glossary: GlossaryRecord[] = [
   collagen,
   extracellularMatrix,
   mitochondrialPeptide,
+  telomerase,
+  cathelicidin,
+  thymosin,
 ];
