@@ -14,5 +14,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function Page({ params }: Props) {
   const { slug } = await params;
   const record = published.glossary.find(r => r.slug === slug)!;
-  return <GlossaryEntry record={record} terms={published.glossary.filter(t => record.related.includes(t.slug))} />;
+  // Related runs both ways, so an early entry needs no edit when a later one names it.
+  const terms = published.glossary.filter(t => record.related.includes(t.slug) || t.related.includes(slug));
+  return <GlossaryEntry record={record} terms={terms} />;
 }

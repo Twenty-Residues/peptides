@@ -1,0 +1,18 @@
+import type { GlossaryRecord } from "../../../data/kinds";
+
+export const randomizedControlledTrial: GlossaryRecord = {
+  slug: "randomized-controlled-trial",
+  status: "draft",
+  term: "Randomized controlled trial",
+  aka: ["RCT", "randomized trial"],
+  definition: "A study that assigns people to groups by chance and compares the results.",
+  body: [
+    "Chance makes the groups alike on average, so a difference can be credited to the treatment.",
+    "Randomization does not fix a small trial, a short one or a poorly chosen outcome.",
+  ],
+  sources: [
+    { label: "Hopewell et al., 2025 (CONSORT explanation)", href: "https://pubmed.ncbi.nlm.nih.gov/40228832/" },
+  ],
+  compounds: ["aod-9604", "tesamorelin", "ipamorelin", "ghk-cu", "kpv", "mots-c", "semax", "bremelanotide", "melanotan-ii", "liraglutide", "afamelanotide", "ll-37"],
+  related: [],
+};

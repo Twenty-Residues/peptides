@@ -24,6 +24,7 @@ import { monographReferences } from "@/lib/monograph-references";
 import { sequenceStrip } from "@/lib/sequence-strip";
 import { editorial, site } from "@/lib/site";
 import { categoriesFor } from "@/lib/categories";
+import { published } from "@/lib/editorial";
 import { relatedPeptides, sharedTopics } from "@/lib/related";
 import { comparisonsFor, pairOf } from "@/lib/comparisons";
 import { PeptideCard } from "@/components/PeptideCard";
@@ -122,6 +123,7 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
     history, p: archive ? { ...p, changelog: archive } : p, searchIndex, headToHead, entry, cats: categoriesFor(p), related: relatedPeptides(p).map(q => ({
       ...compactCard(q), topic: sharedTopics(p, q)[0].label,
     })),
+    terms: published.glossary.filter(g => g.compounds.includes(p.slug)).map(g => ({ slug: g.slug, term: g.term })),
     inTheNews: newsForCompound(p.slug).slice(0, 3),
     research: researchSnapshot(p, entry, labels[entry.status], floor, overdue),
     strip: p.sequence
@@ -133,7 +135,7 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
 }) satisfies GetServerSideProps;
 
 export default function PeptidePage({
-  imageAlt, history, p, searchIndex, headToHead, entry, cats, related, inTheNews, research, strip, overdue, dose,
+  imageAlt, history, p, searchIndex, headToHead, entry, cats, related, terms, inTheNews, research, strip, overdue, dose,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const { region, status, detail, citation_url, checked_at } = entry;
   const correction = pick(p.slug, CORRECTION_LINES);
@@ -536,6 +538,21 @@ export default function PeptidePage({
               </li>
             ))}
           </ol>
+        </Section>
+      )}
+
+      {terms.length > 0 && (
+        <Section id="terms" title="Terms used here">
+          <ul className="flex flex-wrap gap-2">
+            {terms.map((t) => (
+              <li key={t.slug}>
+                <Link prefetch={false} href={`/glossary/${t.slug}`}
+                  className="inline-block rounded-full bg-plum-050 px-3 py-1 text-sm font-medium text-plum-500 hover:underline">
+                  {t.term}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </Section>
       )}
 

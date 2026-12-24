@@ -1,0 +1,18 @@
+import type { GlossaryRecord } from "../../../data/kinds";
+
+export const steadyState: GlossaryRecord = {
+  slug: "steady-state",
+  status: "draft",
+  term: "Steady state",
+  aka: ["steady-state concentration"],
+  definition: "The point in repeated use when the amount of drug entering the body matches the amount leaving.",
+  body: [
+    "Levels still rise and fall between administrations, but the pattern repeats. It takes about four to five half-lives to get close.",
+    "A study of a single administration stops short of it.",
+  ],
+  sources: [
+    { label: "Wadhwa and Cascella, StatPearls (steady state)", href: "https://pubmed.ncbi.nlm.nih.gov/31985925/" },
+  ],
+  compounds: [],
+  related: ["half-life", "clearance"],
+};

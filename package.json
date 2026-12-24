@@ -24,6 +24,7 @@
     "check:catalog:ci": "node --experimental-strip-types --no-warnings scripts/check-catalog.mjs",
     "test": "tsx --test src/lib/*.test.ts data/*.test.ts",
     "data:validate": "tsx scripts/check-data.ts",
+    "link:glossary": "tsx scripts/link-glossary.ts",
     "review:sign": "node scripts/sign-review.mjs"
   },
   "dependencies": {

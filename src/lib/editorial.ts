@@ -45,7 +45,8 @@ export function sections(view: View = published): Section[] {
   return [
     listed("/glossary", "Glossary",
       "Plain definitions of the terms used across the monographs. Definitions, not claims, so no tiers.",
-      view.glossary.map(g => ({ ...g, title: g.term, line: g.definition }))),
+      view.glossary.map(g => ({ ...g, title: g.term, line: g.definition }))
+        .sort((a, b) => a.title.localeCompare(b.title, "en"))),
     listed("/guides", "Guides",
       "How to read the evidence on this site: tiers, monographs and the documents behind them.",
       view.guides.map(g => ({ ...g, line: g.deck }))),
