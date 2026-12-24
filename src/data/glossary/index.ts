@@ -10,6 +10,9 @@ import { efficacy } from "./efficacy";
 import { selectivity } from "./selectivity";
 import { desensitization } from "./desensitization";
 import { halfLife } from "./half-life";
+import { bioavailability } from "./bioavailability";
+import { pharmacokinetics } from "./pharmacokinetics";
+import { pharmacodynamics } from "./pharmacodynamics";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -25,4 +28,7 @@ export const glossary: GlossaryRecord[] = [
   selectivity,
   desensitization,
   halfLife,
+  bioavailability,
+  pharmacokinetics,
+  pharmacodynamics,
 ];
