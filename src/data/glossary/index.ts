@@ -58,6 +58,9 @@ import { ghrh } from "./ghrh";
 import { ghrelinReceptor } from "./ghrelin-receptor";
 import { growthHormone } from "./growth-hormone";
 import { igf1 } from "./igf-1";
+import { somatostatin } from "./somatostatin";
+import { melanocortin } from "./melanocortin";
+import { alphaMsh } from "./alpha-msh";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -121,4 +124,7 @@ export const glossary: GlossaryRecord[] = [
   ghrelinReceptor,
   growthHormone,
   igf1,
+  somatostatin,
+  melanocortin,
+  alphaMsh,
 ];
