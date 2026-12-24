@@ -217,7 +217,7 @@ test("E1B keeps endpoints, populations and combination results distinct", () => 
   assert.match(text("semaglutide"), /STEP 1 extension.*lifestyle support ended.*SELECT.*did not have diabetes.*relative risk/);
   assert.match(text("tirzepatide"), /SURMOUNT-1.*72 weeks.*SURMOUNT-4.*36 weeks.*52 weeks.*placebo regained weight/);
   assert.match(text("bremelanotide"), /RECONNECT.*premenopausal.*0\.35.*1\.2 to 6.*0\.33.*0 to 4.*did not differ significantly.*secondary outcome/);
-  assert.match(text("bpc-157"), /rodents.*two-person IV.*hamstring.*no posted results.*cannot establish/);
+  assert.match(text("bpc-157"), /injured animals.*two-person IV.*hamstring.*no posted results.*cannot establish/);
   assert.match(text("cagrilintide"), /REDEFINE 1.*alone ranged from 6\.0% to 10\.8%.*CagriSema.*20\.4%.*plus semaglutide.*cannot isolate/);
 });
 
@@ -226,7 +226,7 @@ test("E1B resolves each cited result after reordering and rejects retired suppor
     ["semaglutide", "35441470", 1],
     ["tirzepatide", "38078870", 2],
     ["bremelanotide", "210557", -1],
-    ["bpc-157", "PMC6271067", 0],
+    ["bpc-157", "40756949", 0],
     ["cagrilintide", "40544433", 2],
   ] as const) {
     const original = getPeptide(slug)!;

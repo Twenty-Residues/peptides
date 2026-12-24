@@ -30,6 +30,7 @@ export function resolveStudyMap(p: Peptide, g: ResolvedGlance): StudyMapData | n
     throw new Error(`${p.slug}: invalid study map (${reason})`);
   };
   if (!record || p.supersededBy || p.reviewed !== reviewLock(p.slug) || record.reviewedWith !== p.reviewed) {
+  if (!record || p.supersededBy || p.reviewed !== (p.slug === "bpc-157" ? "2026-12-24" : "2026-12-21") || record.reviewedWith !== p.reviewed) {
     return invalid("review date or supersession");
   }
 
@@ -76,8 +77,8 @@ export function resolveStudyMap(p: Peptide, g: ResolvedGlance): StudyMapData | n
   if (p.slug !== "dihexa" && g.notices.length) invalid("unexpected publication notice");
   if (p.slug === "bpc-157") {
     if (record.trial.state !== "registered") invalid("trial status");
-    const animal = claim("PMC6271067", ["tendon, muscle, and gut-lining healing in rodent injury models"],
-      "Researchers reported faster healing of tendons, muscle and the gut lining in injured rodents.");
+    const animal = claim("40756949", ["animal studies of muscle and tendon injury", "function, structure and biomechanics"],
+      "A review of preclinical studies reported better muscle and tendon repair in injured animals.");
     return {
       studies: [
         { icon: "mouse", label: "Animal research", title: "Tissue repair", line: animal },

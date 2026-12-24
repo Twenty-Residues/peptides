@@ -849,7 +849,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "bpc-157",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-24",
     human: {
       basis: "mixed",
       text: "A review found two small reports on knee or bladder symptoms and a two-person IV safety study.",

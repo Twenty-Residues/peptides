@@ -11,6 +11,6 @@ export const preclinical: GlossaryRecord = {
     "On this site, animal and cell work is Tier 3.",
   ],
   sources: [],
-  compounds: [],
+  compounds: ["bpc-157"],
   related: [],
 };

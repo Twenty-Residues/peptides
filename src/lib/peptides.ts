@@ -1202,11 +1202,19 @@ export const peptides: Peptide[] = [
     tags: ["repair", "gut", "investigational"],
     claims: [
       {
-        text: "Accelerated tendon, muscle, and gut-lining healing in rodent injury models.",
+        text: "In animal studies of muscle and tendon injury, BPC-157 improved measures of function, structure and biomechanics. The systematic review included 35 preclinical studies and one clinical study.",
         tier: 3,
         source: {
-          label: "Chang et al., 2011 (J Appl Physiol) – via PMC",
-          href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6271067/",
+          label: "Vasireddi et al., 2025 (orthopedic systematic review)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/40756949/",
+        },
+      },
+      {
+        text: "In rats with induced stomach ulcers, BPC-157 reduced ulcer area and sped healing compared with controls.",
+        tier: 3,
+        source: {
+          label: "Xue et al., 2004 (stomach ulcers in rats)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/15052688/",
         },
       },
       {
@@ -1235,13 +1243,14 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
+    updated: "2026-12-24",
+    reviewed: "2026-12-24",
     changelog: [
       ...VERIFIED_LOG,
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the registered rotator-cuff Phase 1 trial. No new published human trial." },
       { date: HEALTH_REVIEW, id: "hamstring-registry", note: "Added knee and bladder reports, mixed exposure in the knee survey and the hamstring registry." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
+      { date: "2026-12-24", note: "Replaced a mislabeled citation for animal healing. A systematic review now supports the muscle and tendon claim, and a rat study supports a separate stomach ulcer claim." },
     ],
   },
   {
