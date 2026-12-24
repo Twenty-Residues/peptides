@@ -55,6 +55,9 @@ import { glucagonReceptor } from "./glucagon-receptor";
 import { amylin } from "./amylin";
 import { incretin } from "./incretin";
 import { ghrh } from "./ghrh";
+import { ghrelinReceptor } from "./ghrelin-receptor";
+import { growthHormone } from "./growth-hormone";
+import { igf1 } from "./igf-1";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -115,4 +118,7 @@ export const glossary: GlossaryRecord[] = [
   amylin,
   incretin,
   ghrh,
+  ghrelinReceptor,
+  growthHormone,
+  igf1,
 ];
