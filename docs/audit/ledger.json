@@ -134,7 +134,7 @@
   {"id":"glossary-research-use-only","wave":3,"kind":"glossary","path":"src/data/glossary/research-use-only.ts","leverage":5,"blocked_by":["schema-glossary"],"state":"done"},
   {"id":"glossary-certificate-of-analysis","wave":3,"kind":"glossary","path":"src/data/glossary/certificate-of-analysis.ts","leverage":5,"blocked_by":["schema-glossary"],"state":"done"},
   {"id":"glossary-crosslink-codemod","wave":3,"kind":"codemod","path":"scripts/link-glossary.ts","leverage":5,"blocked_by":["route-glossary"],"state":"done"},
-  {"id":"guide-how-to-read-a-monograph","wave":4,"kind":"guide","path":"src/data/guides/how-to-read-a-monograph.ts","leverage":5,"blocked_by":["route-guide"],"state":"todo"},
+  {"id":"guide-how-to-read-a-monograph","wave":4,"kind":"guide","path":"src/data/guides/how-to-read-a-monograph.ts","leverage":5,"blocked_by":["route-guide"],"state":"done"},
   {"id":"guide-evidence-tiers","wave":4,"kind":"guide","path":"src/data/guides/evidence-tiers.ts","leverage":5,"blocked_by":["route-guide"],"state":"todo"},
   {"id":"register-populate","wave":6,"kind":"register","path":"src/data/register/index.ts","leverage":5,"blocked_by":["route-register"],"state":"todo"},
   {"id":"decision-preparation-language","wave":0,"kind":"decision","path":"scripts/check-commerce.mjs","leverage":4,"blocked_by":[],"state":"blocked","note":"The commerce check blocks preparation and combination vocabulary in src/ and public/, and CONTRIBUTING.md excludes preparation steps. The handling guide cannot pass without a reviewed exception."},
