@@ -67,6 +67,9 @@ import { bdnf } from "./bdnf";
 import { hgfCMet } from "./hgf-c-met";
 import { nfKb } from "./nf-kb";
 import { angiogenesis } from "./angiogenesis";
+import { collagen } from "./collagen";
+import { extracellularMatrix } from "./extracellular-matrix";
+import { mitochondrialPeptide } from "./mitochondrial-peptide";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -139,4 +142,7 @@ export const glossary: GlossaryRecord[] = [
   hgfCMet,
   nfKb,
   angiogenesis,
+  collagen,
+  extracellularMatrix,
+  mitochondrialPeptide,
 ];
