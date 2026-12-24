@@ -82,6 +82,9 @@ import { phase1 } from "./phase-1";
 import { phase2 } from "./phase-2";
 import { phase3 } from "./phase-3";
 import { pivotalTrial } from "./pivotal-trial";
+import { cohortStudy } from "./cohort-study";
+import { caseSeries } from "./case-series";
+import { systematicReview } from "./systematic-review";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -169,4 +172,7 @@ export const glossary: GlossaryRecord[] = [
   phase2,
   phase3,
   pivotalTrial,
+  cohortStudy,
+  caseSeries,
+  systematicReview,
 ];
