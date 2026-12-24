@@ -88,6 +88,9 @@ import { systematicReview } from "./systematic-review";
 import { metaAnalysis } from "./meta-analysis";
 import { primaryEndpoint } from "./primary-endpoint";
 import { surrogateEndpoint } from "./surrogate-endpoint";
+import { secondaryEndpoint } from "./secondary-endpoint";
+import { intentionToTreat } from "./intention-to-treat";
+import { confidenceInterval } from "./confidence-interval";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -181,4 +184,7 @@ export const glossary: GlossaryRecord[] = [
   metaAnalysis,
   primaryEndpoint,
   surrogateEndpoint,
+  secondaryEndpoint,
+  intentionToTreat,
+  confidenceInterval,
 ];
