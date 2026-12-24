@@ -7,6 +7,9 @@ import { ligand } from "./ligand";
 import { affinity } from "./affinity";
 import { potency } from "./potency";
 import { efficacy } from "./efficacy";
+import { selectivity } from "./selectivity";
+import { desensitization } from "./desensitization";
+import { halfLife } from "./half-life";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -19,4 +22,7 @@ export const glossary: GlossaryRecord[] = [
   affinity,
   potency,
   efficacy,
+  selectivity,
+  desensitization,
+  halfLife,
 ];
