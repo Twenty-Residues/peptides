@@ -19,11 +19,16 @@ export function primaryNav(): readonly NavItem[] {
   return nav;
 }
 
-/** Secondary routes and trust pages — footer only. */
+/**
+ * Secondary routes and trust pages — footer only. The footer ships to the
+ * browser, so editorial sections are listed by hand. A test keeps the list
+ * equal to the sections that have published records.
+ */
 export const footerNav: readonly NavItem[] = [
   { href: "/news", label: "News" },
   { href: "/map", label: "Therapy map" },
   { href: "/compare", label: "Compare" },
+  { href: "/retractions", label: "Retractions" },
   { href: "/data", label: "Open data" },
   { href: "/methodology", label: "Methodology" },
   { href: "/about", label: "About" },

@@ -31,7 +31,8 @@ export function validate(input: unknown, now = Date.now()) {
   for (const s of data.sources) unique(urls, s.url, "source URL");
 
   const slugs = new Set(["peptides", "compare", "news", "data", "map", "about",
-    "methodology", "privacy", "terms", "prices"]);
+    "methodology", "privacy", "terms", "prices",
+    "glossary", "guides", "stacks", "jurisdictions", "retractions"]);
   const names = new Set<string>();
   const normalize = (s: string) => s.normalize("NFKC").trim().toLowerCase().replace(/\s+/g, " ");
   for (const c of compounds.values()) {

@@ -154,11 +154,29 @@ def audit(get, inventory, static_pages):
             required[member].add(path)
     for slug in inventory["news"]:
         trails["/news/" + slug] = ["/", "/news"]
-    pages.update(trails)
-    issues = []
-    # With no price ranges the page is served but unlisted (DATA_CONTRACT.md, 1C).
+    # A page with no records is served but unlisted: /prices without ranges
+    # (DATA_CONTRACT.md, 1C) and any editorial section without published records.
     # A sitemap row or an inbound link still fails below.
     unlisted = {"/prices"} & pages if inventory.get("prices") is False else set()
+    for section in inventory.get("sections", []):
+        path = section["path"]
+        if not section["live"]:
+            unlisted.add(path)
+            continue
+        trails[path] = ["/"]
+        required[path] = {e["path"] for e in section["entries"]} | {"/peptides/" + c for c in section["compounds"]}
+        for entry in section["entries"]:
+            trails[entry["path"]] = ["/", path]
+            required[entry["path"]] = {"/peptides/" + c for c in entry["compounds"]}
+    pages.update(trails)
+    issues = []
+    for path in inventory.get("drafts", []):
+        try:
+            get(path)
+            issues.append(f"{path} is a draft but is served")
+        except RuntimeError as error:
+            if "HTTP 404" not in str(error):
+                issues.append(str(error))
     pages -= unlisted
     for path in sorted(unlisted):
         doc = Page(get(path))
