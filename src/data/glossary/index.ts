@@ -34,6 +34,9 @@ import { sequence } from "./sequence";
 import { molecularWeight } from "./molecular-weight";
 import { dAminoAcid } from "./d-amino-acid";
 import { cyclization } from "./cyclization";
+import { disulfideBond } from "./disulfide-bond";
+import { acetylation } from "./acetylation";
+import { amidation } from "./amidation";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -73,4 +76,7 @@ export const glossary: GlossaryRecord[] = [
   molecularWeight,
   dAminoAcid,
   cyclization,
+  disulfideBond,
+  acetylation,
+  amidation,
 ];
