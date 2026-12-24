@@ -103,6 +103,9 @@ import { animalModel } from "./animal-model";
 import { retraction } from "./retraction";
 import { expressionOfConcern } from "./expression-of-concern";
 import { clinicalTrialRegistry } from "./clinical-trial-registry";
+import { evidenceTier } from "./evidence-tier";
+import { offLabel } from "./off-label";
+import { investigationalNewDrug } from "./investigational-new-drug";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -211,4 +214,7 @@ export const glossary: GlossaryRecord[] = [
   retraction,
   expressionOfConcern,
   clinicalTrialRegistry,
+  evidenceTier,
+  offLabel,
+  investigationalNewDrug,
 ];
