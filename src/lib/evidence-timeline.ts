@@ -429,7 +429,6 @@ export function resolveTimeline(p: Peptide, events = timelines[p.slug]) {
     throw new Error(p.slug + ": invalid timeline " + reason);
   }
   if (p.reviewed !== reviewLock(p.slug) || p.supersededBy || keys.length < 2 || new Set(keys).size !== keys.length) {
-  if (p.reviewed !== (p.slug === "bpc-157" ? "2026-12-24" : "2026-12-21") || p.supersededBy || keys.length < 2 || new Set(keys).size !== keys.length) {
     invalid("review or duplicate source");
   }
   const actions = events.filter(e => e.action);
