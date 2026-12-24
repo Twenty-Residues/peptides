@@ -46,6 +46,9 @@ import { prohormone } from "./prohormone";
 import { peptidase } from "./peptidase";
 import { dpp4 } from "./dpp-4";
 import { albuminBinding } from "./albumin-binding";
+import { copperComplex } from "./copper-complex";
+import { acetateSalt } from "./acetate-salt";
+import { trifluoroacetate } from "./trifluoroacetate";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -97,4 +100,7 @@ export const glossary: GlossaryRecord[] = [
   peptidase,
   dpp4,
   albuminBinding,
+  copperComplex,
+  acetateSalt,
+  trifluoroacetate,
 ];
