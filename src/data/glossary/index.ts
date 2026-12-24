@@ -16,6 +16,9 @@ import { pharmacodynamics } from "./pharmacodynamics";
 import { clearance } from "./clearance";
 import { volumeOfDistribution } from "./volume-of-distribution";
 import { steadyState } from "./steady-state";
+import { cmax } from "./cmax";
+import { auc } from "./auc";
+import { firstPassMetabolism } from "./first-pass-metabolism";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -37,4 +40,7 @@ export const glossary: GlossaryRecord[] = [
   clearance,
   volumeOfDistribution,
   steadyState,
+  cmax,
+  auc,
+  firstPassMetabolism,
 ];
