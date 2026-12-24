@@ -1226,7 +1226,7 @@ export const peptides: Peptide[] = [
       },
       {
         // Weak: four tendons per group in each test, one time point, male rats only.
-        text: "In rats with a repaired Achilles tendon, tendons treated with BPC-157 were not significantly stronger than controls. Adding TB-500 gave no further benefit. Each strength test used four tendons per group.",
+        text: "In rats with a repaired Achilles tendon, tendons treated with BPC-157 were not significantly stronger than controls. Total tissue scores did not differ significantly either. Adding TB-500 gave no further benefit. Each test used four tendons per group.",
         tier: 3,
         source: {
           label: "Biçer et al., 2026 · Achilles tendon repair in rats",

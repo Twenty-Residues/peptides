@@ -78,6 +78,8 @@ export function resolveStudyMap(p: Peptide, g: ResolvedGlance): StudyMapData | n
     if (record.trial.state !== "registered") invalid("trial status");
     const animal = claim("40756949", ["animal studies of muscle and tendon injury", "function, structure and biomechanics"],
       "A review of preclinical studies reported better muscle and tendon repair in injured animals.");
+    const tendon = claim("42542926", ["not significantly stronger than controls"],
+      "A 2026 rat study found no significant gain in tendon strength.");
     return {
       studies: [
         { icon: "mouse", label: "Animal research", title: "Tissue repair", line: animal },
@@ -85,7 +87,7 @@ export function resolveStudyMap(p: Peptide, g: ResolvedGlance): StudyMapData | n
         { icon: "registry", label: "Registered trial", title: "Hamstring injury", line: g.trial },
       ],
       takeaway: "Healing in people remains uncertain",
-      findings: [{
+      findings: [tendon, {
         text: "The animal studies and small human reports cannot establish whether BPC-157 speeds recovery from a hamstring injury.",
         citations: [...animal.citations, ...g.human.citations, ...g.trial.citations],
       }],
