@@ -19,6 +19,9 @@ import { steadyState } from "./steady-state";
 import { cmax } from "./cmax";
 import { auc } from "./auc";
 import { firstPassMetabolism } from "./first-pass-metabolism";
+import { subcutaneous } from "./subcutaneous";
+import { intranasal } from "./intranasal";
+import { topical } from "./topical";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -43,4 +46,7 @@ export const glossary: GlossaryRecord[] = [
   cmax,
   auc,
   firstPassMetabolism,
+  subcutaneous,
+  intranasal,
+  topical,
 ];
