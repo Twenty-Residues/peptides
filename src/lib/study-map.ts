@@ -4,6 +4,7 @@ import { glances } from "./glances";
 import { monographReferences } from "./monograph-references";
 import type { Peptide } from "./peptides";
 import { resolveGlance, type ResolvedGlance } from "./resolve-glance";
+import { reviewLock } from "./review-locks";
 
 const mappedSlugs = ["retatrutide", "mots-c", "dihexa", "semaglutide", "tirzepatide", "bremelanotide", "bpc-157", "cagrilintide", ...Object.keys(studyContexts)];
 type Finding = ResolvedGlance["human"];
@@ -28,6 +29,7 @@ export function resolveStudyMap(p: Peptide, g: ResolvedGlance): StudyMapData | n
   const invalid = (reason: string): never => {
     throw new Error(`${p.slug}: invalid study map (${reason})`);
   };
+  if (!record || p.supersededBy || p.reviewed !== reviewLock(p.slug) || record.reviewedWith !== p.reviewed) {
   if (!record || p.supersededBy || p.reviewed !== (p.slug === "bpc-157" ? "2026-12-24" : "2026-12-21") || record.reviewedWith !== p.reviewed) {
     return invalid("review date or supersession");
   }

@@ -13,6 +13,6 @@ export const openLabel: GlossaryRecord = {
   sources: [
     { label: "Hopewell et al., 2025 (CONSORT explanation)", href: "https://pubmed.ncbi.nlm.nih.gov/40228832/" },
   ],
-  compounds: ["semaglutide", "bremelanotide"],
+  compounds: ["semaglutide", "bremelanotide", "ss-31", "kisspeptin"],
   related: ["double-blind"],
 };

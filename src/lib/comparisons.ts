@@ -1,4 +1,4 @@
-import { requireSource } from "../../data/sources";
+import { FORZINITY, requireSource } from "../../data/sources";
 import { monographReferences } from "./monograph-references";
 import { cite, halfLives, narrativeFields, plainText, reviews, type Passage, type Review } from "../../data/reviews";
 import { getPeptide, type FAQ, type Peptide, type Source } from "./peptides";
@@ -227,6 +227,14 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
         cite("The cited tendon experiment used rats.", "42542926"),
         cite("BPC-157 has a small safety pilot and TB-500 has a registered cardiovascular study. Neither establishes human tendon recovery.", "40131143", "NCT07487363"),
       ),
+      // No controlled human data exist for the pair. Searched PubMed and
+      // ClinicalTrials.gov on 2026-12-23; the draft stack record has the details.
+      faq(
+        "Has the “Wolverine” pair of BPC-157 and TB-500 been tested in people?",
+        cite("Our search found no controlled human trial of the two together.", "42542926", "34324435"),
+        cite("In rats with a repaired Achilles tendon, the pair did no better than either peptide alone.", "42542926"),
+        cite("The closest human record is a phone survey about knee pain with no control group. Four patients received BPC-157 with thymosin β4, the full-length protein and not the TB-500 fragment.", "34324435"),
+      ),
     ],
   },
   {
@@ -362,6 +370,59 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
         cite("The pigmentation pilot recorded spontaneous erections.", "8637402"),
         cite("A separate crossover study assessed desire in ten men.", "11018622"),
         cite("Neither tested treatment of acquired, generalized HSDD in premenopausal women.", "8637402", "11018622", "210557"),
+      ),
+    ],
+  },
+  {
+    slug: "ss-31-vs-mots-c",
+    differences: [
+      {
+        aspect: "What it is",
+        a: "A synthetic peptide of four modified residues.",
+        b: "A natural 16-residue peptide encoded in mitochondrial DNA.",
+        source: fromCatalog("ss-31", FORZINITY),
+        second: fromCatalog("mots-c", "25738459"),
+      },
+      {
+        aspect: "Regulatory status",
+        a: "FDA accelerated approval for Barth syndrome in people weighing at least 30 kg.",
+        b: "No approval. Registered as investigational.",
+        source: fromCatalog("ss-31", FORZINITY),
+        second: fromCatalog("mots-c", "NCT07505745"),
+      },
+      {
+        // Weak on both sides: a negative phase 3 trial against no results at all.
+        aspect: "Human treatment evidence",
+        a: "A phase 3 trial in 218 people with mitochondrial myopathy missed both primary endpoints.",
+        b: "No posted results. A trial of injections in adults with prediabetes is recruiting.",
+        source: fromCatalog("ss-31", "37268435"),
+        second: fromCatalog("mots-c", "NCT07505745"),
+      },
+      {
+        aspect: "Preclinical signal",
+        a: "Aged mice ran longer on a treadmill after eight weeks.",
+        b: "Older mice performed better on physical tests after intermittent treatment.",
+        source: fromCatalog("ss-31", "30597195"),
+        second: fromCatalog("mots-c", "33473109"),
+      },
+      {
+        aspect: "Known safety",
+        a: "Injection-site reactions are common. The label warns of serious allergic reactions.",
+        b: "FDA identified no human exposure data in its compounding review.",
+        source: fromCatalog("ss-31", FORZINITY),
+        second: fromCatalog("mots-c", "certain-bulk-drug-substances-use-compounding"),
+      },
+    ],
+    faqs: [
+      faq(
+        "Which has better evidence?",
+        cite("SS-31 has far more controlled human data, but three trials cited here missed their primary endpoints.", "37268435", "33077895", "39605874"),
+        cite("For injected MOTS-c, no controlled human results are posted.", "NCT07505745"),
+      ),
+      faq(
+        "Do both come from mitochondria?",
+        cite("No. MOTS-c is encoded in mitochondrial DNA.", "25738459"),
+        cite("SS-31 is made synthetically and acts on the mitochondrial membrane.", FORZINITY),
       ),
     ],
   },

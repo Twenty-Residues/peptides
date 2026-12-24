@@ -109,4 +109,24 @@ export const studyContexts: Readonly<Partial<Record<string, Context>>> = {
     takeaway: "The formulation matters",
     interpretation: "The eye-drop findings concern the full peptide. They cannot establish a benefit for the shorter TB-500 fragment.",
   },
+  "ss-31": {
+    state: "reported", population: "Four different conditions", endpoint: "MMPOWER-3",
+    takeaway: "Approval and trial results differ",
+    interpretation: "The label bases approval on knee strength measured without a placebo group. The randomized trials shown here missed their primary endpoints or found no significant change.",
+  },
+  humanin: {
+    state: "unverified", population: "Natural levels in blood", endpoint: "No treatment trial",
+    takeaway: "Measured, not given",
+    interpretation: "A blood level that rises with exercise or tracks with illness cannot show what giving humanin would do.",
+  },
+  dsip: {
+    state: "reported", population: "Chronic insomnia", endpoint: "The 16-person trial",
+    takeaway: "Why the studies disagree",
+    interpretation: "These studies were small and lasted days. A chance change in the placebo group or a difference at baseline can account for part of the results.",
+  },
+  kisspeptin: {
+    state: "reported", population: "Fertility and desire", endpoint: "Egg yield in IVF",
+    takeaway: "Which form did people receive?",
+    interpretation: "These trials used kisspeptin-54. They cannot establish the effects of kisspeptin-10 or of long-term use.",
+  },
 };

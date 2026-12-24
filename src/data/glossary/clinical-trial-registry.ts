@@ -13,6 +13,6 @@ export const clinicalTrialRegistry: GlossaryRecord = {
   sources: [
     { label: "Hopewell et al., 2025 (CONSORT explanation)", href: "https://pubmed.ncbi.nlm.nih.gov/40228832/" },
   ],
-  compounds: ["retatrutide", "ipamorelin", "bpc-157", "kpv", "mots-c", "cagrilintide", "thymosin-beta-4"],
+  compounds: ["retatrutide", "ipamorelin", "bpc-157", "kpv", "mots-c", "cagrilintide", "thymosin-beta-4", "ss-31", "humanin"],
   related: ["primary-endpoint", "publication-bias"],
 };

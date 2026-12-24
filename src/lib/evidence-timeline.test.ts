@@ -5,7 +5,7 @@ import { resolveTimeline, timelines } from "./evidence-timeline";
 import { monographReferences } from "./monograph-references";
 import { getPeptide, peptides } from "./peptides";
 
-test("all 28 timelines retain their editorial archives", () => {
+test("all 32 timelines retain their editorial archives", () => {
   const expected: Record<string, string[]> = {
     "ll-37": ["2021", "2023"],
     tirzepatide: ["2022", "2024", "2026-08", "2026-08"],
@@ -35,6 +35,10 @@ test("all 28 timelines retain their editorial archives", () => {
     "tb-500": ["2024", "2026-03-23"],
     "melanotan-ii": ["1996", "2000", "2013", "2026-02-27"],
     dihexa: ["2013", "2014", "2021", "2021", "2025"],
+    "ss-31": ["2013", "2021", "2023", "2025", "2026-04-15"],
+    humanin: ["2001", "2009", "2020", "2021"],
+    dsip: ["1977", "1987", "1992", "2006"],
+    kisspeptin: ["2005", "2009", "2017", "2022", "2025-11-04"],
   };
   for (const p of peptides) {
     const { html, date } = historySnapshot(p)!;

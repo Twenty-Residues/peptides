@@ -10,7 +10,7 @@ Next.js App Router reads hand-maintained TypeScript arrays. There are no databas
 
 | Source under `src/lib/` | Stored shape and relationships |
 |---|---|
-| [peptides.ts](src/lib/peptides.ts) | 28 Peptides keyed by slug. Required fields are slug, name, class, hook, summary, tags[], claims[] and reviewed. Optional fields are aka[], mechanism, sequence, regulatory, safety[], faqs[], openQuestions[], reviewedBy, updated, supersededBy and changelog[]. The 40 aka strings are distinct by exact match. |
+| [peptides.ts](src/lib/peptides.ts) | 32 Peptides keyed by slug. Required fields are slug, name, class, hook, summary, tags[], claims[] and reviewed. Optional fields are aka[], mechanism, sequence, regulatory, safety[], faqs[], openQuestions[], reviewedBy, updated, supersededBy and changelog[]. The 52 aka strings are distinct by exact match. |
 | Embedded records | Claim has text, tier (1–4), optional kind (efficacy by default or regulatory), source and supersededBy. Regulatory has status (approved, approved-abroad, research-only, withdrawn), detail and optional source. Sequence has residues, optional note and source. Safety has text and optional source. FAQ has q and a. |
 | Provenance | Source has label and href. Across claims, safety, sequence and regulatory entries, 179 citation occurrences point to 83 distinct literal URLs. Supersession has href and note. Change log entries have date and note. Reviewer has name and credential. No named medical reviewers are populated. |
 | [comparisons.ts](src/lib/comparisons.ts) | Seven records with slug, ordered pair of monograph slugs, hook, summary, verdict, differences[], optional faqs[] and updated. Each difference has aspect, a, b and optional source. Most references resolve by a label fragment via fromCatalog. A direct trial citation also exists. |
@@ -48,7 +48,7 @@ The two templates link directly to fixed references with `rel="noopener noreferr
 | Requested surface | Current owner and consequence |
 |---|---|
 | /compare/{a}-vs-{b} | Direct collision with /compare/[slug] for every existing pair. Extend the current loader and template. Preserve the seven URLs, pair order, canonicals and inbound links. Reject duplicate reversed pairs. |
-| /{compound}/dosage | No current match for the 28 slugs. Monographs live at /peptides/[slug]. Reserve existing root segments (peptides, compare, news, data, map, about, methodology, privacy, terms, glossary, guides, stacks, jurisdictions, retractions) and prices. A future /compare/dosage, for example, falls under the existing pair route. |
+| /{compound}/dosage | No current match for the 32 slugs. Monographs live at /peptides/[slug]. Reserve existing root segments (peptides, compare, regulatory, news, data, map, about, methodology, privacy, terms, glossary, guides, stacks, jurisdictions, retractions) and prices. A future /compare/dosage, for example, falls under the existing pair route. |
 | /prices | Synthesis cost page (general list-price ranges). /prices/{compound} is retired and returns 404. Keep the segment reserved. |
 | Jurisdictions, categories and related links | Extend /peptides/[slug]. Current category links use /peptides?category={slug}. /compare is a grouped index. related.ts returns up to three entries. |
 
@@ -98,7 +98,7 @@ Every structured comparison requires all eight differentiators. **overlap_score*
 
 ## 1B publication rules
 
-The static Pages Router route at `/[compound]/dosage` keeps research tables in the initial HTML. The existing App Router serves the monographs. Only the selected page’s rows and references enter page props. Native anchors, visible table headers, mobile field labels and dates work without client scripts. The sitemap and monographs link all 28 URLs. A breadcrumb is always present. Dataset markup requires numeric rows. FAQ content and FAQPage markup are intentionally deferred until query data is available.
+The static Pages Router route at `/[compound]/dosage` keeps research tables in the initial HTML. The existing App Router serves the monographs. Only the selected page’s rows and references enter page props. Native anchors, visible table headers, mobile field labels and dates work without client scripts. The sitemap and monographs link all 32 URLs. A breadcrumb is always present. Dataset markup requires numeric rows. FAQ content and FAQPage markup are intentionally deferred until query data is available.
 
 [studies.ts](data/studies.ts) holds reviewed, source-linked notes. **Established** requires a verified pivotal or label record. **Limited** includes small studies, indirect or incomplete human evidence and trials without sufficient details for a row. **No verified human evidence** concerns administered amounts in this review, including cases where only preclinical results or endogenous levels are available. None of these states establishes approval, safety or efficacy. A human pilot cannot substitute for an eligible randomized trial. The 1B release contains 41 numeric records across 16 entries and 12 evidence reviews without numeric rows. Do not pad these reviews with inferred amounts.
 
@@ -169,7 +169,7 @@ Every record has a slug, a status (draft or published) and optional `updated` an
 
 ## D1B monograph summaries
 
-All 28 monographs have an [Evidence at a glance record](src/lib/glances.ts). The build checks for exactly one record per catalog slug. A missing record at request time still falls back to the four-cell snapshot. The Pages Router resolves the selected entry in getServerSideProps and uses React to escape and render static markup for either layout. No editor records enter the search index or card data. The summaries condense the existing record and retain its editorial date. A substantive finding still belongs in the monograph first, with its source, dates and change log.
+All 32 monographs have an [Evidence at a glance record](src/lib/glances.ts). The build checks for exactly one record per catalog slug. A missing record at request time still falls back to the four-cell snapshot. The Pages Router resolves the selected entry in getServerSideProps and uses React to escape and render static markup for either layout. No editor records enter the search index or card data. The summaries condense the existing record and retain its editorial date. A substantive finding still belongs in the monograph first, with its source, dates and change log.
 
 Each line identifies a claim, safety passage or regulatory detail by origin, catalog sourceId and a unique excerpt. Use sourceId on the exact record URL. The [resolver](src/lib/resolve-glance.ts) requires the same editorial review day, excludes superseded support and derives numbers in first-citation order. A registered trial requires its matching NCT record. A reported trial requires human claim support. Publication notices must cite a record separate from the affected paper. The build runs these checks through data:validate. On a mismatch at request time the page logs the error and keeps the original snapshot.
 
@@ -225,7 +225,7 @@ The [anatomy guide](src/lib/anatomy.tsx) uses the monograph’s existing server-
 
 The [timeline records](src/lib/evidence-timeline.ts) add source dates to semaglutide, thymosin alpha-1, Dihexa, retatrutide, bremelanotide and BPC-157. E2C1 adds tirzepatide, liraglutide, cagrilintide, afamelanotide and tesamorelin. Keep same-month publications distinct by source. Resolve each product label by its pinned URL and use its revision month. Match safety passages against their exact references. For a trial registration, use the first public posting date and keep the dated editorial status check separate from recruitment and study start. Use the [date verification table](docs/evidence-timeline.md) for precision and provenance. Source keys identify events within a monograph. Resolve references on the server after D4 validation. Link a superseded claim to its replacement and a journal notice to the exact affected paper. Retain the notice on the original row. The retracted mechanism paper is historical only.
 
-The page receives static history markup and archive metadata. All 28 monographs have timelines. Keep the original D4 card when timeline validation fails at request time. Preserve the archive, correction anchor and editorial dates. Recheck the pilot review lock when updating the monograph.
+The page receives static history markup and archive metadata. All 32 monographs have timelines. Keep the original D4 card when timeline validation fails at request time. Preserve the archive, correction anchor and editorial dates. Recheck the entry’s date in [review-locks.ts](src/lib/review-locks.ts) when updating the monograph.
 
 ### E2C5 LL-37 correction
 

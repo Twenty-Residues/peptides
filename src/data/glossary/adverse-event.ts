@@ -13,6 +13,6 @@ export const adverseEvent: GlossaryRecord = {
   sources: [
     { label: "21 CFR 312.32 (IND safety reporting)", href: "https://www.govinfo.gov/link/cfr/21/312?sectionnum=32&year=mostrecent" },
   ],
-  compounds: ["retatrutide", "aod-9604", "ipamorelin", "bpc-157", "tb-500", "kpv", "mots-c", "semax", "thymosin-alpha-1", "bremelanotide", "liraglutide", "cagrilintide", "sermorelin", "afamelanotide", "thymosin-beta-4"],
+  compounds: ["retatrutide", "aod-9604", "ipamorelin", "bpc-157", "tb-500", "kpv", "mots-c", "semax", "thymosin-alpha-1", "bremelanotide", "liraglutide", "cagrilintide", "sermorelin", "afamelanotide", "thymosin-beta-4", "ss-31", "humanin"],
   related: ["placebo"],
 };

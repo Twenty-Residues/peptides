@@ -28,6 +28,7 @@ export const footerNav: readonly NavItem[] = [
   { href: "/news", label: "News" },
   { href: "/map", label: "Therapy map" },
   { href: "/compare", label: "Compare" },
+  { href: "/regulatory", label: "Regulatory status" },
   { href: "/retractions", label: "Retractions" },
   { href: "/data", label: "Open data" },
   { href: "/methodology", label: "Methodology" },

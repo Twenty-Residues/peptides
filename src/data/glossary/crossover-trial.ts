@@ -13,6 +13,6 @@ export const crossoverTrial: GlossaryRecord = {
   sources: [
     { label: "Dwan et al., 2019 (CONSORT, crossover trials)", href: "https://pubmed.ncbi.nlm.nih.gov/31366597/" },
   ],
-  compounds: ["melanotan-ii"],
+  compounds: ["melanotan-ii", "ss-31", "dsip", "kisspeptin"],
   related: ["randomized-controlled-trial"],
 };

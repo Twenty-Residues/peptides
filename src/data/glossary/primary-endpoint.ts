@@ -13,6 +13,6 @@ export const primaryEndpoint: GlossaryRecord = {
   sources: [
     { label: "42 CFR 11.10 (trial registration definitions)", href: "https://www.govinfo.gov/link/cfr/42/11?sectionnum=10&year=mostrecent" },
   ],
-  compounds: ["ghk-cu", "thymosin-beta-4"],
+  compounds: ["ghk-cu", "thymosin-beta-4", "ss-31"],
   related: ["pivotal-trial"],
 };

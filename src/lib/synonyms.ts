@@ -45,11 +45,14 @@ export const SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   pigmentation: MELANOCORTIN_PIGMENT,
 
   // Sexual health
-  libido: MELANOCORTIN_SEXUAL,
-  sexual: MELANOCORTIN_SEXUAL,
+  libido: [...MELANOCORTIN_SEXUAL, "kisspeptin"],
+  sexual: [...MELANOCORTIN_SEXUAL, "kisspeptin"],
+  fertility: ["kisspeptin"],
+  ivf: ["kisspeptin"],
 
-  // Sleep (sleep apnea approvals and trials; GHRP-6 sleep-stage data)
-  sleep: ["tirzepatide", "retatrutide", "ghrp-6"],
+  // Sleep (sleep apnea approvals and trials; GHRP-6 sleep-stage data; DSIP insomnia studies)
+  sleep: ["tirzepatide", "retatrutide", "ghrp-6", "dsip"],
+  insomnia: ["dsip"],
   apnea: ["tirzepatide", "retatrutide"],
 
   // Mind and mood
@@ -68,10 +71,10 @@ export const SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   immunity: ["thymosin-alpha-1", "ll-37"],
 
   // Longevity
-  longevity: ["mots-c", "epithalon"],
-  "anti-aging": ["mots-c", "epithalon"],
-  mitochondrial: ["mots-c"],
-  mitochondria: ["mots-c"],
+  longevity: ["mots-c", "epithalon", "ss-31", "humanin"],
+  "anti-aging": ["mots-c", "epithalon", "ss-31", "humanin"],
+  mitochondrial: ["mots-c", "ss-31", "humanin"],
+  mitochondria: ["mots-c", "ss-31", "humanin"],
 };
 
 /** Only fold complete catalog codes. Never remove punctuation from arbitrary prose. */

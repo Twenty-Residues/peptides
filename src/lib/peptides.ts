@@ -3579,6 +3579,660 @@ export const peptides: Peptide[] = [
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
     ],
   },
+  // ── Mitochondrial peptides, sleep and reproduction (added December 2026) ──
+  // SS-31: the approval and the trials point in different directions. The
+  // accelerated approval is a regulatory fact (Tier 1 by provenance). The Tier 1
+  // research claim is a phase 3 trial that missed both primary endpoints.
+  {
+    slug: "ss-31",
+    name: "SS-31",
+    aka: ["Elamipretide", "Forzinity", "MTP-131", "Bendavia"],
+    class: "Mitochondria-targeting tetrapeptide",
+    hook: "FDA-approved for Barth syndrome; a phase 3 muscle trial missed its goals.",
+    summary:
+      "SS-31 is the research name for elamipretide, which the FDA approved in 2025 for Barth syndrome, a rare genetic disease of mitochondria. The accelerated approval rests on knee strength measured without a placebo group. Randomized trials in Barth syndrome, mitochondrial myopathy and dry macular degeneration missed their primary endpoints.",
+    mechanism:
+      "SS-31 binds cardiolipin, a fat in the inner membrane of mitochondria. In rats with interrupted kidney blood flow, it protected the membrane folds where cells make ATP. The label describes the same target. Binding a target does not show that patients feel or function better.",
+    sequence: {
+      residues: "D-Arg-2,6-dimethyl-Tyr-Lys-Phe-NH₂",
+      note: "Four residues with a D-arginine, a modified tyrosine and a C-terminal amide. Plain one-letter code cannot represent it.",
+      source: {
+        label: "FDA label – Forzinity, 2026 (DailyMed)",
+        href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=146bf34c-76f2-48db-ac07-fb29cce2cd75",
+      },
+    },
+    regulatory: {
+      status: "approved",
+      detail:
+        "FDA granted Forzinity accelerated approval in 2025 to improve muscle strength in people with Barth syndrome who weigh at least 30 kg. The label says continued approval may depend on a confirmatory trial. The indication does not include aging, fatigue or other mitochondrial diseases.",
+      source: {
+        label: "FDA label – Forzinity, 2026 (DailyMed)",
+        href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=146bf34c-76f2-48db-ac07-fb29cce2cd75",
+      },
+    },
+    safety: [
+      {
+        text: "All 12 participants in the placebo-controlled Barth syndrome trial had an injection-site reaction with elamipretide, compared with eight of 12 on placebo. Redness, pain, hardening and itching were the most common.",
+        source: {
+          label: "FDA label – Forzinity, 2026 (DailyMed)",
+          href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=146bf34c-76f2-48db-ac07-fb29cce2cd75",
+        },
+      },
+      {
+        text: "The label warns of serious allergic reactions that required emergency treatment. Reactions began minutes to months after treatment started. Serious hypersensitivity to elamipretide or any ingredient is a contraindication.",
+        source: {
+          label: "FDA label – Forzinity, 2026 (DailyMed)",
+          href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=146bf34c-76f2-48db-ac07-fb29cce2cd75",
+        },
+      },
+      {
+        text: "Forzinity contains benzyl alcohol and is not approved for newborns. Intravenous drugs containing this preservative have caused fatal reactions in premature and low-birth-weight infants.",
+        source: {
+          label: "FDA label – Forzinity, 2026 (DailyMed)",
+          href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=146bf34c-76f2-48db-ac07-fb29cce2cd75",
+        },
+      },
+      {
+        text: "Eosinophils, a type of white blood cell, often rose when exposure lasted 30 days or more. Counts peaked at around 90 days, then returned to baseline with continued exposure or after stopping. The label reports no related symptoms.",
+        source: {
+          label: "FDA label – Forzinity, 2026 (DailyMed)",
+          href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=146bf34c-76f2-48db-ac07-fb29cce2cd75",
+        },
+      },
+      {
+        text: "Ten people entered the open-label extension in Barth syndrome and eight reached week 168. A group this small cannot rule out uncommon long-term harms. Carcinogenicity studies have not been conducted.",
+        source: {
+          label: "FDA label – Forzinity, 2026 (DailyMed)",
+          href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=146bf34c-76f2-48db-ac07-fb29cce2cd75",
+        },
+      },
+      {
+        text: "The label has no data on use in pregnancy or breastfeeding because Barth syndrome is unlikely to affect females. Studies in pregnant rats and rabbits found no adverse developmental effects.",
+        source: {
+          label: "FDA label – Forzinity, 2026 (DailyMed)",
+          href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=146bf34c-76f2-48db-ac07-fb29cce2cd75",
+        },
+      },
+      {
+        text: "Short interaction studies found no meaningful effect on aspirin or clopidogrel. In laboratory tests, elamipretide did not inhibit the main CYP enzymes but did inhibit MATE1, a kidney transporter. Drug exposure rose as kidney function fell.",
+        source: {
+          label: "FDA label – Forzinity, 2026 (DailyMed)",
+          href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=146bf34c-76f2-48db-ac07-fb29cce2cd75",
+        },
+      },
+      {
+        text: "In the 48-week eye trial, 86% of participants on elamipretide and 71% on placebo reported adverse events. Injection-site reactions were the most common.",
+        source: {
+          label: "Ehlers et al., 2025 (Ophthalmol Sci, ReCLAIM-2)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/39605874/",
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: "Is SS-31 the same molecule as Forzinity?",
+        a: "Yes. SS-31 is the research name for elamipretide, the active ingredient in Forzinity. The FDA approval covers that product. It says nothing about the identity or purity of material labeled SS-31 for research.",
+      },
+      {
+        q: "Does the approval show that SS-31 slows aging?",
+        a: "No. The approval concerns muscle strength in Barth syndrome. The aging experiment cited here used mice.",
+      },
+    ],
+    openQuestions: [
+      "Would the gains in knee strength seen in Barth syndrome hold up against a placebo group followed for just as long?",
+      "Does slower loss of the ellipsoid zone in dry macular degeneration lead to better vision years later?",
+    ],
+    tags: ["mitochondrial", "longevity", "approved"],
+    claims: [
+      {
+        text: "FDA granted accelerated approval for Barth syndrome based on knee extensor strength, an intermediate endpoint.",
+        tier: 1,
+        kind: "regulatory",
+        source: {
+          label: "FDA label – Forzinity, 2026 (DailyMed)",
+          href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=146bf34c-76f2-48db-ac07-fb29cce2cd75",
+        },
+      },
+      // Tier 1 grades the design. The result is negative.
+      {
+        text: "The phase 3 MMPOWER-3 trial in 218 people with primary mitochondrial myopathy missed both primary endpoints. At 24 weeks, walking distance and fatigue did not differ significantly from placebo.",
+        tier: 1,
+        source: {
+          label: "Karaa et al., 2023 (Neurology, MMPOWER-3)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/37268435/",
+        },
+      },
+      {
+        text: "In a randomized crossover trial of 12 people with Barth syndrome, neither primary endpoint was met. The trial measured walking distance and fatigue.",
+        tier: 2,
+        source: {
+          label: "Reid Thompson et al., 2021 (Genet Med, TAZPOWER)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/33077895/",
+        },
+      },
+      // Weak: this uncontrolled finding in ten people is the basis for approval.
+      {
+        text: "Knee extensor strength did not increase during the randomized Barth syndrome trial. It increased during the open-label extension, which had no placebo group.",
+        tier: 2,
+        source: {
+          label: "FDA label – Forzinity, 2026 (DailyMed)",
+          href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=146bf34c-76f2-48db-ac07-fb29cce2cd75",
+        },
+      },
+      {
+        text: "In 176 people with dry macular degeneration, the phase 2 ReCLAIM-2 trial missed both primary endpoints. Loss of the ellipsoid zone, a marker of photoreceptor damage, was slower than with placebo on an additional measure.",
+        tier: 2,
+        source: {
+          label: "Ehlers et al., 2025 (Ophthalmol Sci, ReCLAIM-2)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/39605874/",
+        },
+      },
+      {
+        text: "In 71 people with heart failure, four weeks of treatment did not significantly change left ventricular volume compared with placebo.",
+        tier: 2,
+        source: {
+          label: "Butler et al., 2020 (J Card Fail)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/32068002/",
+        },
+      },
+      {
+        text: "In aged mice, eight weeks of SS-31 restored mitochondrial energy production in muscle and improved treadmill endurance.",
+        tier: 3,
+        source: {
+          label: "Campbell et al., 2019 (Free Radic Biol Med)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/30597195/",
+        },
+      },
+      {
+        text: "SS-31 bound cardiolipin and protected mitochondrial membranes in rats with interrupted kidney blood flow.",
+        tier: 3,
+        source: {
+          label: "Birk et al., 2013 (J Am Soc Nephrol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/23813215/",
+        },
+      },
+      // Open: registration is not a result.
+      {
+        text: "The phase 3 ReNEW trial in dry macular degeneration enrolled 313 people. The registry lists no posted results.",
+        tier: 4,
+        source: {
+          label: "ClinicalTrials.gov – ReNEW Phase 3 (NCT06373731)",
+          href: "https://clinicaltrials.gov/study/NCT06373731",
+        },
+      },
+      // Open: registration is not a result.
+      {
+        text: "A randomized trial in Barth syndrome is recruiting and plans to assess its primary endpoint at 72 weeks.",
+        tier: 4,
+        source: {
+          label: "ClinicalTrials.gov – 4TAZPower (NCT07531251)",
+          href: "https://clinicaltrials.gov/study/NCT07531251",
+        },
+      },
+    ],
+    updated: "2026-12-24",
+    reviewed: "2026-12-24",
+    changelog: [
+      { date: "2026-12-24", id: "approval-basis", note: "Entry added. Checked the Forzinity label, five trial reports and two registrations. Separated the approval, which rests on an open-label extension, from the randomized results." },
+    ],
+  },
+  // Humanin: thin evidence. The Tier 2 claims measured natural humanin levels in
+  // people. No cited study gave humanin to a person. Many animal results come
+  // from HNG, a more potent analog, and cannot be assumed for native humanin.
+  {
+    slug: "humanin",
+    name: "Humanin",
+    aka: ["HN"],
+    class: "Mitochondrial-derived peptide",
+    hook: "Human studies measured natural levels; none cited here gave humanin as treatment.",
+    summary:
+      "Humanin is a small peptide linked to mitochondrial DNA. Researchers have measured natural levels in people and tested humanin or its analogs in cells and animals. No study cited here gave humanin to people, so its effects as a treatment are unknown.",
+    mechanism:
+      "Humanin was found in a search for genes that protect nerve cells from proteins linked to Alzheimer’s disease. In rodents, infusion into the brain improved insulin sensitivity through a signaling protein called STAT3. The same protection against cell death can also shield tumor cells, as an experiment in mice with breast cancer showed.",
+    sequence: {
+      residues: "MAPRGFSCLLLLTSEIDLPVKRRA",
+      note: "A 24-residue peptide. HNG, used in many animal studies, replaces the serine at position 14 with glycine and is a different molecule.",
+      source: {
+        label: "UniProt – humanin (Q8IVG9)",
+        href: "https://www.uniprot.org/uniprotkb/Q8IVG9/entry",
+      },
+    },
+    regulatory: {
+      status: "research-only",
+      detail:
+        "Humanin is not an FDA-approved medicine. The registered study cited here measured humanin in people having heart surgery and did not give it to them. Our review of ClinicalTrials.gov on December 24, 2026 found no trial testing humanin as a treatment.",
+      source: {
+        label: "ClinicalTrials.gov – Humanin and cardiac surgery (NCT03431844)",
+        href: "https://clinicaltrials.gov/study/NCT03431844",
+      },
+    },
+    safety: [
+      {
+        text: "In mice with triple-negative breast tumors, humanin sped up tumor growth, promoted lung metastases and weakened the effect of chemotherapy. The authors urged caution about using it to treat degenerative disease. Cancer risk in people is unknown.",
+        source: {
+          label: "Moreno Ayala et al., 2020 (Sci Rep)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/32444831/",
+        },
+      },
+      {
+        text: "No study cited here reports adverse events from giving humanin to people. The exercise study measured blood levels before and shortly after a single session, so it cannot describe long-term safety.",
+        source: {
+          label: "von Walden et al., 2021 (J Appl Physiol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/34351816/",
+        },
+      },
+      {
+        text: "Among people on hemodialysis, both very low and very high natural levels tracked with worse outcomes. That pattern gives no support for assuming that more humanin is better.",
+        source: {
+          label: "Bolignano et al., 2024 (J Nephrol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/39102184/",
+        },
+      },
+      {
+        text: "The mouse and cell experiments on cognition did not test pregnancy, breastfeeding or human fertility. Effects on reproduction remain unknown.",
+        source: {
+          label: "Yen et al., 2018 (Sci Rep)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/30242290/",
+        },
+      },
+      {
+        text: "A humanin analog lowered blood glucose in diabetic rats. Whether humanin would add to the effect of glucose-lowering medicines in people is untested.",
+        source: {
+          label: "Muzumdar et al., 2009 (PLoS One)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/19623253/",
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: "Has humanin been tested as a treatment in people?",
+        a: "We found no such trial. The human studies cited here measured humanin that the body made on its own.",
+      },
+      {
+        q: "Is HNG the same as humanin?",
+        a: "No. HNG differs by one amino acid and is more potent in laboratory tests. Results with HNG cannot be assumed for humanin.",
+      },
+    ],
+    openQuestions: [
+      "Does low humanin contribute to age-related disease, or does it only mark that disease is present?",
+      "Can humanin protect healthy cells without also protecting tumor cells?",
+    ],
+    tags: ["mitochondrial", "longevity", "investigational"],
+    claims: [
+      // Weak: human data on natural levels, not on humanin as a treatment.
+      {
+        text: "In a randomized study of 30 people, natural humanin levels in blood rose after one session of endurance exercise but not after resistance exercise. Participants did not receive humanin.",
+        tier: 2,
+        source: {
+          label: "von Walden et al., 2021 (J Appl Physiol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/34351816/",
+        },
+      },
+      // Weak: a small pilot cohort, association only.
+      {
+        text: "Among 94 people on hemodialysis, very low and very high humanin levels both tracked with more deaths and cardiovascular events. The study was observational.",
+        tier: 2,
+        source: {
+          label: "Bolignano et al., 2024 (J Nephrol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/39102184/",
+        },
+      },
+      {
+        text: "Humanin improved cognition in aged mice. In separate human cohorts, a genetic variant linked to lower humanin levels tracked with faster cognitive aging.",
+        tier: 3,
+        source: {
+          label: "Yen et al., 2018 (Sci Rep)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/30242290/",
+        },
+      },
+      {
+        text: "The analog HNG improved metabolic measures in middle-aged mice. Raising humanin production lengthened lifespan in worms.",
+        tier: 3,
+        source: {
+          label: "Yen et al., 2020 (Aging)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/32575074/",
+        },
+      },
+      {
+        text: "Humanin infused into the brain improved insulin sensitivity in rodents.",
+        tier: 3,
+        source: {
+          label: "Muzumdar et al., 2009 (PLoS One)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/19623253/",
+        },
+      },
+      {
+        text: "Humanin prevented death of cultured nerve cells exposed to genes and proteins linked to Alzheimer’s disease.",
+        tier: 3,
+        source: {
+          label: "Hashimoto et al., 2001 (PNAS)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/11371646/",
+        },
+      },
+      {
+        text: "Humanin accelerated tumor growth in a mouse model of triple-negative breast cancer.",
+        tier: 3,
+        source: {
+          label: "Moreno Ayala et al., 2020 (Sci Rep)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/32444831/",
+        },
+      },
+    ],
+    updated: "2026-12-24",
+    reviewed: "2026-12-24",
+    changelog: [
+      { date: "2026-12-24", id: "human-exposure", note: "Entry added. Checked seven papers and the trial registry. Separated studies of natural humanin levels from experiments that gave humanin or its analog HNG to animals." },
+    ],
+  },
+  // DSIP: thin and dated evidence. The controlled insomnia studies enrolled 16
+  // people or fewer where the abstract gives a number, and they disagree. Its
+  // natural origin is also unresolved.
+  {
+    slug: "dsip",
+    name: "DSIP",
+    aka: ["Emideltide", "Delta sleep-inducing peptide"],
+    class: "Sleep-research nonapeptide",
+    hook: "Small insomnia studies, all decades old, disagree on whether DSIP improves sleep.",
+    summary:
+      "DSIP is a nine-residue peptide isolated from rabbit blood in 1977. Small insomnia studies reached conflicting results, and two judged the effect too small to matter clinically. Researchers have not identified a gene or receptor for it, and it has no FDA approval.",
+    mechanism:
+      "The mechanism is unknown. Infusing DSIP into the brains of rabbits increased slow-wave activity, which gave the peptide its name. A 2006 review noted that no gene, precursor protein or receptor had been isolated, and called the evidence for a role in sleep weak.",
+    sequence: {
+      residues: "WAGGDASGE",
+      note: "Nine unmodified residues, as reported from rabbit blood in 1977.",
+      source: {
+        label: "Schoenenberger and Monnier, 1977 (PNAS)",
+        href: "https://pubmed.ncbi.nlm.nih.gov/265572/",
+      },
+    },
+    regulatory: {
+      status: "research-only",
+      detail:
+        "DSIP is not an FDA-approved medicine. Under the name emideltide, it appears on FDA’s list of bulk substances that may present significant safety risks in compounded drugs. FDA says it lacks enough information to know whether the drug would harm people.",
+      source: {
+        label: "FDA – Compounding safety risks for bulk drug substances",
+        href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
+      },
+    },
+    safety: [
+      {
+        text: "FDA warns that compounded emideltide may provoke immune reactions by some routes. It also flags peptide impurities and difficulty characterizing the ingredient.",
+        source: {
+          label: "FDA – Compounding safety risks for bulk drug substances",
+          href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
+        },
+      },
+      {
+        text: "A few patients treated for alcohol or opiate withdrawal reported headaches. The investigators otherwise described tolerance as good. The abstract mentions no placebo group.",
+        source: {
+          label: "Dick et al., 1984 (Eur Neurol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/6548969/",
+        },
+      },
+      {
+        text: "The 16-person insomnia trial gave DSIP on three consecutive days. It cannot establish long-term safety.",
+        source: {
+          label: "Bes et al., 1992 (Neuropsychobiology)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/1299794/",
+        },
+      },
+      {
+        text: "The abstract of the 14-person insomnia study does not address pregnancy, breastfeeding or fertility. Effects on reproduction remain unknown.",
+        source: {
+          label: "Schneider-Helmert, 1987 (Eur Neurol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/3622582/",
+        },
+      },
+      {
+        text: "Investigators proposed that DSIP acts on opiate receptors because naloxone reversed its effect in animals. Interactions with opioids, alcohol or sedatives remain unresolved.",
+        source: {
+          label: "Dick et al., 1984 (Eur Neurol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/6548969/",
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: "Does DSIP cause deep sleep in people?",
+        a: "The name comes from brain recordings in rabbits. In one crossover study of people with insomnia, the added sleep was mostly stage 2, a lighter stage.",
+      },
+      {
+        q: "Why do the insomnia studies disagree?",
+        a: "They were small and lasted days. In two of them, changes in the placebo group or differences present at baseline could explain part of the result.",
+      },
+    ],
+    openQuestions: [
+      "Does the human body make DSIP, and if so, from which gene?",
+      "Would the sleep changes reported in the 1980s appear in a larger trial with modern sleep recordings?",
+    ],
+    tags: ["neuro", "sleep", "investigational"],
+    claims: [
+      // Weak: eight people per group.
+      {
+        text: "In a double-blind trial of 16 people with chronic insomnia, sleep efficiency and time to fall asleep improved slightly with DSIP. Subjective sleep quality did not change. The authors considered a major therapeutic benefit unlikely.",
+        tier: 2,
+        source: {
+          label: "Bes et al., 1992 (Neuropsychobiology)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/1299794/",
+        },
+      },
+      // Weak: the abstract does not state the sample size.
+      {
+        text: "In a crossover study of people with insomnia, total sleep was longer with DSIP than with placebo, but the same difference existed at baseline. The authors saw little clinical significance.",
+        tier: 2,
+        source: {
+          label: "Monti et al., 1987 (Int J Clin Pharmacol Res)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/3583493/",
+        },
+      },
+      // Weak: positive but small. The later 16-person trial found less.
+      {
+        text: "In a placebo-controlled study of 14 people with severe chronic insomnia, researchers reported better sleep and daytime alertness over seven nights.",
+        tier: 2,
+        source: {
+          label: "Schneider-Helmert, 1987 (Eur Neurol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/3622582/",
+        },
+      },
+      // Weak: uncontrolled, with staff-rated outcomes.
+      {
+        text: "Clinicians reported rapid improvement in most evaluable patients among 107 inpatients with alcohol or opiate withdrawal. The abstract mentions no placebo group.",
+        tier: 2,
+        source: {
+          label: "Dick et al., 1984 (Eur Neurol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/6548969/",
+        },
+      },
+      {
+        text: "Infusing DSIP into the brains of rabbits increased slow-wave activity.",
+        tier: 3,
+        source: {
+          label: "Schoenenberger and Monnier, 1977 (PNAS)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/265572/",
+        },
+      },
+      // Open: no gene, precursor protein or receptor had been isolated.
+      {
+        text: "A 2006 review called the hypothesis that DSIP is a sleep factor extremely poorly documented.",
+        tier: 4,
+        source: {
+          label: "Kovalzon and Strekalova, 2006 (J Neurochem)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/16539679/",
+        },
+      },
+    ],
+    updated: "2026-12-24",
+    reviewed: "2026-12-24",
+    changelog: [
+      { date: "2026-12-24", id: "insomnia-studies", note: "Entry added. Checked six papers and the FDA compounding page. Recorded why the insomnia studies disagree and which findings lacked a placebo group." },
+    ],
+  },
+  // Kisspeptin: human evidence, but from small single-center studies. Most used
+  // kisspeptin-54. FDA’s compounding notice concerns kisspeptin-10, a shorter
+  // fragment, so results and warnings must name the form.
+  {
+    slug: "kisspeptin",
+    name: "Kisspeptin",
+    aka: ["Kisspeptin-54", "Kisspeptin-10", "KP-54", "KP-10", "Metastin"],
+    class: "Hypothalamic reproductive peptide",
+    hook: "Small trials measured hormones, brain scans and egg maturation; none was pivotal.",
+    summary:
+      "Kisspeptin prompts the brain to release the hormones that control reproduction. Small trials have tested kisspeptin-54 in fertility treatment, absent periods and low sexual desire. It has no FDA approval, and long-term safety is unknown.",
+    mechanism:
+      "Kisspeptin activates a receptor called GPR54, or KISS1R, in the hypothalamus. That triggers release of gonadotropin-releasing hormone, which in turn raises luteinizing hormone (LH) and follicle-stimulating hormone (FSH). People with inactivating changes in this receptor may not go through puberty.",
+    sequence: {
+      residues: "YNWNSFGLRF-NH₂",
+      note: "This is kisspeptin-10, the last ten residues of kisspeptin-54, with a C-terminal amide. Most human trials cited here used kisspeptin-54.",
+      source: {
+        label: "UniProt – KISS1 (Q15726)",
+        href: "https://www.uniprot.org/uniprotkb/Q15726/entry",
+      },
+    },
+    regulatory: {
+      status: "research-only",
+      detail:
+        "Kisspeptin is not an FDA-approved medicine. FDA lists kisspeptin-10 among bulk substances that may present significant safety risks in compounded drugs. The listing says FDA has little or no safety information for the proposed routes.",
+      source: {
+        label: "FDA – Compounding safety risks for bulk drug substances",
+        href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
+      },
+    },
+    safety: [
+      {
+        text: "FDA warns that compounded kisspeptin-10 may provoke immune reactions by some routes. It also flags peptide impurities. The notice does not cover kisspeptin-54, the form used in most trials cited here.",
+        source: {
+          label: "FDA – Compounding safety risks for bulk drug substances",
+          href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
+        },
+      },
+      {
+        text: "With repeated injections over two weeks, the hormone response to kisspeptin fell sharply in women with absent periods. Each group had five participants.",
+        source: {
+          label: "Jayasena et al., 2009 (J Clin Endocrinol Metab)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/19820030/",
+        },
+      },
+      {
+        text: "The longest treatment study cited here lasted eight weeks and reported no adverse effects. Longer-term risks remain unknown.",
+        source: {
+          label: "Jayasena et al., 2010 (Clin Pharmacol Ther)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/20980998/",
+        },
+      },
+      {
+        text: "One of 62 women in an IVF trial developed moderate ovarian hyperstimulation syndrome. All participants were at high risk of this complication. The trial was too small to estimate how often it occurs.",
+        source: {
+          label: "Abbara et al., 2017 (Hum Reprod)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/28854728/",
+        },
+      },
+      {
+        text: "A current trial excludes women who are pregnant, breastfeeding or trying to conceive. It also excludes people with a history of breast cancer, blood clots, stroke or coronary artery disease. Exclusion does not prove harm.",
+        source: {
+          label: "ClinicalTrials.gov – Kisspeptin in hypothalamic amenorrhea (NCT07224438)",
+          href: "https://clinicaltrials.gov/study/NCT07224438",
+        },
+      },
+      {
+        text: "The same trial requires participants to stop medicines that affect reproductive hormones. That leaves interactions with hormonal contraception or hormone therapy unresolved.",
+        source: {
+          label: "ClinicalTrials.gov – Kisspeptin in hypothalamic amenorrhea (NCT07224438)",
+          href: "https://clinicaltrials.gov/study/NCT07224438",
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: "Are kisspeptin-10 and kisspeptin-54 interchangeable?",
+        a: "They share the same final ten residues, but they are different lengths. A trial of one cannot establish the effects or safety of the other.",
+      },
+      {
+        q: "Do the brain scan studies show that kisspeptin treats low desire?",
+        a: "No. They measured responses during a single infusion. The trial in men also reported changes in arousal and some behavioral measures. Neither trial tested ongoing treatment.",
+      },
+    ],
+    openQuestions: [
+      "How does kisspeptin-54 compare directly with the established triggers used in IVF?",
+      "Can any schedule restore regular ovulation without the hormone response fading?",
+    ],
+    tags: ["reproductive", "investigational"],
+    claims: [
+      {
+        text: "In a phase 2 trial of 62 women having IVF, 71% reached the target egg yield after a second injection of kisspeptin-54 and 45% after a second injection of saline. The trial did not compare kisspeptin with an established trigger.",
+        tier: 2,
+        source: {
+          label: "Abbara et al., 2017 (Hum Reprod)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/28854728/",
+        },
+      },
+      // Weak: every group received kisspeptin.
+      {
+        text: "In an open-label trial of 60 women at high risk of ovarian hyperstimulation, eggs matured in 95% after kisspeptin-54. No participant developed moderate or severe hyperstimulation. There was no placebo or standard-trigger group.",
+        tier: 2,
+        source: {
+          label: "Abbara et al., 2015 (J Clin Endocrinol Metab)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/26192876/",
+        },
+      },
+      // Weak: brain imaging is a surrogate, not a symptom outcome.
+      {
+        text: "A single infusion changed brain responses to sexual images in 32 women with low sexual desire who completed a crossover trial.",
+        tier: 2,
+        source: {
+          label: "Thurston et al., 2022 (JAMA Netw Open)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/36287566/",
+        },
+      },
+      // Weak: a single session, with behavior as a secondary measure.
+      {
+        text: "In a crossover trial completed by 32 men with low sexual desire, one infusion changed brain responses and increased penile tumescence compared with placebo.",
+        tier: 2,
+        source: {
+          label: "Mills et al., 2023 (JAMA Netw Open)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/36735255/",
+        },
+      },
+      {
+        text: "Kisspeptin-54 raised LH, FSH and testosterone in six healthy men during a placebo-controlled crossover study.",
+        tier: 2,
+        source: {
+          label: "Dhillo et al., 2005 (J Clin Endocrinol Metab)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/16174713/",
+        },
+      },
+      {
+        text: "In women with absent periods, LH rose after the first injection. The response was much smaller after two weeks of repeated injections.",
+        tier: 2,
+        source: {
+          label: "Jayasena et al., 2009 (J Clin Endocrinol Metab)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/19820030/",
+        },
+      },
+      // Human genetics and a mouse model, not a test of treatment.
+      {
+        text: "Changes that disable the kisspeptin receptor prevented normal puberty in affected people and in mice.",
+        tier: 3,
+        source: {
+          label: "Seminara et al., 2003 (NEJM)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/14573733/",
+        },
+      },
+      // Open: registration is not a result.
+      {
+        text: "A phase 2 trial in hypothalamic amenorrhea is recruiting. It has a single group and will measure LH pulses over two weeks.",
+        tier: 4,
+        source: {
+          label: "ClinicalTrials.gov – Kisspeptin in hypothalamic amenorrhea (NCT07224438)",
+          href: "https://clinicaltrials.gov/study/NCT07224438",
+        },
+      },
+    ],
+    updated: "2026-12-24",
+    reviewed: "2026-12-24",
+    changelog: [
+      { date: "2026-12-24", id: "trial-endpoints", note: "Entry added. Checked eight papers, one registration and the FDA compounding page. Distinguished kisspeptin-54, used in most trials, from kisspeptin-10, named in the FDA listing." },
+    ],
+  },
 ];
 
 export function getPeptide(slug: string): Peptide | undefined {

@@ -4,7 +4,7 @@ export const mitochondrialPeptide: GlossaryRecord = {
   slug: "mitochondrial-peptide",
   status: "draft",
   term: "Mitochondrial peptide",
-  aka: ["mitochondrial-derived peptide"],
+  aka: ["mitochondrial-derived peptide", "MDP"],
   definition: "A small peptide encoded by the DNA inside mitochondria.",
   body: [
     "MOTS-c and humanin are examples.",

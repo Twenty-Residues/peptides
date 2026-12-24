@@ -13,6 +13,6 @@ export const contraindication: GlossaryRecord = {
   sources: [
     { label: "21 CFR 201.57 (prescription drug labeling)", href: "https://www.govinfo.gov/link/cfr/21/201?sectionnum=57&year=mostrecent" },
   ],
-  compounds: ["semaglutide", "tirzepatide", "tesamorelin", "semax", "bremelanotide", "liraglutide", "afamelanotide"],
+  compounds: ["semaglutide", "tirzepatide", "tesamorelin", "semax", "bremelanotide", "liraglutide", "afamelanotide", "ss-31"],
   related: ["boxed-warning"],
 };

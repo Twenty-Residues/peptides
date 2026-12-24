@@ -72,6 +72,10 @@ const reviews: Record<string, [keyof typeof states, string, string]> = {
   afamelanotide: ["established", "26132941", "Two trials studied sunlight exposure in erythropoietic protoporphyria. They used the same implant strength but different numbers of implants and observation periods. The strength is per implant."],
   "ll-37": ["limited", "34687253", "HEAL LL-37 assessed topical treatment alongside compression for venous leg ulcers. The full study population showed no significant healing benefit over placebo. Concentration alone cannot establish mass applied per wound."],
   "thymosin-beta-4": ["limited", "26056426", "The phase 2 dry-eye trial evaluated RGN-259 ophthalmic solution over 28 days. The percent strength refers to the full-length peptide in solution. It supplies no amount for the shorter TB-500 fragment."],
+  "ss-31": ["limited", "37268435", "The Forzinity label and MMPOWER-3 both report the exposure they studied. This review has not extracted those figures, so the table is empty for editorial reasons and not because human data are missing. The approval applies only to Barth syndrome."],
+  humanin: ["none", "34351816", "Participants in the exercise study gave blood samples and received no humanin. The registered studies found in this review also measure natural levels. Animal experiments often used HNG, an analog with a different sequence."],
+  dsip: ["limited", "1299794", "Sixteen people with chronic insomnia received intravenous DSIP or glucose solution on three afternoons before sleep recordings. The abstract reports weak effects. It cannot support any amount for ongoing use."],
+  kisspeptin: ["limited", "28854728", "The IVF trial timed kisspeptin-54 to a single treatment cycle under hospital supervision. Other studies infused it once or tracked hormone pulses. None of this establishes an amount of kisspeptin-10, a shorter molecule."],
   dihexa: ["none", "34827486", "The mouse study describes both intragastric and intraperitoneal administration in its methods. The route remains unresolved, so the table omits these arms. The study measured spatial learning in an Alzheimer’s disease model."],
 };
 

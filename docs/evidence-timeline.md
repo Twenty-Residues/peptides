@@ -136,3 +136,28 @@ Journal years follow Europe PMC publication records. Registry dates use actual C
 | [Diabetic foot ulcers](https://europepmc.org/article/MED/37480520) | 2023 | Online July 22, November 2023 issue. The granulation index measured new tissue growth. It cannot establish complete wound closure. |
 
 The [excluded registry record](https://clinicaltrials.gov/study/NCT05608187) identifies ILP100-Topical as the intervention. Its termination applies to that study. Keep the registry link with the editorial correction and preserve the original December 15 and December 20 archive dates.
+
+## December 2026 additions
+
+Journal years follow PubMed. Registry dates use the first public posting on ClinicalTrials.gov. All were read on December 24, 2026.
+
+| Monograph | Milestone | Date | Source |
+| --- | --- | --- | --- |
+| SS-31 | Cardiolipin binding in rats | 2013 | [23813215](https://pubmed.ncbi.nlm.nih.gov/23813215/) |
+| SS-31 | TAZPOWER | 2021 | [33077895](https://pubmed.ncbi.nlm.nih.gov/33077895/) |
+| SS-31 | MMPOWER-3 | 2023 | [37268435](https://pubmed.ncbi.nlm.nih.gov/37268435/) |
+| SS-31 | ReCLAIM-2 | 2025 | [39605874](https://pubmed.ncbi.nlm.nih.gov/39605874/) |
+| SS-31 | 4TAZPower first posted | 2026-04-15 | [NCT07531251](https://clinicaltrials.gov/study/NCT07531251) |
+| Humanin | Nerve cell rescue | 2001 | [11371646](https://pubmed.ncbi.nlm.nih.gov/11371646/) |
+| Humanin | Insulin sensitivity in rodents | 2009 | [19623253](https://pubmed.ncbi.nlm.nih.gov/19623253/) |
+| Humanin | Tumor growth in mice | 2020 | [32444831](https://pubmed.ncbi.nlm.nih.gov/32444831/) |
+| Humanin | Natural levels after exercise | 2021 | [34351816](https://pubmed.ncbi.nlm.nih.gov/34351816/) |
+| DSIP | Isolation from rabbit blood | 1977 | [265572](https://pubmed.ncbi.nlm.nih.gov/265572/) |
+| DSIP | Seven-night insomnia study | 1987 | [3622582](https://pubmed.ncbi.nlm.nih.gov/3622582/) |
+| DSIP | Sixteen-person insomnia trial | 1992 | [1299794](https://pubmed.ncbi.nlm.nih.gov/1299794/) |
+| DSIP | Review of the sleep hypothesis | 2006 | [16539679](https://pubmed.ncbi.nlm.nih.gov/16539679/) |
+| Kisspeptin | Hormone release in healthy men | 2005 | [16174713](https://pubmed.ncbi.nlm.nih.gov/16174713/) |
+| Kisspeptin | Repeated injections | 2009 | [19820030](https://pubmed.ncbi.nlm.nih.gov/19820030/) |
+| Kisspeptin | Second injection in IVF | 2017 | [28854728](https://pubmed.ncbi.nlm.nih.gov/28854728/) |
+| Kisspeptin | Brain imaging in women | 2022 | [36287566](https://pubmed.ncbi.nlm.nih.gov/36287566/) |
+| Kisspeptin | Hypothalamic amenorrhea trial first posted | 2025-11-04 | [NCT07224438](https://clinicaltrials.gov/study/NCT07224438) |
