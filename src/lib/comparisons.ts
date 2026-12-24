@@ -38,6 +38,7 @@ const direct: Record<string, Source> = {
   "35015037": { label: "Rubino et al., 2022 · STEP 8", href: "https://pubmed.ncbi.nlm.nih.gov/35015037/" },
   "26811125": { label: "Ferro et al., 2017 · GHSR1a binding", href: "https://pubmed.ncbi.nlm.nih.gov/26811125/" },
   "42542926": fromCatalog("bpc-157", "42542926"),
+  "42876687": { label: "Froum et al., 2026 · three dental nerve injury cases", href: "https://pubmed.ncbi.nlm.nih.gov/42876687/" },
   "32342318": { label: "Panikratova et al., 2020 · functional connectivity", href: "https://pubmed.ncbi.nlm.nih.gov/32342318/" },
   "28702721": { label: "Slominsky et al., 2017 · behavior in rats", href: "https://pubmed.ncbi.nlm.nih.gov/28702721/" },
 };
@@ -228,12 +229,13 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
         cite("BPC-157 has a small safety pilot and TB-500 has a registered cardiovascular study. Neither establishes human tendon recovery.", "40131143", "NCT07487363"),
       ),
       // No controlled human data exist for the pair. Searched PubMed and
-      // ClinicalTrials.gov on 2026-12-23; the draft stack record has the details.
+      // ClinicalTrials.gov on 2026-12-24; the draft stack record has the details.
       faq(
         "Has the “Wolverine” pair of BPC-157 and TB-500 been tested in people?",
         cite("Our search found no controlled human trial of the two together.", "42542926", "34324435"),
         cite("In rats with a repaired Achilles tendon, the pair did no better than either peptide alone. Each test used four tendons per group.", "42542926"),
-        cite("The closest human record is a phone survey about knee pain with no control group. Four patients received BPC-157 with thymosin β4, the full-length protein and not the TB-500 fragment.", "34324435"),
+        cite("Three dental patients received both, mixed with a third peptide, a steroid and a local anesthetic. The report had no control group, so it cannot show what the pair did.", "42876687"),
+        cite("A phone survey about knee pain also had no control group. Four of its patients received BPC-157 with thymosin β4, the full-length protein and not the TB-500 fragment.", "34324435"),
       ),
     ],
   },
