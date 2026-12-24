@@ -31,6 +31,9 @@ import { peptideBond } from "./peptide-bond";
 import { nTerminus } from "./n-terminus";
 import { cTerminus } from "./c-terminus";
 import { sequence } from "./sequence";
+import { molecularWeight } from "./molecular-weight";
+import { dAminoAcid } from "./d-amino-acid";
+import { cyclization } from "./cyclization";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -67,4 +70,7 @@ export const glossary: GlossaryRecord[] = [
   nTerminus,
   cTerminus,
   sequence,
+  molecularWeight,
+  dAminoAcid,
+  cyclization,
 ];
