@@ -40,6 +40,9 @@ import { amidation } from "./amidation";
 import { lipidation } from "./lipidation";
 import { pegylation } from "./pegylation";
 import { acylation } from "./acylation";
+import { analog } from "./analog";
+import { fragment } from "./fragment";
+import { prohormone } from "./prohormone";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -85,4 +88,7 @@ export const glossary: GlossaryRecord[] = [
   lipidation,
   pegylation,
   acylation,
+  analog,
+  fragment,
+  prohormone,
 ];
