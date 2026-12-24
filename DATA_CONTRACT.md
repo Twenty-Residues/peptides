@@ -48,7 +48,7 @@ The two templates link directly to fixed references with `rel="noopener noreferr
 | Requested surface | Current owner and consequence |
 |---|---|
 | /compare/{a}-vs-{b} | Direct collision with /compare/[slug] for every existing pair. Extend the current loader and template. Preserve the seven URLs, pair order, canonicals and inbound links. Reject duplicate reversed pairs. |
-| /{compound}/dosage | No current match for the 28 slugs. Monographs live at /peptides/[slug]. Reserve existing root segments (peptides, compare, news, data, map, about, methodology, privacy, terms) and prices. A future /compare/dosage, for example, falls under the existing pair route. |
+| /{compound}/dosage | No current match for the 28 slugs. Monographs live at /peptides/[slug]. Reserve existing root segments (peptides, compare, news, data, map, about, methodology, privacy, terms, glossary, guides, stacks, jurisdictions, retractions) and prices. A future /compare/dosage, for example, falls under the existing pair route. |
 | /prices | Synthesis cost page (general list-price ranges). /prices/{compound} is retired and returns 404. Keep the segment reserved. |
 | Jurisdictions, categories and related links | Extend /peptides/[slug]. Current category links use /peptides?category={slug}. /compare is a grouped index. related.ts returns up to three entries. |
 
