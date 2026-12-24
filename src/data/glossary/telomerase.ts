@@ -11,6 +11,7 @@ export const telomerase: GlossaryRecord = {
     "Longer telomeres in cultured cells are not evidence of a longer life.",
   ],
   sources: [
+    { label: "Kim et al., 1994 (telomerase in normal and cancer tissue)", href: "https://pubmed.ncbi.nlm.nih.gov/7605428/" },
     { label: "Blackburn et al., 2006 (telomeres and telomerase)", href: "https://pubmed.ncbi.nlm.nih.gov/17024208/" },
   ],
   compounds: ["epithalon"],
