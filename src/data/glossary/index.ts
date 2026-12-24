@@ -25,6 +25,9 @@ import { topical } from "./topical";
 import { intravenous } from "./intravenous";
 import { peptide } from "./peptide";
 import { protein } from "./protein";
+import { aminoAcid } from "./amino-acid";
+import { residue } from "./residue";
+import { peptideBond } from "./peptide-bond";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -55,4 +58,7 @@ export const glossary: GlossaryRecord[] = [
   intravenous,
   peptide,
   protein,
+  aminoAcid,
+  residue,
+  peptideBond,
 ];
