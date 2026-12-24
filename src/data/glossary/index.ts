@@ -112,6 +112,9 @@ import { boxedWarning } from "./boxed-warning";
 import { contraindication } from "./contraindication";
 import { adverseEvent } from "./adverse-event";
 import { compoundingPharmacy } from "./compounding-pharmacy";
+import { section503a } from "./503a";
+import { section503b } from "./503b";
+import { bulkDrugSubstance } from "./bulk-drug-substance";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -229,4 +232,7 @@ export const glossary: GlossaryRecord[] = [
   contraindication,
   adverseEvent,
   compoundingPharmacy,
+  section503a,
+  section503b,
+  bulkDrugSubstance,
 ];
