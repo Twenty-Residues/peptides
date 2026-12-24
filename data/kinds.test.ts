@@ -9,7 +9,9 @@ import { checkContraindications, citation, citationGap } from "./kinds";
 const HOLE = "[CITATION NEEDED: a dated registry search]";
 // Fixed here so publishing a fixture cannot change what the tests assert.
 const term = { ...drafts.glossary[0], status: "draft", updated: null, reviewed: null };
-const load = (patch: object) => loadEditorial({ ...drafts, ...patch });
+// The real guides link to real terms, so a stand-in glossary loads without them.
+const load = (patch: object) =>
+  loadEditorial({ ...drafts, ...("glossary" in patch && { guides: [] }), ...patch });
 
 test("a citation is a fixed record or a marker that names the gap", () => {
   assert.equal(citation(HOLE, "x"), HOLE);
