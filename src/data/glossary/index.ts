@@ -28,6 +28,9 @@ import { protein } from "./protein";
 import { aminoAcid } from "./amino-acid";
 import { residue } from "./residue";
 import { peptideBond } from "./peptide-bond";
+import { nTerminus } from "./n-terminus";
+import { cTerminus } from "./c-terminus";
+import { sequence } from "./sequence";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -61,4 +64,7 @@ export const glossary: GlossaryRecord[] = [
   aminoAcid,
   residue,
   peptideBond,
+  nTerminus,
+  cTerminus,
+  sequence,
 ];
