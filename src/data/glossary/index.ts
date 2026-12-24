@@ -22,6 +22,9 @@ import { firstPassMetabolism } from "./first-pass-metabolism";
 import { subcutaneous } from "./subcutaneous";
 import { intranasal } from "./intranasal";
 import { topical } from "./topical";
+import { intravenous } from "./intravenous";
+import { peptide } from "./peptide";
+import { protein } from "./protein";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -49,4 +52,7 @@ export const glossary: GlossaryRecord[] = [
   subcutaneous,
   intranasal,
   topical,
+  intravenous,
+  peptide,
+  protein,
 ];
