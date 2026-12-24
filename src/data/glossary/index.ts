@@ -97,6 +97,9 @@ import { absoluteRisk } from "./absolute-risk";
 import { hazardRatio } from "./hazard-ratio";
 import { publicationBias } from "./publication-bias";
 import { preclinical } from "./preclinical";
+import { inVitro } from "./in-vitro";
+import { inVivo } from "./in-vivo";
+import { animalModel } from "./animal-model";
 import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glossary: GlossaryRecord[] = [
@@ -199,4 +202,7 @@ export const glossary: GlossaryRecord[] = [
   hazardRatio,
   publicationBias,
   preclinical,
+  inVitro,
+  inVivo,
+  animalModel,
 ];

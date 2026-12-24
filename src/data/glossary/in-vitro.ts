@@ -1,0 +1,16 @@
+import type { GlossaryRecord } from "../../../data/kinds";
+
+export const inVitro: GlossaryRecord = {
+  slug: "in-vitro",
+  status: "draft",
+  term: "In vitro",
+  aka: [],
+  definition: "Done outside a living body, in a dish or tube.",
+  body: [
+    "Cells in a dish meet a concentration the researcher chose. A living body may never reach it.",
+    "It shows what can happen, not what does.",
+  ],
+  sources: [],
+  compounds: ["ll-37"],
+  related: ["preclinical"],
+};
