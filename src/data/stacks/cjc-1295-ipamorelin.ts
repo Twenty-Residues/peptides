@@ -33,7 +33,7 @@ export const cjc1295Ipamorelin: StackRecord = {
       source: { label: "Sigalos et al., 2017 (medical records of 14 men)", href: "https://pubmed.ncbi.nlm.nih.gov/28830317/" },
     },
     {
-      text: "Two materials share the name CJC-1295. The human trials used the long-acting version, which binds albumin. A 2026 review found no controlled human study of the version without that group, so results for one cannot be assumed for the other.",
+      text: "Two materials share the name CJC-1295. The human trials used the long-acting version, which binds albumin. A 2026 review found no controlled human study of the version without the albumin-binding part, so results for one cannot be assumed for the other.",
       source: { label: "Dominikowski et al., 2026 (review of growth hormone peptides)", href: "https://pubmed.ncbi.nlm.nih.gov/42395176/" },
     },
   ],
