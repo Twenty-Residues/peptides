@@ -8,28 +8,28 @@ Named medical reviewer: 0 / 32 entries.
 
 | Entry | Reviewed | Age (days) | Updated | Status | Medical reviewer |
 |---|---|---|---|---|---|
-| dihexa | 2026-12-21 | 4 | 2026-12-21 | ok | pending |
-| epithalon | 2026-12-21 | 4 | 2026-12-21 | ok | pending |
-| kpv | 2026-12-21 | 4 | 2026-12-21 | ok | pending |
-| mots-c | 2026-12-21 | 4 | 2026-12-21 | ok | pending |
 | selank | 2026-12-21 | 4 | 2026-12-21 | ok | pending |
 | dsip | 2026-12-24 | 1 | 2026-12-24 | ok | pending |
-| humanin | 2026-12-24 | 1 | 2026-12-24 | ok | pending |
 | afamelanotide | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | aod-9604 | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | bpc-157 | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | bremelanotide | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | cagrilintide | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | cjc-1295 | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
+| dihexa | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
+| epithalon | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | ghk-cu | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | ghrp-2 | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | ghrp-6 | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | hexarelin | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
+| humanin | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | ipamorelin | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | kisspeptin | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
+| kpv | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | liraglutide | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | ll-37 | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | melanotan-ii | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
+| mots-c | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | retatrutide | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | semaglutide | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | semax | 2026-12-25 | 0 | 2026-12-25 | ok | pending |

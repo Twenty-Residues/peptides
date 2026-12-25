@@ -1898,6 +1898,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "Who should not use KPV. We found no product label or registered trial of KPV that says.",
+        basis: "unresolved",
+        source: "[CITATION NEEDED: a product label or trial record that says who should not use KPV]",
+      },
+    ],
     faqs: [
       {
         q: "Does KPV act through the same receptors as α-MSH?",
@@ -1939,8 +1946,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -1950,6 +1957,7 @@ export const peptides: Peptide[] = [
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: C3B_REVIEW, id: "product-identity", note: "Replaced a blanket claim about human research with a dated search and FDA’s product-specific finding. Distinguished KPV from K(D)PT and nanoparticle formulations." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Stated that no record we found says who should not use it. No claim, tier or figure changed." },
     ],
   },
 
@@ -2014,6 +2022,48 @@ export const peptides: Peptide[] = [
         source: {
           label: "Reynolds et al., 2021 (Nat Commun)",
           href: "https://pubmed.ncbi.nlm.nih.gov/33473109/",
+        },
+      },
+    ],
+    contraindications: [
+      {
+        text: "Pregnancy, breastfeeding or plans to become pregnant.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – MOTS-c Phase 2a (NCT07505745)",
+          href: "https://clinicaltrials.gov/study/NCT07505745",
+        },
+      },
+      {
+        text: "Known hypersensitivity to peptide medicines or an ingredient in the study product.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – MOTS-c Phase 2a (NCT07505745)",
+          href: "https://clinicaltrials.gov/study/NCT07505745",
+        },
+      },
+      {
+        text: "A recent heart attack, stroke or other significant cardiovascular disease, or uncontrolled high blood pressure.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – MOTS-c Phase 2a (NCT07505745)",
+          href: "https://clinicaltrials.gov/study/NCT07505745",
+        },
+      },
+      {
+        text: "Reduced kidney function or significant liver disease.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – MOTS-c Phase 2a (NCT07505745)",
+          href: "https://clinicaltrials.gov/study/NCT07505745",
+        },
+      },
+      {
+        text: "Active cancer that needs treatment, except treated non-melanoma skin cancer.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – MOTS-c Phase 2a (NCT07505745)",
+          href: "https://clinicaltrials.gov/study/NCT07505745",
         },
       },
     ],
@@ -2082,8 +2132,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -2093,6 +2143,7 @@ export const peptides: Peptide[] = [
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the registered Phase 2a trial (NCT07505745, no results)." },
       { date: C3B_REVIEW, id: "mots-met", note: "Checked MOTS-MET recruitment, medication exclusions and separate assessment windows. Distinguished endogenous levels and analog exposure from the trial of injected MOTS-c." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Listed people that the Phase 2a trial excluded for safety reasons. No claim, tier or figure changed." },
     ],
   },
   {
@@ -2166,6 +2217,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "Who should not use epithalon. We found no product label or registered trial of epithalon that says.",
+        basis: "unresolved",
+        source: "[CITATION NEEDED: a product label or trial record that says who should not use epithalon]",
+      },
+    ],
     faqs: [
       {
         q: "Did the long-term studies test synthetic Epithalon?",
@@ -2207,8 +2265,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -2218,6 +2276,7 @@ export const peptides: Peptide[] = [
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: C3B_REVIEW, id: "extract-follow-up", note: "Separated the synthetic peptide from pineal extract cohorts. Added the retinal report, animal reproductive findings and limits of cancer follow-up." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Stated that no record we found says who should not use it. No claim, tier or figure changed." },
     ],
   },
 
@@ -4338,6 +4397,48 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "A malignant tumor within three years, in a trial of fosgonimeton, a drug that the body converts to dihexa.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – fosgonimeton in Alzheimer's disease, LIFT-AD (NCT04488419)",
+          href: "https://clinicaltrials.gov/study/NCT04488419",
+        },
+      },
+      {
+        text: "A recent heart attack or unstable angina, or a significant heart rhythm or heart muscle problem, in the same trial.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – fosgonimeton in Alzheimer's disease, LIFT-AD (NCT04488419)",
+          href: "https://clinicaltrials.gov/study/NCT04488419",
+        },
+      },
+      {
+        text: "High blood pressure, or low blood pressure with symptoms, in the same trial.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – fosgonimeton in Alzheimer's disease, LIFT-AD (NCT04488419)",
+          href: "https://clinicaltrials.gov/study/NCT04488419",
+        },
+      },
+      {
+        text: "Reduced kidney function or liver impairment, in the same trial.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – fosgonimeton in Alzheimer's disease, LIFT-AD (NCT04488419)",
+          href: "https://clinicaltrials.gov/study/NCT04488419",
+        },
+      },
+      {
+        text: "Severe depression, significant suicide risk or recent psychosis, in the same trial.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – fosgonimeton in Alzheimer's disease, LIFT-AD (NCT04488419)",
+          href: "https://clinicaltrials.gov/study/NCT04488419",
+        },
+      },
+    ],
     faqs: [
       {
         q: "Did the journal retract the rat study?",
@@ -4387,13 +4488,14 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: C3B_REVIEW, id: "journal-notices", note: "Separated the two journal notices from the independent mouse study. Scoped FDA’s exposure finding to Dihexa acetate." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Listed people that a trial of fosgonimeton, which the body converts to dihexa, excluded for safety reasons. No claim, tier or figure changed." },
     ],
   },
   // ── Mitochondrial peptides, sleep and reproduction (added December 2026) ──
@@ -4671,6 +4773,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "Who should not use humanin. We found no product label or registered trial of humanin that says.",
+        basis: "unresolved",
+        source: "[CITATION NEEDED: a product label or trial record that says who should not use humanin]",
+      },
+    ],
     faqs: [
       {
         q: "Has humanin been tested as a treatment in people?",
@@ -4746,10 +4855,11 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-24",
-    reviewed: "2026-12-24",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       { date: "2026-12-24", id: "human-exposure", note: "Entry added. Checked seven papers and the trial registry. Separated studies of natural humanin levels from experiments that gave humanin or its analog HNG to animals. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Stated that no record we found says who should not use it. No claim, tier or figure changed." },
     ],
   },
   // DSIP: thin and dated evidence. The controlled insomnia studies enrolled 16

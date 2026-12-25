@@ -64,6 +64,12 @@ test("mixed-route entries name the trial each exclusion came from", () => {
   assert.deepEqual(rows("aod-9604").map(r => r.basis), ["unresolved"]);
 });
 
+test("dihexa rows name the related drug that the trial gave", () => {
+  assert.match(rows("dihexa")[0].text, /fosgonimeton, a drug that the body converts to dihexa/);
+  for (const row of rows("dihexa").slice(1)) assert.match(row.text, /in the same trial/);
+  for (const slug of ["kpv", "epithalon", "humanin"]) assert.deepEqual(rows(slug).map(r => r.basis), ["unresolved"]);
+});
+
 test("the basis is stated and an unresolved row has no citation", () => {
   const source = { label: "Record", href: "https://pubmed.ncbi.nlm.nih.gov/1/" };
   const sample: Contraindication[] = [

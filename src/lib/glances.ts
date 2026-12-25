@@ -181,7 +181,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "mots-c",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "observational",
       text: "Researchers measured naturally occurring MOTS-c in 20 adults without giving them the peptide.",
@@ -223,7 +223,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "dihexa",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "preclinical",
       text: "FDA found no human exposure data for drug products containing Dihexa acetate.",
@@ -982,7 +982,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "kpv",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "preclinical",
       text: "Researchers studied inflammation in mice and cultured cells. FDA found no human exposure data for KPV drug products in its review.",
@@ -1023,7 +1023,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "epithalon",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "A study of synthetic Epitalon reported improvements in people with retinitis pigmentosa. It did not test lifespan.",
@@ -1374,7 +1374,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "humanin",
-    reviewedWith: "2026-12-24",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "observational",
       text: "Researchers measured natural humanin in people. No study cited here gave them the peptide.",
