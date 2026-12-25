@@ -148,7 +148,7 @@
   {"id":"jurisdiction-us-503a","wave":6,"kind":"jurisdiction","path":"src/data/jurisdictions/us-503a.ts","leverage":4,"blocked_by":["route-jurisdiction"],"state":"todo"},
   {"id":"jurisdiction-us-503b","wave":6,"kind":"jurisdiction","path":"src/data/jurisdictions/us-503b.ts","leverage":4,"blocked_by":["route-jurisdiction"],"state":"todo"},
   {"id":"jurisdiction-us-bulk-drug-substances","wave":6,"kind":"jurisdiction","path":"src/data/jurisdictions/us-bulk-drug-substances.ts","leverage":4,"blocked_by":["route-jurisdiction"],"state":"todo"},
-  {"id":"jurisdiction-us-import-alert-66-80","wave":6,"kind":"jurisdiction","path":"src/data/jurisdictions/us-import-alert-66-80.ts","leverage":4,"blocked_by":["route-jurisdiction"],"state":"todo"},
+  {"id":"jurisdiction-us-import-alert-66-80","wave":6,"kind":"jurisdiction","path":"src/data/jurisdictions/us-import-alert-66-80.ts","leverage":4,"blocked_by":["route-jurisdiction"],"state":"done"},
   {"id":"jurisdiction-us-customs","wave":6,"kind":"jurisdiction","path":"src/data/jurisdictions/us-customs.ts","leverage":4,"blocked_by":["route-jurisdiction"],"state":"todo"},
   {"id":"jurisdiction-eu","wave":6,"kind":"jurisdiction","path":"src/data/jurisdictions/eu.ts","leverage":4,"blocked_by":["route-jurisdiction"],"state":"todo"},
   {"id":"jurisdiction-uk","wave":6,"kind":"jurisdiction","path":"src/data/jurisdictions/uk.ts","leverage":4,"blocked_by":["route-jurisdiction"],"state":"todo"},
