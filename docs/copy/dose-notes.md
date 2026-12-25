@@ -110,6 +110,17 @@ One short note per record in `data/records.json` → `dose_rows`, shown under th
 | mots-c-39 · Cell culture | A concentration applied to human kidney cells for up to 72 hours. | Any amount a person or animal would take. |
 | mots-c-40 · Mice | A weight-based injected amount given to male mice for 7 days. | A human dose; mouse amounts do not scale directly by weight. |
 
+### SS-31
+
+| Record | Shows | Doesn't show |
+|---|---|---|
+| ss-31-42 · Forzinity · Barth syndrome crossover trial | The daily amount in the Barth syndrome trial described in the FDA label. | That it beat placebo on either primary endpoint. |
+| ss-31-43 · MMPOWER-3 | The daily amount compared with placebo in a phase 3 trial. | That it improved walking distance or fatigue. |
+| ss-31-44 · ReCLAIM-2 | The daily amount compared with placebo in dry macular degeneration. | A benefit on either primary endpoint. |
+| ss-31-45 · PROGRESS-HF · 4 mg arm | One of two daily amounts tested against placebo for four weeks. | That either amount improved heart function. |
+| ss-31-46 · PROGRESS-HF · 40 mg arm | One of two daily amounts tested against placebo for four weeks. | That either amount improved heart function. |
+| ss-31-47 · Aged muscle study | A steady daily amount delivered by pump to mice. | A human dose; mouse amounts do not scale directly by weight. |
+
 ## Data problems found while drafting (please confirm)
 
 1. **Fixed: kpv-38 and mots-c-40 were filed as in-vitro records**, but both studied live mice. On the dosage page they appear under "In vitro" and not "Animal". Both now set `model: "animal"`.
