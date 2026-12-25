@@ -667,6 +667,72 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "Pregnancy, breastfeeding or plans to become pregnant.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – Retatrutide phase 2 (NCT04881760)",
+          href: "https://clinicaltrials.gov/study/NCT04881760",
+        },
+      },
+      {
+        text: "A personal or close family history of medullary thyroid carcinoma or multiple endocrine neoplasia type 2 (MEN 2).",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – Retatrutide phase 2 (NCT04881760)",
+          href: "https://clinicaltrials.gov/study/NCT04881760",
+        },
+      },
+      {
+        text: "A history of pancreatitis, or gallbladder disease with symptoms.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – Retatrutide phase 2 (NCT04881760)",
+          href: "https://clinicaltrials.gov/study/NCT04881760",
+        },
+      },
+      {
+        text: "A heart attack, stroke or hospital stay for heart failure in the previous three months.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – Retatrutide phase 2 (NCT04881760)",
+          href: "https://clinicaltrials.gov/study/NCT04881760",
+        },
+      },
+      {
+        text: "Uncontrolled high blood pressure.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – Retatrutide phase 2 (NCT04881760)",
+          href: "https://clinicaltrials.gov/study/NCT04881760",
+        },
+      },
+      {
+        text: "Reduced kidney function (eGFR below 45), or liver disease other than fatty liver disease.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – Retatrutide phase 2 (NCT04881760)",
+          href: "https://clinicaltrials.gov/study/NCT04881760",
+        },
+      },
+      {
+        text: "Active cancer within the previous five years.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – Retatrutide phase 2 (NCT04881760)",
+          href: "https://clinicaltrials.gov/study/NCT04881760",
+        },
+      },
+      {
+        text: "Major depression or another serious mental illness within the previous two years.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – Retatrutide phase 2 (NCT04881760)",
+          href: "https://clinicaltrials.gov/study/NCT04881760",
+        },
+      },
+    ],
     faqs: [
       {
         q: "What do these results tell us about fertility or sexual function?",
@@ -733,13 +799,14 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Added the published Phase 3 TRIUMPH-1 result (NEJM, 2026) as Tier 1; confirmed no approval in Drugs@FDA." }, { date: DEC_REVIEW, id: "triumph-outcomes", note: "Added the published TRIUMPH-4 knee-osteoarthritis and TRIUMPH-2 sleep-apnea results (NEJM, 2026) as Tier 1 claims, so the entry matches the news desk. Reviewed against those records." },
       { date: HEALTH_REVIEW, note: "Corrected positions 2 and 13 and the Lys17 attachment against Figure 1g. Updated safety, US status and the limits of the trial outcomes." },
       { date: HEALTH_REVIEW, note: "Added TRIUMPH-4 safety denominators, follow-up and separate records for contraceptive exposure and cardiovascular outcomes." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Listed the people that trials excluded for safety reasons. No claim, tier or figure changed." },
     ],
   },
   {
@@ -1411,6 +1478,64 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "Pregnancy or breastfeeding.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – TB-500 Phase 1/2 (NCT07487363)",
+          href: "https://clinicaltrials.gov/study/NCT07487363",
+        },
+      },
+      {
+        text: "An acute coronary syndrome, stroke, mini-stroke or procedure to restore heart blood flow in the previous six months.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – TB-500 Phase 1/2 (NCT07487363)",
+          href: "https://clinicaltrials.gov/study/NCT07487363",
+        },
+      },
+      {
+        text: "Advanced heart failure, or a serious heart rhythm problem that recently needed hospital care.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – TB-500 Phase 1/2 (NCT07487363)",
+          href: "https://clinicaltrials.gov/study/NCT07487363",
+        },
+      },
+      {
+        text: "Severely reduced kidney function (eGFR below 30), or significant liver impairment.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – TB-500 Phase 1/2 (NCT07487363)",
+          href: "https://clinicaltrials.gov/study/NCT07487363",
+        },
+      },
+      {
+        text: "Active cancer that needed systemic treatment within the previous two years.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – TB-500 Phase 1/2 (NCT07487363)",
+          href: "https://clinicaltrials.gov/study/NCT07487363",
+        },
+      },
+      {
+        text: "Autoimmune disease that needs systemic immunosuppression, or long-term systemic corticosteroids.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – TB-500 Phase 1/2 (NCT07487363)",
+          href: "https://clinicaltrials.gov/study/NCT07487363",
+        },
+      },
+      {
+        text: "Known hypersensitivity to peptide medicines or an ingredient in the study product.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – TB-500 Phase 1/2 (NCT07487363)",
+          href: "https://clinicaltrials.gov/study/NCT07487363",
+        },
+      },
+    ],
     faqs: [
       {
         q: "Is TB-500 the same as thymosin β4?",
@@ -1450,8 +1575,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-24",
-    reviewed: "2026-12-24",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -1462,6 +1587,7 @@ export const peptides: Peptide[] = [
       { date: C1A_REVIEW, id: "fragment-evidence", note: "Removed two citations to an unrelated fungal identification paper. Separated the acetylated fragment from its metabolites and the full protein." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-24", note: "Added a rat tendon study of material called TB-500, alone and with BPC-157. The paper does not identify the molecule by sequence. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Listed the people that trials excluded for safety reasons. No claim, tier or figure changed." },
     ],
   },
   {
@@ -2279,6 +2405,56 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "Pregnancy or breastfeeding.",
+        basis: "trial-exclusion",
+        source: {
+          label: "Wu et al., 2025 (BMJ, corrected TESTS trial)",
+          href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11780596/",
+        },
+      },
+      {
+        text: "An organ or bone marrow transplant.",
+        basis: "trial-exclusion",
+        source: {
+          label: "Wu et al., 2025 (BMJ, corrected TESTS trial)",
+          href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11780596/",
+        },
+      },
+      {
+        text: "An autoimmune disease in its acute phase, or glomerulonephritis, a kidney inflammation.",
+        basis: "trial-exclusion",
+        source: {
+          label: "Wu et al., 2025 (BMJ, corrected TESTS trial)",
+          href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11780596/",
+        },
+      },
+      {
+        text: "Blood cancer.",
+        basis: "trial-exclusion",
+        source: {
+          label: "Wu et al., 2025 (BMJ, corrected TESTS trial)",
+          href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11780596/",
+        },
+      },
+      {
+        text: "Radiotherapy, chemotherapy, immunosuppressive drugs or continuous steroid treatment above a set level in the previous 30 days.",
+        basis: "trial-exclusion",
+        source: {
+          label: "Wu et al., 2025 (BMJ, corrected TESTS trial)",
+          href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11780596/",
+        },
+      },
+      {
+        text: "Allergy or intolerance to thymosin alpha-1.",
+        basis: "trial-exclusion",
+        source: {
+          label: "Wu et al., 2025 (BMJ, corrected TESTS trial)",
+          href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11780596/",
+        },
+      },
+    ],
     faqs: [
       {
         q: "Why do the sepsis trials sound different?",
@@ -2324,12 +2500,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA); no centralized EU authorization (EMA register). Approvals in other countries were not individually re-verified." },
       { date: C1A_REVIEW, id: "tests-analysis", note: "Revised the ETASS survival claim and added the corrected TESTS trial. The phase 3 evidence grade describes the trial design, not a demonstrated benefit." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Listed the people that trials excluded for safety reasons. No claim, tier or figure changed." },
     ],
   },
 
@@ -2918,6 +3095,40 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "Pregnancy, breastfeeding or plans to become pregnant.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – Cagrilintide alone, phase 1 (NCT05564104)",
+          href: "https://clinicaltrials.gov/study/NCT05564104",
+        },
+      },
+      {
+        text: "Known or suspected hypersensitivity to cagrilintide or related products.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – Cagrilintide alone, phase 1 (NCT05564104)",
+          href: "https://clinicaltrials.gov/study/NCT05564104",
+        },
+      },
+      {
+        text: "Severely reduced kidney function (eGFR below 30), in a trial of cagrilintide with semaglutide.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – REDEFINE 2, cagrilintide with semaglutide (NCT05394519)",
+          href: "https://clinicaltrials.gov/study/NCT05394519",
+        },
+      },
+      {
+        text: "Uncontrolled and potentially unstable diabetic eye disease, in the same trial of people with type 2 diabetes.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – REDEFINE 2, cagrilintide with semaglutide (NCT05394519)",
+          href: "https://clinicaltrials.gov/study/NCT05394519",
+        },
+      },
+    ],
     faqs: [
       {
         q: "How much did cagrilintide add to semaglutide?",
@@ -2960,14 +3171,15 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Confirmed no approval in Drugs@FDA; noted the December 2025 US filing for CagriSema." },
       { date: HEALTH_REVIEW, note: "Separated single-agent and combination results, quantified gastrointestinal events and clarified what weight outcomes can establish." },
       { date: HEALTH_REVIEW, id: "phase-two-safety", note: "Separated phase 2 safety counts and withdrawals from combination outcomes and off-treatment follow-up." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Listed the people that trials excluded for safety reasons. No claim, tier or figure changed." },
     ],
   },
   {
@@ -4394,6 +4606,48 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "Pregnancy, breastfeeding or trying to become pregnant.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – Kisspeptin in hypothalamic amenorrhea (NCT07224438)",
+          href: "https://clinicaltrials.gov/study/NCT07224438",
+        },
+      },
+      {
+        text: "A history of breast cancer.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – Kisspeptin in hypothalamic amenorrhea (NCT07224438)",
+          href: "https://clinicaltrials.gov/study/NCT07224438",
+        },
+      },
+      {
+        text: "A history of blood clots or a clotting disorder.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – Kisspeptin in hypothalamic amenorrhea (NCT07224438)",
+          href: "https://clinicaltrials.gov/study/NCT07224438",
+        },
+      },
+      {
+        text: "A history of coronary artery disease or stroke.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – Kisspeptin in hypothalamic amenorrhea (NCT07224438)",
+          href: "https://clinicaltrials.gov/study/NCT07224438",
+        },
+      },
+      {
+        text: "Undiagnosed abnormal genital bleeding.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – Kisspeptin in hypothalamic amenorrhea (NCT07224438)",
+          href: "https://clinicaltrials.gov/study/NCT07224438",
+        },
+      },
+    ],
     faqs: [
       {
         q: "Are kisspeptin-10 and kisspeptin-54 interchangeable?",
@@ -4480,10 +4734,11 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-24",
-    reviewed: "2026-12-24",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       { date: "2026-12-24", id: "trial-endpoints", note: "Entry added. Checked eight papers, one registration and the FDA compounding page. Distinguished kisspeptin-54, used in most trials, from kisspeptin-10, named in the FDA listing. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Listed the people that trials excluded for safety reasons. No claim, tier or figure changed." },
     ],
   },
 ];

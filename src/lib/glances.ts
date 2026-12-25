@@ -85,7 +85,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "retatrutide",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "TRIUMPH-1 followed adults with obesity and no diabetes for 80 weeks.",
@@ -474,7 +474,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "cagrilintide",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "A 26-week study tested cagrilintide alone. REDEFINE 1 also tested it with semaglutide over 68 weeks.",
@@ -892,7 +892,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "tb-500",
-    reviewedWith: "2026-12-24",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "unresolved",
       text: "FDA found no human exposure data for products containing this fragment in its compounding review.",
@@ -1145,7 +1145,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "thymosin-alpha-1",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "The phase 3 TESTS trial studied adults with sepsis. Separate studies examined chronic viral hepatitis.",
@@ -1456,7 +1456,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "kisspeptin",
-    reviewedWith: "2026-12-24",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "Small trials enrolled women having IVF, women with absent periods and adults with low sexual desire.",

@@ -3,7 +3,7 @@ import type { Contraindication, Source } from "@/lib/peptides";
 
 const HEADING: Record<Contraindication["basis"], string> = {
   label: "The product label or instructions list these reasons not to use it:",
-  "trial-exclusion": "Trials excluded people for these reasons. Exclusion does not prove harm:",
+  "trial-exclusion": "A trial excluded people for reasons that include these. Exclusion does not prove harm:",
   "reported-harm": "Published reports describe these harms:",
   unresolved: "No record settles these questions:",
 };
@@ -20,7 +20,9 @@ export function Contraindications({ rows, cite }: {
   }
   return (
     <div id="contraindications" className="mb-6 max-w-prose scroll-mt-24 rounded-2xl border border-line bg-surface p-5">
-      <h3 className="font-serif text-xl text-plum">Contraindications</h3>
+      <h3 className="font-serif text-xl text-plum">
+        {rows.every(row => row.basis === "trial-exclusion") ? "Who trials excluded" : "Contraindications"}
+      </h3>
       {[...groups].map(([key, [first, ...rest]]) => (
         <div key={key} className="mt-3">
           <p className="text-ink/85">{HEADING[first.basis]}</p>

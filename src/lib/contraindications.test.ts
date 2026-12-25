@@ -30,6 +30,22 @@ test("rows keep each label's own conditions", () => {
   assert.match(text("semax"), /Pregnancy.*Breastfeeding.*under 18.*Hypersensitivity.*psychiatric.*Anxiety.*seizures/);
 });
 
+test("trial exclusions cite a trial and are never presented as label text", () => {
+  for (const slug of ["retatrutide", "cagrilintide", "thymosin-alpha-1", "kisspeptin", "tb-500"]) {
+    assert.ok(rows(slug).length, slug);
+    for (const row of rows(slug)) {
+      assert.ok(row.basis === "trial-exclusion", slug);
+      assert.match(row.source.href, /clinicaltrials\.gov\/study\/NCT\d{8}$|PMC11780596\/$/);
+    }
+  }
+  // Rows from the combined trial must say cagrilintide was not given alone.
+  for (const row of rows("cagrilintide").filter(r => r.basis !== "unresolved" && r.source.href.endsWith("NCT05394519")))
+    assert.match(row.text, /with semaglutide|same trial/);
+  const title = (slug: string) => renderToStaticMarkup(createElement(Contraindications, { rows: rows(slug), cite: () => null }));
+  assert.match(title("kisspeptin"), /Who trials excluded<\/h3>/);
+  assert.match(title("tesamorelin"), /Contraindications<\/h3>/);
+});
+
 test("the basis is stated and an unresolved row has no citation", () => {
   const source = { label: "Record", href: "https://pubmed.ncbi.nlm.nih.gov/1/" };
   const sample: Contraindication[] = [
