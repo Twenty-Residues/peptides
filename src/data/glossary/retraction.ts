@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const retraction: GlossaryRecord = {
   slug: "retraction",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Retraction",
   aka: [],
   definition: "A journal’s withdrawal of a paper it published.",

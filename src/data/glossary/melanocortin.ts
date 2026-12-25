@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const melanocortin: GlossaryRecord = {
   slug: "melanocortin",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Melanocortin",
   aka: [],
   definition: "One of a family of peptide hormones cut from the same precursor. They act at five receptors.",

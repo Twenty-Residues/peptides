@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const clearance: GlossaryRecord = {
   slug: "clearance",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Clearance",
   aka: ["plasma clearance"],
   definition: "The volume of plasma cleared of a drug in a given time.",

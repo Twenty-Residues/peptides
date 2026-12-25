@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const albuminBinding: GlossaryRecord = {
   slug: "albumin-binding",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Albumin binding",
   aka: [],
   definition: "Attachment of a drug to albumin, the most abundant protein in blood plasma.",

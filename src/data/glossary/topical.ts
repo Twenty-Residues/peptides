@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const topical: GlossaryRecord = {
   slug: "topical",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Topical",
   aka: [],
   definition: "Applied to the skin or another body surface.",

@@ -87,10 +87,19 @@ test("the first result is the page a reader means", () => {
     "/compare/semaglutide-vs-tirzepatide": ["semaglutide vs tirzepatide", "Ozempic vs Zepbound"],
     "/compare/bremelanotide-vs-melanotan-ii": ["mt2 vs pt 141"],
     "/stacks/bpc-157-tb-500": ["wolverine"],
-    "/jurisdictions/us-503a": ["503a"], "/jurisdictions/us-import-alert-66-80": ["import alert"], "/jurisdictions/ca": ["canada"],
+    "/jurisdictions/us-503a": ["us 503a"], "/jurisdictions/us-import-alert-66-80": ["import alert"], "/jurisdictions/ca": ["canada"],
+    // Terms, and questions about them
+    "/glossary/503a": ["503a", "what is 503a"], "/glossary/peptide": ["what is a peptide", "What are peptides?"],
+    "/glossary/half-life": ["half-life", "what's half-life"], "/glossary/glp-1": ["what is glp-1"],
+    "/glossary/certificate-of-analysis": ["coa"], "/glossary/trifluoroacetate": ["tfa"],
+    "/guides/peptide-vs-protein": ["peptide or protein"], "/guides/evidence-tiers": ["evidence tiers"],
     "/compare": ["compare"], "/news": ["news"], "/retractions": ["retractions"],
   };
   for (const [want, queries] of Object.entries(cases)) for (const q of queries) assert.equal(top(q), want, q);
+});
+
+test("a page named by the query is always listed", () => {
+  for (const t of published.glossary) assert.ok(hits(t.term).includes(`/glossary/${t.slug}`), t.term);
 });
 
 test("any one-letter slip in a peptide or brand name still finds it first", () => {

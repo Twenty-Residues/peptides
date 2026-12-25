@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const openLabel: GlossaryRecord = {
   slug: "open-label",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Open-label",
   aka: [],
   definition: "A trial in which participants and researchers know which treatment is given.",

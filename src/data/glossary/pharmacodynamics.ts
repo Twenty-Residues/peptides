@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const pharmacodynamics: GlossaryRecord = {
   slug: "pharmacodynamics",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Pharmacodynamics",
   aka: [],
   definition: "What a drug does to the body, including how the effect changes with concentration.",

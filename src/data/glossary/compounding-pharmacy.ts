@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const compoundingPharmacy: GlossaryRecord = {
   slug: "compounding-pharmacy",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Compounding pharmacy",
   aka: [],
   definition: "A pharmacy that prepares a medicine for a patient instead of dispensing a finished product.",

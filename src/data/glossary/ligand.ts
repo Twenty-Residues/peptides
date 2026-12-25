@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const ligand: GlossaryRecord = {
   slug: "ligand",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Ligand",
   aka: [],
   definition: "Any molecule that binds to a receptor or another protein target.",

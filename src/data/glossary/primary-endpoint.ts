@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const primaryEndpoint: GlossaryRecord = {
   slug: "primary-endpoint",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Primary endpoint",
   aka: ["primary outcome"],
   definition: "The result a trial was mainly designed to test, named in its protocol.",

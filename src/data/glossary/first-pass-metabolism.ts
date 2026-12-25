@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const firstPassMetabolism: GlossaryRecord = {
   slug: "first-pass-metabolism",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "First-pass metabolism",
   aka: ["first-pass effect", "first-pass elimination"],
   definition: "The breakdown of a drug between the place it is given and the general circulation.",

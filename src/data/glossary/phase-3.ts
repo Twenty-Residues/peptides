@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const phase3: GlossaryRecord = {
   slug: "phase-3",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Phase 3",
   aka: ["phase III"],
   definition: "Larger trials that gather the evidence needed to weigh a drug’s benefits against its risks.",

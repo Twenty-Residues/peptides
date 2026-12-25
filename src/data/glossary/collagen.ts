@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const collagen: GlossaryRecord = {
   slug: "collagen",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Collagen",
   aka: [],
   definition: "The main structural protein of skin, tendon, bone and other connective tissue.",

@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const contraindication: GlossaryRecord = {
   slug: "contraindication",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Contraindication",
   aka: [],
   definition: "A situation in which a drug should not be used because the risk clearly outweighs any possible benefit.",

@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const lipidation: GlossaryRecord = {
   slug: "lipidation",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Lipidation",
   aka: [],
   definition: "Attaching a fatty group to a peptide or protein.",

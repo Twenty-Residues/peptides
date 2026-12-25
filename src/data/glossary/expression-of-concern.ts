@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const expressionOfConcern: GlossaryRecord = {
   slug: "expression-of-concern",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Expression of concern",
   aka: ["notice of concern"],
   definition: "A journal’s warning that a paper may have a serious problem.",

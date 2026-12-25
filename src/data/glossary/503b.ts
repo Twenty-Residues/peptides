@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const section503b: GlossaryRecord = {
   slug: "503b",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "503B",
   aka: ["section 503B", "outsourcing facility"],
   definition: "The section of US law that covers outsourcing facilities, which compound sterile drugs under federal registration.",

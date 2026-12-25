@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const importAlert: GlossaryRecord = {
   slug: "import-alert",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Import alert",
   aka: [],
   definition: "An FDA notice that certain products can be held at the US border without being examined first.",

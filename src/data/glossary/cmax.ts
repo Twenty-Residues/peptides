@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const cmax: GlossaryRecord = {
   slug: "cmax",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Cmax",
   aka: ["peak concentration", "maximum concentration"],
   definition: "The highest concentration a drug reaches in the blood after it is given.",

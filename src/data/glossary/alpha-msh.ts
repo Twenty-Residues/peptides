@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const alphaMsh: GlossaryRecord = {
   slug: "alpha-msh",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Alpha-MSH",
   aka: ["α-MSH", "alpha-melanocyte-stimulating hormone"],
   definition: "A melanocortin hormone that signals pigment cells to make melanin.",

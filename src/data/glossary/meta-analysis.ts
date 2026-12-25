@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const metaAnalysis: GlossaryRecord = {
   slug: "meta-analysis",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Meta-analysis",
   aka: [],
   definition: "A calculation that combines the results of several studies into one estimate.",

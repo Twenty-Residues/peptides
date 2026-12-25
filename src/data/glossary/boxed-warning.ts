@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const boxedWarning: GlossaryRecord = {
   slug: "boxed-warning",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Boxed warning",
   aka: ["black box warning"],
   definition: "The most prominent warning on a US drug label, set inside a box.",

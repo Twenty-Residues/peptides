@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const peptide: GlossaryRecord = {
   slug: "peptide",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Peptide",
   aka: [],
   definition: "A chain of amino acids joined by peptide bonds, usually shorter than a protein.",

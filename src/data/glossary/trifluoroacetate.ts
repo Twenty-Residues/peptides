@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const trifluoroacetate: GlossaryRecord = {
   slug: "trifluoroacetate",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Trifluoroacetate",
   aka: ["TFA", "TFA salt"],
   definition: "A partner ion left in many synthetic peptides by the acid used to purify them.",

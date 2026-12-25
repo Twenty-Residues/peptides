@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const protein: GlossaryRecord = {
   slug: "protein",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Protein",
   aka: [],
   definition: "A long chain of amino acids with a specific sequence, usually folded into a defined shape.",

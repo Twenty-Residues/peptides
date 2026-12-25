@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const bioavailability: GlossaryRecord = {
   slug: "bioavailability",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Bioavailability",
   aka: [],
   definition: "The share of a drug that reaches the general circulation.",

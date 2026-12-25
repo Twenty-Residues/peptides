@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const residue: GlossaryRecord = {
   slug: "residue",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Residue",
   aka: ["amino-acid residue"],
   definition: "What remains of an amino acid once it has joined a chain.",

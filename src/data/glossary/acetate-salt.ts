@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const acetateSalt: GlossaryRecord = {
   slug: "acetate-salt",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Acetate salt",
   aka: ["peptide acetate"],
   definition: "A peptide paired with acetate ions.",

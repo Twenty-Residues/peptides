@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glucagonReceptor: GlossaryRecord = {
   slug: "glucagon-receptor",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Glucagon receptor",
   aka: [],
   definition: "The receptor for glucagon, a pancreatic hormone that prompts the liver to release glucose.",

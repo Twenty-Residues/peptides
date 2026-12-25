@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const peptideBond: GlossaryRecord = {
   slug: "peptide-bond",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Peptide bond",
   aka: ["amide bond"],
   definition: "The amide bond that links one amino acid to the next.",

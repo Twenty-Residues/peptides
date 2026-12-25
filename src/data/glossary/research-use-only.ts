@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const researchUseOnly: GlossaryRecord = {
   slug: "research-use-only",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Research use only",
   aka: ["RUO"],
   definition: "A label statement that a product is meant for laboratory work, not for use in people.",

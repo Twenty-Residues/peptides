@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const volumeOfDistribution: GlossaryRecord = {
   slug: "volume-of-distribution",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Volume of distribution",
   aka: [],
   definition: "The volume a drug would need to fill to match the concentration measured in the blood.",

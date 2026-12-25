@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const surrogateEndpoint: GlossaryRecord = {
   slug: "surrogate-endpoint",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Surrogate endpoint",
   aka: ["surrogate outcome"],
   definition: "A stand-in measure, such as a lab value, used in place of how people feel, function or survive.",

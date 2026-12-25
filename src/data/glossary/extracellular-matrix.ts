@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const extracellularMatrix: GlossaryRecord = {
   slug: "extracellular-matrix",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Extracellular matrix",
   aka: ["ECM"],
   definition: "The network of proteins and sugars that surrounds cells and gives tissue its structure.",

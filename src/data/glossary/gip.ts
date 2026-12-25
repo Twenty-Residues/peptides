@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const gip: GlossaryRecord = {
   slug: "gip",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "GIP",
   aka: ["glucose-dependent insulinotropic polypeptide"],
   definition: "A gut hormone released after eating that raises insulin release when glucose is high.",

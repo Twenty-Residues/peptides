@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const prohormone: GlossaryRecord = {
   slug: "prohormone",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Prohormone",
   aka: ["hormone precursor"],
   definition: "A larger precursor that the body cuts to release an active hormone.",

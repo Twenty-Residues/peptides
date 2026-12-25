@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const certificateOfAnalysis: GlossaryRecord = {
   slug: "certificate-of-analysis",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Certificate of analysis",
   aka: ["COA"],
   definition: "A document reporting test results for one batch of a product.",

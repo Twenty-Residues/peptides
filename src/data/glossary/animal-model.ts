@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const animalModel: GlossaryRecord = {
   slug: "animal-model",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Animal model",
   aka: [],
   definition: "An animal, often a mouse or rat, used to stand in for a human condition.",

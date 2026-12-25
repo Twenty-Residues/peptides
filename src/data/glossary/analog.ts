@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const analog: GlossaryRecord = {
   slug: "analog",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Analog",
   aka: ["analogue"],
   definition: "A molecule built to resemble another, with deliberate changes.",

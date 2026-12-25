@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const nfKb: GlossaryRecord = {
   slug: "nf-kb",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "NF-κB",
   aka: ["nuclear factor kappa B"],
   definition: "A protein complex that switches on genes involved in inflammation and immune defense.",

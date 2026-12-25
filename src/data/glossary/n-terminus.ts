@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const nTerminus: GlossaryRecord = {
   slug: "n-terminus",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "N-terminus",
   aka: ["N-terminal"],
   definition: "The end of a peptide chain whose amino group is not joined to another amino acid.",

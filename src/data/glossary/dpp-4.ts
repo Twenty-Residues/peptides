@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const dpp4: GlossaryRecord = {
   slug: "dpp-4",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "DPP-4",
   aka: ["DPP4", "dipeptidyl peptidase-4"],
   definition: "An enzyme that cuts certain peptides near the N-terminus, including GLP-1.",

@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const partialAgonist: GlossaryRecord = {
   slug: "partial-agonist",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Partial agonist",
   aka: [],
   definition: "A molecule that activates a receptor but cannot produce the full response, even at high concentrations.",

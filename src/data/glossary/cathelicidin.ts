@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const cathelicidin: GlossaryRecord = {
   slug: "cathelicidin",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Cathelicidin",
   aka: [],
   definition: "One of a family of antimicrobial peptides released from a larger precursor protein.",

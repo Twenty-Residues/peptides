@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const secondaryEndpoint: GlossaryRecord = {
   slug: "secondary-endpoint",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Secondary endpoint",
   aka: ["secondary outcome"],
   definition: "A result a trial planned to measure, but ranked below the primary one.",

@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const doubleBlind: GlossaryRecord = {
   slug: "double-blind",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Double-blind",
   aka: [],
   definition: "A trial in which the participants and the people treating them do not know who got what.",

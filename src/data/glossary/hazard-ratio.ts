@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const hazardRatio: GlossaryRecord = {
   slug: "hazard-ratio",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Hazard ratio",
   aka: [],
   definition: "A comparison of how quickly events happen in two groups over the course of a study.",

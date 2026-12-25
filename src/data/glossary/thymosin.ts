@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const thymosin: GlossaryRecord = {
   slug: "thymosin",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Thymosin",
   aka: [],
   definition: "A name shared by several peptides first found in extracts of the thymus gland.",

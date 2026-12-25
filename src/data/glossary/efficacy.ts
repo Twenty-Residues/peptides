@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const efficacy: GlossaryRecord = {
   slug: "efficacy",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Efficacy",
   aka: [],
   definition: "The largest response a drug can produce at its target, or how well it performs in a trial.",

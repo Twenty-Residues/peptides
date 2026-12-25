@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const subcutaneous: GlossaryRecord = {
   slug: "subcutaneous",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Subcutaneous",
   aka: [],
   definition: "Into the layer of tissue beneath the skin.",
