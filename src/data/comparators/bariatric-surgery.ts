@@ -21,7 +21,7 @@ export const bariatricSurgery: ComparatorRecord = {
   description: "Bariatric surgery is a group of operations on the stomach or gut that treat obesity. Results differ between operations.",
   compounds: ["semaglutide"],
   topics: ["Weight management", "Glycemic control", "Cardiovascular outcomes"],
-  hook: [{ text: "Surgery took off more weight than GLP-1 drugs in patient records.", source: barrett }],
+  hook: [{ text: "Patient records show more weight loss after surgery than on GLP-1 drugs.", source: barrett }],
   summary: [
     { text: "In US medical records, people lost more weight after surgery than on GLP-1 drugs, the class that includes semaglutide.", source: barrett },
     { text: "Those patients were not assigned at random, and the drug group mixed six medicines.", source: barrett },
