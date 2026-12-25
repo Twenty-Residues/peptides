@@ -219,7 +219,7 @@
   {"id":"dosage-humanin","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"done"},
   {"id":"dosage-bpc-157","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"done"},
   {"id":"dosage-cjc-1295","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"done"},
-  {"id":"dosage-dihexa","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"todo","note":"No numeric row passes review. The page already carries a sourced coverage note, so it is not empty."},
+  {"id":"dosage-dihexa","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"done","note":"No row passes review. The page names the records that would fill it, so it stays indexed."},
   {"id":"dosage-epithalon","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"done"},
   {"id":"dosage-ghk-cu","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"done"},
   {"id":"dosage-ghrp-2","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"done"},

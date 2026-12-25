@@ -79,24 +79,43 @@ const reviews: Record<string, [keyof typeof states, string, string]> = {
   dihexa: ["none", "34827486", "The mouse study describes both intragastric and intraperitoneal administration in its methods. The route remains unresolved, so the table omits these arms. The study measured spatial learning in an Alzheimer’s disease model."],
 };
 
+// For an entry with no eligible human row: the record that would fill the table.
+const needed: Record<string, string> = {
+  "aod-9604": "The 24-week oral trial enrolled people, but we have not verified its arms and amounts against a primary efficacy report. That report would fill this table.",
+  "cjc-1295": "The two 2006 trials were randomized. Their full report would fill this table if it matches each amount to its schedule. We have read only the abstract.",
+  "bpc-157": "The registered hamstring trial assigns people at random. Its results would fill this table if they state the amount, route and schedule for each group.",
+  "tb-500": "Results from the registered cardiovascular trial would fill this table, because it assigns people at random and tests the fragment. Results for full-length thymosin beta-4 would not count.",
+  "ghk-cu": "A report of the laser resurfacing study that states the strength of GHK-Cu applied would fill this table. So would results from the registered wound gel trial.",
+  kpv: "No study cited here gave KPV to people. The first randomized trial to name a route, an amount and a schedule would be the first row.",
+  "mots-c": "Results from MOTS-MET would fill this table once posted. The trial assigns people at random, and the report would need to give the amount each group received.",
+  epithalon: "The full retinal study would fill this table if it shows random assignment and states an amount and a schedule. Studies of Epithalamin cannot, because it is a different preparation.",
+  selank: "The 62-person anxiety trial would fill this table if its full Russian report states the amount and schedule. We have read only the English abstract.",
+  semax: "The stroke rehabilitation study would fill this table if its full report confirms random assignment and gives the amount for each group.",
+  humanin: "No study cited here gave humanin to people. Measuring the natural level in blood does not count. A randomized trial that administers the peptide would be needed.",
+  dsip: "The 1992 insomnia study reports an amount, but its abstract does not say how patients were assigned. The full paper would fill this table if assignment was random.",
+  dihexa: "No study cited here gave Dihexa to people, so a first human trial would have to run and report. The animal table is empty too. It needs a paper that states one route and one amount, and that carries no journal notice.",
+};
+
 export function coverage(slug: string) {
   const [status, key, note] = reviews[slug] ?? [];
   const p = peptides.find(p => p.slug === slug);
   if (!p || !key) throw new Error(slug + ": missing coverage citation");
   const sources = [...p.claims, p.regulatory].flatMap(row => row?.source ? [row.source] : []);
   const reference = requireSource(sources, key, slug);
-  return { status, note, reference };
+  return { status, note, reference, needed: needed[slug] ?? null };
 }
 
 export function checkCoverage(data: Data) {
   checkSimilarity(peptides.map(({ slug }) => {
-    const { note, status } = coverage(slug);
+    const { note, status, needed } = coverage(slug);
     const { groups, formulations } = studies(data, slug);
     if ((status === "none" && groups.human.length) ||
         (status === "established" && !groups.human.some(row => row.tier === 1)))
       throw new Error(slug + ": inconsistent human coverage");
+    if (!needed === !groups.human.length)
+      throw new Error(slug + ": an empty human table needs a note on what would fill it, and only an empty one");
     const rows = Object.values(groups).flat().map(r =>
       [r.study, r.population, r.route, amount(r), r.frequency, r.duration].join(" "));
-    return { slug, body: [note, ...rows, ...formulations.map(f => f.notes)].join(" ") };
+    return { slug, body: [note, needed, ...rows, ...formulations.map(f => f.notes)].join(" ") };
   }));
 }
