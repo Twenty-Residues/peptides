@@ -3305,11 +3305,11 @@ export const peptides: Peptide[] = [
   {
     slug: "cagrilintide",
     name: "Cagrilintide",
-    aka: ["NN9838", "CagriSema (with semaglutide)"],
+    aka: ["NN9838", "CagriSema (with semaglutide)", "Glemway (with semaglutide)"],
     class: "Long-acting amylin analog",
-    hook: "Cagrilintide alone and with semaglutide have separate weight-loss results.",
+    hook: "FDA-approved only in combination with semaglutide, not alone.",
     summary:
-      "In phase 2, participants taking cagrilintide alone lost 6.0% to 10.8% of body weight on average over 26 weeks. The 20.4% mean loss in REDEFINE 1 came from the combination with semaglutide over 68 weeks. Cagrilintide is an investigational analog of amylin, a hormone involved in fullness.",
+      "In phase 2, participants taking cagrilintide alone lost 6.0% to 10.8% of body weight on average over 26 weeks. The 20.4% mean loss in REDEFINE 1 came from the combination with semaglutide over 68 weeks. FDA approved that combination as Glemway in December 2026. No FDA-approved product contains cagrilintide alone. Cagrilintide is an analog of amylin, a hormone involved in fullness.",
     mechanism:
       "The pancreas releases amylin alongside insulin. Cagrilintide mimics amylin signals involved in fullness. Semaglutide acts at the GLP-1 receptor. Trials with separate treatment groups can measure what each contributes.",
     sequence: {
@@ -3321,14 +3321,43 @@ export const peptides: Peptide[] = [
       },
     },
     regulatory: {
-      status: "research-only",
-      detail: "Cagrilintide remains investigational in the US. REDEFINE 1 studied cagrilintide alone and in combination with semaglutide.",
+      status: "approved",
+      detail:
+        "FDA approved cagrilintide only in combination with semaglutide, as Glemway, on December 17, 2026. The label covers long-term weight reduction, with diet and physical activity, in adults with obesity or with overweight and a weight-related condition. It says an effect on major cardiovascular events has not been established for the combination. Cagrilintide alone is not approved.",
       source: {
-        label: "ClinicalTrials.gov – REDEFINE 1",
-        href: "https://clinicaltrials.gov/study/NCT05567796",
+        label: "FDA label – Glemway, 2026 (DailyMed)",
+        href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74b84f50-f8c6-43f9-97a0-5e3f83b4990e",
       },
     },
     safety: [
+      {
+        text: "The Glemway label carries a boxed warning about thyroid C-cell tumors. Semaglutide caused them in mice and rats. Whether Glemway causes them in people is unknown. Cagrilintide did not cause cancer in a two-year mouse study.",
+        source: {
+          label: "FDA label – Glemway, 2026 (DailyMed)",
+          href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74b84f50-f8c6-43f9-97a0-5e3f83b4990e",
+        },
+      },
+      {
+        text: "Across the two weight-loss trials in the Glemway label, 7% of participants on the combination stopped treatment because of adverse reactions versus 3% on placebo. The label also warns of severe gastrointestinal reactions, kidney injury from fluid loss, gallbladder disease and pancreatitis.",
+        source: {
+          label: "FDA label – Glemway, 2026 (DailyMed)",
+          href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74b84f50-f8c6-43f9-97a0-5e3f83b4990e",
+        },
+      },
+      {
+        text: "The Glemway label tells women to stop at least two months before a planned pregnancy. Cagrilintide given alone to pregnant animals was followed by skull and facial abnormalities in mice and skeletal abnormalities in dogs. The mothers also lost weight. Human data cannot establish the risk.",
+        source: {
+          label: "FDA label – Glemway, 2026 (DailyMed)",
+          href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74b84f50-f8c6-43f9-97a0-5e3f83b4990e",
+        },
+      },
+      {
+        text: "Glemway had no apparent effect on stomach emptying at steady state, and neither did cagrilintide given alone. The label says an effect on the absorption of oral medicines cannot be ruled out when treatment starts.",
+        source: {
+          label: "FDA label – Glemway, 2026 (DailyMed)",
+          href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74b84f50-f8c6-43f9-97a0-5e3f83b4990e",
+        },
+      },
       {
         text: "In the 26-week phase 2 trial, 41% to 63% of participants receiving cagrilintide reported gastrointestinal events versus 32% on placebo. Nausea affected 20% to 47% versus 18%. Injection-site reactions were also common.",
         source: {
@@ -3374,6 +3403,30 @@ export const peptides: Peptide[] = [
     ],
     contraindications: [
       {
+        text: "For Glemway: a personal or family history of medullary thyroid carcinoma, a rare thyroid cancer.",
+        basis: "label",
+        source: {
+          label: "FDA label – Glemway, 2026 (DailyMed)",
+          href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74b84f50-f8c6-43f9-97a0-5e3f83b4990e",
+        },
+      },
+      {
+        text: "For Glemway: multiple endocrine neoplasia type 2 (MEN 2), an inherited condition that raises the risk of that cancer.",
+        basis: "label",
+        source: {
+          label: "FDA label – Glemway, 2026 (DailyMed)",
+          href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74b84f50-f8c6-43f9-97a0-5e3f83b4990e",
+        },
+      },
+      {
+        text: "For Glemway: a serious allergic reaction to semaglutide, cagrilintide or another ingredient.",
+        basis: "label",
+        source: {
+          label: "FDA label – Glemway, 2026 (DailyMed)",
+          href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74b84f50-f8c6-43f9-97a0-5e3f83b4990e",
+        },
+      },
+      {
         text: "Pregnancy, breastfeeding or plans to become pregnant.",
         basis: "trial-exclusion",
         source: {
@@ -3408,19 +3461,23 @@ export const peptides: Peptide[] = [
     ],
     faqs: [
       {
+        q: "Is cagrilintide FDA-approved?",
+        a: "Only in combination with semaglutide. FDA approved the combination as Glemway on December 17, 2026. No FDA-approved product contains cagrilintide alone. The label does not apply to cagrilintide sold as a research chemical.",
+      },
+      {
         q: "How much did cagrilintide add to semaglutide?",
-        a: "REDEFINE 1 assigned 2,108 people to both drugs, 302 to semaglutide alone, 302 to cagrilintide alone and 705 to placebo. The 20.4% and 3.0% figures compare the combination with placebo regardless of adherence. They cannot tell us how much cagrilintide added to semaglutide. The 26-week study estimated weight loss assuming continued treatment.",
+        a: "REDEFINE 1 assigned 2,108 people to both drugs, 302 to semaglutide alone, 302 to cagrilintide alone and 705 to placebo. The 20.4% and 3.0% figures compare the combination with placebo regardless of adherence. The Glemway label compares the groups directly, regardless of treatment discontinuation. Mean weight change was −20.4% with the combination, −14.9% with semaglutide alone, −11.3% with cagrilintide alone and −2.8% with placebo. The combination group lost 5.5 percentage points more than the semaglutide group (95% CI 4.3 to 6.7). The 26-week study estimated weight loss assuming continued treatment.",
       },
       {
         q: "Do the results in women show a fertility benefit?",
-        a: "A change in body weight does not measure ovulation, fertility or sexual desire. The reported weight outcomes also cannot establish safety during pregnancy or breastfeeding. Semaglutide labeling cannot establish reproductive risks for cagrilintide alone.",
+        a: "A change in body weight does not measure ovulation, fertility or sexual desire. The reported weight outcomes also cannot establish safety during pregnancy or breastfeeding. The Glemway label reports fetal abnormalities in animals given either drug. It says human data are insufficient to establish the risk.",
       },
     ],
     openQuestions: [
       "How does weight maintenance compare between cagrilintide alone and the combination beyond 68 weeks?",
-      "How often do gastrointestinal symptoms lead participants to stop each treatment?",
+      "How often do gastrointestinal symptoms lead participants to stop cagrilintide when it is given alone?",
     ],
-    tags: ["metabolic", "amylin", "investigational"],
+    tags: ["metabolic", "amylin", "approved"],
     claims: [
       {
         text: "Produced 6.0% to 10.8% mean weight loss across doses vs 3.0% on placebo over 26 weeks, with 10.8% at the top dose versus 9.0% with liraglutide (phase 2, trial product estimate).",
@@ -3439,12 +3496,12 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "The REDEFINE 1 registry describes a phase 3 study of investigational treatments.",
+        text: "FDA approved cagrilintide with semaglutide, as Glemway, for long-term weight reduction in adults with obesity or with overweight and a weight-related condition. Cagrilintide alone is not approved.",
         tier: 1,
         kind: "regulatory",
         source: {
-          label: "ClinicalTrials.gov – REDEFINE 1",
-          href: "https://clinicaltrials.gov/study/NCT05567796",
+          label: "FDA label – Glemway, 2026 (DailyMed)",
+          href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74b84f50-f8c6-43f9-97a0-5e3f83b4990e",
         },
       },
     ],

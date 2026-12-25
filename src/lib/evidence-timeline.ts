@@ -1,4 +1,4 @@
-import { requireSource, sourceId } from "../../data/sources";
+import { GLEMWAY, requireSource, sourceId } from "../../data/sources";
 import { selections } from "./evidence-history";
 import { monographReferences } from "./monograph-references";
 import type { Peptide } from "./peptides";
@@ -17,7 +17,7 @@ const dates = {
   "16996037": "2006", "29798983": "2018",
   "35658024": "2022", "38078870": "2024", "217806": "2026-08", "215866": "2026-08",
   "26132939": "2015", "27295427": "2016", "28237263": "2017", "206321": "2026-02",
-  "34798060": "2021", "40544433": "2025",
+  "34798060": "2021", "40544433": "2025", [GLEMWAY]: "2026-12",
   "26132941": "2015", "210797": "2024-08",
   "022505s018": "2024-02", "022505s020": "2025-03",
   "37366315": "2023-06", "42814954": "2026-09", "42904878": "2026-10", "43001755": "2026-11",
@@ -153,6 +153,9 @@ export const timelines: Partial<Record<string, Event[]>> = {
     { source: "40544433", kind: "Phase 3", title: "REDEFINE 1 tested the combination",
       excerpt: "Combined with semaglutide (CagriSema), produced 20.4% mean weight loss",
       text: "At 68 weeks, average weight loss was 20.4% with cagrilintide plus semaglutide and 3.0% with placebo. This comparison cannot isolate the effect of cagrilintide." },
+    { source: GLEMWAY, kind: "US label", title: "Approval of the combination",
+      safetyExcerpt: "7% of participants on the combination stopped treatment because of adverse reactions versus 3% on placebo",
+      text: "FDA approved cagrilintide with semaglutide as Glemway. Cagrilintide alone is not approved. In the label's two weight-loss trials, 7% stopped because of adverse reactions versus 3% on placebo." },
   ],
   afamelanotide: [
     { source: "26132941", kind: "Clinical trials", title: "Time in sunlight without pain",

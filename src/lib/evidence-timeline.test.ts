@@ -10,7 +10,7 @@ test("all 32 timelines retain their editorial archives", () => {
     "ll-37": ["2021", "2023"],
     tirzepatide: ["2022", "2024", "2026-08", "2026-08"],
     liraglutide: ["2015", "2016", "2017", "2026-02"],
-    cagrilintide: ["2021", "2025"],
+    cagrilintide: ["2021", "2025", "2026-12"],
     afamelanotide: ["2015", "2024-08"],
     tesamorelin: ["2024-02", "2025-03"],
     retatrutide: ["2023-06", "2026-09", "2026-10", "2026-11"],
@@ -224,7 +224,7 @@ test("E2C1 keeps trials and product-specific label revisions distinct after reor
   for (const [slug, ids] of Object.entries({
     tirzepatide: ["35658024", "38078870", "217806Orig1s041correctedlbl.pdf", "215866s044s045lbl.pdf"],
     liraglutide: ["26132939", "27295427", "28237263", "206321Orig1s024lbl.pdf"],
-    cagrilintide: ["34798060", "40544433"],
+    cagrilintide: ["34798060", "40544433", "drugInfo.cfm?setid=74b84f50-f8c6-43f9-97a0-5e3f83b4990e"],
     afamelanotide: ["26132941", "210797s007lbl.pdf"],
     tesamorelin: ["022505s018lbl.pdf", "022505s020lbl.pdf"],
   })) {

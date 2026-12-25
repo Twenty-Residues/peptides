@@ -1117,7 +1117,7 @@ export const news: NewsStory[] = [
       "If the same label shows the largest average weight change yet approved for a peptide combination and also an adverse-reaction dropout rate more than double placebo's, which of those two numbers should a prescriber lead with, and who gets to decide?",
     compounds: ["cagrilintide", "semaglutide"],
     newsReflected: {
-      cagrilintide: "Approval of a branded combination; earlier cagrilintide entries cite the same trials as sponsor results, and this story adds the label's figures.",
+      cagrilintide: "The cagrilintide entry records the approval, the label's contraindications and its group comparisons.",
       semaglutide: "Approval of a semaglutide combination product; the semaglutide entry makes no claim about the combination.",
     },
     sources: [

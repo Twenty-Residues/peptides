@@ -1,5 +1,5 @@
 import type { ReviewDates } from "../src/lib/review";
-import { FORZINITY } from "./sources";
+import { FORZINITY, GLEMWAY } from "./sources";
 
 // These describe research questions, including mechanistic endpoints. They
 // do not imply the same clinical indication or a positive trial result.
@@ -131,10 +131,14 @@ const authored: (Pair & Record<Field, Passage>)[] = [
     hook: [cite("REDEFINE 1 included each component separately.", "40544433")],
     summary: [cite("REDEFINE 1 enrolled 3,417 adults and included semaglutide alone, cagrilintide alone, the combination and placebo. Most participants received the combination. Its reported 20.4% mean weight reduction belongs to that combined arm. Assigning the whole change to either component would erase the central distinction in the trial design.", "40544433")],
     mechanism: [cite("Semaglutide stimulates the GLP-1 receptor, while cagrilintide is a long-acting analogue of the satiety hormone amylin.", "215256", "34798060")],
-    combination: [cite("REDEFINE 1 directly studied the combination for 68 weeks. The placebo comparison cannot tell us how much of the change each component caused.", "40544433")],
+    combination: [
+      cite("REDEFINE 1 directly studied the combination for 68 weeks.", "40544433"),
+      cite("FDA approved the combination, as Glemway, but not cagrilintide alone.", GLEMWAY),
+      cite("The Glemway label compares the groups: mean weight change was −20.4% with both drugs, −14.9% with semaglutide alone and −11.3% with cagrilintide alone.", GLEMWAY),
+    ],
     focusA: [cite("STEP 1 isolates semaglutide in a placebo-controlled study of 1,961 adults without diabetes.", "33567185")],
     focusB: [cite("The cagrilintide dose-finding study compared 5 active amounts over 26 weeks and included a liraglutide arm.", "34798060")],
-    records: ["40544433", "33567185", "34798060", "215256"],
+    records: ["40544433", GLEMWAY, "33567185", "34798060", "215256"],
   },
   {
     pair: ["liraglutide", "cagrilintide"],

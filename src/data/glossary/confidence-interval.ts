@@ -15,6 +15,6 @@ export const confidenceInterval: GlossaryRecord = {
   sources: [
     { label: "Greenland et al., 2016 (P values and intervals)", href: "https://pubmed.ncbi.nlm.nih.gov/27209009/" },
   ],
-  compounds: ["thymosin-alpha-1"],
+  compounds: ["thymosin-alpha-1", "cagrilintide"],
   related: [],
 };

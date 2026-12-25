@@ -15,6 +15,6 @@ export const boxedWarning: GlossaryRecord = {
   sources: [
     { label: "21 CFR 201.57 (prescription drug labeling)", href: "https://www.govinfo.gov/link/cfr/21/201?sectionnum=57&year=mostrecent" },
   ],
-  compounds: ["semaglutide", "tirzepatide", "liraglutide"],
+  compounds: ["semaglutide", "tirzepatide", "liraglutide", "cagrilintide"],
   related: [],
 };

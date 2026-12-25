@@ -15,6 +15,6 @@ export const steadyState: GlossaryRecord = {
   sources: [
     { label: "Wadhwa and Cascella, StatPearls (steady state)", href: "https://pubmed.ncbi.nlm.nih.gov/31985925/" },
   ],
-  compounds: [],
+  compounds: ["cagrilintide"],
   related: ["half-life", "clearance"],
 };
