@@ -443,7 +443,7 @@ const authored: (Pair & Record<Field, Passage>)[] = [
       cite("Researchers have tested both peptides against microbes and for effects on inflammation.", "10670585", "18061177", "16716248"),
       cite("Only LL-37 has reached trials in people, and the larger one found no overall advantage for healing leg ulcers.", "34687253", "certain-bulk-drug-substances-use-compounding"),
       cite("KPV’s evidence comes from cells and mice.", "18061177", "10670585"),
-      cite("When a second group repeated the yeast experiment, it found at most a mild effect.", "19092131"),
+      cite("A second group repeated a test against yeast and found at most a mild effect.", "19092131"),
       cite("Killing microbes in a dish does not show that either peptide treats an infection.", "10670585", "16716248"),
     ],
     mechanism: [

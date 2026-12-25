@@ -607,7 +607,7 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
         second: fromCatalog("dihexa", "40312093"),
       },
       {
-        aspect: "Negative results",
+        aspect: "Limits and negative results",
         a: "The stroke study’s abstract reports a correlation, not proof of benefit.",
         b: "No protection in a rat model of Huntington’s disease.",
         source: fromCatalog("semax", "29798983"),
