@@ -806,7 +806,7 @@ export const peptides: Peptide[] = [
       { date: HEALTH_REVIEW, note: "Corrected positions 2 and 13 and the Lys17 attachment against Figure 1g. Updated safety, US status and the limits of the trial outcomes." },
       { date: HEALTH_REVIEW, note: "Added TRIUMPH-4 safety denominators, follow-up and separate records for contraceptive exposure and cardiovascular outcomes." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed the people that trials excluded for safety reasons. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed the people that trials excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -1587,7 +1587,7 @@ export const peptides: Peptide[] = [
       { date: C1A_REVIEW, id: "fragment-evidence", note: "Removed two citations to an unrelated fungal identification paper. Separated the acetylated fragment from its metabolites and the full protein." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-24", note: "Added a rat tendon study of material called TB-500, alone and with BPC-157. The paper does not identify the molecule by sequence. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed the people that trials excluded for safety reasons. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed the people that trials excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -2506,7 +2506,7 @@ export const peptides: Peptide[] = [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA); no centralized EU authorization (EMA register). Approvals in other countries were not individually re-verified." },
       { date: C1A_REVIEW, id: "tests-analysis", note: "Revised the ETASS survival claim and added the corrected TESTS trial. The phase 3 evidence grade describes the trial design, not a demonstrated benefit." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed the people that trials excluded for safety reasons. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed the people that trials excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
 
@@ -3179,7 +3179,7 @@ export const peptides: Peptide[] = [
       { date: HEALTH_REVIEW, note: "Separated single-agent and combination results, quantified gastrointestinal events and clarified what weight outcomes can establish." },
       { date: HEALTH_REVIEW, id: "phase-two-safety", note: "Separated phase 2 safety counts and withdrawals from combination outcomes and off-treatment follow-up." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed the people that trials excluded for safety reasons. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed the people that trials excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -4738,7 +4738,7 @@ export const peptides: Peptide[] = [
     reviewed: "2026-12-25",
     changelog: [
       { date: "2026-12-24", id: "trial-endpoints", note: "Entry added. Checked eight papers, one registration and the FDA compounding page. Distinguished kisspeptin-54, used in most trials, from kisspeptin-10, named in the FDA listing. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed the people that trials excluded for safety reasons. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed the people that trials excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
 ];
