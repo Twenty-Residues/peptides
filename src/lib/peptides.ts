@@ -2113,6 +2113,64 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "Pregnancy.",
+        basis: "label",
+        source: {
+          label: "Russian product instructions – Semax 1% nasal drops",
+          href: "https://semax.ru/upload/iblock/fcd/fcd41345266f1ee84ac10364c17c904e.pdf",
+        },
+      },
+      {
+        text: "Breastfeeding.",
+        basis: "label",
+        source: {
+          label: "Russian product instructions – Semax 1% nasal drops",
+          href: "https://semax.ru/upload/iblock/fcd/fcd41345266f1ee84ac10364c17c904e.pdf",
+        },
+      },
+      {
+        text: "Age under 18.",
+        basis: "label",
+        source: {
+          label: "Russian product instructions – Semax 1% nasal drops",
+          href: "https://semax.ru/upload/iblock/fcd/fcd41345266f1ee84ac10364c17c904e.pdf",
+        },
+      },
+      {
+        text: "Hypersensitivity to any ingredient in the product.",
+        basis: "label",
+        source: {
+          label: "Russian product instructions – Semax 1% nasal drops",
+          href: "https://semax.ru/upload/iblock/fcd/fcd41345266f1ee84ac10364c17c904e.pdf",
+        },
+      },
+      {
+        text: "Acute psychiatric disorders.",
+        basis: "label",
+        source: {
+          label: "Russian product instructions – Semax 1% nasal drops",
+          href: "https://semax.ru/upload/iblock/fcd/fcd41345266f1ee84ac10364c17c904e.pdf",
+        },
+      },
+      {
+        text: "Anxiety disorders.",
+        basis: "label",
+        source: {
+          label: "Russian product instructions – Semax 1% nasal drops",
+          href: "https://semax.ru/upload/iblock/fcd/fcd41345266f1ee84ac10364c17c904e.pdf",
+        },
+      },
+      {
+        text: "A history of seizures.",
+        basis: "label",
+        source: {
+          label: "Russian product instructions – Semax 1% nasal drops",
+          href: "https://semax.ru/upload/iblock/fcd/fcd41345266f1ee84ac10364c17c904e.pdf",
+        },
+      },
+    ],
     faqs: [
       {
         q: "What did the rehabilitation study show?",
@@ -2155,8 +2213,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -2166,6 +2224,7 @@ export const peptides: Peptide[] = [
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register). The Russian registration was not re-verified: the Russian state register was unreachable from our checks." },
       { date: HEALTH_REVIEW, id: "nasal-restrictions", note: "Replaced historical safety reassurance with formulation-specific restrictions and the outcomes of the rehabilitation study." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Listed the contraindications in the Russian 1% instructions separately. No claim, tier or figure changed." },
     ],
   },
 

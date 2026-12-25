@@ -24,7 +24,6 @@ Named medical reviewer: 0 / 32 entries.
 | mots-c | 2026-12-21 | 4 | 2026-12-21 | ok | pending |
 | retatrutide | 2026-12-21 | 4 | 2026-12-21 | ok | pending |
 | selank | 2026-12-21 | 4 | 2026-12-21 | ok | pending |
-| semax | 2026-12-21 | 4 | 2026-12-21 | ok | pending |
 | sermorelin | 2026-12-21 | 4 | 2026-12-21 | ok | pending |
 | thymosin-alpha-1 | 2026-12-21 | 4 | 2026-12-21 | ok | pending |
 | thymosin-beta-4 | 2026-12-21 | 4 | 2026-12-21 | ok | pending |
@@ -37,6 +36,7 @@ Named medical reviewer: 0 / 32 entries.
 | bremelanotide | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | liraglutide | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | semaglutide | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
+| semax | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | ss-31 | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | tesamorelin | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | tirzepatide | 2026-12-25 | 0 | 2026-12-25 | ok | pending |

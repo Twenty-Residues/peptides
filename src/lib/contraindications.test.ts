@@ -27,6 +27,7 @@ test("rows keep each label's own conditions", () => {
   assert.doesNotMatch(text("liraglutide"), /[Pp]regnan/);
   assert.match(text("tesamorelin"), /Pregnancy.*Active cancer.*hypothalamic-pituitary.*hypersensitivity/);
   assert.match(text("bremelanotide"), /Uncontrolled high blood pressure.*cardiovascular disease/);
+  assert.match(text("semax"), /Pregnancy.*Breastfeeding.*under 18.*Hypersensitivity.*psychiatric.*Anxiety.*seizures/);
 });
 
 test("the basis is stated and an unresolved row has no citation", () => {

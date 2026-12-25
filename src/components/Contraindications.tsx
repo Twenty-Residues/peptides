@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { Contraindication, Source } from "@/lib/peptides";
 
 const HEADING: Record<Contraindication["basis"], string> = {
-  label: "The product label lists these reasons not to use it:",
+  label: "The product label or instructions list these reasons not to use it:",
   "trial-exclusion": "Trials excluded people for these reasons. Exclusion does not prove harm:",
   "reported-harm": "Published reports describe these harms:",
   unresolved: "No record settles these questions:",

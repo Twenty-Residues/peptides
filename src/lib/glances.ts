@@ -1105,7 +1105,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "semax",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "A rehabilitation study followed 110 people after ischemic stroke. Researchers measured blood BDNF levels and daily function.",

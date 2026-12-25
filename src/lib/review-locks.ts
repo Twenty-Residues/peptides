@@ -12,6 +12,7 @@ const LOCKS: Readonly<Record<string, string>> = {
   tesamorelin: "2026-12-25",
   bremelanotide: "2026-12-25",
   afamelanotide: "2026-12-25",
+  semax: "2026-12-25",
   "bpc-157": "2026-12-24",
   "tb-500": "2026-12-24",
   "ss-31": "2026-12-25",
