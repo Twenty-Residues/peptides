@@ -13,12 +13,15 @@ const LOCKS: Readonly<Record<string, string>> = {
   bremelanotide: "2026-12-25",
   afamelanotide: "2026-12-25",
   semax: "2026-12-25",
+  retatrutide: "2026-12-25",
+  cagrilintide: "2026-12-25",
+  "thymosin-alpha-1": "2026-12-25",
   "bpc-157": "2026-12-24",
-  "tb-500": "2026-12-24",
+  "tb-500": "2026-12-25",
   "ss-31": "2026-12-25",
   humanin: "2026-12-24",
   dsip: "2026-12-24",
-  kisspeptin: "2026-12-24",
+  kisspeptin: "2026-12-25",
 };
 
 export function reviewLock(slug: string): string {
