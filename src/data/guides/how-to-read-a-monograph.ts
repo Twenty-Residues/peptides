@@ -2,7 +2,9 @@ import type { GuideRecord } from "../../../data/kinds";
 
 export const howToReadAMonograph: GuideRecord = {
   slug: "how-to-read-a-monograph",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   title: "How to read a monograph",
   deck: "Start with what the evidence cannot show.",
   sections: [

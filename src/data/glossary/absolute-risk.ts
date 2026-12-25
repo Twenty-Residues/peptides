@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const absoluteRisk: GlossaryRecord = {
   slug: "absolute-risk",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Absolute risk",
   aka: [],
   definition: "The chance of an event in a group over a stated time.",

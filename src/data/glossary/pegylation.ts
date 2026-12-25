@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const pegylation: GlossaryRecord = {
   slug: "pegylation",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "PEGylation",
   aka: [],
   definition: "Attaching chains of polyethylene glycol to a molecule.",

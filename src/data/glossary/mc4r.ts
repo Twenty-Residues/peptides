@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const mc4r: GlossaryRecord = {
   slug: "mc4r",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "MC4R",
   aka: ["melanocortin-4 receptor"],
   definition: "A melanocortin receptor in the brain involved in appetite and energy balance.",

@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const intravenous: GlossaryRecord = {
   slug: "intravenous",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Intravenous",
   aka: [],
   definition: "Directly into a vein.",

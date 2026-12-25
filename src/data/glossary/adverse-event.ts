@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const adverseEvent: GlossaryRecord = {
   slug: "adverse-event",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Adverse event",
   aka: [],
   definition: "Any unwanted medical event during use of a drug, whether or not the drug caused it.",

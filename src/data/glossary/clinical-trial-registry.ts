@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const clinicalTrialRegistry: GlossaryRecord = {
   slug: "clinical-trial-registry",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Clinical trial registry",
   aka: ["trial registry"],
   definition: "A public record of trials, meant to be entered before they start.",

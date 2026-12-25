@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const acylation: GlossaryRecord = {
   slug: "acylation",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Acylation",
   aka: [],
   definition: "Attaching an acyl group, such as a fatty acid, to a molecule.",

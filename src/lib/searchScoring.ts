@@ -88,17 +88,27 @@ const KINDS: SearchKind[] = ["peptide", "comparison", "news", "page"];
  * brand or a goal is nearly always a question about the peptide. The other
  * groups follow by best score. Typos are tried only when
  * nothing matches as typed, so a near miss never sits beside a real match.
+ *
+ * A page named exactly by the query always makes the list, and it leads when
+ * the reader asks what something is: "what is a peptide" wants the definition.
  */
 export function searchIndex(index: readonly SearchEntry[], query: string, limit = 12): [SearchKind, SearchEntry[]][] {
-  const words = queryWords(query);
+  const typed = query.toLowerCase().replace(/[?!.]/g, "").trim().replace(/\s+/g, " ");
+  const term = typed.replace(/^(?:what(?:[’']s| is| are|s)|define) (?:an? |the )?/, "");
+  const asks = term !== typed;
+  const words = queryWords(asks ? term : query);
   if (!words.length) return [];
   const rank = (typos: boolean) => index
     .map(e => ({ e, s: scoreEntry(e, words, typos) }))
     .filter(x => x.s > 0)
     .sort((a, b) => Number(b.e.kind === "peptide") - Number(a.e.kind === "peptide") || b.s - a.s || KINDS.indexOf(a.e.kind) - KINDS.indexOf(b.e.kind));
   const exact = rank(false);
+  let ranked = (exact.length ? exact : rank(true)).slice(0, limit).map(x => x.e);
+  const named = index.find(e => e.kind === "page" && [term, term.replace(/s$/, "")].includes(e.title.toLowerCase()));
+  if (named && asks) ranked = [named, ...ranked.filter(e => e !== named)].slice(0, limit);
+  else if (named && !ranked.includes(named)) ranked = [...ranked.slice(0, limit - 1), named];
   const groups = new Map<SearchKind, SearchEntry[]>();
-  for (const { e } of (exact.length ? exact : rank(true)).slice(0, limit)) {
+  for (const e of ranked) {
     groups.set(e.kind, [...(groups.get(e.kind) ?? []), e]);
   }
   return [...groups];

@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const incretin: GlossaryRecord = {
   slug: "incretin",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Incretin",
   aka: ["incretin hormone"],
   definition: "A gut hormone that raises insulin release after a meal.",

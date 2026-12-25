@@ -14,7 +14,10 @@ test("every FDA-approved entry lists its label contraindications", () => {
   for (const p of peptides.filter(p => p.regulatory?.status === "approved")) {
     assert.ok(rows(p.slug).length, p.slug);
     const refs = monographReferences(p).map(r => r.href);
-    for (const row of rows(p.slug)) {
+    // Approved only with semaglutide, so trials of cagrilintide alone still add rows.
+    const listed = p.slug === "cagrilintide" ? rows(p.slug).filter(r => r.basis === "label") : rows(p.slug);
+    assert.ok(listed.length, p.slug);
+    for (const row of listed) {
       assert.ok(row.basis === "label", p.slug);
       assert.match(row.source.href, /accessdata\.fda\.gov|dailymed\.nlm\.nih\.gov/);
       assert.ok(refs.includes(row.source.href), p.slug);
@@ -32,13 +35,15 @@ test("rows keep each label's own conditions", () => {
 });
 
 test("trial exclusions cite a trial and are never presented as label text", () => {
-  for (const slug of ["retatrutide", "cagrilintide", "thymosin-alpha-1", "kisspeptin", "tb-500"]) {
+  for (const slug of ["retatrutide", "thymosin-alpha-1", "kisspeptin", "tb-500"]) {
     assert.ok(rows(slug).length, slug);
     for (const row of rows(slug)) {
       assert.ok(row.basis === "trial-exclusion", slug);
       assert.match(row.source.href, /clinicaltrials\.gov\/study\/NCT\d{8}$|PMC11780596\/$/);
     }
   }
+  // Label rows describe the combination, never cagrilintide alone.
+  assert.equal(rows("cagrilintide").filter(r => r.basis === "label" && r.text.startsWith("For Glemway:")).length, 3);
   // Rows from the combined trial must say cagrilintide was not given alone.
   for (const row of rows("cagrilintide").filter(r => r.basis !== "unresolved" && r.source.href.endsWith("NCT05394519")))
     assert.match(row.text, /with semaglutide|same trial/);

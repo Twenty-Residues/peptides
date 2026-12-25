@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const mitochondrialPeptide: GlossaryRecord = {
   slug: "mitochondrial-peptide",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Mitochondrial peptide",
   aka: ["mitochondrial-derived peptide", "MDP"],
   definition: "A small peptide encoded by the DNA inside mitochondria.",

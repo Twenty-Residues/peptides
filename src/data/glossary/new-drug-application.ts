@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const newDrugApplication: GlossaryRecord = {
   slug: "new-drug-application",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "New drug application",
   aka: ["NDA"],
   definition: "The US application that asks FDA to approve a drug for marketing.",

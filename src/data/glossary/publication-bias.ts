@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const publicationBias: GlossaryRecord = {
   slug: "publication-bias",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Publication bias",
   aka: [],
   definition: "The tendency for studies with positive results to be published more often than others.",

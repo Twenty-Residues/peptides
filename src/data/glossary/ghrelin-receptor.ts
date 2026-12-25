@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const ghrelinReceptor: GlossaryRecord = {
   slug: "ghrelin-receptor",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Ghrelin receptor",
   aka: ["GHS-R1a", "growth hormone secretagogue receptor"],
   definition: "The receptor for the stomach hormone ghrelin, found in the pituitary and hypothalamus.",

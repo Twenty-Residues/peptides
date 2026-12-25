@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const inVivo: GlossaryRecord = {
   slug: "in-vivo",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "In vivo",
   aka: [],
   definition: "Done in a living organism.",

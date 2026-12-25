@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const potency: GlossaryRecord = {
   slug: "potency",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Potency",
   aka: [],
   definition: "How little of a drug is needed to produce a given effect.",

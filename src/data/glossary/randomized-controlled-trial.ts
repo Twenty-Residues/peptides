@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const randomizedControlledTrial: GlossaryRecord = {
   slug: "randomized-controlled-trial",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Randomized controlled trial",
   aka: ["RCT", "randomized trial"],
   definition: "A study that assigns people to groups by chance and compares the results.",

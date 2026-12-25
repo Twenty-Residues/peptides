@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const disulfideBond: GlossaryRecord = {
   slug: "disulfide-bond",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Disulfide bond",
   aka: ["disulfide bridge"],
   definition: "A link between two sulfur atoms, usually joining two cysteine residues.",

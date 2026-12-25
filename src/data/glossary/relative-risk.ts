@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const relativeRisk: GlossaryRecord = {
   slug: "relative-risk",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Relative risk",
   aka: ["risk ratio"],
   definition: "The risk in one group divided by the risk in another.",

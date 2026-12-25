@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const telomerase: GlossaryRecord = {
   slug: "telomerase",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Telomerase",
   aka: [],
   definition: "An enzyme that adds DNA to telomeres, the caps at the ends of chromosomes.",

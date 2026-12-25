@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const somatostatin: GlossaryRecord = {
   slug: "somatostatin",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Somatostatin",
   aka: ["somatotropin release-inhibiting factor"],
   definition: "A hormone that holds back the release of growth hormone and several other hormones.",

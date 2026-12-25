@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const igf1: GlossaryRecord = {
   slug: "igf-1",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "IGF-1",
   aka: ["insulin-like growth factor 1"],
   definition: "A growth signal made by the liver and most other tissues, partly in response to growth hormone.",

@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const growthHormone: GlossaryRecord = {
   slug: "growth-hormone",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Growth hormone",
   aka: ["somatotropin"],
   definition: "A pituitary hormone that drives growth and shifts how the body uses fat, sugar and protein.",

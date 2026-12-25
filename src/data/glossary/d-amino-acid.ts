@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const dAminoAcid: GlossaryRecord = {
   slug: "d-amino-acid",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "D-amino acid",
   aka: [],
   definition: "The mirror image of the L-amino acid normally found in proteins.",

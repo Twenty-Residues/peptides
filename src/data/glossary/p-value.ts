@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const pValue: GlossaryRecord = {
   slug: "p-value",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "P value",
   aka: ["p-value"],
   definition: "The probability of data at least this extreme if there were no effect and the test’s assumptions held.",

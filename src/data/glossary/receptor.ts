@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const receptor: GlossaryRecord = {
   slug: "receptor",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Receptor",
   aka: [],
   definition: "A protein that recognizes a specific signal, such as a hormone, and passes the message into the cell.",

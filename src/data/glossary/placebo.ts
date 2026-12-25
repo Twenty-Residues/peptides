@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const placebo: GlossaryRecord = {
   slug: "placebo",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Placebo",
   aka: [],
   definition: "An inactive version of a treatment, given so that the comparison group has the same experience.",

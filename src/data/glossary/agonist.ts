@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const agonist: GlossaryRecord = {
   slug: "agonist",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Agonist",
   aka: ["receptor agonist"],
   definition: "A molecule that binds a receptor and activates it.",

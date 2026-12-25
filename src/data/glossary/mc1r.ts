@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const mc1r: GlossaryRecord = {
   slug: "mc1r",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "MC1R",
   aka: ["melanocortin-1 receptor"],
   definition: "The melanocortin receptor on pigment cells that drives melanin production.",

@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const offLabel: GlossaryRecord = {
   slug: "off-label",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Off-label",
   aka: ["off-label use"],
   definition: "Use of an approved drug for a purpose its label does not cover.",

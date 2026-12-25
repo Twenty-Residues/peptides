@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const orphanDrug: GlossaryRecord = {
   slug: "orphan-drug",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Orphan drug",
   aka: ["orphan drug designation"],
   definition: "A drug intended for a rare disease or condition.",

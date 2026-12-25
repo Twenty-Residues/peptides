@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const investigationalNewDrug: GlossaryRecord = {
   slug: "investigational-new-drug",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Investigational new drug",
   aka: ["IND", "investigational new drug application"],
   definition: "In US rules, the application a sponsor files before testing an unapproved drug in people.",

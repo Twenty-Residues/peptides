@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const caseSeries: GlossaryRecord = {
   slug: "case-series",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Case series",
   aka: [],
   definition: "A description of several patients, with no comparison group.",

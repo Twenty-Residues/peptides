@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const systematicReview: GlossaryRecord = {
   slug: "systematic-review",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Systematic review",
   aka: [],
   definition: "A review that looks for every study on a question, using a method set out in advance.",

@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const phase1: GlossaryRecord = {
   slug: "phase-1",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Phase 1",
   aka: ["phase I"],
   definition: "The first studies of a drug in people, focused on side effects and how the body handles it.",

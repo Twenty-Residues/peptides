@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const secretagogue: GlossaryRecord = {
   slug: "secretagogue",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Secretagogue",
   aka: ["growth hormone secretagogue"],
   definition: "A substance that causes a cell or gland to release something it makes, such as a hormone.",

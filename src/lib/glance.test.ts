@@ -155,7 +155,7 @@ test("the cagrilintide comparison cites monotherapy and distinguishes combinatio
   const { trial, interactions } = resolveGlance(p, record(p.slug));
   assert.deepEqual(trial.citations.map(n => refs[n - 1].href), ["https://pubmed.ncbi.nlm.nih.gov/34798060/"]);
   assert.match(trial.text, /alone.*6.0% to 10.8%.*3.0%.*26 weeks/);
-  assert.match(interactions.text, /CagriSema.*cannot isolate/);
+  assert.match(interactions.text, /Glemway nor cagrilintide alone.*cannot be ruled out/);
 });
 
 test("all study maps preserve safety and regional rows", () => {

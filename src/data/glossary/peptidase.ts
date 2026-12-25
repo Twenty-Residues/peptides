@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const peptidase: GlossaryRecord = {
   slug: "peptidase",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Peptidase",
   aka: ["protease"],
   definition: "An enzyme that cuts peptide bonds.",

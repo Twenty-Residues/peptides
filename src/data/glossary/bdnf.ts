@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const bdnf: GlossaryRecord = {
   slug: "bdnf",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "BDNF",
   aka: ["brain-derived neurotrophic factor"],
   definition: "A protein involved in nerve cell growth and survival, and in how connections between nerve cells change.",

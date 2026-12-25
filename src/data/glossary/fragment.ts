@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const fragment: GlossaryRecord = {
   slug: "fragment",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Fragment",
   aka: ["peptide fragment"],
   definition: "A piece of a longer peptide or protein.",

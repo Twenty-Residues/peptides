@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const angiogenesis: GlossaryRecord = {
   slug: "angiogenesis",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Angiogenesis",
   aka: ["blood vessel growth"],
   definition: "The growth of new blood vessels.",

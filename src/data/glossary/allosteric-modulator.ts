@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const allostericModulator: GlossaryRecord = {
   slug: "allosteric-modulator",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Allosteric modulator",
   aka: [],
   definition: "A molecule that binds a receptor away from the main site and changes how it responds to its usual partner.",

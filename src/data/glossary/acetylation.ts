@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const acetylation: GlossaryRecord = {
   slug: "acetylation",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Acetylation",
   aka: ["N-terminal acetylation"],
   definition: "Adding an acetyl group to a molecule, often at the N-terminus of a peptide.",

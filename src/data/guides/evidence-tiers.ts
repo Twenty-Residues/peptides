@@ -2,7 +2,9 @@ import type { GuideRecord } from "../../../data/kinds";
 
 export const evidenceTiers: GuideRecord = {
   slug: "evidence-tiers",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   title: "What the evidence tiers mean",
   deck: "A tier grades the evidence behind one claim, never the compound.",
   sections: [

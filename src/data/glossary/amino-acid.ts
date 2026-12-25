@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const aminoAcid: GlossaryRecord = {
   slug: "amino-acid",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Amino acid",
   aka: [],
   definition: "A small molecule with an amino group and an acid group. Peptides and proteins are built from them.",

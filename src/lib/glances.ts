@@ -483,7 +483,7 @@ export const glances: readonly Glance[] = [
       support: [
         { from: "claim", sourceId: "ref-841c854f8c41c77773ba", excerpt: "Produced 6.0% to 10.8% mean weight loss across doses vs 3.0% on placebo over 26 weeks," },
         { from: "claim", sourceId: "ref-2b653980b9a42b875bf3", excerpt: "Combined with semaglutide (CagriSema), produced 20.4% mean weight loss vs 3.0% on placebo" },
-        { from: "regulatory", sourceId: "ref-7843fe9835aca9fdb2f8", excerpt: "REDEFINE 1 studied cagrilintide alone and in combination with semaglutide." },
+        { from: "safety", sourceId: "ref-7843fe9835aca9fdb2f8", excerpt: "REDEFINE 1 compared four groups at 68 weeks." },
       ],
     },
     trial: {
@@ -502,25 +502,24 @@ export const glances: readonly Glance[] = [
       ],
     },
     reproduction: {
-      basis: "unresolved",
-      text: "Weight loss with cagrilintide alone or with semaglutide cannot establish fertility effects or pregnancy safety.",
+      basis: "label",
+      text: "The Glemway label says to stop at least two months before a planned pregnancy. Animals given cagrilintide alone had fetal abnormalities.",
       support: [
-        { from: "claim", sourceId: "ref-841c854f8c41c77773ba", excerpt: "Produced 6.0% to 10.8% mean weight loss across doses vs 3.0% on placebo over 26 weeks," },
-        { from: "claim", sourceId: "ref-2b653980b9a42b875bf3", excerpt: "Combined with semaglutide (CagriSema), produced 20.4% mean weight loss vs 3.0% on placebo" },
+        { from: "safety", sourceId: "ref-c8b4594f4c496e61fa57", excerpt: "The Glemway label tells women to stop at least two months before a planned pregnancy." },
       ],
     },
     interactions: {
-      basis: "unresolved",
-      text: "A study of stomach emptying with CagriSema has no posted results. It cannot isolate how cagrilintide affects oral medicines.",
+      basis: "label",
+      text: "Neither Glemway nor cagrilintide alone had an apparent effect on stomach emptying at steady state. Effects on oral medicines when treatment starts cannot be ruled out.",
       support: [
-        { from: "safety", sourceId: "ref-b3eb544422eec535e62d", excerpt: "A completed study examined stomach emptying with CagriSema." },
+        { from: "safety", sourceId: "ref-c8b4594f4c496e61fa57", excerpt: "Glemway had no apparent effect on stomach emptying at steady state" },
       ],
     },
     context: {
       scope: "US",
-      text: "Cagrilintide remains investigational.",
+      text: "FDA approved cagrilintide only in combination with semaglutide, as Glemway.",
       support: [
-        { from: "regulatory", sourceId: "ref-7843fe9835aca9fdb2f8", excerpt: "Cagrilintide remains investigational in the US." },
+        { from: "regulatory", sourceId: "ref-c8b4594f4c496e61fa57", excerpt: "FDA approved cagrilintide only in combination with semaglutide, as Glemway" },
       ],
     },
   },

@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const cyclization: GlossaryRecord = {
   slug: "cyclization",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Cyclization",
   aka: [],
   definition: "Joining parts of a peptide chain into a ring.",

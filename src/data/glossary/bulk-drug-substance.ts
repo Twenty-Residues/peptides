@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const bulkDrugSubstance: GlossaryRecord = {
   slug: "bulk-drug-substance",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Bulk drug substance",
   aka: ["active pharmaceutical ingredient"],
   definition: "The active ingredient of a drug, before it is made into a finished product.",

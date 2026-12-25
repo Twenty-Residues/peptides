@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const crossoverTrial: GlossaryRecord = {
   slug: "crossover-trial",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Crossover trial",
   aka: ["crossover study"],
   definition: "A trial in which each participant receives every treatment, one after another.",

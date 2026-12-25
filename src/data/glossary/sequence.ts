@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const sequence: GlossaryRecord = {
   slug: "sequence",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Sequence",
   aka: ["amino acid sequence"],
   definition: "The order of amino acids in a peptide, written from the N-terminus to the C-terminus.",

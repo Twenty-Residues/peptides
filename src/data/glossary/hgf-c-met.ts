@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const hgfCMet: GlossaryRecord = {
   slug: "hgf-c-met",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "HGF and c-Met",
   aka: ["hepatocyte growth factor", "c-Met"],
   definition: "A growth factor, HGF, and its receptor, c-Met, which guide cell growth, movement and tissue repair.",

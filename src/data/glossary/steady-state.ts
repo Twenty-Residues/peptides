@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const steadyState: GlossaryRecord = {
   slug: "steady-state",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Steady state",
   aka: ["steady-state concentration"],
   definition: "The point in repeated use when the amount of drug entering the body matches the amount leaving.",
@@ -13,6 +15,6 @@ export const steadyState: GlossaryRecord = {
   sources: [
     { label: "Wadhwa and Cascella, StatPearls (steady state)", href: "https://pubmed.ncbi.nlm.nih.gov/31985925/" },
   ],
-  compounds: [],
+  compounds: ["cagrilintide"],
   related: ["half-life", "clearance"],
 };

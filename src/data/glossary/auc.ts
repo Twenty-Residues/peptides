@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const auc: GlossaryRecord = {
   slug: "auc",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "AUC",
   aka: ["area under the curve"],
   definition: "Total exposure to a drug over time, measured as the area under its concentration curve.",

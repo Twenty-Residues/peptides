@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const preclinical: GlossaryRecord = {
   slug: "preclinical",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Preclinical",
   aka: [],
   definition: "Research in cells, tissue or animals rather than in people.",

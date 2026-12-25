@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const pharmacokinetics: GlossaryRecord = {
   slug: "pharmacokinetics",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Pharmacokinetics",
   aka: ["PK"],
   definition: "What the body does to a drug: absorption, distribution, metabolism and elimination.",

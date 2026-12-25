@@ -2478,9 +2478,10 @@
       "id": "cagrilintide-US",
       "compound_id": "cagrilintide",
       "region": "US",
-      "status": "unknown",
-      "citation_url": "https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files",
-      "checked_at": "2026-12-16"
+      "status": "prescription",
+      "citation_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74b84f50-f8c6-43f9-97a0-5e3f83b4990e",
+      "checked_at": "2026-12-25",
+      "detail": "Glemway injection, a combination with semaglutide."
     },
     {
       "id": "cagrilintide-UK",

@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const copperComplex: GlossaryRecord = {
   slug: "copper-complex",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Copper complex",
   aka: ["copper peptide"],
   definition: "A molecule holding a copper ion, such as the peptide GHK bound to copper.",

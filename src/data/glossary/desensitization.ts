@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const desensitization: GlossaryRecord = {
   slug: "desensitization",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Desensitization",
   aka: ["receptor desensitization"],
   definition: "A weaker response after repeated or continuous stimulation of a receptor.",

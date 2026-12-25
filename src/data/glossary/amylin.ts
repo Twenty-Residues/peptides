@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const amylin: GlossaryRecord = {
   slug: "amylin",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Amylin",
   aka: [],
   definition: "A 37-amino-acid hormone made by the same pancreatic cells that make insulin.",

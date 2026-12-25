@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const evidenceTier: GlossaryRecord = {
   slug: "evidence-tier",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Evidence tier",
   aka: [],
   definition: "This site’s grade for the kind of evidence behind one claim.",

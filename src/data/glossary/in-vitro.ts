@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const inVitro: GlossaryRecord = {
   slug: "in-vitro",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "In vitro",
   aka: [],
   definition: "Done outside a living body, in a dish or tube.",

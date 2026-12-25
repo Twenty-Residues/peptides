@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const molecularWeight: GlossaryRecord = {
   slug: "molecular-weight",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Molecular weight",
   aka: ["molecular mass"],
   definition: "The mass of one molecule, usually given in daltons.",

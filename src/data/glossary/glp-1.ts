@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const glp1: GlossaryRecord = {
   slug: "glp-1",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "GLP-1",
   aka: ["glucagon-like peptide-1"],
   definition: "A gut hormone that raises insulin release when glucose is high and slows stomach emptying.",

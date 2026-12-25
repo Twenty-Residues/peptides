@@ -2,7 +2,9 @@ import type { GlossaryRecord } from "../../../data/kinds";
 
 export const halfLife: GlossaryRecord = {
   slug: "half-life",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   term: "Half-life",
   aka: ["terminal half-life", "elimination half-life"],
   definition: "The time it takes for the concentration of a drug in the blood to fall by half.",

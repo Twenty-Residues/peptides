@@ -2,7 +2,9 @@ import type { GuideRecord } from "../../../data/kinds";
 
 export const peptideVsProtein: GuideRecord = {
   slug: "peptide-vs-protein",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   title: "Peptide or protein?",
   deck: "The difference is length, and the main cutoffs disagree.",
   sections: [
