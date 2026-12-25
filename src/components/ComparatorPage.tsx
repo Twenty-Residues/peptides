@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import type { ComparatorView } from "../../data/catalog";
 import { TierBadge } from "@/lib/evidence";
 import { site } from "@/lib/site";
-import { medicalWebPage } from "@/lib/structured-data";
+import { faqPage, medicalWebPage } from "@/lib/structured-data";
 import { Cite, Heading, pageSources, RecordPage, SourceList, type Passage } from "./EditorialRecord";
 import { ReviewByline } from "./ReviewByline";
 
@@ -29,7 +29,7 @@ export function ComparatorPage({ record: c }: { record: ComparatorView }) {
     ],
   });
   return (
-    <RecordPage title={c.title} eyebrow="Head to head" nodes={[page]}
+    <RecordPage title={c.title} eyebrow="Head to head" nodes={[page, ...faqPage(c.faqs.map(f => ({ q: f.q, a: plain(f.a), sources: pageSources(f.a) })))]}
       trail={[{ name: "Compare", path: "/compare" }, { name: c.title, path: "/compare/" + c.page }]}>
       <p className="mt-6 max-w-prose font-serif text-2xl leading-snug font-medium text-plum">{prose(c.hook)}</p>
       <p className="mt-6 max-w-prose text-lg leading-relaxed text-ink/85">{prose(c.summary)}</p>

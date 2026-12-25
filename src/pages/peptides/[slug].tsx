@@ -36,7 +36,7 @@ import { Contraindications } from "@/components/Contraindications";
 import { ShareRow } from "@/components/ShareRow";
 import { SupersededBanner } from "@/components/SupersededBanner";
 import { reviewOverdue, todayIso } from "@/lib/review";
-import { breadcrumbs, medicalWebPage } from "@/lib/structured-data";
+import { breadcrumbs, faqPage, medicalWebPage } from "@/lib/structured-data";
 import { JsonLd } from "@/components/JsonLd";
 import {
   CORRECTION_LINES,
@@ -161,18 +161,7 @@ export default function PeptidePage({
   const jsonLd = [
     medicalWebPage({ name: p.name, path: "/peptides/" + p.slug, description: p.summary, dates: p, sources: refs }),
     breadcrumbs([{ name: "Catalog", path: "/peptides" }, { name: p.name, path: "/peptides/" + p.slug }]),
-    ...(p.faqs && p.faqs.length > 0
-      ? [
-          {
-            "@type": "FAQPage",
-            mainEntity: p.faqs.map((f) => ({
-              "@type": "Question",
-              name: f.q,
-              acceptedAnswer: { "@type": "Answer", text: f.a },
-            })),
-          },
-        ]
-      : []),
+    ...faqPage(p.faqs),
   ];
 
   const toc = [

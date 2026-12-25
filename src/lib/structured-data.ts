@@ -65,3 +65,15 @@ function page(type: string, { name, path, description, dates = {}, sources = [],
 export const medicalWebPage = (facts: PageFacts) => page("MedicalWebPage", facts);
 /** For records about rules, terms or notices rather than medicine. */
 export const webPage = (facts: PageFacts) => page("WebPage", facts);
+
+/** Questions shown on the page, word for word. No questions, no node. */
+export function faqPage(faqs: { q: string; a: string; sources?: Source[] }[] = []): Node[] {
+  if (!faqs.length) return [];
+  return [{
+    "@type": "FAQPage",
+    mainEntity: faqs.map(f => ({
+      "@type": "Question", name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a, ...(f.sources?.length ? { citation: f.sources.map(citation) } : {}) },
+    })),
+  }];
+}

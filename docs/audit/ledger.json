@@ -206,7 +206,7 @@
   {"id":"monograph-rat-tendon-pair","wave":6,"kind":"evidence","path":"src/lib/peptides.ts","leverage":3,"blocked_by":[],"state":"done","note":"PMID 42542926 tested BPC-157, TB-500 and both in rats. The comparison page cites it. Neither monograph does."},
   {"id":"monograph-bpc-157-gummies-trial","wave":6,"kind":"evidence","path":"src/lib/peptides.ts","leverage":3,"blocked_by":[],"state":"done","note":"NCT07752381, an uncontrolled 40-person study of BPC-157 gummies, is listed as completed. The monograph does not mention it. Check for posted results."},
   {"id":"markup-medical-web-page","wave":8,"kind":"metadata","path":"src/lib/structured-data.ts","leverage":3,"blocked_by":[],"state":"done"},
-  {"id":"markup-faq-page","wave":8,"kind":"metadata","path":"src/lib/structured-data.ts","leverage":3,"blocked_by":[],"state":"todo"},
+  {"id":"markup-faq-page","wave":8,"kind":"metadata","path":"src/lib/structured-data.ts","leverage":3,"blocked_by":[],"state":"done"},
   {"id":"markup-drug","wave":8,"kind":"metadata","path":"src/lib/structured-data.ts","leverage":3,"blocked_by":[],"state":"todo"},
   {"id":"markup-medical-entity","wave":8,"kind":"metadata","path":"src/lib/structured-data.ts","leverage":3,"blocked_by":[],"state":"todo"},
   {"id":"markup-citation","wave":8,"kind":"metadata","path":"src/lib/structured-data.ts","leverage":3,"blocked_by":[],"state":"done"},

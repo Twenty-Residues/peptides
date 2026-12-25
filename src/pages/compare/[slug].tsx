@@ -1,6 +1,6 @@
 import type { Passage } from "../../../data/reviews";
 import type { GetServerSideProps } from "next";
-import { breadcrumbs, medicalWebPage } from "@/lib/structured-data";
+import { breadcrumbs, faqPage, medicalWebPage } from "@/lib/structured-data";
 import { JsonLd } from "@/components/JsonLd";
 import { ReviewByline } from "@/components/ReviewByline";
 import Head from "next/head";
@@ -79,22 +79,8 @@ function PeptidePair({ c, members, evidenceHtml, record, sides, shared, total }:
     medicalWebPage({ name: title, path: "/compare/" + c.slug, description: c.summary, dates: c, sources: refs,
       about: [a, b].map(p => ({ "@type": "Drug", name: p.name, url: `${site.url}/peptides/${p.slug}` })) }),
     breadcrumbs([{ name: "Compare", path: "/compare" }, { name: title, path: "/compare/" + c.slug }]),
-    ...(c.faqs && c.faqs.length > 0
-      ? [
-          {
-            "@type": "FAQPage",
-            mainEntity: c.faqs.map((f) => ({
-              "@type": "Question",
-              name: f.q,
-              acceptedAnswer: {
-                "@type": "Answer", text: f.a,
-                citation: [...new Set(f.claims.flatMap(part =>
-                  part.keys.map(key => refs[c.referenceNumbers[key] - 1].href)))],
-              },
-            })),
-          },
-        ]
-      : []),
+    ...faqPage(c.faqs?.map(f => ({ q: f.q, a: f.a,
+      sources: [...new Set(f.claims.flatMap(part => part.keys.map(key => refs[c.referenceNumbers[key] - 1])))] }))),
   ];
 
   const stat = (label: string, va: string, vb: string) => (
