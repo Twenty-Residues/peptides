@@ -1409,6 +1409,25 @@
       "verified_at": "2026-12-25",
       "shows": "The amount given to rats after the tendon was cut and repaired.",
       "not_shown": "Significantly stronger tendons than in untreated rats."
+    },
+    {
+      "id": "tb-500-63",
+      "compound_id": "tb-500",
+      "source_id": "ref-39d527420d4da9044cc1",
+      "study": "Achilles tendon repair",
+      "population": "Male Sprague-Dawley rats",
+      "dose_low": 60,
+      "dose_high": 60,
+      "unit": "µg",
+      "basis": "per_kg",
+      "frequency": "Once daily",
+      "route": "Intraperitoneal",
+      "duration": "4 weeks",
+      "tier": 3,
+      "confidence": "single_source",
+      "verified_at": "2026-12-25",
+      "shows": "The amount of material labeled TB-500 given to rats after tendon repair.",
+      "not_shown": "Which molecule was given; the paper calls TB-500 synthetic thymosin beta-4."
     }
   ],
   "reconstitution": [

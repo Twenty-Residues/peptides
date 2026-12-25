@@ -171,6 +171,12 @@ One short note per record in `data/records.json` → `dose_rows`, shown under th
 |---|---|---|
 | bpc-157-62 · Achilles tendon repair | The amount given to rats after the tendon was cut and repaired. | Significantly stronger tendons than in untreated rats. |
 
+### TB-500
+
+| Record | Shows | Doesn't show |
+|---|---|---|
+| tb-500-63 · Achilles tendon repair | The amount of material labeled TB-500 given to rats after tendon repair. | Which molecule was given; the paper calls TB-500 synthetic thymosin beta-4. |
+
 ## Data problems found while drafting (please confirm)
 
 1. **Fixed: kpv-38 and mots-c-40 were filed as in-vitro records**, but both studied live mice. On the dosage page they appear under "In vitro" and not "Animal". Both now set `model: "animal"`.
