@@ -165,6 +165,12 @@ One short note per record in `data/records.json` → `dose_rows`, shown under th
 | hexarelin-60 · Naloxone interaction trial | The amount given with or without an opioid blocker in a double-blind trial. | An effect on health; cortisol and prolactin rose along with growth hormone. |
 | hexarelin-61 · Repeated bolus study | The amount in each bolus, with tests run in random order. | What repeated daily use would do. |
 
+### BPC-157
+
+| Record | Shows | Doesn't show |
+|---|---|---|
+| bpc-157-62 · Achilles tendon repair | The amount given to rats after the tendon was cut and repaired. | Significantly stronger tendons than in untreated rats. |
+
 ## Data problems found while drafting (please confirm)
 
 1. **Fixed: kpv-38 and mots-c-40 were filed as in-vitro records**, but both studied live mice. On the dosage page they appear under "In vitro" and not "Animal". Both now set `model: "animal"`.

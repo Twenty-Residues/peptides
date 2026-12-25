@@ -216,6 +216,12 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/8762732/",
       "kind": "rct",
       "retrieved_at": "2026-12-25"
+    },
+    {
+      "id": "ref-39d527420d4da9044cc1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42542926/",
+      "kind": "animal",
+      "retrieved_at": "2026-12-25"
     }
   ],
   "dose_rows": [
@@ -1384,6 +1390,25 @@
       "verified_at": "2026-12-25",
       "shows": "The amount in each bolus, with tests run in random order.",
       "not_shown": "What repeated daily use would do."
+    },
+    {
+      "id": "bpc-157-62",
+      "compound_id": "bpc-157",
+      "source_id": "ref-39d527420d4da9044cc1",
+      "study": "Achilles tendon repair",
+      "population": "Male Sprague-Dawley rats",
+      "dose_low": 10,
+      "dose_high": 10,
+      "unit": "µg",
+      "basis": "per_kg",
+      "frequency": "Once daily",
+      "route": "Intraperitoneal",
+      "duration": "4 weeks",
+      "tier": 3,
+      "confidence": "single_source",
+      "verified_at": "2026-12-25",
+      "shows": "The amount given to rats after the tendon was cut and repaired.",
+      "not_shown": "Significantly stronger tendons than in untreated rats."
     }
   ],
   "reconstitution": [
