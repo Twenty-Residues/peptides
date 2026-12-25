@@ -180,6 +180,12 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/11018622/",
       "kind": "rct",
       "retrieved_at": "2026-12-25"
+    },
+    {
+      "id": "ref-45045a1cdfb0332eb07b",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8329830/",
+      "kind": "rct",
+      "retrieved_at": "2026-12-25"
     }
   ],
   "dose_rows": [
@@ -1215,6 +1221,44 @@
       "verified_at": "2026-12-25",
       "shows": "The amount injected before a 6-hour monitoring period.",
       "not_shown": "That it is well tolerated; some injections caused severe nausea."
+    },
+    {
+      "id": "sermorelin-55",
+      "compound_id": "sermorelin",
+      "source_id": "ref-45045a1cdfb0332eb07b",
+      "study": "Comparison with growth hormone · lower arm",
+      "population": "Children with growth hormone deficiency of hypothalamic origin",
+      "dose_low": 30,
+      "dose_high": 30,
+      "unit": "µg",
+      "basis": "per_kg",
+      "frequency": "Continuous, as a daily total",
+      "route": "Continuous infusion",
+      "duration": "6 months",
+      "tier": 2,
+      "confidence": "single_source",
+      "verified_at": "2026-12-25",
+      "shows": "One of two amounts of GHRH(1-29)-NH2, the sermorelin sequence, compared with growth hormone.",
+      "not_shown": "That it works as well as growth hormone."
+    },
+    {
+      "id": "sermorelin-56",
+      "compound_id": "sermorelin",
+      "source_id": "ref-45045a1cdfb0332eb07b",
+      "study": "Comparison with growth hormone · higher arm",
+      "population": "Children with growth hormone deficiency of hypothalamic origin",
+      "dose_low": 60,
+      "dose_high": 60,
+      "unit": "µg",
+      "basis": "per_kg",
+      "frequency": "Continuous, as a daily total",
+      "route": "Continuous infusion",
+      "duration": "6 months",
+      "tier": 2,
+      "confidence": "single_source",
+      "verified_at": "2026-12-25",
+      "shows": "One of two amounts of GHRH(1-29)-NH2, the sermorelin sequence, compared with growth hormone.",
+      "not_shown": "That it works as well as growth hormone."
     }
   ],
   "reconstitution": [

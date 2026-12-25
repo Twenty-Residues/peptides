@@ -225,7 +225,7 @@
   {"id":"dosage-hexarelin","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"todo","note":"No numeric row passes review. The page already carries a sourced coverage note, so it is not empty."},
   {"id":"dosage-melanotan-ii","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"done"},
   {"id":"dosage-selank","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"todo","note":"No numeric row passes review. The page already carries a sourced coverage note, so it is not empty."},
-  {"id":"dosage-sermorelin","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"todo","note":"No numeric row passes review. The page already carries a sourced coverage note, so it is not empty."},
+  {"id":"dosage-sermorelin","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"done"},
   {"id":"dosage-tb-500","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"todo","note":"No numeric row passes review. The page already carries a sourced coverage note, so it is not empty."},
   {"id":"trust-masthead","wave":10,"kind":"trust","path":"data/masthead.ts","leverage":3,"blocked_by":[],"state":"todo"},
   {"id":"trust-reviewer-records","wave":10,"kind":"trust","path":"data/reviewers.ts","leverage":3,"blocked_by":[],"state":"todo"},

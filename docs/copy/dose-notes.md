@@ -138,6 +138,13 @@ One short note per record in `data/records.json` → `dose_rows`, shown under th
 |---|---|---|
 | melanotan-ii-54 · Erectile dysfunction crossover trial | The amount injected before a 6-hour monitoring period. | That it is well tolerated; some injections caused severe nausea. |
 
+### Sermorelin
+
+| Record | Shows | Doesn't show |
+|---|---|---|
+| sermorelin-55 · Comparison with growth hormone · lower arm | One of two amounts of GHRH(1-29)-NH2, the sermorelin sequence, compared with growth hormone. | That it works as well as growth hormone. |
+| sermorelin-56 · Comparison with growth hormone · higher arm | One of two amounts of GHRH(1-29)-NH2, the sermorelin sequence, compared with growth hormone. | That it works as well as growth hormone. |
+
 ## Data problems found while drafting (please confirm)
 
 1. **Fixed: kpv-38 and mots-c-40 were filed as in-vitro records**, but both studied live mice. On the dosage page they appear under "In vitro" and not "Animal". Both now set `model: "animal"`.
