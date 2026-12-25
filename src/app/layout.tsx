@@ -15,7 +15,7 @@ const siteUrl = "https://peptides.info";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Peptides.info — every peptide, graded by how well it's proven",
+    default: "Peptides.info — every claim, graded by how well it's proven",
     template: "%s · Peptides.info",
   },
   description:

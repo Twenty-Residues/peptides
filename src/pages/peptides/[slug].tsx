@@ -32,7 +32,7 @@ import { PeptideCard } from "@/components/PeptideCard";
 import { newsForCompound } from "@/lib/news";
 import { NewsCard } from "@/components/NewsCard";
 import { ProposeQuestion } from "@/components/ProposeQuestion";
-import { Contraindications } from "@/components/Contraindications";
+import { Contraindications, contraindicationsTitle } from "@/components/Contraindications";
 import { ShareRow } from "@/components/ShareRow";
 import { SupersededBanner } from "@/components/SupersededBanner";
 import { reviewOverdue, todayIso } from "@/lib/review";
@@ -167,6 +167,7 @@ export default function PeptidePage({
     p.mechanism && { id: "how-it-works", label: "How it works" },
     { id: "evidence", label: "What it's studied for" },
     p.safety?.length && { id: "safety", label: "Safety" },
+    p.contraindications && { id: "contraindications", label: contraindicationsTitle(p.contraindications) },
     { id: "regulatory", label: "Regulatory status" },
     p.faqs?.length && { id: "faq", label: "FAQ" },
     p.openQuestions?.length && {

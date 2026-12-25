@@ -4,7 +4,8 @@ import { GET as claimsJson } from "../app/data/claims.json/route";
 import { GET as claimsCsv } from "../app/data/claims.csv/route";
 import { GET } from "../app/data/peptides.json/route";
 import { compareRow } from "./compare";
-import { monographDates } from "./dataset";
+import { citedRecords, claimCounts, claimRows, evidenceSpread, monographDates } from "./dataset";
+import { monographReferences } from "./monograph-references";
 import { site } from "./site";
 import { peptides } from "./peptides";
 
@@ -21,6 +22,16 @@ test("monograph downloads keep regulatory status, qualifications and source toge
     assert.equal(row.regulatory_source_label, regulatory?.source?.label ?? null, p.slug);
     assert.equal(row.regulatory_source_url, regulatory?.source?.href ?? null, p.slug);
   }
+});
+
+test("the home page and data page counts add up", () => {
+  const { all, evidence, regulatory } = claimCounts();
+  assert.equal(all, claimRows().length);
+  assert.equal(evidence + regulatory, all);
+  assert.ok(regulatory > 0);
+  const { pivotal, early } = evidenceSpread();
+  assert.ok(pivotal > 0 && early > 0 && pivotal + early < peptides.length);
+  assert.ok(citedRecords() < peptides.reduce((n, p) => n + monographReferences(p).length, 0));
 });
 
 test("claims JSON retains the original record and its supersession context", async () => {

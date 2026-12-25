@@ -9,7 +9,7 @@ const font = (file: string) =>
 const lora = font("Lora-Medium.ttf");
 const inter = font("Inter-Regular.ttf");
 
-export const alt = "Peptides.info — every peptide, graded by how well it's proven";
+export const alt = "Peptides.info — every claim, graded by how well it's proven";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -60,7 +60,7 @@ export default async function OpengraphImage() {
               maxWidth: 1000,
             }}
           >
-            <span>Every peptide, graded</span>
+            <span>Every claim, graded</span>
             <div style={{ display: "flex", gap: 22 }}>
               <span>by how well it&apos;s</span>
               <span style={{ color: BRAND.gold }}>proven.</span>
@@ -74,7 +74,7 @@ export default async function OpengraphImage() {
               fontFamily: "Inter, Arial, sans-serif",
             }}
           >
-            Every claim tiered and cited to a fixed record.
+            Each one tiered and cited to a fixed record.
           </div>
         </div>
 

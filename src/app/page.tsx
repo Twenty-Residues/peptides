@@ -2,7 +2,8 @@ import records from "../../data/records.json";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { compactCard } from "@/lib/discovery";
-import { peptides, snapshot } from "@/lib/peptides";
+import { peptides } from "@/lib/peptides";
+import { citedRecords, claimCounts, evidenceSpread } from "@/lib/dataset";
 import { site } from "@/lib/site";
 import { categories, inCategory } from "@/lib/categories";
 import { TIERS, TierBadge, type Tier } from "@/lib/evidence";
@@ -23,8 +24,8 @@ const FEATURED = [
 
 export default function Home() {
   const featured = FEATURED.map((s) => peptides.find((p) => p.slug === s)!);
-  const totalRefs = peptides.reduce((n, p) => n + snapshot(p).references, 0);
-  const totalClaims = peptides.reduce((n, p) => n + snapshot(p).totalClaims, 0);
+  const claims = claimCounts();
+  const evidence = evidenceSpread();
 
   return (
     <main>
@@ -34,12 +35,13 @@ export default function Home() {
           {site.tagline}
         </p>
         <h1 className="mx-auto mt-5 max-w-3xl text-4xl leading-[1.1] font-medium text-plum sm:text-6xl">
-          Every peptide, graded by how well it&apos;s proven.
+          Every claim, graded by how well it&apos;s proven.
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink/80">
-          Plain-language monographs on {peptides.length} research peptides. Each
-          claim carries an evidence tier and a citation to a fixed record, so
-          you can see where the evidence is settled and where it stops.
+          We cover {peptides.length} research peptides and link the record
+          behind every claim. Only {evidence.pivotal} have a claim that reaches
+          Tier 1, an approval or pivotal trial. For {evidence.early}, the best
+          evidence is animal work, lab work or an early signal.
         </p>
 
         {/* Real search — submits to the catalog */}
@@ -105,23 +107,27 @@ export default function Home() {
         <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
           {[
             {
-              k: "Independent by design",
-              v: "No ads, no sponsored placements, no referral fees.",
+              k: "No ads, no placements",
+              v: "We take no referral fees and sell no peptides.",
+              more: { href: "/about#funding", label: "Who pays for this" },
             },
             {
-              k: `${totalClaims} claims, each tiered`,
-              v: "Tier 1 is an approval or pivotal trial. Tier 4 is an early signal. Nothing gets promoted.",
+              k: `${claims.evidence} evidence claims, each tiered`,
+              v: `Tier 1 is an approval or pivotal trial. Tier 4 is an early signal. The open data adds ${claims.regulatory} regulatory claims, ${claims.all} in all.`,
             },
             {
-              k: `${totalRefs} fixed-record citations`,
-              v: "Every source is a PMID, DOI, or drug label. Never a search query.",
+              k: `${citedRecords()} records cited`,
+              v: "Papers, drug labels, trial registrations and official records. Never a search query.",
             },
           ].map((s) => (
             <div key={s.k} className="bg-surface px-5 py-5">
               <p className="font-serif text-lg font-semibold text-plum">
                 {s.k}
               </p>
-              <p className="mt-1 text-sm leading-relaxed text-ink/70">{s.v}</p>
+              <p className="mt-1 text-sm leading-relaxed text-ink/70">
+                {s.v}
+                {s.more && <>{" "}<Link href={s.more.href} className="font-medium text-plum-500 underline underline-offset-4">{s.more.label}</Link></>}
+              </p>
             </div>
           ))}
         </div>

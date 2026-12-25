@@ -81,6 +81,27 @@ export function claimRows(): ClaimRow[] {
   return out;
 }
 
+/** What the counts on the home page and /data count, so the two agree. */
+export function claimCounts() {
+  const rows = claimRows();
+  const evidence = rows.filter(r => r.kind === "efficacy").length;
+  return { all: rows.length, evidence, regulatory: rows.length - evidence };
+}
+
+/** Entries whose best current evidence claim is Tier 1, and those with nothing above Tier 3. */
+export function evidenceSpread() {
+  const floors = peptides.map(p => {
+    const row = compareRow(p);
+    return row.state === "current" ? row.floor : null;
+  });
+  return { pivotal: floors.filter(t => t === 1).length, early: floors.filter(t => t !== null && t >= 3).length };
+}
+
+/** Each fixed record once, however many entries cite it. */
+export function citedRecords(): number {
+  return new Set(peptides.flatMap(p => monographReferences(p).map(s => s.href))).size;
+}
+
 export function monographDates(entry: ReviewDates & { slug: string }) {
   const dates = reviewFields(entry);
   return {

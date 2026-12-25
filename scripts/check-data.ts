@@ -7,6 +7,8 @@ import { checkRegions } from "../data/regions";
 import { checkCoverage } from "../data/studies";
 import { loadData, loadEditorial, editorialPairs } from "../data/catalog";
 import { checkContraindications } from "../data/kinds";
+import { checkMasthead } from "../data/masthead";
+import { checkReviewers } from "../data/reviewers";
 import { validate } from "../data/validate";
 
 const data = loadData();
@@ -19,6 +21,8 @@ for (const p of peptides) resolveTimeline(p);
 checkRegions(data);
 if (editorialPairs.length !== data.comparisons.length) throw new Error("Unreviewed comparison");
 checkContraindications(peptides);
+checkReviewers();
+checkMasthead();
 const editorial = loadEditorial();
 console.log("Validated", Object.entries(data).map(([key, rows]) => rows.length + " " + key).join(", "));
 console.log("Editorial", Object.entries(editorial).map(([key, rows]) => rows.length + " " + key).join(", "));

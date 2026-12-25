@@ -98,7 +98,7 @@ export function buildSearchIndex(): SearchEntry[] {
   const pages: [string, string, string, string][] = [
     [
       "Catalog",
-      "Every peptide, graded by how well it's proven.",
+      "Every claim, graded by how well it's proven.",
       "/peptides",
       "catalog browse all peptides list",
     ],
