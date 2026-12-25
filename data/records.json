@@ -258,6 +258,18 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/6548967/",
       "kind": "animal",
       "retrieved_at": "2026-12-25"
+    },
+    {
+      "id": "ref-751d1afda20aaf70200e",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39510375/",
+      "kind": "animal",
+      "retrieved_at": "2026-12-25"
+    },
+    {
+      "id": "ref-bb82fbe98b302f62be6a",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32444831/",
+      "kind": "animal",
+      "retrieved_at": "2026-12-25"
     }
   ],
   "dose_rows": [
@@ -1616,6 +1628,44 @@
       "verified_at": "2026-12-25",
       "shows": "The larger amount used when the peptide was given under the skin.",
       "not_shown": "That the two routes are interchangeable."
+    },
+    {
+      "id": "humanin-72",
+      "compound_id": "humanin",
+      "source_id": "ref-751d1afda20aaf70200e",
+      "study": "Nerve pain models",
+      "population": "Male BALB/c mice",
+      "dose_low": 4,
+      "dose_high": 4,
+      "unit": "mg",
+      "basis": "per_kg",
+      "frequency": null,
+      "route": "Intraperitoneal",
+      "duration": "15 days",
+      "tier": 3,
+      "confidence": "single_source",
+      "verified_at": "2026-12-25",
+      "shows": "The amount given to mice with three kinds of nerve injury.",
+      "not_shown": "Pain relief in people."
+    },
+    {
+      "id": "humanin-73",
+      "compound_id": "humanin",
+      "source_id": "ref-bb82fbe98b302f62be6a",
+      "study": "Breast cancer model",
+      "population": "BALB/c mice with implanted tumors",
+      "dose_low": 10,
+      "dose_high": 10,
+      "unit": "µg",
+      "basis": "single",
+      "frequency": "Every other day, six injections",
+      "route": "Intraperitoneal",
+      "duration": "From day 15 after implantation",
+      "tier": 3,
+      "confidence": "single_source",
+      "verified_at": "2026-12-25",
+      "shows": "A fixed amount per mouse in a study where tumors grew faster.",
+      "not_shown": "A benefit; this study raises a safety question."
     }
   ],
   "reconstitution": [

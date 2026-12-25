@@ -210,6 +210,13 @@ One short note per record in `data/records.json` → `dose_rows`, shown under th
 | dsip-70 · Sleep recordings · intravenous | An amount that increased light sleep in rabbits. | A benefit in people with insomnia. |
 | dsip-71 · Sleep recordings · subcutaneous | The larger amount used when the peptide was given under the skin. | That the two routes are interchangeable. |
 
+### Humanin
+
+| Record | Shows | Doesn't show |
+|---|---|---|
+| humanin-72 · Nerve pain models | The amount given to mice with three kinds of nerve injury. | Pain relief in people. |
+| humanin-73 · Breast cancer model | A fixed amount per mouse in a study where tumors grew faster. | A benefit; this study raises a safety question. |
+
 ## Data problems found while drafting (please confirm)
 
 1. **Fixed: kpv-38 and mots-c-40 were filed as in-vitro records**, but both studied live mice. On the dosage page they appear under "In vitro" and not "Animal". Both now set `model: "animal"`.

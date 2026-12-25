@@ -216,6 +216,7 @@
   {"id":"dosage-ss-31","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"done"},
   {"id":"dosage-kisspeptin","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"done"},
   {"id":"dosage-dsip","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"done"},
+  {"id":"dosage-humanin","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"done"},
   {"id":"dosage-bpc-157","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"done"},
   {"id":"dosage-cjc-1295","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"done"},
   {"id":"dosage-dihexa","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"todo","note":"No numeric row passes review. The page already carries a sourced coverage note, so it is not empty."},
