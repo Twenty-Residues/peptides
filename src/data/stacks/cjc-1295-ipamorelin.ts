@@ -6,7 +6,9 @@ import type { StackRecord } from "../../../data/kinds";
 // experiment: 43056390 cites that review for it, and 42021992 cites 34411101, a dengue paper.
 export const cjc1295Ipamorelin: StackRecord = {
   slug: "cjc-1295-ipamorelin",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   name: "CJC-1295 and ipamorelin",
   aka: [],
   compounds: ["cjc-1295", "ipamorelin"],
