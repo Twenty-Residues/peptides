@@ -1068,7 +1068,7 @@ export const glances: readonly Glance[] = [
   {
     slug: "selank",
     searchCue: "Active comparator",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "Researchers compared Selank with medazepam in 62 patients with anxiety symptoms.",

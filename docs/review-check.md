@@ -8,7 +8,6 @@ Named medical reviewer: 0 / 32 entries.
 
 | Entry | Reviewed | Age (days) | Updated | Status | Medical reviewer |
 |---|---|---|---|---|---|
-| selank | 2026-12-21 | 4 | 2026-12-21 | ok | pending |
 | afamelanotide | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | aod-9604 | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | bpc-157 | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
@@ -31,6 +30,7 @@ Named medical reviewer: 0 / 32 entries.
 | melanotan-ii | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | mots-c | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | retatrutide | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
+| selank | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | semaglutide | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | semax | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | sermorelin | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
