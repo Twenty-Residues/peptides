@@ -63,7 +63,7 @@ function Cell({ label, children }: { label: string; children: React.ReactNode })
 function sourceLabel(source: Source) {
   const url = new URL(source.url);
   const id = url.pathname.split("/").filter(Boolean).at(-1);
-  const label = source.kind === "label" ? "FDA label · " + source.url.split("/label/")[1]?.slice(0, 4)
+  const label = source.kind === "label" ? "FDA label · " + (source.url.match(/\/label\/(\d{4})\//)?.[1] ?? "DailyMed")
     : url.hostname === "pubmed.ncbi.nlm.nih.gov" ? "PMID " + id : id;
   return source.title ?? label ?? source.url;
 }
