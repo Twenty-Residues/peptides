@@ -203,6 +203,13 @@ One short note per record in `data/records.json` → `dose_rows`, shown under th
 |---|---|---|
 | selank-69 · Chronic mild stress study | The amount given into the nose of rats, with and without stress. | A human dose, or the safety of combining it with diazepam. |
 
+### DSIP
+
+| Record | Shows | Doesn't show |
+|---|---|---|
+| dsip-70 · Sleep recordings · intravenous | An amount that increased light sleep in rabbits. | A benefit in people with insomnia. |
+| dsip-71 · Sleep recordings · subcutaneous | The larger amount used when the peptide was given under the skin. | That the two routes are interchangeable. |
+
 ## Data problems found while drafting (please confirm)
 
 1. **Fixed: kpv-38 and mots-c-40 were filed as in-vitro records**, but both studied live mice. On the dosage page they appear under "In vitro" and not "Animal". Both now set `model: "animal"`.

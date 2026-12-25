@@ -252,6 +252,12 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/28280289/",
       "kind": "animal",
       "retrieved_at": "2026-12-25"
+    },
+    {
+      "id": "ref-90cede00346677446297",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6548967/",
+      "kind": "animal",
+      "retrieved_at": "2026-12-25"
     }
   ],
   "dose_rows": [
@@ -1572,6 +1578,44 @@
       "verified_at": "2026-12-25",
       "shows": "The amount given into the nose of rats, with and without stress.",
       "not_shown": "A human dose, or the safety of combining it with diazepam."
+    },
+    {
+      "id": "dsip-70",
+      "compound_id": "dsip",
+      "source_id": "ref-90cede00346677446297",
+      "study": "Sleep recordings · intravenous",
+      "population": "Rabbits",
+      "dose_low": 25,
+      "dose_high": 25,
+      "unit": "µg",
+      "basis": "per_kg",
+      "frequency": null,
+      "route": "Intravenous",
+      "duration": null,
+      "tier": 3,
+      "confidence": "single_source",
+      "verified_at": "2026-12-25",
+      "shows": "An amount that increased light sleep in rabbits.",
+      "not_shown": "A benefit in people with insomnia."
+    },
+    {
+      "id": "dsip-71",
+      "compound_id": "dsip",
+      "source_id": "ref-90cede00346677446297",
+      "study": "Sleep recordings · subcutaneous",
+      "population": "Rabbits",
+      "dose_low": 1,
+      "dose_high": 1,
+      "unit": "mg",
+      "basis": "per_kg",
+      "frequency": null,
+      "route": "Subcutaneous",
+      "duration": null,
+      "tier": 3,
+      "confidence": "single_source",
+      "verified_at": "2026-12-25",
+      "shows": "The larger amount used when the peptide was given under the skin.",
+      "not_shown": "That the two routes are interchangeable."
     }
   ],
   "reconstitution": [
