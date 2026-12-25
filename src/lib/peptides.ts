@@ -2224,7 +2224,7 @@ export const peptides: Peptide[] = [
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register). The Russian registration was not re-verified: the Russian state register was unreachable from our checks." },
       { date: HEALTH_REVIEW, id: "nasal-restrictions", note: "Replaced historical safety reassurance with formulation-specific restrictions and the outcomes of the rehabilitation study." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed the contraindications in the Russian 1% instructions separately. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed the contraindications in the Russian 1% instructions separately. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
 
