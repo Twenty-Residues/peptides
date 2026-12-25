@@ -132,6 +132,12 @@ One short note per record in `data/records.json` → `dose_rows`, shown under th
 | kisspeptin-52 · IVF trigger trial · 12.8 nmol/kg arm | One of four single amounts of kisspeptin-54, assigned at random. | A comparison with placebo; the trial was open label. |
 | kisspeptin-53 · Hypothalamic amenorrhea trial | The amount of kisspeptin-54 in each injection. | A lasting response; the hormone response shrank with repeated use. |
 
+### Melanotan II
+
+| Record | Shows | Doesn't show |
+|---|---|---|
+| melanotan-ii-54 · Erectile dysfunction crossover trial | The amount injected before a 6-hour monitoring period. | That it is well tolerated; some injections caused severe nausea. |
+
 ## Data problems found while drafting (please confirm)
 
 1. **Fixed: kpv-38 and mots-c-40 were filed as in-vitro records**, but both studied live mice. On the dosage page they appear under "In vitro" and not "Animal". Both now set `model: "animal"`.
