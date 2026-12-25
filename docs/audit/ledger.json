@@ -208,7 +208,7 @@
   {"id":"markup-medical-web-page","wave":8,"kind":"metadata","path":"src/lib/structured-data.ts","leverage":3,"blocked_by":[],"state":"done"},
   {"id":"markup-faq-page","wave":8,"kind":"metadata","path":"src/lib/structured-data.ts","leverage":3,"blocked_by":[],"state":"done"},
   {"id":"markup-drug","wave":8,"kind":"metadata","path":"src/lib/structured-data.ts","leverage":3,"blocked_by":[],"state":"done"},
-  {"id":"markup-medical-entity","wave":8,"kind":"metadata","path":"src/lib/structured-data.ts","leverage":3,"blocked_by":[],"state":"todo"},
+  {"id":"markup-medical-entity","wave":8,"kind":"metadata","path":"src/lib/structured-data.ts","leverage":3,"blocked_by":[],"state":"done"},
   {"id":"markup-citation","wave":8,"kind":"metadata","path":"src/lib/structured-data.ts","leverage":3,"blocked_by":[],"state":"done"},
   {"id":"markup-og-images","wave":8,"kind":"metadata","path":"src/lib/og.tsx","leverage":3,"blocked_by":[],"state":"todo"},
   {"id":"markup-speakable","wave":8,"kind":"metadata","path":"src/lib/structured-data.ts","leverage":3,"blocked_by":["route-glossary"],"state":"todo"},

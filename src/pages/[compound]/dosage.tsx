@@ -3,7 +3,7 @@ import type { InferGetStaticPropsType } from "next";
 import Link from "next/link";
 import { getPeptide, peptides } from "@/lib/peptides";
 import { site } from "@/lib/site";
-import { breadcrumbs, medicalWebPage } from "@/lib/structured-data";
+import { breadcrumbs, entity, medicalWebPage } from "@/lib/structured-data";
 import { JsonLd } from "@/components/JsonLd";
 import { loadData } from "../../../data/catalog";
 import { amount, studies, coverage, states } from "../../../data/studies";
@@ -39,7 +39,7 @@ export function getStaticProps({ params }: { params: { compound: string } }) {
   const ids = new Set([...Object.values(groups).flat().flatMap(r => [r.source_id, r.second_source_id]),
     ...formulations.map(f => f.source_id)]);
   return { props: {
-    amounts, p: { name: p.name, slug: p.slug }, groups, formulations, note, reference,
+    amounts, p: { name: p.name, slug: p.slug }, about: [entity(p)], groups, formulations, note, reference,
     state: states[status] + (status === "none" ? " for dosing in this review" : ""),
     gap: doseLink(status).line,
     status,
@@ -71,14 +71,14 @@ function Citation({ source }: { source: Source }) {
   return <a className={link} href={source.url} rel="noopener noreferrer">{sourceLabel(source)}</a>;
 }
 
-export default function DosagePage({ amounts, p, groups, formulations, note, reference, state, gap, status, lastVerified, labelSource, citations }:
+export default function DosagePage({ amounts, p, about, groups, formulations, note, reference, state, gap, status, lastVerified, labelSource, citations }:
   InferGetStaticPropsType<typeof getStaticProps>) {
   const sources = new Map(citations.map(s => [s.id, s]));
   const rows = Object.values(groups).flat();
   const url = site.url + "/" + p.slug + "/dosage";
   const crumbs = [["Home", "/"], ["Catalog", "/peptides"], [p.name, "/peptides/" + p.slug], ["Dosage", "/" + p.slug + "/dosage"]];
   const graph = [
-    medicalWebPage({ name: p.name + " dosage in research", path: "/" + p.slug + "/dosage", description: note,
+    medicalWebPage({ name: p.name + " dosage in research", path: "/" + p.slug + "/dosage", description: note, about,
       sources: citations.map(s => ({ label: sourceLabel(s), href: s.url })) }),
     breadcrumbs(crumbs.slice(1).map(([name, path]) => ({ name, path }))),
     ...(rows.length && status !== "none" ? [{

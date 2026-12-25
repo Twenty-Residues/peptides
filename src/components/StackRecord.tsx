@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { StackView } from "../../data/catalog";
 import { TierBadge } from "@/lib/evidence";
-import { medicalWebPage } from "@/lib/structured-data";
+import { getPeptide } from "@/lib/peptides";
+import { entity, medicalWebPage } from "@/lib/structured-data";
 import { ReviewByline } from "./ReviewByline";
 import { Heading, Passages, pageSources, RecordPage, SourceList } from "./EditorialRecord";
 
@@ -9,7 +10,8 @@ import { Heading, Passages, pageSources, RecordPage, SourceList } from "./Editor
 export function StackRecord({ record: s }: { record: StackView }) {
   const refs = pageSources(s.evidenceGap);
   const dates = { updated: s.updated ?? undefined, reviewed: s.reviewed ?? undefined };
-  const page = medicalWebPage({ name: s.name, path: "/stacks/" + s.slug, description: s.evidenceGap[0].text, dates, sources: refs });
+  const page = medicalWebPage({ name: s.name, path: "/stacks/" + s.slug, description: s.evidenceGap[0].text, dates, sources: refs,
+    about: s.compounds.map(slug => entity(getPeptide(slug)!)) });
   return (
     <RecordPage title={s.name} eyebrow="Stack" nodes={[page]} trail={[{ name: "Stacks", path: "/stacks" }, { name: s.name, path: "/stacks/" + s.slug }]}>
       {s.aka.length > 0 && <p className="mt-2 text-sm text-muted">Also called: {s.aka.join(", ")}</p>}

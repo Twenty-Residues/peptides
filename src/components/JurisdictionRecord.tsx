@@ -1,13 +1,15 @@
 import { regions } from "../../data/regions";
 import type { Editorial } from "../../data/kinds";
-import { webPage } from "@/lib/structured-data";
+import { getPeptide } from "@/lib/peptides";
+import { entity, webPage } from "@/lib/structured-data";
 import { ReviewByline } from "./ReviewByline";
 import { CompoundLinks, Heading, Passages, pageSources, RecordPage, SourceList } from "./EditorialRecord";
 
 export function JurisdictionRecord({ record: j }: { record: Editorial["jurisdictions"][number] }) {
   const refs = pageSources(j.facts);
   const dates = { updated: j.updated ?? undefined, reviewed: j.reviewed ?? undefined };
-  const page = webPage({ name: j.title, path: "/jurisdictions/" + j.slug, description: j.summary, dates, sources: refs });
+  const page = webPage({ name: j.title, path: "/jurisdictions/" + j.slug, description: j.summary, dates, sources: refs,
+    about: j.compounds.map(slug => entity(getPeptide(slug)!)) });
   return (
     <RecordPage title={j.title} nodes={[page]} eyebrow={`${regions[j.region]} · ${j.authority}`}
       trail={[{ name: "Jurisdictions", path: "/jurisdictions" }, { name: j.title, path: "/jurisdictions/" + j.slug }]}>

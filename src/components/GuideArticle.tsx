@@ -1,5 +1,6 @@
 import type { Editorial } from "../../data/kinds";
-import { medicalWebPage } from "@/lib/structured-data";
+import { getPeptide } from "@/lib/peptides";
+import { entity, medicalWebPage } from "@/lib/structured-data";
 import { ReviewByline } from "./ReviewByline";
 import { CompoundLinks, Heading, LinkRow, Passages, pageSources, RecordPage, SourceList } from "./EditorialRecord";
 
@@ -9,7 +10,8 @@ export function GuideArticle({ record: g, terms = [] }: {
 }) {
   const refs = pageSources(g.sections.flatMap(s => s.paragraphs));
   const dates = { updated: g.updated ?? undefined, reviewed: g.reviewed ?? undefined };
-  const page = medicalWebPage({ name: g.title, path: "/guides/" + g.slug, description: g.deck, dates, sources: refs });
+  const page = medicalWebPage({ name: g.title, path: "/guides/" + g.slug, description: g.deck, dates, sources: refs,
+    about: g.compounds.map(slug => entity(getPeptide(slug)!)) });
   return (
     <RecordPage title={g.title} nodes={[page]} trail={[{ name: "Guides", path: "/guides" }, { name: g.title, path: "/guides/" + g.slug }]}>
       <p className="mt-5 max-w-prose font-serif text-xl leading-snug text-ink/90">{g.deck}</p>
