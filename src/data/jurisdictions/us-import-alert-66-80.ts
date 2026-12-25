@@ -1,8 +1,10 @@
 import type { JurisdictionRecord } from "../../../data/kinds";
 
-const alert = {
-  label: "Import Alert 66-80 (FDA)",
-  href: "https://www.accessdata.fda.gov/cms_ia/importalert_1186.html",
+const sources = {
+  alert: {
+    label: "Import Alert 66-80 (FDA)",
+    href: "https://www.accessdata.fda.gov/cms_ia/importalert_1186.html",
+  },
 };
 
 export const usImportAlert6680: JurisdictionRecord = {
@@ -13,11 +15,27 @@ export const usImportAlert6680: JurisdictionRecord = {
   authority: "FDA",
   summary: "The alert covers bulk GLP-1 ingredients at the border. It does not grade any finished product.",
   facts: [
-    { text: "The alert allows detention without physical examination of GLP-1 receptor agonist bulk drug substances.", source: alert },
-    { text: "The Green List names the firms and drugs excluded from detention.", source: alert },
-    { text: "Covered product codes include semaglutide, tirzepatide and liraglutide.", source: alert },
+    {
+      text: "The alert lets FDA staff detain shipments of bulk GLP-1 ingredients without physically examining them.",
+      source: sources.alert,
+    },
+    {
+      text: "The reason given is manufacturing quality. FDA evaluated 48 sites that make these ingredients and found 21% noncompliant.",
+      source: sources.alert,
+    },
+    {
+      text: "A Green List names the firms and ingredients excluded from detention. A firm can ask to be added by showing that its manufacturing meets the rules.",
+      source: sources.alert,
+    },
+    {
+      text: "The product codes cover semaglutide, tirzepatide and liraglutide. They also include general codes for peptides, hormones and diabetes ingredients that have no code of their own.",
+      source: sources.alert,
+    },
+    {
+      text: "The alert is guidance to FDA field staff. It says it does not bind FDA or the public. The version we read was published on November 25, 2026.",
+      source: sources.alert,
+    },
   ],
   compounds: ["semaglutide", "tirzepatide", "liraglutide"],
-  // The last documented editorial reading, logged in src/lib/news.ts.
-  checked: "2026-11-30",
+  checked: "2026-12-25",
 };

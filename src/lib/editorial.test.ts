@@ -88,7 +88,7 @@ test("a stack page states the gap before any tier", () => {
 });
 
 test("a jurisdiction page names the region, the authority and the date it was checked", () => {
-  const [record] = loadEditorial().jurisdictions;
+  const record = loadEditorial().jurisdictions.find(j => j.slug === "us-import-alert-66-80")!;
   const html = renderToStaticMarkup(createElement(JurisdictionRecord, { record }));
   assert.match(html, /United States · FDA/);
   assert.ok(html.includes(`dateTime="${record.checked}"`));
