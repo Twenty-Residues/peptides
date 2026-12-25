@@ -81,6 +81,18 @@ export function claimRows(): ClaimRow[] {
   return out;
 }
 
+/** What the counts on the home page and /data count, so the two agree. */
+export function claimCounts() {
+  const rows = claimRows();
+  const evidence = rows.filter(r => r.kind === "efficacy").length;
+  return { all: rows.length, evidence, regulatory: rows.length - evidence };
+}
+
+/** Each fixed record once, however many entries cite it. */
+export function citedRecords(): number {
+  return new Set(peptides.flatMap(p => monographReferences(p).map(s => s.href))).size;
+}
+
 export function monographDates(entry: ReviewDates & { slug: string }) {
   const dates = reviewFields(entry);
   return {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   citation,
+  claimCounts,
   claimRows,
   DATASET_CREATOR,
   DATASET_LICENSE,
@@ -25,6 +26,7 @@ export default function DataPage() {
   const claims = claimRows();
   const monographs = peptideRows();
   const stories = newsRows();
+  const counts = claimCounts();
   const cite = citation();
   const FILES = dataFiles();
 
@@ -94,6 +96,11 @@ export default function DataPage() {
         ))}
       </dl>
 
+      <p className="mt-3 text-sm text-muted">
+        {counts.all} claims: {counts.evidence} about evidence and {counts.regulatory} about
+        regulatory status. The home page counts the first group.
+      </p>
+
       <section className="mt-12">
         <h2 className="text-sm font-semibold tracking-widest text-plum-500 uppercase">
           Files
@@ -139,7 +146,7 @@ export default function DataPage() {
           ))}
         </ul>
         <p className="mt-3 max-w-prose text-sm text-ink/75">
-          Efficacy claims only; regulatory facts are counted separately. The
+          The {counts.evidence} evidence claims only; regulatory facts are counted separately. The
           tiers are defined in{" "}
           <Link
             href="/methodology"

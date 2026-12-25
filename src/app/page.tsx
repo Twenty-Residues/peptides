@@ -2,7 +2,8 @@ import records from "../../data/records.json";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { compactCard } from "@/lib/discovery";
-import { peptides, snapshot } from "@/lib/peptides";
+import { peptides } from "@/lib/peptides";
+import { citedRecords, claimCounts } from "@/lib/dataset";
 import { site } from "@/lib/site";
 import { categories, inCategory } from "@/lib/categories";
 import { TIERS, TierBadge, type Tier } from "@/lib/evidence";
@@ -23,8 +24,7 @@ const FEATURED = [
 
 export default function Home() {
   const featured = FEATURED.map((s) => peptides.find((p) => p.slug === s)!);
-  const totalRefs = peptides.reduce((n, p) => n + snapshot(p).references, 0);
-  const totalClaims = peptides.reduce((n, p) => n + snapshot(p).totalClaims, 0);
+  const claims = claimCounts();
 
   return (
     <main>
@@ -109,12 +109,12 @@ export default function Home() {
               v: "No ads, no sponsored placements, no referral fees.",
             },
             {
-              k: `${totalClaims} claims, each tiered`,
-              v: "Tier 1 is an approval or pivotal trial. Tier 4 is an early signal. Nothing gets promoted.",
+              k: `${claims.evidence} evidence claims, each tiered`,
+              v: `Tier 1 is an approval or pivotal trial. Tier 4 is an early signal. The open data adds ${claims.regulatory} regulatory claims, ${claims.all} in all.`,
             },
             {
-              k: `${totalRefs} fixed-record citations`,
-              v: "Every source is a PMID, DOI, or drug label. Never a search query.",
+              k: `${citedRecords()} records cited`,
+              v: "Papers, drug labels, trial registrations and official records. Never a search query.",
             },
           ].map((s) => (
             <div key={s.k} className="bg-surface px-5 py-5">
