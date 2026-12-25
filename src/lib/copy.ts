@@ -79,6 +79,20 @@ export const OPEN_QUESTION_CODAS = [
   "Settle them wherever you argue, and send us the strongest case from either camp.",
 ] as const;
 
+/**
+ * One line that sends a reader to who should not take a peptide. It says what
+ * kind of record answers, because a trial exclusion is not proof of harm.
+ */
+export function exclusionLine(name: string, bases: readonly string[]): { line: string; label: string } {
+  if (bases.includes("label"))
+    return { line: `A product label or instructions list reasons not to use ${name}.`, label: "Who should not take it →" };
+  if (bases.includes("trial-exclusion"))
+    return { line: `Trials of ${name} or a related product kept some people out. That does not prove harm.`, label: "Who trials excluded →" };
+  if (bases.includes("unresolved"))
+    return { line: `We found no record that says who should not use ${name}. That gap does not mean it suits everyone.`, label: "Read the safety section →" };
+  return { line: `We have not finished checking who should not use ${name}.`, label: "Read the safety section →" };
+}
+
 /** How much human dose data the dosage review found (data/studies.ts). */
 export type DoseCoverage = "established" | "limited" | "none";
 

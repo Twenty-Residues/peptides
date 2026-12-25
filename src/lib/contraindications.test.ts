@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Contraindications } from "../components/Contraindications";
+import { exclusionLine } from "./copy";
 import { monographReferences } from "./monograph-references";
 import { getPeptide, peptides, type Contraindication } from "./peptides";
 
@@ -43,7 +44,8 @@ test("trial exclusions cite a trial and are never presented as label text", () =
     assert.match(row.text, /with semaglutide|same trial/);
   const title = (slug: string) => renderToStaticMarkup(createElement(Contraindications, { rows: rows(slug), cite: () => null }));
   assert.match(title("kisspeptin"), /Who trials excluded<\/h3>/);
-  assert.match(title("tesamorelin"), /Contraindications<\/h3>/);
+  assert.match(title("tesamorelin"), /Who should not take it<\/h3>/);
+  assert.match(title("kpv"), /Who should not take it: unknown<\/h3>/);
 });
 
 test("GH peptides cite their own product documents and state the gaps", () => {
@@ -74,6 +76,14 @@ test("DSIP lists the Russian product's contraindications and says the source is 
   assert.ok(rows("dsip").every(r => r.basis === "label"));
   assert.match(text("dsip"), /sold in Russia.*breastfeeding.*under 18.*slow heart rate/);
   assert.match(getPeptide("dsip")!.regulatory!.detail, /reprint.*not an official copy.*not an FDA-approved/);
+});
+
+test("the dosage page names the kind of record behind each exclusion", () => {
+  const line = (slug: string) => exclusionLine(getPeptide(slug)!.name, rows(slug).map(r => r.basis)).line;
+  assert.match(line("tesamorelin"), /label or instructions list reasons/);
+  assert.match(line("bpc-157"), /kept some people out.*does not prove harm/);
+  assert.match(line("kpv"), /no record.*does not mean it suits everyone/);
+  assert.match(exclusionLine("X", []).line, /not finished checking/);
 });
 
 test("the basis is stated and an unresolved row has no citation", () => {

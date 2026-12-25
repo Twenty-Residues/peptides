@@ -10,7 +10,7 @@ import { loadData } from "../../../data/catalog";
 import { amount, studies, coverage, states } from "../../../data/studies";
 import type { Data } from "../../../data/schema";
 import { Disclaimer } from "@/components/Disclaimer";
-import { doseLink } from "@/lib/copy";
+import { doseLink, exclusionLine } from "@/lib/copy";
 
 const tabs = [["human", "Human"], ["animal", "Animal"], ["in_vitro", "In vitro"]] as const;
 const notice = "Study records, not medical advice.";
@@ -43,6 +43,8 @@ export function getStaticProps({ params }: { params: { compound: string } }) {
     amounts, p: { name: p.name, slug: p.slug }, about: [entity(p)], imageAlt: monographPreview(p).alt, groups, formulations, note, reference, needed,
     state: states[status] + (status === "none" ? " for dosing in this review" : ""),
     gap: doseLink(status).line,
+    exclusions: { ...exclusionLine(p.name, (p.contraindications ?? []).map(c => c.basis)),
+      href: "/peptides/" + p.slug + (p.contraindications ? "#contraindications" : "#safety") },
     status,
     lastVerified: Object.values(groups).flat().map(r => r.verified_at).sort().at(-1) ?? null,
     labelSource: p.regulatory?.status === "approved"
@@ -72,7 +74,7 @@ function Citation({ source }: { source: Source }) {
   return <a className={link} href={source.url} rel="noopener noreferrer">{sourceLabel(source)}</a>;
 }
 
-export default function DosagePage({ amounts, p, about, imageAlt, groups, formulations, note, reference, needed, state, gap, status, lastVerified, labelSource, citations }:
+export default function DosagePage({ amounts, p, about, imageAlt, groups, formulations, note, reference, needed, exclusions, state, gap, status, lastVerified, labelSource, citations }:
   InferGetStaticPropsType<typeof getStaticProps>) {
   const sources = new Map(citations.map(s => [s.id, s]));
   const rows = Object.values(groups).flat();
@@ -104,6 +106,7 @@ export default function DosagePage({ amounts, p, about, imageAlt, groups, formul
         {lastVerified && <p className="mt-2 text-sm text-muted">Records last verified <time dateTime={lastVerified}>{lastVerified}</time></p>}
         {gap && <p className="mt-3 text-lg font-medium leading-relaxed text-ink">{gap}</p>}
         <p className="mt-4 text-lg leading-relaxed">{note} <a href={reference.href} className={link + " text-base"}>{reference.label}</a></p>
+        <p className="mt-4 leading-relaxed">{exclusions.line} <Link className={link} href={exclusions.href}>{exclusions.label}</Link></p>
         <Disclaimer className="mt-5 max-w-prose text-sm text-muted" />
       </header>
       <nav aria-label="Research populations" className="sticky top-0 z-10 mt-8 flex flex-wrap gap-x-5 border-y border-line bg-background py-2 text-sm font-medium text-plum">

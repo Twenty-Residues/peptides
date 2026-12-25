@@ -8,6 +8,13 @@ const HEADING: Record<Contraindication["basis"], string> = {
   unresolved: "No record settles these questions:",
 };
 
+/** The heading, and the monograph's jump link to it. */
+export function contraindicationsTitle(rows: readonly Contraindication[]): string {
+  return rows.every(row => row.basis === "trial-exclusion") ? "Who trials excluded"
+    : rows.every(row => row.basis === "unresolved") ? "Who should not take it: unknown"
+    : "Who should not take it";
+}
+
 /** Rows that share a basis and a record appear under one heading and citation. */
 export function Contraindications({ rows, cite }: {
   rows: readonly Contraindication[];
@@ -21,7 +28,7 @@ export function Contraindications({ rows, cite }: {
   return (
     <div id="contraindications" className="mb-6 max-w-prose scroll-mt-24 rounded-2xl border border-line bg-surface p-5">
       <h3 className="font-serif text-xl text-plum">
-        {rows.every(row => row.basis === "trial-exclusion") ? "Who trials excluded" : "Contraindications"}
+        {contraindicationsTitle(rows)}
       </h3>
       {[...groups].map(([key, [first, ...rest]]) => (
         <div key={key} className="mt-3">
