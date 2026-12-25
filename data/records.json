@@ -192,6 +192,18 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/9024260/",
       "kind": "rct",
       "retrieved_at": "2026-12-25"
+    },
+    {
+      "id": "ref-d56f7564844c53931f01",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7734029/",
+      "kind": "rct",
+      "retrieved_at": "2026-12-25"
+    },
+    {
+      "id": "ref-cbfa68bf7ff1fe049b82",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9156038/",
+      "kind": "rct",
+      "retrieved_at": "2026-12-25"
     }
   ],
   "dose_rows": [
@@ -1284,6 +1296,44 @@
       "verified_at": "2026-12-25",
       "shows": "The starting bolus. The infusion then ran at the same amount per hour.",
       "not_shown": "Safety or recovery; the study measured hormones over one night."
+    },
+    {
+      "id": "ghrp-6-58",
+      "compound_id": "ghrp-6",
+      "source_id": "ref-d56f7564844c53931f01",
+      "study": "Aging and hormone response study",
+      "population": "Healthy adults in two age groups",
+      "dose_low": 90,
+      "dose_high": 90,
+      "unit": "µg",
+      "basis": "single",
+      "frequency": "One test",
+      "route": "Intravenous",
+      "duration": "Single exposure",
+      "tier": 2,
+      "confidence": "single_source",
+      "verified_at": "2026-12-25",
+      "shows": "A fixed test amount, with the order of tests assigned at random.",
+      "not_shown": "Any effect beyond a short rise in growth hormone."
+    },
+    {
+      "id": "ghrp-6-59",
+      "compound_id": "ghrp-6",
+      "source_id": "ref-cbfa68bf7ff1fe049b82",
+      "study": "Hypothyroidism study",
+      "population": "Adults with primary hypothyroidism and controls",
+      "dose_low": 1,
+      "dose_high": 1,
+      "unit": "µg",
+      "basis": "per_kg",
+      "frequency": "One test",
+      "route": "Intravenous",
+      "duration": "Single exposure",
+      "tier": 2,
+      "confidence": "single_source",
+      "verified_at": "2026-12-25",
+      "shows": "A weight-based test amount, compared with GHRH on separate days.",
+      "not_shown": "A treatment for hypothyroidism or for low growth hormone."
     }
   ],
   "reconstitution": [

@@ -151,6 +151,13 @@ One short note per record in `data/records.json` → `dose_rows`, shown under th
 |---|---|---|
 | ghrp-2-57 · Critical illness infusion study | The starting bolus. The infusion then ran at the same amount per hour. | Safety or recovery; the study measured hormones over one night. |
 
+### GHRP-6
+
+| Record | Shows | Doesn't show |
+|---|---|---|
+| ghrp-6-58 · Aging and hormone response study | A fixed test amount, with the order of tests assigned at random. | Any effect beyond a short rise in growth hormone. |
+| ghrp-6-59 · Hypothyroidism study | A weight-based test amount, compared with GHRH on separate days. | A treatment for hypothyroidism or for low growth hormone. |
+
 ## Data problems found while drafting (please confirm)
 
 1. **Fixed: kpv-38 and mots-c-40 were filed as in-vitro records**, but both studied live mice. On the dosage page they appear under "In vitro" and not "Animal". Both now set `model: "animal"`.
