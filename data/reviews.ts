@@ -25,7 +25,7 @@ export const researchUses: Record<string, readonly string[]> = {
   hexarelin: [gh, kinetics, adrenal, reserve],
   "ghrp-2": [gh, adrenal, reserve, growth],
   "ghrp-6": [gh, kinetics, adrenal, growth, "Sleep architecture"],
-  sermorelin: [gh, reserve, growth, "Height velocity"],
+  sermorelin: [gh, reserve, growth, "Height velocity", "IGF-1 response"],
   "bpc-157": ["Tendon strength", "Collagen remodeling", "Intravenous safety"],
   "tb-500": ["Tendon strength", "Collagen remodeling", "Cardiovascular biomarkers"],
   selank: ["Anxiety behavior", "Brain connectivity", "Anxiety symptom scores"],
@@ -407,6 +407,28 @@ const authored: (Pair & Record<Field, Passage>)[] = [
     focusA: [cite("The SS-31 question is whether binding cardiolipin improves function in a defined disease. Trials in 218 people with myopathy and 12 with Barth syndrome missed their primary endpoints.", "37268435", "33077895")],
     focusB: [cite("The MOTS-c question is whether injections change insulin sensitivity in a planned 120 adults with prediabetes. Earlier human studies only measured natural levels.", "NCT07505745", "29593067")],
     records: [FORZINITY, "37268435", "33077895", "30597195", "NCT07505745", "25738459", "29593067", "33473109"],
+  },
+  {
+    pair: ["sermorelin", "tesamorelin"],
+    updated: "2026-12-25",
+    hook: [cite("Children’s growth and abdominal fat in HIV are separate questions.", "18031173", "20101189")],
+    summary: [
+      cite("Both peptides are versions of growth hormone-releasing hormone, the signal that tells the pituitary to release growth hormone.", "18031173", "20101189"),
+      cite("Sermorelin studies in children with growth hormone deficiency measured height.", "18031173"),
+      cite("Tesamorelin trials in adults with HIV measured visceral fat, the fat around the organs.", "20101189"),
+      cite("No study cited here compared the two, so neither result transfers to the other group.", "18031173", "20101189"),
+    ],
+    mechanism: [
+      cite("Sermorelin is the first 29 residues of the hormone, the shortest piece with its full activity.", "18031173"),
+      cite("Tesamorelin is a modified version of all 44 residues.", "20101189"),
+    ],
+    combination: [cite("Neither the 404-person tesamorelin trial nor the sermorelin studies in older men gave the two together. The effect of combining them is unknown.", "20101189", "1379256", "9005976")],
+    focusA: [
+      cite("In 10 older men, IGF-1 rose with the higher of two amounts given twice daily for two weeks.", "1379256"),
+      cite("In 11 others, it did not change after six weeks of nightly injections.", "9005976"),
+    ],
+    focusB: [cite("Over six months, visceral fat fell 10.9% with tesamorelin and 0.6% with placebo. The early loss was rapidly reversed in people who switched to placebo.", "20101189")],
+    records: ["18031173", "20101189", "1379256", "9005976", "2013-04827", "022505s018", "022505s020"],
   },
 ];
 

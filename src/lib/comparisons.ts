@@ -39,6 +39,8 @@ const direct: Record<string, Source> = {
   "26811125": { label: "Ferro et al., 2017 · GHSR1a binding", href: "https://pubmed.ncbi.nlm.nih.gov/26811125/" },
   "42542926": fromCatalog("bpc-157", "42542926"),
   "42876687": { label: "Froum et al., 2026 · three dental nerve injury cases", href: "https://pubmed.ncbi.nlm.nih.gov/42876687/" },
+  "20101189": { label: "Falutz et al., 2010 · visceral fat in HIV", href: "https://pubmed.ncbi.nlm.nih.gov/20101189/" },
+  "1379256": { label: "Corpas et al., 1992 · GHRH(1–29) in older men", href: "https://pubmed.ncbi.nlm.nih.gov/1379256/" },
   "32342318": { label: "Panikratova et al., 2020 · functional connectivity", href: "https://pubmed.ncbi.nlm.nih.gov/32342318/" },
   "28702721": { label: "Slominsky et al., 2017 · behavior in rats", href: "https://pubmed.ncbi.nlm.nih.gov/28702721/" },
 };
@@ -425,6 +427,49 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
         "Do both come from mitochondria?",
         cite("No. MOTS-c is encoded in mitochondrial DNA.", "25738459"),
         cite("SS-31 is made synthetically and acts on the mitochondrial membrane.", FORZINITY),
+      ),
+    ],
+  },
+  {
+    slug: "sermorelin-vs-tesamorelin",
+    differences: [
+      {
+        aspect: "US regulatory status",
+        a: "FDA withdrew both Geref approvals in 2009 at the maker’s request. It found that safety and effectiveness were not the reasons the product left the market.",
+        b: "Approved for excess abdominal fat in adults with HIV-associated lipodystrophy.",
+        source: fromCatalog("sermorelin", "2013-04827"),
+        second: fromCatalog("tesamorelin", "022505s018"),
+      },
+      {
+        aspect: "Strongest human evidence",
+        a: "A review reported faster growth over 12 months in some children with growth hormone deficiency.",
+        b: "A randomized trial of 404 adults found less visceral fat than placebo at six months.",
+        source: fromCatalog("sermorelin", "18031173"),
+        second: direct["20101189"],
+      },
+      {
+        aspect: "IGF-1 in adults",
+        a: "No significant change after six weeks in 11 older men.",
+        b: "Increased during six months of treatment.",
+        source: fromCatalog("sermorelin", "9005976"),
+        second: direct["20101189"],
+      },
+      {
+        aspect: "Known safety",
+        a: "Injection-site pain and brief facial flushing were the most common effects in children.",
+        b: "The label warns of glucose intolerance, fluid retention and injection-site reactions.",
+        source: fromCatalog("sermorelin", "18031173"),
+        second: fromCatalog("tesamorelin", "022505s018"),
+      },
+    ],
+    faqs: [
+      faq(
+        "Is tesamorelin a stronger version of sermorelin?",
+        cite("The studies cited here cannot answer that. They tested different groups, for different lengths of time, with different outcomes.", "18031173", "20101189", "9005976"),
+      ),
+      faq(
+        "Does sermorelin reduce belly fat?",
+        cite("A six-week study of 11 older men found no change in body fat or waist-to-hip ratio. It was small and had no placebo group.", "9005976"),
       ),
     ],
   },
