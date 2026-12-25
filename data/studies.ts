@@ -75,7 +75,7 @@ const reviews: Record<string, [keyof typeof states, string, string]> = {
   "ss-31": ["established", "37268435", "MMPOWER-3 enrolled 218 people with primary mitochondrial myopathy and missed both primary endpoints. FDA approval covers only Barth syndrome, under the accelerated pathway. The same daily amount appears in trials that failed, so an amount alone says nothing about benefit."],
   humanin: ["none", "34351816", "Participants in the exercise study gave blood samples and received no humanin. The registered studies found in this review also measure natural levels. Animal experiments often used HNG, an analog with a different sequence."],
   dsip: ["limited", "1299794", "Sixteen people with chronic insomnia received intravenous DSIP or glucose solution on three afternoons before sleep recordings. The abstract reports weak effects. It cannot support any amount for ongoing use."],
-  kisspeptin: ["limited", "28854728", "The IVF trial timed kisspeptin-54 to a single treatment cycle under hospital supervision. Other studies infused it once or tracked hormone pulses. None of this establishes an amount of kisspeptin-10, a shorter molecule."],
+  kisspeptin: ["limited", "28854728", "The IVF trial timed kisspeptin-54 to a single treatment cycle under hospital supervision. The table lists kisspeptin-54 alone, measured in nanomoles. Studies that infused it by the hour are left out. None of this establishes an amount of kisspeptin-10, a shorter molecule."],
   dihexa: ["none", "34827486", "The mouse study describes both intragastric and intraperitoneal administration in its methods. The route remains unresolved, so the table omits these arms. The study measured spatial learning in an Alzheimer’s disease model."],
 };
 

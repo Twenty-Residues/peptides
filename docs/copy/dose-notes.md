@@ -121,6 +121,17 @@ One short note per record in `data/records.json` → `dose_rows`, shown under th
 | ss-31-46 · PROGRESS-HF · 40 mg arm | One of two daily amounts tested against placebo for four weeks. | That either amount improved heart function. |
 | ss-31-47 · Aged muscle study | A steady daily amount delivered by pump to mice. | A human dose; mouse amounts do not scale directly by weight. |
 
+### Kisspeptin
+
+| Record | Shows | Doesn't show |
+|---|---|---|
+| kisspeptin-48 · Second-dose IVF trial | The amount of kisspeptin-54 in each injection, given under hospital supervision. | An amount for kisspeptin-10, or for use outside an IVF cycle. |
+| kisspeptin-49 · IVF trigger trial · 3.2 nmol/kg arm | One of four single amounts of kisspeptin-54, assigned at random. | A comparison with placebo; the trial was open label. |
+| kisspeptin-50 · IVF trigger trial · 6.4 nmol/kg arm | One of four single amounts of kisspeptin-54, assigned at random. | A comparison with placebo; the trial was open label. |
+| kisspeptin-51 · IVF trigger trial · 9.6 nmol/kg arm | One of four single amounts of kisspeptin-54, assigned at random. | A comparison with placebo; the trial was open label. |
+| kisspeptin-52 · IVF trigger trial · 12.8 nmol/kg arm | One of four single amounts of kisspeptin-54, assigned at random. | A comparison with placebo; the trial was open label. |
+| kisspeptin-53 · Hypothalamic amenorrhea trial | The amount of kisspeptin-54 in each injection. | A lasting response; the hormone response shrank with repeated use. |
+
 ## Data problems found while drafting (please confirm)
 
 1. **Fixed: kpv-38 and mots-c-40 were filed as in-vitro records**, but both studied live mice. On the dosage page they appear under "In vitro" and not "Animal". Both now set `model: "animal"`.
