@@ -7,7 +7,10 @@ import type { SearchEntry } from "@/lib/search";
 
 export function Header({ index }: { index: SearchEntry[] }) {
   const items = primaryNav();
+  // The palette sits outside the header: its blur would otherwise confine the
+  // full-screen overlay to the header box.
   return (
+    <>
     <header className="sticky top-0 z-20 border-b border-line bg-surface/95 backdrop-blur">
       <a href="#main" className="skip-link">
         Skip to content
@@ -92,7 +95,8 @@ export function Header({ index }: { index: SearchEntry[] }) {
           </details>
         </div>
       </div>
-      <SearchPalette index={index} />
     </header>
+    <SearchPalette index={index} />
+    </>
   );
 }

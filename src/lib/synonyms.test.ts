@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { cardData, peptides } from "./peptides";
 import { buildSearchIndex, scoreEntry } from "./search";
-import { cardMatches, levenshtein, SYNONYMS, synonymSlugs } from "./synonyms";
+import { cardMatches, editDistance, searchCards, SYNONYMS, synonymSlugs } from "./synonyms";
 
 const slugs = new Set(peptides.map((p) => p.slug));
 const index = buildSearchIndex();
@@ -54,8 +54,9 @@ test("a synonym hit scores like a tag hit (+2)", () => {
 });
 
 test("a one-letter misspelling of a drug name still finds it", () => {
-  assert.equal(levenshtein("tirzepatid", "tirzepatide"), 1);
-  assert.equal(levenshtein("semaglutdie", "semaglutide"), 2);
+  assert.equal(editDistance("tirzepatid", "tirzepatide"), 1);
+  assert.equal(editDistance("semaglutdie", "semaglutide"), 1, "a swap is one slip");
+  assert.equal(editDistance("semaglutide", "liraglutide"), 2, "capped just past the limit");
   assert.equal(peptideHits("tirzepatid")[0], "tirzepatide");
   assert.equal(peptideHits("semeglutide")[0], "semaglutide");
   assert.ok(catalogHits("retatrutid").includes("retatrutide"));
@@ -67,6 +68,17 @@ test("typo tolerance is for names and titles only, not keywords or prose", () =>
   assert.deepEqual(peptideHits("recovary"), []);
   // Short words are never fuzzed.
   assert.deepEqual(peptideHits("kpx"), []);
+});
+
+test("the catalog tries typos last and splits a two-name query", () => {
+  const cards = peptides.map(cardData);
+  const found = (q: string) => searchCards(cards, q).map(c => c.slug);
+  assert.deepEqual(found("semiglutide"), ["semaglutide"]);
+  assert.deepEqual(found("examorelin"), ["hexarelin"]);
+  assert.deepEqual(found("weight loss peptides"), ["semaglutide", "tirzepatide", "retatrutide", "liraglutide", "cagrilintide"]);
+  assert.deepEqual(found("ozempic vs mounjaro"), ["semaglutide", "tirzepatide"]);
+  assert.deepEqual(found("bpc 157 and tb 500"), ["bpc-157", "tb-500"]);
+  assert.deepEqual(found("semaglutide vs zzzz"), []);
 });
 
 test("plain queries behave as before", () => {

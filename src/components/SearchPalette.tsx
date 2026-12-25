@@ -5,12 +5,10 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation";
 import {
   KIND_LABEL,
-  scoreEntry,
+  searchIndex,
   type SearchEntry,
   type SearchKind,
 } from "@/lib/searchScoring";
-
-const ORDER: SearchKind[] = ["peptide", "comparison", "news", "page"];
 
 /** Anything on the site can open the palette by dispatching this event. */
 export const OPEN_SEARCH_EVENT = "peptides:open-search";
@@ -24,27 +22,15 @@ export function SearchPalette({ index }: { index: SearchEntry[] }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
-  const results = useMemo(() => {
-    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-    if (words.length === 0) {
+  const grouped = useMemo((): [SearchKind, SearchEntry[]][] => {
+    if (!q.trim()) {
       // Empty query: a short, useful default — the newest news and the first few peptides.
       const news = index.filter((e) => e.kind === "news").slice(0, 3);
       const peps = index.filter((e) => e.kind === "peptide").slice(0, 5);
-      return [...peps, ...news];
+      return [["peptide", peps], ["news", news]];
     }
-    return index
-      .map((e) => ({ e, s: scoreEntry(e, words) }))
-      .filter((x) => x.s > 0)
-      .sort((a, b) => b.s - a.s || ORDER.indexOf(a.e.kind) - ORDER.indexOf(b.e.kind))
-      .slice(0, 12)
-      .map((x) => x.e);
+    return searchIndex(index, q);
   }, [index, q]);
-
-  const grouped = useMemo(() => {
-    const g = new Map<SearchKind, SearchEntry[]>();
-    for (const r of results) g.set(r.kind, [...(g.get(r.kind) ?? []), r]);
-    return ORDER.filter((k) => g.has(k)).map((k) => [k, g.get(k)!] as const);
-  }, [results]);
 
   const flat = useMemo(() => grouped.flatMap(([, list]) => list), [grouped]);
 

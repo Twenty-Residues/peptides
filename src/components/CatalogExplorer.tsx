@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import type { CatalogCard } from "@/lib/discovery";
 import { TIERS, type Tier } from "@/lib/evidence";
 import { categories, inCategory } from "@/lib/categories";
-import { cardMatches as matches } from "@/lib/synonyms";
+import { searchCards } from "@/lib/synonyms";
 import { PeptideCard } from "./PeptideCard";
 
 type Sort = "evidence" | "name";
@@ -28,8 +28,7 @@ export function CatalogExplorer({
 
   const results = useMemo(() => {
     const cat = categories.find((c) => c.slug === category);
-    const list = peptides.filter((p) => {
-      if (!matches(p, deferredQ)) return false;
+    const list = searchCards(peptides, deferredQ).filter((p) => {
       if (cat && !inCategory(p, cat)) return false;
       if (tier && p.floor !== tier) return false;
       return true;
