@@ -181,6 +181,9 @@ for (const p of peptides) {
     if (!s.text?.trim()) err(slug, `safety ${i + 1}: empty text`);
     noteSource(slug, `safety ${i + 1}`, s.source);
   }
+  for (const [i, c] of (p.contraindications ?? []).entries()) {
+    if (typeof c.source !== "string") noteSource(slug, `contraindication ${i + 1}`, c.source);
+  }
   if (p.sequence) {
     const r = p.sequence.residues?.trim();
     if (!r) err(slug, "sequence.residues is empty");

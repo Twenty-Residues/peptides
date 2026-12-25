@@ -21,6 +21,7 @@ export function monographText(p: Peptide): string[] {
   return [
     p.hook, p.summary, p.mechanism, p.sequence?.note, p.regulatory?.detail,
     ...p.claims.map(c => c.text), ...(p.safety ?? []).map(s => s.text),
+    ...(p.contraindications ?? []).map(c => c.text),
     ...(p.faqs ?? []).flatMap(f => [f.q, f.a]), ...(p.openQuestions ?? []),
   ].filter((t): t is string => !!t);
 }
