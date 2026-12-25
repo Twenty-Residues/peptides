@@ -855,6 +855,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "Who should not use AOD-9604. We found no product label or registered trial that says, and the paper on six human studies lists no exclusions.",
+        basis: "unresolved",
+        source: "[CITATION NEEDED: a product label or trial record that says who should not use AOD-9604]",
+      },
+    ],
     faqs: [
       {
         q: "Does the human safety report show weight loss?",
@@ -880,14 +887,15 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       ...VERIFIED_LOG,
       { date: "2026-10-01", note: "Added FAQs." },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: HEALTH_REVIEW, id: "weight-claim", note: "Removed an unsupported human weight-loss conclusion and added the later oral safety report and FDA assessment." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Stated that no record we found says who should not use it. No claim, tier or figure changed." },
     ],
   },
 
@@ -1394,6 +1402,56 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "Pregnancy or breastfeeding.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – hamstring injury (NCT07437547)",
+          href: "https://clinicaltrials.gov/study/NCT07437547",
+        },
+      },
+      {
+        text: "A bleeding disorder or treatment with blood thinners.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – hamstring injury (NCT07437547)",
+          href: "https://clinicaltrials.gov/study/NCT07437547",
+        },
+      },
+      {
+        text: "Serious uncontrolled illness, such as severe heart, liver or kidney disease.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – hamstring injury (NCT07437547)",
+          href: "https://clinicaltrials.gov/study/NCT07437547",
+        },
+      },
+      {
+        text: "Known hypersensitivity to an ingredient in the study product.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – hamstring injury (NCT07437547)",
+          href: "https://clinicaltrials.gov/study/NCT07437547",
+        },
+      },
+      {
+        text: "A history of inflammatory or autoimmune disease, in a study of gummies.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – BPC-157 gummies (NCT07752381)",
+          href: "https://clinicaltrials.gov/study/NCT07752381",
+        },
+      },
+      {
+        text: "A history of low blood pressure, or use of blood pressure medicine, in the same study.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – BPC-157 gummies (NCT07752381)",
+          href: "https://clinicaltrials.gov/study/NCT07752381",
+        },
+      },
+    ],
     faqs: [
       {
         q: "Does less pain mean an injury healed?",
@@ -1470,8 +1528,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-24",
-    reviewed: "2026-12-24",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       ...VERIFIED_LOG,
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the registered rotator-cuff Phase 1 trial. No new published human trial." },
@@ -1479,6 +1537,7 @@ export const peptides: Peptide[] = [
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-24", note: "Replaced a mislabeled citation for animal healing. A systematic review now supports the muscle and tendon claim, and a rat study supports a separate stomach ulcer claim." },
       { date: "2026-12-24", note: "Added a rat tendon study that tested BPC-157 alone and with TB-500, and a completed gummies study with no posted results. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Listed people that two registered studies excluded for safety reasons. No claim, tier or figure changed." },
     ],
   },
   {
@@ -1686,6 +1745,48 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "Pregnancy or breastfeeding.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – topical GHK-Cu wound study (NCT07437586)",
+          href: "https://clinicaltrials.gov/study/NCT07437586",
+        },
+      },
+      {
+        text: "Allergy or sensitivity to copper, peptides or an ingredient in the gel.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – topical GHK-Cu wound study (NCT07437586)",
+          href: "https://clinicaltrials.gov/study/NCT07437586",
+        },
+      },
+      {
+        text: "A history of abnormal wound healing or raised scars.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – topical GHK-Cu wound study (NCT07437586)",
+          href: "https://clinicaltrials.gov/study/NCT07437586",
+        },
+      },
+      {
+        text: "Diabetes, peripheral vascular disease, immunodeficiency or another condition that may impair wound healing.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – topical GHK-Cu wound study (NCT07437586)",
+          href: "https://clinicaltrials.gov/study/NCT07437586",
+        },
+      },
+      {
+        text: "Recent use of systemic corticosteroids, immunosuppressants or cytotoxic medicines.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – topical GHK-Cu wound study (NCT07437586)",
+          href: "https://clinicaltrials.gov/study/NCT07437586",
+        },
+      },
+    ],
     faqs: [
       {
         q: "Did the study show that GHK-Cu reduced wrinkles?",
@@ -1723,12 +1824,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: C1A_REVIEW, id: "skin-density", note: "Removed a skin density claim tied to a moisturizer registry that did not identify GHK-Cu. Separated measured outcomes from satisfaction after laser resurfacing." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Listed people that a trial of a skin gel excluded for safety reasons. No claim, tier or figure changed." },
     ],
   },
   {
@@ -2812,6 +2914,40 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "A history of melanoma, dysplastic nevus syndrome or other high-risk skin cancer.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – Melanotan II Phase 2 (NCT07437560)",
+          href: "https://clinicaltrials.gov/study/NCT07437560",
+        },
+      },
+      {
+        text: "Uncontrolled high blood pressure or cardiovascular disease.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – Melanotan II Phase 2 (NCT07437560)",
+          href: "https://clinicaltrials.gov/study/NCT07437560",
+        },
+      },
+      {
+        text: "Pregnancy or breastfeeding.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – Melanotan II Phase 2 (NCT07437560)",
+          href: "https://clinicaltrials.gov/study/NCT07437560",
+        },
+      },
+      {
+        text: "Known hypersensitivity to an ingredient in the study product.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – Melanotan II Phase 2 (NCT07437560)",
+          href: "https://clinicaltrials.gov/study/NCT07437560",
+        },
+      },
+    ],
     faqs: [
       {
         q: "Do spontaneous erections establish a change in desire?",
@@ -2870,13 +3006,14 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       ...VERIFIED_LOG,
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the registered Phase 2 vitiligo trial (NCT07437560, no results)." },
       { date: HEALTH_REVIEW, id: "case-reports", note: "Separated the pigmentation pilot from the erectile dysfunction study and linked each serious event to its case report." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Listed people that the vitiligo trial excluded for safety reasons. No claim, tier or figure changed." },
     ],
   },
   // ── Added 2026-10-01: a deliberate widening, one batch per browse gap ──
@@ -3862,6 +3999,64 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "Pregnancy or breastfeeding, in a trial on leg ulcers.",
+        basis: "trial-exclusion",
+        source: {
+          label: "Mahlapuu et al., 2021 (HEAL LL-37, phase 2b)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/34687253/",
+        },
+      },
+      {
+        text: "Cancer, unless in remission for five years, in the same trial. Basal cell skin cancer was allowed.",
+        basis: "trial-exclusion",
+        source: {
+          label: "Mahlapuu et al., 2021 (HEAL LL-37, phase 2b)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/34687253/",
+        },
+      },
+      {
+        text: "Known hypersensitivity to an ingredient in the study drug, in the same trial.",
+        basis: "trial-exclusion",
+        source: {
+          label: "Mahlapuu et al., 2021 (HEAL LL-37, phase 2b)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/34687253/",
+        },
+      },
+      {
+        text: "Pregnancy or breastfeeding, in a trial of injections into melanoma.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – LL-37 injected into melanoma (NCT02225366)",
+          href: "https://clinicaltrials.gov/study/NCT02225366",
+        },
+      },
+      {
+        text: "Active autoimmune disease that needs treatment, in the same trial.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – LL-37 injected into melanoma (NCT02225366)",
+          href: "https://clinicaltrials.gov/study/NCT02225366",
+        },
+      },
+      {
+        text: "Immunodeficiency or systemic steroid treatment, in the same trial.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – LL-37 injected into melanoma (NCT02225366)",
+          href: "https://clinicaltrials.gov/study/NCT02225366",
+        },
+      },
+      {
+        text: "A systemic infection that needs intravenous antibiotics, in the same trial.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – LL-37 injected into melanoma (NCT02225366)",
+          href: "https://clinicaltrials.gov/study/NCT02225366",
+        },
+      },
+    ],
     faqs: [
       {
         q: "Did LL-37 work for leg ulcers?",
@@ -3903,12 +4098,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       { date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, id: "december-review", note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register). The later trial attribution in this review was withdrawn on December 20." },
       { date: C1A_REVIEW, id: "trial-attribution", note: "Correction to the December 15 entry. The terminated ILP100-Topical study (NCT05608187) tested a different intervention and does not describe the LL-37 program. Added route-specific safety and nonclinical reproductive findings." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Listed people that a topical trial and an injection trial excluded for safety reasons. No claim, tier or figure changed." },
     ],
   },
   {
@@ -3975,6 +4171,56 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "A history of cancer, in a trial of injections after a heart attack.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – thymosin beta-4 injected after a heart attack (NCT05984134)",
+          href: "https://clinicaltrials.gov/study/NCT05984134",
+        },
+      },
+      {
+        text: "Severe liver or kidney dysfunction, in the same trial.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – thymosin beta-4 injected after a heart attack (NCT05984134)",
+          href: "https://clinicaltrials.gov/study/NCT05984134",
+        },
+      },
+      {
+        text: "A severe heart rhythm problem that cannot be corrected, or very high blood pressure despite treatment, in the same trial.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – thymosin beta-4 injected after a heart attack (NCT05984134)",
+          href: "https://clinicaltrials.gov/study/NCT05984134",
+        },
+      },
+      {
+        text: "A significant history of allergy, especially to protein or biologic medicines, in the same trial.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – thymosin beta-4 injected after a heart attack (NCT05984134)",
+          href: "https://clinicaltrials.gov/study/NCT05984134",
+        },
+      },
+      {
+        text: "Pregnancy, breastfeeding or plans to become pregnant, in a trial of eye drops.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – ARISE-3 (NCT03937882), posted results",
+          href: "https://clinicaltrials.gov/study/NCT03937882",
+        },
+      },
+      {
+        text: "An eye infection or active eye inflammation, in the same trial.",
+        basis: "trial-exclusion",
+        source: {
+          label: "ClinicalTrials.gov – ARISE-3 (NCT03937882), posted results",
+          href: "https://clinicaltrials.gov/study/NCT03937882",
+        },
+      },
+    ],
     faqs: [
       {
         q: "Is thymosin β4 the same as TB-500?",
@@ -4016,14 +4262,15 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Replaced the “Phase 3 ongoing” claim with ARISE-3’s posted Phase 3 results (no difference from placebo) and noted the completed neurotrophic keratopathy Phase 3 (NCT05555589, no results posted)." },
       { date: C1A_REVIEW, note: "Corrected the FAQ to distinguish TB-500 trial registration from published outcomes." },
       { date: HEALTH_REVIEW, id: "iv-volunteers", note: "Added the IV volunteer study and distinguished ARISE-3 enrollment from primary outcome counts." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Listed people that an injection trial and an eye drop trial excluded for safety reasons. No claim, tier or figure changed." },
     ],
   },
   {
