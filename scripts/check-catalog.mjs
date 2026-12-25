@@ -51,6 +51,7 @@ const PRODUCT_RECORDS = new Set([
   "https://selank.ru/o-selanke/instruktsiya/",
   "https://assets.hpra.ie/products/Human/16600/LicenseSPC_PA0285-006-001_13072006155719.pdf",
   "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/GeneralList/7223407D1027",
+  "https://www.rlsnet.ru/drugs/selank-36612", // reprint accepted by the site editor, December 25, 2026
   "https://www.rlsnet.ru/drugs/deltaran-78384", // reprint accepted by the site editor, December 25, 2026
   "https://semax.ru/upload/iblock/fcd/fcd41345266f1ee84ac10364c17c904e.pdf",
 ]);

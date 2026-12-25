@@ -2347,6 +2347,32 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "Hypersensitivity to Selank or another ingredient in the nasal drops.",
+        basis: "label",
+        source: {
+          label: "Russian product instructions – Selank nasal drops (RLS reprint, 2025)",
+          href: "https://www.rlsnet.ru/drugs/selank-36612",
+        },
+      },
+      {
+        text: "Pregnancy or breastfeeding. The instructions say no clinical studies were done.",
+        basis: "label",
+        source: {
+          label: "Russian product instructions – Selank nasal drops (RLS reprint, 2025)",
+          href: "https://www.rlsnet.ru/drugs/selank-36612",
+        },
+      },
+      {
+        text: "Age under 18. The instructions say no clinical studies were done.",
+        basis: "label",
+        source: {
+          label: "Russian product instructions – Selank nasal drops (RLS reprint, 2025)",
+          href: "https://www.rlsnet.ru/drugs/selank-36612",
+        },
+      },
+    ],
     faqs: [
       {
         q: "Does Selank avoid sedation?",
@@ -2381,14 +2407,15 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       ...VERIFIED_LOG,
       { date: "2026-10-01", note: "Added safety section." },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register). The Russian registration was not re-verified: the Russian state register was unreachable from our checks." },
       { date: HEALTH_REVIEW, id: "nasal-product", note: "Corrected prescription status using nasal product instructions. Qualified sedation, withdrawal and interaction claims." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Listed the contraindications in the Russian instructions, from a reprint revised in July 2025. The manufacturer’s page could not be opened from our checks. No claim, tier or figure changed." },
     ],
   },
   {

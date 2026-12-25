@@ -86,6 +86,15 @@ test("the dosage page names the kind of record behind each exclusion", () => {
   assert.match(exclusionLine("X", []).line, /not finished checking/);
 });
 
+test("Selank lists the Russian label's contraindications", () => {
+  assert.ok(rows("selank").every(r => r.basis === "label"));
+  assert.match(text("selank"), /Hypersensitivity.*breastfeeding.*under 18/);
+});
+
+test("every entry says who should not use it or that no record does", () => {
+  assert.deepEqual(peptides.filter(p => !p.contraindications?.length).map(p => p.slug), []);
+});
+
 test("the basis is stated and an unresolved row has no citation", () => {
   const source = { label: "Record", href: "https://pubmed.ncbi.nlm.nih.gov/1/" };
   const sample: Contraindication[] = [

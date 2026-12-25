@@ -31,6 +31,7 @@ const LOCKS: Readonly<Record<string, string>> = {
   dihexa: "2026-12-25",
   kpv: "2026-12-25",
   epithalon: "2026-12-25",
+  selank: "2026-12-25",
   "bpc-157": "2026-12-25",
   "tb-500": "2026-12-25",
   "ss-31": "2026-12-25",
