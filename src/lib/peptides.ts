@@ -903,7 +903,7 @@ export const peptides: Peptide[] = [
       { date: HEALTH_REVIEW, id: "weight-claim", note: "Removed an unsupported human weight-loss conclusion and added the later oral safety report and FDA assessment." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Stated that no record we found says who should not use it. No claim, tier or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Added five serious adverse events, four of them cancers, from the 12-week oral trial. The safety section had described only the 24-week trial." },
+      { date: "2026-12-25", note: "Added five serious adverse events, four of them cancers, from the 12-week oral trial. The safety section had described only the 24-week trial. Signed off by the site editor." },
     ],
   },
 
