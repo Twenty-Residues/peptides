@@ -324,6 +324,32 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "A personal or family history of medullary thyroid carcinoma, a rare thyroid cancer.",
+        basis: "label",
+        source: {
+          label: "FDA label – Wegovy injection and tablets, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256s031,218316s00lbl.pdf",
+        },
+      },
+      {
+        text: "Multiple endocrine neoplasia type 2 (MEN 2), an inherited condition that raises the risk of that cancer.",
+        basis: "label",
+        source: {
+          label: "FDA label – Wegovy injection and tablets, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256s031,218316s00lbl.pdf",
+        },
+      },
+      {
+        text: "A prior serious allergic reaction to semaglutide or any ingredient in the product.",
+        basis: "label",
+        source: {
+          label: "FDA label – Wegovy injection and tablets, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215256s031,218316s00lbl.pdf",
+        },
+      },
+    ],
     faqs: [
       {
         q: "Which Ozempic product has a kidney indication?",
@@ -383,12 +409,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added the MASH accelerated approval (Aug 2025), the oral cardiovascular indication (Oct 2025), Wegovy tablets (Dec 2025), a higher Wegovy injection dose (Mar 2026) and a higher Ozempic tablet dose (Dec 2026)." },
       { date: HEALTH_REVIEW, id: "formulation-guidance", note: "Separated oral and injectable indications, pregnancy and lactation data. Added eye warnings, oral drug interactions, reproductive endpoints and withdrawal follow-up." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed." },
     ],
   },
   {
@@ -484,6 +511,32 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "A personal or family history of medullary thyroid carcinoma, a rare thyroid cancer.",
+        basis: "label",
+        source: {
+          label: "FDA label – Zepbound, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806Orig1s041correctedlbl.pdf",
+        },
+      },
+      {
+        text: "Multiple endocrine neoplasia type 2 (MEN 2), an inherited condition that raises the risk of that cancer.",
+        basis: "label",
+        source: {
+          label: "FDA label – Zepbound, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806Orig1s041correctedlbl.pdf",
+        },
+      },
+      {
+        text: "Known serious hypersensitivity to tirzepatide or any ingredient in the product.",
+        basis: "label",
+        source: {
+          label: "FDA label – Zepbound, 2026 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217806Orig1s041correctedlbl.pdf",
+        },
+      },
+    ],
     faqs: [
       {
         q: "How does tirzepatide differ from semaglutide?",
@@ -535,12 +588,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added pediatric type 2 diabetes (Dec 2025) and the cardiovascular risk-reduction indication from SURPASS-CVOT (Aug 2026)." },
       { date: HEALTH_REVIEW, id: "oral-contraception", note: "Added oral contraception precautions, pregnancy and milk data, interaction warnings and the limits of observational sexual health findings. Distinguished maintenance from initial weight loss." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed." },
     ],
   },
   {
@@ -850,6 +904,40 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "Pregnancy.",
+        basis: "label",
+        source: {
+          label: "FDA label – Egrifta WR, 2025 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf",
+        },
+      },
+      {
+        text: "Active cancer. The label says earlier cancer should be inactive and its treatment complete.",
+        basis: "label",
+        source: {
+          label: "FDA label – Egrifta WR, 2025 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf",
+        },
+      },
+      {
+        text: "Disruption of the hypothalamic-pituitary axis from pituitary surgery, a tumor, hypopituitarism, head irradiation or head trauma.",
+        basis: "label",
+        source: {
+          label: "FDA label – Egrifta WR, 2025 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf",
+        },
+      },
+      {
+        text: "Known hypersensitivity to tesamorelin or any ingredient in the product.",
+        basis: "label",
+        source: {
+          label: "FDA label – Egrifta WR, 2025 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf",
+        },
+      },
+    ],
     faqs: [
       {
         q: "Is tesamorelin growth hormone?",
@@ -883,12 +971,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added the Egrifta WR formulation (Mar 2025); indication unchanged." },
       { date: HEALTH_REVIEW, id: "egrifta-pregnancy", note: "Distinguished WR and SV. Added pituitary and pregnancy contraindications, interaction evidence, lactation limits and uncertainty about prolonged IGF-1 elevation and cardiovascular outcomes." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed." },
     ],
   },
   {
@@ -2285,6 +2374,24 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "Uncontrolled high blood pressure.",
+        basis: "label",
+        source: {
+          label: "FDA label – Vyleesi (October 2026)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf",
+        },
+      },
+      {
+        text: "Known cardiovascular disease.",
+        basis: "label",
+        source: {
+          label: "FDA label – Vyleesi (October 2026)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf",
+        },
+      },
+    ],
     faqs: [
       {
         q: "What do acquired and generalized mean?",
@@ -2343,12 +2450,13 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA; no change to the indication." },
       { date: HEALTH_REVIEW, id: "reconnect-endpoints", note: "Updated to the October 2026 label. Clarified the indication, unknown mechanism, RECONNECT endpoints, adverse reactions, pregnancy and lactation data. Added extension eligibility, withdrawals, hepatitis and oral medicine precautions." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed." },
     ],
   },
   {
@@ -2603,6 +2711,32 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "A personal or family history of medullary thyroid carcinoma, a rare thyroid cancer.",
+        basis: "label",
+        source: {
+          label: "FDA label – Saxenda (February 2026)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/206321Orig1s024lbl.pdf",
+        },
+      },
+      {
+        text: "Multiple endocrine neoplasia type 2 (MEN 2), an inherited condition that raises the risk of that cancer.",
+        basis: "label",
+        source: {
+          label: "FDA label – Saxenda (February 2026)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/206321Orig1s024lbl.pdf",
+        },
+      },
+      {
+        text: "A serious allergic reaction to liraglutide or any ingredient in the product.",
+        basis: "label",
+        source: {
+          label: "FDA label – Saxenda (February 2026)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/206321Orig1s024lbl.pdf",
+        },
+      },
+    ],
     faqs: [
       {
         q: "How do Saxenda and Victoza differ?",
@@ -2645,13 +2779,14 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA; no change to the indications." },
       { date: HEALTH_REVIEW, id: "product-labels", note: "Separated Saxenda and Victoza indications and pregnancy guidance. Added interaction studies, PCOS outcomes, trial withdrawals and limits of follow-up." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed." },
     ],
   },
   {
@@ -3237,6 +3372,16 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "A history of severe hypersensitivity to afamelanotide or any ingredient in the implant.",
+        basis: "label",
+        source: {
+          label: "FDA label – Scenesse, 2024 (accessdata)",
+          href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/210797s007lbl.pdf",
+        },
+      },
+    ],
     faqs: [
       {
         q: "Is afamelanotide the same as melanotan II?",
@@ -3271,13 +3416,14 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-21",
-    reviewed: "2026-12-21",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "US regulatory status re-checked against Drugs@FDA; no change to the indication." },
       { date: HEALTH_REVIEW, id: "postmarketing-reports", note: "Added the postmarketing anaphylaxis warning and severe hypersensitivity contraindication, skin monitoring, reproductive evidence limits and the absence of interaction studies." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed." },
     ],
   },
   {
@@ -3705,6 +3851,16 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "Serious hypersensitivity to elamipretide or any ingredient in the product.",
+        basis: "label",
+        source: {
+          label: "FDA label – Forzinity, 2026 (DailyMed)",
+          href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=146bf34c-76f2-48db-ac07-fb29cce2cd75",
+        },
+      },
+    ],
     faqs: [
       {
         q: "Is SS-31 the same molecule as Forzinity?",
@@ -3807,10 +3963,11 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-24",
-    reviewed: "2026-12-24",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       { date: "2026-12-24", id: "approval-basis", note: "Entry added. Checked the Forzinity label, five trial reports and two registrations. Separated the approval, which rests on an open-label extension, from the randomized results. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed." },
     ],
   },
   // Humanin: thin evidence. The Tier 2 claims measured natural humanin levels in

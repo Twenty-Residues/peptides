@@ -44,7 +44,7 @@ export type Glance = {
 export const glances: readonly Glance[] = [
   {
     slug: "semaglutide",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "STEP 1 studied adults with obesity. SELECT studied adults with cardiovascular disease, excess weight and no diabetes.",
@@ -132,7 +132,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "bremelanotide",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "RECONNECT enrolled premenopausal women with acquired, generalized hypoactive sexual desire disorder.",
@@ -282,7 +282,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "tirzepatide",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "SURMOUNT-1 measured weight change over 72 weeks. SURMOUNT-4 followed people who continued or stopped treatment.",
@@ -330,7 +330,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "liraglutide",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "SCALE studied weight loss in adults without diabetes. LEADER studied people with type 2 diabetes at high cardiovascular risk.",
@@ -378,7 +378,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "tesamorelin",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "Two randomized trials studied excess abdominal fat in adults with HIV-associated lipodystrophy.",
@@ -426,7 +426,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "afamelanotide",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "Two randomized trials studied pain-free sunlight exposure in adults with erythropoietic protoporphyria.",
@@ -1325,7 +1325,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "ss-31",
-    reviewedWith: "2026-12-24",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "Trials enrolled people with Barth syndrome, mitochondrial myopathy, dry macular degeneration and heart failure.",

@@ -163,7 +163,7 @@ Every record has a slug, a status (draft or published) and optional `updated` an
 | jurisdictions | A rule or register in one region, with a source for every fact and the date an editor last read it. The per-compound regional status stays in records.json. |
 | register | Publication notices. Monograph notices in glances.ts feed it automatically. An authored entry covers only a notice no monograph carries. The affected paper is never its own notice. |
 
-**Contraindications.** An optional block on the monograph. Each row has a basis (label, trial-exclusion, reported-harm or unresolved) and a source. Leave the block unset until it is reviewed. An empty list fails.
+**Contraindications.** An optional block on the monograph. Each row has a basis (label, trial-exclusion, reported-harm or unresolved) and a source. Leave the block unset until it is reviewed. An empty list fails. The monograph shows it at the top of the safety section.
 
 **Citation markers.** Where a record is still to be found, the source is the string `[CITATION NEEDED: <what to find>]`. It must name the missing record. In contraindications, a marker requires the unresolved basis, and the unresolved basis requires a marker. `node scripts/ledger.mjs` turns each marker into a work unit.
 

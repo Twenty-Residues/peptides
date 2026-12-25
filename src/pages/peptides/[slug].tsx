@@ -31,6 +31,7 @@ import { PeptideCard } from "@/components/PeptideCard";
 import { newsForCompound } from "@/lib/news";
 import { NewsCard } from "@/components/NewsCard";
 import { ProposeQuestion } from "@/components/ProposeQuestion";
+import { Contraindications } from "@/components/Contraindications";
 import { ShareRow } from "@/components/ShareRow";
 import { SupersededBanner } from "@/components/SupersededBanner";
 import { reviewMetadata, reviewOverdue, todayIso } from "@/lib/review";
@@ -396,6 +397,10 @@ export default function PeptidePage({
       {/* Safety */}
       {p.safety && p.safety.length > 0 && (
         <Section id="safety" title="Safety & limitations">
+          {p.contraindications && (
+            <Contraindications rows={p.contraindications}
+              cite={s => <Cite s={s} index={refIndex(s.href)} className="mt-3" />} />
+          )}
           <div className="space-y-4">
             {p.safety.map((s, i) => (
               <div key={i} className="max-w-prose">

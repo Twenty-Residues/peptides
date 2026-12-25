@@ -6,9 +6,15 @@
 const DEFAULT_LOCK = "2026-12-21";
 
 const LOCKS: Readonly<Record<string, string>> = {
+  semaglutide: "2026-12-25",
+  tirzepatide: "2026-12-25",
+  liraglutide: "2026-12-25",
+  tesamorelin: "2026-12-25",
+  bremelanotide: "2026-12-25",
+  afamelanotide: "2026-12-25",
   "bpc-157": "2026-12-24",
   "tb-500": "2026-12-24",
-  "ss-31": "2026-12-24",
+  "ss-31": "2026-12-25",
   humanin: "2026-12-24",
   dsip: "2026-12-24",
   kisspeptin: "2026-12-24",
