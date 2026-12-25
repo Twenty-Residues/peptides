@@ -525,7 +525,7 @@ export const glances: readonly Glance[] = [
   {
     slug: "aod-9604",
     searchCue: "Human safety study",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "A 24-week oral trial randomized 502 adults with obesity. Across all groups, 18 people reported serious adverse events.",
@@ -849,7 +849,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "bpc-157",
-    reviewedWith: "2026-12-24",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "mixed",
       text: "A review found two small reports on knee or bladder symptoms and a two-person IV safety study.",
@@ -941,7 +941,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "ghk-cu",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "Thirteen people finished a skin study after laser resurfacing. A separate trial examines wound closure with GHK-Cu gel.",
@@ -1202,7 +1202,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "melanotan-ii",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "A crossover study examined erections and sexual desire in ten men with erectile dysfunction.",
@@ -1243,7 +1243,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "ll-37",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "Researchers studied topical LL-37 alongside compression for venous leg ulcers. A separate study tested cream on diabetic foot ulcers.",
@@ -1284,7 +1284,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "thymosin-beta-4",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "Researchers studied eye drops in people with dry eye and IV exposure in volunteers. TB-500 is a fragment of the full peptide.",

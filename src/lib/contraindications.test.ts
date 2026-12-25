@@ -55,6 +55,15 @@ test("GH peptides cite their own product documents and state the gaps", () => {
   for (const slug of ["ghrp-6", "hexarelin"]) assert.deepEqual(bases(slug), ["unresolved"]);
 });
 
+test("mixed-route entries name the trial each exclusion came from", () => {
+  for (const slug of ["thymosin-beta-4", "ll-37"]) for (const row of rows(slug)) {
+    assert.ok(row.basis === "trial-exclusion", slug);
+    assert.match(row.text, /in a trial o[fn]|in the same trial/);
+  }
+  assert.match(text("melanotan-ii"), /melanoma.*cardiovascular disease/);
+  assert.deepEqual(rows("aod-9604").map(r => r.basis), ["unresolved"]);
+});
+
 test("the basis is stated and an unresolved row has no citation", () => {
   const source = { label: "Record", href: "https://pubmed.ncbi.nlm.nih.gov/1/" };
   const sample: Contraindication[] = [

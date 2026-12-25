@@ -13,6 +13,6 @@ export const protein: GlossaryRecord = {
   sources: [
     { label: "IUPAC-IUB, 1984 (amino acid and peptide nomenclature)", href: "https://pubmed.ncbi.nlm.nih.gov/6743224/" },
   ],
-  compounds: ["bpc-157", "tb-500", "humanin", "dsip"],
+  compounds: ["bpc-157", "tb-500", "thymosin-beta-4", "humanin", "dsip"],
   related: ["peptide"],
 };
