@@ -10,7 +10,9 @@ export const fragment: GlossaryRecord = {
     "A fragment may keep an activity of the parent, lose it or gain another.",
     "Results from the full protein do not belong to the fragment. TB-500 and thymosin beta-4 are a common mix-up.",
   ],
-  sources: [],
+  sources: [
+    { label: "Rahaman et al., 2024 (TB-500 and metabolites)", href: "https://pubmed.ncbi.nlm.nih.gov/38382158/" },
+  ],
   compounds: ["aod-9604", "bpc-157", "tb-500", "kpv", "semax", "thymosin-alpha-1", "thymosin-beta-4"],
   related: ["analog", "protein"],
 };

@@ -12,6 +12,7 @@ export const nfKb: GlossaryRecord = {
   ],
   sources: [
     { label: "Liu et al., 2017 (NF-κB in inflammation)", href: "https://pubmed.ncbi.nlm.nih.gov/29158945/" },
+    { label: "Dalmasso et al., 2008 (KPV in cells and mice)", href: "https://pubmed.ncbi.nlm.nih.gov/18061177/" },
   ],
   compounds: ["kpv"],
   related: ["protein"],
