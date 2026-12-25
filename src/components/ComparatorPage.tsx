@@ -1,8 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import type { ComparatorView } from "../../data/catalog";
+import { getPeptide } from "@/lib/peptides";
 import { TierBadge } from "@/lib/evidence";
 import { site } from "@/lib/site";
-import { faqPage, medicalWebPage } from "@/lib/structured-data";
+import { entity, faqPage, medicalWebPage } from "@/lib/structured-data";
 import { Cite, Heading, pageSources, RecordPage, SourceList, type Passage } from "./EditorialRecord";
 import { ReviewByline } from "./ReviewByline";
 
@@ -24,7 +25,7 @@ export function ComparatorPage({ record: c }: { record: ComparatorView }) {
   const page = medicalWebPage({
     name: c.title, path: "/compare/" + c.page, description: plain(c.summary), dates, sources: refs,
     about: [
-      { "@type": "Drug", name: c.peptide.name, url: site.url + monograph },
+      entity(getPeptide(c.peptide.slug)!),
       { "@type": schemaType[c.type], name: c.name },
     ],
   });

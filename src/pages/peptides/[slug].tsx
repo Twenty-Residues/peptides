@@ -36,7 +36,7 @@ import { Contraindications } from "@/components/Contraindications";
 import { ShareRow } from "@/components/ShareRow";
 import { SupersededBanner } from "@/components/SupersededBanner";
 import { reviewOverdue, todayIso } from "@/lib/review";
-import { breadcrumbs, faqPage, medicalWebPage } from "@/lib/structured-data";
+import { breadcrumbs, faqPage, medicalWebPage, substance } from "@/lib/structured-data";
 import { JsonLd } from "@/components/JsonLd";
 import {
   CORRECTION_LINES,
@@ -159,7 +159,7 @@ export default function PeptidePage({
 
   const url = `${site.url}/peptides/${p.slug}`;
   const jsonLd = [
-    medicalWebPage({ name: p.name, path: "/peptides/" + p.slug, description: p.summary, dates: p, sources: refs }),
+    medicalWebPage({ name: p.name, path: "/peptides/" + p.slug, description: p.summary, dates: p, sources: refs, about: [substance(p)] }),
     breadcrumbs([{ name: "Catalog", path: "/peptides" }, { name: p.name, path: "/peptides/" + p.slug }]),
     ...faqPage(p.faqs),
   ];

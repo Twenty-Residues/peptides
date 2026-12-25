@@ -1,6 +1,6 @@
 import type { Passage } from "../../../data/reviews";
 import type { GetServerSideProps } from "next";
-import { breadcrumbs, faqPage, medicalWebPage } from "@/lib/structured-data";
+import { breadcrumbs, entity, faqPage, medicalWebPage } from "@/lib/structured-data";
 import { JsonLd } from "@/components/JsonLd";
 import { ReviewByline } from "@/components/ReviewByline";
 import Head from "next/head";
@@ -15,7 +15,7 @@ import { TierBadge } from "@/lib/evidence";
 import { editorial, site } from "@/lib/site";
 import { PeptideCard } from "@/components/PeptideCard";
 
-type PairProps = ReturnType<typeof compare> & ReturnType<typeof pairEvidence> & { c: Comparison };
+type PairProps = ReturnType<typeof compare> & ReturnType<typeof pairEvidence> & { c: Comparison; about: ReturnType<typeof entity>[] };
 
 export const getServerSideProps: GetServerSideProps<PairProps | ComparatorHtml> = async ({ params }) => {
   const c = getComparison(String(params?.slug));
@@ -23,7 +23,7 @@ export const getServerSideProps: GetServerSideProps<PairProps | ComparatorHtml> 
     const record = published.comparators.find(r => r.page === params?.slug);
     return record ? { props: comparatorPage(record) } : { notFound: true };
   }
-  return { props: { c, ...pairEvidence(pairOf(c)), ...compare(loadData(), c) } };
+  return { props: { c, about: pairOf(c).map(entity), ...pairEvidence(pairOf(c)), ...compare(loadData(), c) } };
 };
 
 export default function ComparisonPage(props: PairProps | ComparatorHtml) {
@@ -44,7 +44,7 @@ export default function ComparisonPage(props: PairProps | ComparatorHtml) {
   );
 }
 
-function PeptidePair({ c, members, evidenceHtml, record, sides, shared, total }: PairProps) {
+function PeptidePair({ c, about, members, evidenceHtml, record, sides, shared, total }: PairProps) {
   const [a, b] = members;
   const [sa, sb] = sides;
   const d = record.differentiators;
@@ -77,7 +77,7 @@ function PeptidePair({ c, members, evidenceHtml, record, sides, shared, total }:
   const url = `${site.url}/compare/${c.slug}`;
   const jsonLd = [
     medicalWebPage({ name: title, path: "/compare/" + c.slug, description: c.summary, dates: c, sources: refs,
-      about: [a, b].map(p => ({ "@type": "Drug", name: p.name, url: `${site.url}/peptides/${p.slug}` })) }),
+      about }),
     breadcrumbs([{ name: "Compare", path: "/compare" }, { name: title, path: "/compare/" + c.slug }]),
     ...faqPage(c.faqs?.map(f => ({ q: f.q, a: f.a,
       sources: [...new Set(f.claims.flatMap(part => part.keys.map(key => refs[c.referenceNumbers[key] - 1])))] }))),

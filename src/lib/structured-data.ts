@@ -3,7 +3,8 @@
  * may say more than the visible page does. Pure and small: the Pages Router
  * pages call it from their components.
  */
-import type { Source } from "./peptides";
+import { REG_SHORT } from "./copy";
+import type { Peptide, Source } from "./peptides";
 import { reviewMetadata, type ReviewDates } from "./review";
 import { editorial, site } from "./site";
 
@@ -76,4 +77,31 @@ export function faqPage(faqs: { q: string; a: string; sources?: Source[] }[] = [
       acceptedAnswer: { "@type": "Answer", text: f.a, ...(f.sources?.length ? { citation: f.sources.map(citation) } : {}) },
     })),
   }];
+}
+
+type Subject = Pick<Peptide, "slug" | "name" | "regulatory">;
+
+/**
+ * schema.org defines Drug as a substance used as a medical therapy. We use it
+ * only where a regulator has approved the peptide somewhere, now or in the
+ * past. A research-only peptide is a Substance.
+ */
+export function entity({ slug, name, regulatory }: Subject): Node {
+  const url = `${site.url}/peptides/${slug}`;
+  const drug = regulatory && regulatory.status !== "research-only";
+  return { "@type": drug ? "Drug" : "Substance", "@id": url + "#substance", name, url };
+}
+
+/** The full node, on the monograph alone. Other pages point to its @id. */
+export function substance(p: Subject & Pick<Peptide, "aka" | "class" | "mechanism">): Node {
+  const node = entity(p);
+  return {
+    ...node,
+    ...(p.aka?.length ? { alternateName: p.aka } : {}),
+    ...(p.regulatory ? { legalStatus: REG_SHORT[p.regulatory.status] } : {}),
+    ...(node["@type"] === "Drug" ? {
+      drugClass: { "@type": "DrugClass", name: p.class },
+      ...(p.mechanism ? { mechanismOfAction: p.mechanism } : {}),
+    } : {}),
+  };
 }

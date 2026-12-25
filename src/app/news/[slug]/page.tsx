@@ -5,7 +5,7 @@ import { CATEGORY_LABEL, getStory, news, sortedNews } from "@/lib/news";
 import { getPeptide } from "@/lib/peptides";
 import { NewsCard, StatusPill, fmtDate } from "@/components/NewsCard";
 import { editorial, site } from "@/lib/site";
-import { breadcrumbs, citation } from "@/lib/structured-data";
+import { breadcrumbs, citation, entity } from "@/lib/structured-data";
 import { JsonLd } from "@/components/JsonLd";
 import { ProposeQuestion } from "@/components/ProposeQuestion";
 import { ShareRow } from "@/components/ShareRow";
@@ -99,11 +99,7 @@ export default async function StoryPage({
       author: { "@type": "Organization", name: editorial.writtenBy },
       publisher: { "@type": "Organization", name: site.name, url: site.url },
       citation: s.sources.map(citation),
-      about: compounds.map((p) => ({
-        "@type": "Drug",
-        name: p.name,
-        url: `${site.url}/peptides/${p.slug}`,
-      })),
+      about: compounds.map(entity),
     },
     breadcrumbs([{ name: "News", path: "/news" }, { name: s.title, path: "/news/" + s.slug }]),
   ];
