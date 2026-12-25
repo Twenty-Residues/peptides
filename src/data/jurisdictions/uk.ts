@@ -29,7 +29,7 @@ export const uk: JurisdictionRecord = {
   region: "UK",
   title: "UK medicines law",
   authority: "Medicines and Healthcare products Regulatory Agency",
-  summary: "A medicine needs an authorization before anyone sells or supplies it in the UK. A label cannot settle whether a product is a medicine.",
+  summary: "A medicine needs an authorization before anyone sells or supplies it in the UK. How a product is presented can make it a medicine.",
   facts: [
     {
       text: "A product is a medicine if it is presented as preventing or treating disease. It is also a medicine if it may be given to people to change how the body works through a pharmacological, immunological or metabolic action.",
