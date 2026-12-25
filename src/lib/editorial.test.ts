@@ -9,7 +9,8 @@ import { RetractionRegister } from "@/components/RetractionRegister";
 import { StackRecord } from "@/components/StackRecord";
 import * as drafts from "../data";
 import { loadEditorial } from "../../data/catalog";
-import { publish, published, sectionMetadata, sections } from "./editorial";
+import { ComparatorPage } from "@/components/ComparatorPage";
+import { comparatorPairs, publish, published, sectionMetadata, sections } from "./editorial";
 import { footerNav } from "./site";
 
 test("the footer lists exactly the sections with published records", () => {
@@ -30,6 +31,24 @@ test("drafts never publish", () => {
   for (const [kind, rows] of Object.entries(all)) {
     const live = new Set((published[kind as keyof typeof published] as { slug: string }[]).map(r => r.slug));
     for (const r of rows) assert.equal(live.has(r.slug), r.status === "published", `${kind}/${r.slug}`);
+  }
+});
+
+test("a draft comparator lists nowhere, and a published one lists its pair", () => {
+  const list = (status: string) => comparatorPairs(publish(loadEditorial({ ...drafts,
+    comparators: [{ ...drafts.comparators[0], status, updated: null, reviewed: "2026-01-01" }] })));
+  assert.deepEqual(list("draft"), []);
+  assert.deepEqual(list("published").map(c => [c.slug, c.peptide.slug]), [["ghk-cu-vs-tretinoin", "ghk-cu"]]);
+});
+
+test("a comparator page says it is ungraded, answers the direct question and cites every passage", () => {
+  for (const record of loadEditorial().comparators) {
+    const html = renderToStaticMarkup(createElement(ComparatorPage, { record }));
+    assert.match(html, /has no evidence tier here/);
+    assert.match(html, /Has a study compared them directly\?/);
+    assert.ok(html.includes(`href="/peptides/${record.peptide.slug}"`));
+    const refs = html.match(/id="ref-\d+"/g) ?? [];
+    for (let n = 1; n <= refs.length; n++) assert.ok(html.includes(`href="#ref-${n}"`), record.slug + n);
   }
 });
 

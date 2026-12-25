@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 import { peptides } from "@/lib/peptides";
 import { comparisons } from "@/lib/comparisons";
 import { news } from "@/lib/news";
-import { sections } from "@/lib/editorial";
+import { comparatorPairs, sections } from "@/lib/editorial";
 import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  const headToHead: MetadataRoute.Sitemap = comparisons.map((c) => ({
+  const headToHead: MetadataRoute.Sitemap = [...comparisons, ...comparatorPairs()].map((c) => ({
     url: `${base}/compare/${c.slug}`,
     lastModified: c.updated ? new Date(c.updated) : undefined,
     changeFrequency: "monthly",
