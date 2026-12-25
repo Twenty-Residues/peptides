@@ -181,7 +181,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "mots-c",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "observational",
       text: "Researchers measured naturally occurring MOTS-c in 20 adults without giving them the peptide.",
@@ -223,18 +223,20 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "dihexa",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
-      basis: "preclinical",
-      text: "FDA found no human exposure data for drug products containing Dihexa acetate.",
+      basis: "intervention",
+      text: "FDA found no human exposure data for Dihexa acetate products. A phase 2/3 trial tested fosgonimeton, a drug that the body converts to dihexa.",
       support: [
         { from: "safety", sourceId: "ref-6b2b6b7f5b303448d763", excerpt: "FDA found no human exposure data for drug products containing" },
+        { from: "claim", sourceId: "ref-c4f437cdee29c91f9160", excerpt: "In a phase 2/3 trial, people with mild-to-moderate Alzheimer’s disease" },
       ],
     },
     trial: {
       state: "unverified",
-      text: "The cited rat and mouse studies cannot establish a treatment benefit in people.",
+      text: "Fosgonimeton did no better than placebo in Alzheimer’s disease. The rat and mouse studies cannot establish a treatment benefit in people.",
       support: [
+        { from: "claim", sourceId: "ref-c4f437cdee29c91f9160", excerpt: "did no better than placebo on the primary or secondary endpoints" },
         { from: "claim", sourceId: "ref-87b05b0a19ed5791b510", excerpt: "McCoy and colleagues reported better performance in rat" },
         { from: "claim", sourceId: "ref-5c539cd5d2d51d2e1e96", excerpt: "An independent group reported better spatial learning and" },
       ],
@@ -982,7 +984,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "kpv",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "preclinical",
       text: "Researchers studied inflammation in mice and cultured cells. FDA found no human exposure data for KPV drug products in its review.",
@@ -1023,7 +1025,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "epithalon",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "A study of synthetic Epitalon reported improvements in people with retinitis pigmentosa. It did not test lifespan.",
@@ -1374,7 +1376,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "humanin",
-    reviewedWith: "2026-12-24",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "observational",
       text: "Researchers measured natural humanin in people. No study cited here gave them the peptide.",
@@ -1415,7 +1417,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "dsip",
-    reviewedWith: "2026-12-24",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "Small placebo-controlled studies gave DSIP to people with chronic insomnia. All date from 1987 to 1992.",

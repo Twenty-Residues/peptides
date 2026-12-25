@@ -73,8 +73,9 @@ test("the Dihexa notices stay separate and a retracted study cannot raise the ti
     text: "Retracted", tier: 1, source: { label: "Original", href: retraction.affected },
   }] });
   assert.ok(row.state === "current");
-  assert.equal(row.floor, 3);
-  assert.equal(row.humanClaims, 0);
+  // Tier 2 comes from the LIFT-AD trial of fosgonimeton, not from the retracted Tier 1 claim.
+  assert.equal(row.floor, 2);
+  assert.equal(row.humanClaims, 1);
   assert.equal(row.notices.length, 2);
   assert.match(render(row).replace(/<[^>]+>/g, ""), /notice of concern/);
   assert.match(render(row), /retracted the separate 2014/);

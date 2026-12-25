@@ -16,6 +16,7 @@ These dates belong to the cited records. The D4 editorial update and review byli
 | [Notice of concern](https://europepmc.org/article/MED/34551989) | 2021 | Europe PMC publication year, JPET 378(3), McCoy paper |
 | [Independent mouse study](https://europepmc.org/article/MED/34827486) | 2021 | Europe PMC publication year, Brain Sciences 11(11) |
 | [Retraction](https://europepmc.org/article/MED/40312093) | 2025 | Europe PMC publication year, JPET 392(4), Benoist paper |
+| Dihexa | LIFT-AD trial of fosgonimeton | 2025-12-12 | [41393340](https://pubmed.ncbi.nlm.nih.gov/41393340/) |
 
 Recheck the date, supporting text and affected paper when a source changes. Use the exact PMID, PMCID or pinned label key. Never infer a journal action from its position in the reference list. Keep historical claims out of the current assessment and cite the revised analysis alongside the original report.
 

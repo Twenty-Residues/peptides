@@ -34,7 +34,7 @@ test("all 32 timelines retain their editorial archives", () => {
     "ghk-cu": ["2006", "2026-02-27"],
     "tb-500": ["2024", "2026-03-23", "2026-07-23"],
     "melanotan-ii": ["1996", "2000", "2013", "2026-02-27"],
-    dihexa: ["2013", "2014", "2021", "2021", "2025"],
+    dihexa: ["2013", "2014", "2021", "2021", "2025", "2025-12-12"],
     "ss-31": ["2013", "2021", "2023", "2025", "2026-04-15"],
     humanin: ["2001", "2009", "2020", "2021"],
     dsip: ["1977", "1987", "1992", "2006"],
@@ -144,9 +144,9 @@ test("affected papers retain their own notices, even when sources move", () => {
   const next = { ...p, claims: [...p.claims].reverse() };
   const refs = monographReferences(next);
   const rows = resolveTimeline(next)!;
-  assert.deepEqual(rows.map(r => r.warning), [true, true, true, false, true]);
+  assert.deepEqual(rows.map(r => r.warning), [true, true, true, false, true, false]);
   assert.deepEqual(rows.map(r => r.citations.map(n => refs[n - 1].href.split("/").at(-2))), [
-    ["23055539", "34551989"], ["40312093"], ["34551989"], ["34827486"], ["40312093"],
+    ["23055539", "34551989"], ["40312093"], ["34551989"], ["34827486"], ["40312093"], ["41393340"],
   ]);
   const bad = timelines.dihexa!.map(e => e.action === "concern" ? { ...e, target: "25187433" as const } : e);
   assert.throws(() => resolveTimeline(p, bad), /notice target/);
