@@ -222,6 +222,12 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/42542926/",
       "kind": "animal",
       "retrieved_at": "2026-12-25"
+    },
+    {
+      "id": "ref-ca5df4c6f3f5c66767a2",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25731775/",
+      "kind": "animal",
+      "retrieved_at": "2026-12-25"
     }
   ],
   "dose_rows": [
@@ -1428,6 +1434,44 @@
       "verified_at": "2026-12-25",
       "shows": "The amount of material labeled TB-500 given to rats after tendon repair.",
       "not_shown": "Which molecule was given; the paper calls TB-500 synthetic thymosin beta-4."
+    },
+    {
+      "id": "ghk-cu-64",
+      "compound_id": "ghk-cu",
+      "source_id": "ref-ca5df4c6f3f5c66767a2",
+      "study": "Knee ligament reconstruction · lower arm",
+      "population": "Rats after ligament reconstruction",
+      "dose_low": 0.3,
+      "dose_high": 0.3,
+      "unit": "mg/mL",
+      "basis": "concentration",
+      "frequency": "Once weekly",
+      "route": "Injection into the joint",
+      "duration": "4 weeks",
+      "tier": 3,
+      "confidence": "single_source",
+      "verified_at": "2026-12-25",
+      "shows": "One of two concentrations injected into the knee after surgery.",
+      "not_shown": "The mass each rat received, or a lasting gain."
+    },
+    {
+      "id": "ghk-cu-65",
+      "compound_id": "ghk-cu",
+      "source_id": "ref-ca5df4c6f3f5c66767a2",
+      "study": "Knee ligament reconstruction · higher arm",
+      "population": "Rats after ligament reconstruction",
+      "dose_low": 3,
+      "dose_high": 3,
+      "unit": "mg/mL",
+      "basis": "concentration",
+      "frequency": "Once weekly",
+      "route": "Injection into the joint",
+      "duration": "4 weeks",
+      "tier": 3,
+      "confidence": "single_source",
+      "verified_at": "2026-12-25",
+      "shows": "One of two concentrations injected into the knee after surgery.",
+      "not_shown": "The mass each rat received, or a lasting gain."
     }
   ],
   "reconstitution": [
