@@ -4,6 +4,7 @@ import { codeKey } from "./synonyms";
 import { compareRow } from "./compare";
 import { glances } from "./glances";
 import { peptides } from "./peptides";
+import { published } from "./editorial";
 import { buildSearchIndex, peptideSubtitle, scoreEntry } from "./search";
 
 const results = buildSearchIndex().filter(e => e.kind === "peptide");
@@ -59,4 +60,15 @@ test("comparison search accepts catalog aliases in either order and keeps every 
   assert.deepEqual(matches("semaglutide versus Ozempic"), []);
   // CagriSema includes semaglutide. It is not another name for cagrilintide alone.
   assert.deepEqual(matches("CagriSema vs Saxenda"), []);
+});
+
+const index = buildSearchIndex();
+
+test("published records are searchable once each, and drafts never are", () => {
+  const hrefs = index.map(e => e.href);
+  assert.equal(new Set(hrefs).size, hrefs.length);
+  for (const s of published.stacks) assert.ok(hrefs.includes(`/stacks/${s.slug}`));
+  for (const j of published.jurisdictions) assert.ok(hrefs.includes(`/jurisdictions/${j.slug}`));
+  assert.equal(hrefs.filter(h => h.startsWith("/glossary/")).length, published.glossary.length);
+  assert.equal(hrefs.filter(h => h.startsWith("/guides/")).length, published.guides.length);
 });

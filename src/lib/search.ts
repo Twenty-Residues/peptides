@@ -3,7 +3,8 @@ import { peptides } from "./peptides";
 import { compareRank } from "./compare";
 import { glances, type Glance } from "./glances";
 import { comparisons, pairOf } from "./comparisons";
-import { comparatorPairs } from "./editorial";
+import { comparatorPairs, published } from "./editorial";
+import { regions } from "../../data/regions";
 import { CATEGORY_LABEL, sortedNews } from "./news";
 import { footerNav } from "./site";
 import type { SearchEntry } from "./searchScoring";
@@ -95,6 +96,14 @@ export function buildSearchIndex(): SearchEntry[] {
     });
   }
 
+  // Drafts are already gone: `published` holds only what has a page.
+  const record = (path: string, meta: string, slug: string, title: string, sub: string, words: readonly string[] = []) =>
+    out.push({ kind: "page", title, sub, meta, href: `${path}/${slug}`, keywords: [title, meta, ...words].join(" ").toLowerCase() });
+  for (const s of published.stacks) record("/stacks", "Stack", s.slug, s.name, "What is not known about the combination.", [...s.aka, ...s.compounds]);
+  for (const j of published.jurisdictions) record("/jurisdictions", j.region, j.slug, j.title, j.authority, [regions[j.region], j.slug]);
+  for (const g of published.guides) record("/guides", "Guide", g.slug, g.title, g.deck);
+  for (const g of published.glossary) record("/glossary", "Glossary", g.slug, g.term, g.definition, g.aka);
+
   const pages: [string, string, string, string][] = [
     [
       "Catalog",
@@ -114,7 +123,7 @@ export function buildSearchIndex(): SearchEntry[] {
       "/news",
       "news enforcement regulation fda doj trials",
     ],
-    ...footerNav.map(
+    ...footerNav.filter((f) => f.href !== "/compare" && f.href !== "/news").map(
       (f) =>
         [f.label, "", f.href, f.label.toLowerCase()] as [
           string,
