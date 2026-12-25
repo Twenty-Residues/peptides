@@ -4,7 +4,7 @@ import { GET as claimsJson } from "../app/data/claims.json/route";
 import { GET as claimsCsv } from "../app/data/claims.csv/route";
 import { GET } from "../app/data/peptides.json/route";
 import { compareRow } from "./compare";
-import { citedRecords, claimCounts, claimRows, monographDates } from "./dataset";
+import { citedRecords, claimCounts, claimRows, evidenceSpread, monographDates } from "./dataset";
 import { monographReferences } from "./monograph-references";
 import { site } from "./site";
 import { peptides } from "./peptides";
@@ -29,6 +29,8 @@ test("the home page and data page counts add up", () => {
   assert.equal(all, claimRows().length);
   assert.equal(evidence + regulatory, all);
   assert.ok(regulatory > 0);
+  const { pivotal, early } = evidenceSpread();
+  assert.ok(pivotal > 0 && early > 0 && pivotal + early < peptides.length);
   assert.ok(citedRecords() < peptides.reduce((n, p) => n + monographReferences(p).length, 0));
 });
 
