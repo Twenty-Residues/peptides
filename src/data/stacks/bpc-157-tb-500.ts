@@ -5,7 +5,9 @@ import type { StackRecord } from "../../../data/kinds";
 // patients who received both. No registered trial lists both.
 export const bpc157Tb500: StackRecord = {
   slug: "bpc-157-tb-500",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   name: "BPC-157 and TB-500",
   aka: ["Wolverine"],
   compounds: ["bpc-157", "tb-500"],

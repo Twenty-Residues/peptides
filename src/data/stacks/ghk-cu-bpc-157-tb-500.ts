@@ -5,7 +5,9 @@ import type { StackRecord } from "../../../data/kinds";
 // eight are reviews and one is the scalp study below. No registered trial matched.
 export const ghkCuBpc157Tb500: StackRecord = {
   slug: "ghk-cu-bpc-157-tb-500",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   name: "GHK-Cu, BPC-157 and TB-500",
   aka: [],
   compounds: ["ghk-cu", "bpc-157", "tb-500"],
