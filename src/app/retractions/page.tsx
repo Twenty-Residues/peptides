@@ -10,8 +10,8 @@ export default function RetractionsPage() {
     <RecordPage title={page.title} trail={[{ name: page.title, path: page.path }]}>
       <p className="mt-5 max-w-prose text-lg leading-relaxed text-ink/85">
         This is not a register of every retraction in peptide research. It
-        covers papers tied to the entries on this site, and only the notices
-        recorded in them.
+        covers papers cited in the entries on this site, and only the notices
+        we have found.
       </p>
       <p className="mt-4 max-w-prose leading-relaxed text-ink/75">
         A notice changes what a paper can support. We keep the history visible

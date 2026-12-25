@@ -17,7 +17,9 @@ const sources = {
 
 export const us503a: JurisdictionRecord = {
   slug: "us-503a",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   region: "US",
   title: "Section 503A: pharmacy compounding",
   authority: "FDA",

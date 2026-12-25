@@ -17,7 +17,9 @@ const sources = {
 
 export const usCustoms: JurisdictionRecord = {
   slug: "us-customs",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   region: "US",
   title: "Importing medicines",
   authority: "FDA and US Customs and Border Protection",

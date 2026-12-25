@@ -17,7 +17,9 @@ const sources = {
 
 export const eu: JurisdictionRecord = {
   slug: "eu",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   region: "EU",
   title: "European Union medicines law",
   authority: "European Union",

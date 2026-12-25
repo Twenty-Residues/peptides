@@ -13,7 +13,9 @@ const sources = {
 
 export const us503b: JurisdictionRecord = {
   slug: "us-503b",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   region: "US",
   title: "Section 503B: outsourcing facilities",
   authority: "FDA",

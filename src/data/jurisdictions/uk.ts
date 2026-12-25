@@ -25,7 +25,9 @@ const sources = {
 
 export const uk: JurisdictionRecord = {
   slug: "uk",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   region: "UK",
   title: "UK medicines law",
   authority: "Medicines and Healthcare products Regulatory Agency",
