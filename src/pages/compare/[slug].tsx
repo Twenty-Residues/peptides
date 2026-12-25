@@ -12,7 +12,7 @@ import { compare } from "../../../data/comparison";
 import { comparatorPage, type ComparatorHtml } from "@/components/ComparatorPage";
 import { published } from "@/lib/editorial";
 import { TierBadge } from "@/lib/evidence";
-import { editorial, site } from "@/lib/site";
+import { editorial } from "@/lib/site";
 import { PeptideCard } from "@/components/PeptideCard";
 
 type PairProps = ReturnType<typeof compare> & ReturnType<typeof pairEvidence> & { c: Comparison; about: ReturnType<typeof entity>[] };
