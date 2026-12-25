@@ -4516,7 +4516,7 @@ export const peptides: Peptide[] = [
       { date: C3B_REVIEW, id: "journal-notices", note: "Separated the two journal notices from the independent mouse study. Scoped FDA’s exposure finding to Dihexa acetate." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed people that a trial of fosgonimeton, which the body converts to dihexa, excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Added the LIFT-AD trial of fosgonimeton, which the body converts to dihexa. The entry now cites human evidence, so its strongest tier moves from 3 to 2. The trial found no benefit over placebo." },
+      { date: "2026-12-25", note: "Added the LIFT-AD trial of fosgonimeton, which the body converts to dihexa. The entry now cites human evidence, so its strongest tier moves from 3 to 2. The trial found no benefit over placebo. Signed off by the site editor." },
     ],
   },
   // ── Mitochondrial peptides, sleep and reproduction (added December 2026) ──
@@ -5058,7 +5058,7 @@ export const peptides: Peptide[] = [
     reviewed: "2026-12-25",
     changelog: [
       { date: "2026-12-24", id: "insomnia-studies", note: "Entry added. Checked six papers and the FDA compounding page. Recorded why the insomnia studies disagree and which findings lacked a placebo group. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Added Deltaran, a nasal product registered in Russia, and the contraindications in its instructions. The regulatory status changed from research only to approved abroad. The source is a reprint. No claim or tier changed." },
+      { date: "2026-12-25", note: "Added Deltaran, a nasal product registered in Russia, and the contraindications in its instructions. The regulatory status changed from research only to approved abroad. The source is a reprint. No claim or tier changed. Signed off by the site editor." },
     ],
   },
   // Kisspeptin: human evidence, but from small single-center studies. Most used
