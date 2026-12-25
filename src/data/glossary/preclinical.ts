@@ -10,7 +10,9 @@ export const preclinical: GlossaryRecord = {
     "It can show that an idea is worth testing.",
     "On this site, animal and cell work is Tier 3.",
   ],
-  sources: [],
+  sources: [
+    { label: "21 CFR 312.23 (content of an IND)", href: "https://www.govinfo.gov/link/cfr/21/312?sectionnum=23&year=mostrecent" },
+  ],
   compounds: ["bpc-157"],
   related: [],
 };

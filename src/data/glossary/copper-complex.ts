@@ -10,7 +10,9 @@ export const copperComplex: GlossaryRecord = {
     "GHK and GHK-Cu are not two names for one thing. The first is the free peptide. The second carries the metal.",
     "A result for the complex does not show which part did the work.",
   ],
-  sources: [],
+  sources: [
+    { label: "Gruchlik et al., 2014 (GHK and GHK-Cu in skin cells)", href: "https://pubmed.ncbi.nlm.nih.gov/25745767/" },
+  ],
   compounds: ["ghk-cu"],
   related: ["peptide"],
 };

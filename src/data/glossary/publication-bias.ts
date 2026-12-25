@@ -7,7 +7,7 @@ export const publicationBias: GlossaryRecord = {
   aka: [],
   definition: "The tendency for studies with positive results to be published more often than others.",
   body: [
-    "In one survey of 285 analyzed projects, those with statistically significant results were more likely to be published.",
+    "In one survey of 285 analyzed projects, those with statistically significant results were more likely to be published. The link did not show in the randomized trials among them.",
     "A run of small positive studies should make you ask what is missing. Trial registries can help show it.",
   ],
   sources: [

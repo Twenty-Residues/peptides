@@ -10,7 +10,9 @@ export const inVitro: GlossaryRecord = {
     "Cells in a dish meet a concentration the researcher chose. A living body may never reach it.",
     "It shows what can happen, not what does.",
   ],
-  sources: [],
+  sources: [
+    { label: "Liston and Davis, 2017 (laboratory and clinical concentrations)", href: "https://pubmed.ncbi.nlm.nih.gov/28364015/" },
+  ],
   compounds: ["ll-37"],
   related: ["preclinical"],
 };

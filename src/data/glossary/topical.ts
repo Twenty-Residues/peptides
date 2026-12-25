@@ -10,7 +10,9 @@ export const topical: GlossaryRecord = {
     "The outer layer of skin keeps most large molecules out. An effect in cultured skin cells does not show that a cream delivers the peptide to living ones.",
     "A topical trial usually tests a finished product. The result belongs to that formulation.",
   ],
-  sources: [],
+  sources: [
+    { label: "Bos and Meinardi, 2000 (skin penetration)", href: "https://pubmed.ncbi.nlm.nih.gov/10839713/" },
+  ],
   compounds: ["ghk-cu", "ll-37"],
   related: ["bioavailability"],
 };

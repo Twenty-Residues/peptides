@@ -10,7 +10,9 @@ export const pivotalTrial: GlossaryRecord = {
     "It is usually a phase 3 trial.",
     "The word describes the job, not the result. A pivotal trial can find no benefit.",
   ],
-  sources: [],
+  sources: [
+    { label: "Downing et al., 2014 (pivotal trials behind FDA approvals)", href: "https://pubmed.ncbi.nlm.nih.gov/24449315/" },
+  ],
   compounds: ["tesamorelin"],
   related: ["phase-3"],
 };

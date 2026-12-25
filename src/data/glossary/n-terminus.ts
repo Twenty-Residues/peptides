@@ -12,6 +12,7 @@ export const nTerminus: GlossaryRecord = {
   ],
   sources: [
     { label: "IUPAC-IUB, 1984 (amino acid and peptide nomenclature)", href: "https://pubmed.ncbi.nlm.nih.gov/6743224/" },
+    { label: "Mulvihill and Drucker, 2014 (DPP-4 review)", href: "https://pubmed.ncbi.nlm.nih.gov/25216328/" },
   ],
   compounds: ["aod-9604", "tesamorelin", "thymosin-alpha-1", "dihexa"],
   related: ["peptide", "residue"],

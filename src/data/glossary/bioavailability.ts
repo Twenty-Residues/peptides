@@ -12,6 +12,7 @@ export const bioavailability: GlossaryRecord = {
   ],
   sources: [
     { label: "Toutain and Bousquet-Mélou, 2004 (bioavailability)", href: "https://pubmed.ncbi.nlm.nih.gov/15601440/" },
+    { label: "Wang et al., 2022 (therapeutic peptides review)", href: "https://pubmed.ncbi.nlm.nih.gov/35165272/" },
   ],
   compounds: [],
   related: [],
