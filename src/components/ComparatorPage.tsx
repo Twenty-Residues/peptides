@@ -1,8 +1,8 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import type { ComparatorView } from "../../data/catalog";
+import { getPeptide } from "@/lib/peptides";
 import { TierBadge } from "@/lib/evidence";
-import { reviewMetadata } from "@/lib/review";
-import { editorial, site } from "@/lib/site";
+import { entity, faqPage, medicalWebPage } from "@/lib/structured-data";
 import { Cite, Heading, pageSources, RecordPage, SourceList, type Passage } from "./EditorialRecord";
 import { ReviewByline } from "./ReviewByline";
 
@@ -21,22 +21,16 @@ export function ComparatorPage({ record: c }: { record: ComparatorView }) {
   const link = "font-medium text-plum-500 underline underline-offset-4 hover:text-plum";
   const dates = { updated: c.updated ?? undefined, reviewed: c.reviewed ?? undefined };
   const monograph = "/peptides/" + c.peptide.slug;
-  const jsonLd = {
-    "@context": "https://schema.org", "@type": "MedicalWebPage", name: c.title,
-    url: `${site.url}/compare/${c.page}`, description: plain(c.summary),
-    ...reviewMetadata(dates, editorial.writtenBy),
-    author: { "@type": "Organization", name: editorial.writtenBy },
+  const page = medicalWebPage({
+    name: c.title, path: "/compare/" + c.page, description: plain(c.summary), dates, sources: refs,
     about: [
-      { "@type": "Drug", name: c.peptide.name, url: site.url + monograph },
+      entity(getPeptide(c.peptide.slug)!),
       { "@type": schemaType[c.type], name: c.name },
     ],
-    citation: refs.map(r => ({ "@type": "CreativeWork", name: r.label, url: r.href })),
-  };
+  });
   return (
-    <RecordPage title={c.title} eyebrow="Head to head"
+    <RecordPage title={c.title} eyebrow="Head to head" nodes={[page, ...faqPage(c.faqs.map(f => ({ q: f.q, a: plain(f.a), sources: pageSources(f.a) })))]}
       trail={[{ name: "Compare", path: "/compare" }, { name: c.title, path: "/compare/" + c.page }]}>
-      <script type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <p className="mt-6 max-w-prose font-serif text-2xl leading-snug font-medium text-plum">{prose(c.hook)}</p>
       <p className="mt-6 max-w-prose text-lg leading-relaxed text-ink/85">{prose(c.summary)}</p>
 
@@ -124,12 +118,12 @@ export function ComparatorPage({ record: c }: { record: ComparatorView }) {
 
 const plain = (items: { text: string }[]) => items.map(p => p.text).join(" ");
 
-export type ComparatorHtml = { title: string; description: string; url: string; html: string };
+export type ComparatorHtml = { title: string; description: string; path: string; hook: string; html: string };
 
 // Pages Router boundary. The record components load the catalog, so they stay on the server.
 export function comparatorPage(c: ComparatorView): ComparatorHtml {
   return {
-    title: c.title, description: plain(c.summary), url: `${site.url}/compare/${c.page}`,
+    title: c.title, description: plain(c.summary), path: "/compare/" + c.page, hook: plain(c.hook),
     html: renderToStaticMarkup(<ComparatorPage record={c} />),
   };
 }
