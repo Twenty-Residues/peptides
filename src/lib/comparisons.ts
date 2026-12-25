@@ -46,6 +46,8 @@ const direct: Record<string, Source> = {
   "21762664": { label: "Koon et al., 2011 · cathelicidin and colitis in mice", href: "https://pubmed.ncbi.nlm.nih.gov/21762664/" },
   "14501183": { label: "Anisimov et al., 2003 · lifespan in mice", href: "https://pubmed.ncbi.nlm.nih.gov/14501183/" },
   "40855115": { label: "Kong et al., 2025 · pancreatic islet aging", href: "https://pubmed.ncbi.nlm.nih.gov/40855115/" },
+  "41479572": { label: "Radchenko et al., 2025 · Semax in an Alzheimer’s mouse model", href: "https://pubmed.ncbi.nlm.nih.gov/41479572/" },
+  "38489193": { label: "Wells et al., 2024 · Dihexa in a Huntington’s rat model", href: "https://pubmed.ncbi.nlm.nih.gov/38489193/" },
   "32342318": { label: "Panikratova et al., 2020 · functional connectivity", href: "https://pubmed.ncbi.nlm.nih.gov/32342318/" },
   "28702721": { label: "Slominsky et al., 2017 · behavior in rats", href: "https://pubmed.ncbi.nlm.nih.gov/28702721/" },
 };
@@ -572,6 +574,52 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
       faq(
         "Are Epithalon and Epithalamin the same?",
         cite("No. Epithalon is one synthetic peptide. Epithalamin is a mixture extracted from the pineal gland, so its study results do not transfer.", "42884164"),
+      ),
+    ],
+  },
+  {
+    slug: "semax-vs-dihexa",
+    differences: [
+      {
+        aspect: "Regulatory status",
+        a: "Russian instructions describe a nasal product used alongside other care for acute ischemic stroke.",
+        b: "Investigational. FDA found no human exposure data for Dihexa acetate.",
+        source: fromCatalog("semax", "semax-instructions"),
+        second: fromCatalog("dihexa", "certain-bulk-drug-substances-use-compounding"),
+      },
+      {
+        aspect: "Alzheimer’s mouse models",
+        a: "Better scores on object recognition and maze tests, and fewer amyloid deposits.",
+        b: "Better spatial learning in a water maze, and lower inflammatory markers.",
+        source: direct["41479572"],
+        second: fromCatalog("dihexa", "34827486"),
+      },
+      {
+        aspect: "Research integrity",
+        a: "PubMed listed no retraction or notice of concern for the Semax papers cited here on December 25, 2026.",
+        b: "One paper retracted in 2025. A notice of concern on another.",
+        source: fromCatalog("semax", "16996037"),
+        second: fromCatalog("dihexa", "40312093"),
+      },
+      {
+        aspect: "Negative results",
+        a: "The stroke study’s abstract reports a correlation, not proof of benefit.",
+        b: "No protection in a rat model of Huntington’s disease.",
+        source: fromCatalog("semax", "29798983"),
+        second: direct["38489193"],
+      },
+    ],
+    faqs: [
+      faq(
+        "Has all Dihexa research been retracted?",
+        cite("No. The journal retracted one 2014 paper on how Dihexa might work.", "40312093"),
+        cite("A 2013 rat study carries a notice of concern, which is a warning and not a retraction.", "34551989"),
+        cite("An independent mouse study from 2021 also reported better learning.", "34827486"),
+      ),
+      faq(
+        "Does either improve memory in healthy people?",
+        cite("The studies cited here do not show that. The Semax study enrolled people after a stroke.", "29798983"),
+        cite("The Dihexa results come from rats and mice.", "34827486", "38489193"),
       ),
     ],
   },

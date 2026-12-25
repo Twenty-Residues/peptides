@@ -29,7 +29,8 @@ export const researchUses: Record<string, readonly string[]> = {
   "bpc-157": ["Tendon strength", "Collagen remodeling", "Intravenous safety"],
   "tb-500": ["Tendon strength", "Collagen remodeling", "Cardiovascular biomarkers"],
   selank: ["Anxiety behavior", "Brain connectivity", "Anxiety symptom scores"],
-  semax: ["Anxiety behavior", "Brain connectivity", "Stroke rehabilitation"],
+  semax: ["Anxiety behavior", "Brain connectivity", "Stroke rehabilitation", "Learning and memory in rodents", "Alzheimer’s disease models in mice"],
+  dihexa: ["Learning and memory in rodents", "Alzheimer’s disease models in mice", "Huntington’s disease model in rats"],
   bremelanotide: ["Sexual response", "Pigmentation", "Low sexual desire"],
   kpv: ["Antimicrobial activity", "Inflammatory signaling", "Colitis in mice"],
   "ll-37": ["Antimicrobial activity", "Inflammatory signaling", "Wound healing"],
@@ -478,6 +479,29 @@ const authored: (Pair & Record<Field, Passage>)[] = [
       cite("Often-cited human survival reports used Epithalamin, a different preparation.", "42884164"),
     ],
     records: ["33473109", "14501183", "40855115", "12937682", "NCT07505745", "42884164", "25738459", "12195242"],
+  },
+  {
+    // Dihexa's mechanism paper is retracted. Cite the notice, never the paper.
+    pair: ["semax", "dihexa"],
+    updated: "2026-12-25",
+    hook: [cite("A stroke study in people versus animal data and a retraction.", "29798983", "40312093")],
+    summary: [
+      cite("Semax has been studied in people after a stroke.", "29798983"),
+      cite("FDA found no human exposure data for Dihexa acetate.", "certain-bulk-drug-substances-use-compounding"),
+      cite("Each peptide improved memory tests in mice bred to model Alzheimer’s disease, in separate experiments that cannot be ranked.", "41479572", "34827486"),
+      cite("In 2025 a journal retracted the paper that proposed how Dihexa works.", "40312093"),
+    ],
+    mechanism: [
+      cite("Semax is a 7-residue peptide built from a fragment of the hormone ACTH. It raised BDNF and TrkB activity in the rat hippocampus.", "16996037"),
+      cite("Dihexa is an analog of angiotensin IV that activated PI3K/AKT signaling in mice.", "34827486"),
+    ],
+    combination: [cite("No study cited here gave Semax with Dihexa. The 110-person stroke study tested Semax alongside rehabilitation, and the Dihexa studies used animals.", "29798983", "34827486", "38489193")],
+    focusA: [cite("The Semax question is whether it aids recovery after a stroke. In 110 people, higher BDNF went with better daily function, which cannot show that Semax caused the recovery.", "29798983")],
+    focusB: [
+      cite("The Dihexa question is whether the early animal results hold up. A 2013 rat study carries a notice of concern.", "34551989"),
+      cite("In 2024, Dihexa did not protect rats in a model of Huntington’s disease.", "38489193"),
+    ],
+    records: ["29798983", "41479572", "16996037", "34827486", "40312093", "34551989", "38489193", "certain-bulk-drug-substances-use-compounding", "semax-instructions"],
   },
 ];
 
