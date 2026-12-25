@@ -1168,7 +1168,7 @@ export const peptides: Peptide[] = [
       { date: HEALTH_REVIEW, note: "Distinguished DAC from DAC-free peptides, separated hormone changes from sexual outcomes and added FDA safety reports." },
       { date: HEALTH_REVIEW, id: "dac-trials", note: "Distinguished hormone response times from trial duration and clarified that neither DAC trial tested ipamorelin." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed people excluded from a trial in HIV with visceral obesity, which ended early. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed people excluded from a trial in HIV with visceral obesity, which ended early. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -1329,7 +1329,7 @@ export const peptides: Peptide[] = [
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: HEALTH_REVIEW, id: "postoperative-safety", note: "Added both postoperative registrations and separated overall event rates from FDA reports of serious events." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed the people that two bowel surgery trials excluded for safety reasons. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed the people that two bowel surgery trials excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
 
@@ -3360,7 +3360,7 @@ export const peptides: Peptide[] = [
       { date: DEC_REVIEW, note: "Re-checked: Geref remains listed as discontinued in Drugs@FDA; no other approved product." },
       { date: HEALTH_REVIEW, id: "adult-study", note: "Corrected the withdrawal timeline and added older adult GHRH research and medication effects on testing." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed the contraindications in the Irish product document for Geref 50, a diagnostic sermorelin injection. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed the contraindications in the Irish product document for Geref 50, a diagnostic sermorelin injection. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -3476,7 +3476,7 @@ export const peptides: Peptide[] = [
       { date: DEC_REVIEW, note: "Re-checked: Japan's PMDA still lists pralmorelin as a diagnostic agent (label revised July 2025); no US approval or EU authorization." },
       { date: HEALTH_REVIEW, id: "pediatric-follow-up", note: "Added two pediatric follow-up studies, the GHRH combination period and FDA safety signals." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed the contraindication in the Japanese insert for a diagnostic GHRP-2 injection, and the deaths FDA cites in critically ill participants. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed the contraindication in the Japanese insert for a diagnostic GHRP-2 injection, and the deaths FDA cites in critically ill participants. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -3579,7 +3579,7 @@ export const peptides: Peptide[] = [
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: HEALTH_REVIEW, id: "glucose-signal", note: "Added the FDA glucose signal and distinguished an overnight hormone study from longer-term metabolic outcomes." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Stated that no product label or registered trial we found says who should not use it. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Stated that no product label or registered trial we found says who should not use it. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -3684,7 +3684,7 @@ export const peptides: Peptide[] = [
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: HEALTH_REVIEW, id: "cardiac-research", note: "Corrected the animal-only description of cardiac research and distinguished short-term physiology from clinical outcomes." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Stated that no product label or registered trial we found says who should not use it. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Stated that no product label or registered trial we found says who should not use it. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
   {
