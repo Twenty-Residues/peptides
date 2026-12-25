@@ -4,6 +4,7 @@
  */
 import type { Metadata } from "next";
 import { loadEditorial } from "../../data/catalog";
+import { site } from "./site";
 
 type View = ReturnType<typeof loadEditorial>;
 
@@ -86,7 +87,7 @@ export function pageMetadata(title: string, description: string, path: string, i
   return {
     title, description,
     alternates: { canonical: path },
-    openGraph: { title: `${title} · Peptides.info`, description },
+    openGraph: { title: `${title} · Peptides.info`, description, siteName: site.name, type: "website" },
     ...(index ? {} : { robots: { index: false, follow: true } }),
   };
 }

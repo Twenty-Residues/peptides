@@ -1,8 +1,9 @@
 import type { Passage } from "../../../data/reviews";
 import type { GetServerSideProps } from "next";
-import { reviewMetadata } from "@/lib/review";
+import { breadcrumbs, entity, faqPage, medicalWebPage } from "@/lib/structured-data";
+import { JsonLd } from "@/components/JsonLd";
 import { ReviewByline } from "@/components/ReviewByline";
-import Head from "next/head";
+import { PageHead } from "@/components/PageHead";
 import Link from "next/link";
 import { pairEvidence } from "@/components/PairEvidence";
 import { getComparison, pairOf, type Comparison } from "@/lib/comparisons";
@@ -11,10 +12,10 @@ import { compare } from "../../../data/comparison";
 import { comparatorPage, type ComparatorHtml } from "@/components/ComparatorPage";
 import { published } from "@/lib/editorial";
 import { TierBadge } from "@/lib/evidence";
-import { editorial, site } from "@/lib/site";
+import { editorial } from "@/lib/site";
 import { PeptideCard } from "@/components/PeptideCard";
 
-type PairProps = ReturnType<typeof compare> & ReturnType<typeof pairEvidence> & { c: Comparison };
+type PairProps = ReturnType<typeof compare> & ReturnType<typeof pairEvidence> & { c: Comparison; about: ReturnType<typeof entity>[] };
 
 export const getServerSideProps: GetServerSideProps<PairProps | ComparatorHtml> = async ({ params }) => {
   const c = getComparison(String(params?.slug));
@@ -22,28 +23,21 @@ export const getServerSideProps: GetServerSideProps<PairProps | ComparatorHtml> 
     const record = published.comparators.find(r => r.page === params?.slug);
     return record ? { props: comparatorPage(record) } : { notFound: true };
   }
-  return { props: { c, ...pairEvidence(pairOf(c)), ...compare(loadData(), c) } };
+  return { props: { c, about: pairOf(c).map(entity), ...pairEvidence(pairOf(c)), ...compare(loadData(), c) } };
 };
 
 export default function ComparisonPage(props: PairProps | ComparatorHtml) {
   if (!("html" in props)) return <PeptidePair {...props} />;
-  const { title, description, url, html } = props;
+  const { title, description, path, hook, html } = props;
   return (
     <>
-      <Head>
-        <title>{title + " · " + site.name}</title>
-        <link rel="canonical" href={url} />
-        <meta name="description" content={description} />
-        <meta property="og:title" content={title} />
-        <meta property="og:url" content={url} />
-        <meta property="og:description" content={description} />
-      </Head>
+      <PageHead title={title} description={description} path={path} image={path} alt={title + ". " + hook} />
       <div id="main" dangerouslySetInnerHTML={{ __html: html }} />
     </>
   );
 }
 
-function PeptidePair({ c, members, evidenceHtml, record, sides, shared, total }: PairProps) {
+function PeptidePair({ c, about, members, evidenceHtml, record, sides, shared, total }: PairProps) {
   const [a, b] = members;
   const [sa, sb] = sides;
   const d = record.differentiators;
@@ -73,58 +67,12 @@ function PeptidePair({ c, members, evidenceHtml, record, sides, shared, total }:
     </span>
   ));
 
-  const url = `${site.url}/compare/${c.slug}`;
   const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "MedicalWebPage",
-      name: title,
-      url,
-      description: c.summary,
-      ...reviewMetadata(c, editorial.writtenBy),
-      author: { "@type": "Organization", name: editorial.writtenBy },
-      about: [a, b].map((p) => ({
-        "@type": "Drug",
-        name: p.name,
-        url: `${site.url}/peptides/${p.slug}`,
-      })),
-      citation: refs.map((r) => ({
-        "@type": "CreativeWork",
-        name: r.label,
-        url: r.href,
-      })),
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Compare",
-          item: `${site.url}/compare`,
-        },
-        { "@type": "ListItem", position: 3, name: title, item: url },
-      ],
-    },
-    ...(c.faqs && c.faqs.length > 0
-      ? [
-          {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: c.faqs.map((f) => ({
-              "@type": "Question",
-              name: f.q,
-              acceptedAnswer: {
-                "@type": "Answer", text: f.a,
-                citation: [...new Set(f.claims.flatMap(part =>
-                  part.keys.map(key => refs[c.referenceNumbers[key] - 1].href)))],
-              },
-            })),
-          },
-        ]
-      : []),
+    medicalWebPage({ name: title, path: "/compare/" + c.slug, description: c.summary, dates: c, sources: refs,
+      about }),
+    breadcrumbs([{ name: "Compare", path: "/compare" }, { name: title, path: "/compare/" + c.slug }]),
+    ...faqPage(c.faqs?.map(f => ({ q: f.q, a: f.a,
+      sources: [...new Set(f.claims.flatMap(part => part.keys.map(key => refs[c.referenceNumbers[key] - 1])))] }))),
   ];
 
   const stat = (label: string, va: string, vb: string) => (
@@ -142,18 +90,8 @@ function PeptidePair({ c, members, evidenceHtml, record, sides, shared, total }:
 
   return (
     <main id="main" className="mx-auto max-w-4xl px-5 py-12 [overflow-wrap:anywhere]">
-      <Head>
-        <title>{title + " · " + site.name}</title>
-        <link rel="canonical" href={url} />
-        <meta name="description" content={c.summary} />
-        <meta property="og:title" content={title} />
-        <meta property="og:url" content={url} />
-        <meta property="og:description" content={c.summary} />
-      </Head>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      <PageHead title={title} description={c.summary} path={"/compare/" + c.slug} image={"/compare/" + c.slug} alt={title + ". " + c.hook} />
+      <JsonLd nodes={jsonLd} />
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <ol className="flex flex-wrap items-center gap-1.5">
           <li>

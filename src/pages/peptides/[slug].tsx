@@ -3,7 +3,7 @@ import { Header } from "@/components/Header";
 import { buildSearchIndex } from "@/lib/search";
 import { comparatorPairs } from "@/lib/editorial";
 import { ReviewByline } from "@/components/ReviewByline";
-import Head from "next/head";
+import { PageHead } from "@/components/PageHead";
 import type { GetServerSideProps, InferGetServerSidePropsType } from "next";
 import { parseData } from "../../../data/schema";
 import { authority, regions, selectRegion, type Entry } from "../../../data/regions";
@@ -35,7 +35,9 @@ import { ProposeQuestion } from "@/components/ProposeQuestion";
 import { Contraindications } from "@/components/Contraindications";
 import { ShareRow } from "@/components/ShareRow";
 import { SupersededBanner } from "@/components/SupersededBanner";
-import { reviewMetadata, reviewOverdue, todayIso } from "@/lib/review";
+import { reviewOverdue, todayIso } from "@/lib/review";
+import { breadcrumbs, faqPage, medicalWebPage, substance } from "@/lib/structured-data";
+import { JsonLd } from "@/components/JsonLd";
 import {
   CORRECTION_LINES,
   DISCLAIMER_LEADS,
@@ -155,50 +157,10 @@ export default function PeptidePage({
   const refIndex = (href?: string) =>
     href ? refs.findIndex((r) => r.href === href) + 1 : 0;
 
-  const url = `${site.url}/peptides/${p.slug}`;
   const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "MedicalWebPage",
-      name: p.name,
-      alternateName: p.aka,
-      url,
-      description: p.summary,
-      ...reviewMetadata(p, editorial.writtenBy),
-      author: { "@type": "Organization", name: editorial.writtenBy },
-      citation: refs.map((r) => ({
-        "@type": "CreativeWork",
-        name: r.label,
-        url: r.href,
-      })),
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Catalog",
-          item: `${site.url}/peptides`,
-        },
-        { "@type": "ListItem", position: 3, name: p.name, item: url },
-      ],
-    },
-    ...(p.faqs && p.faqs.length > 0
-      ? [
-          {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: p.faqs.map((f) => ({
-              "@type": "Question",
-              name: f.q,
-              acceptedAnswer: { "@type": "Answer", text: f.a },
-            })),
-          },
-        ]
-      : []),
+    medicalWebPage({ name: p.name, path: "/peptides/" + p.slug, description: p.summary, dates: p, sources: refs, about: [substance(p)] }),
+    breadcrumbs([{ name: "Catalog", path: "/peptides" }, { name: p.name, path: "/peptides/" + p.slug }]),
+    ...faqPage(p.faqs),
   ];
 
   const toc = [
@@ -218,23 +180,9 @@ export default function PeptidePage({
     <>
     <Header index={searchIndex} />
     <main id="main" className="mx-auto max-w-3xl px-6 py-12">
-      <Head>
-        <title>{p.name + " · " + site.name}</title>
-        <meta name="description" content={p.summary} />
-        <link rel="canonical" href={url} />
-        <meta property="og:title" content={p.name + " · " + site.name} />
-        <meta property="og:description" content={p.summary} />
-        <meta property="og:url" content={url} />
-        <meta property="og:image" content={url + "/opengraph-image"} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:type" content="image/png" />
-        <meta property="og:image:alt" content={imageAlt} />
-      </Head>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      <PageHead title={p.name} share={p.name + " · " + site.name} description={p.summary}
+        path={"/peptides/" + p.slug} image={"/peptides/" + p.slug} alt={imageAlt} />
+      <JsonLd nodes={jsonLd} />
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <ol className="flex flex-wrap items-center gap-1.5">
           <li>

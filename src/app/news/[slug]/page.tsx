@@ -5,6 +5,8 @@ import { CATEGORY_LABEL, getStory, news, sortedNews } from "@/lib/news";
 import { getPeptide } from "@/lib/peptides";
 import { NewsCard, StatusPill, fmtDate } from "@/components/NewsCard";
 import { editorial, site } from "@/lib/site";
+import { breadcrumbs, citation, entity } from "@/lib/structured-data";
+import { JsonLd } from "@/components/JsonLd";
 import { ProposeQuestion } from "@/components/ProposeQuestion";
 import { ShareRow } from "@/components/ShareRow";
 
@@ -87,7 +89,6 @@ export default async function StoryPage({
 
   const jsonLd = [
     {
-      "@context": "https://schema.org",
       "@type": "NewsArticle",
       headline: s.title,
       description: s.dek,
@@ -97,34 +98,15 @@ export default async function StoryPage({
       articleSection: CATEGORY_LABEL[s.category],
       author: { "@type": "Organization", name: editorial.writtenBy },
       publisher: { "@type": "Organization", name: site.name, url: site.url },
-      citation: s.sources.map((r) => ({
-        "@type": "CreativeWork",
-        name: r.label,
-        url: r.href,
-      })),
-      about: compounds.map((p) => ({
-        "@type": "Drug",
-        name: p.name,
-        url: `${site.url}/peptides/${p.slug}`,
-      })),
+      citation: s.sources.map(citation),
+      about: compounds.map(entity),
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-        { "@type": "ListItem", position: 2, name: "News", item: `${site.url}/news` },
-        { "@type": "ListItem", position: 3, name: s.title, item: url },
-      ],
-    },
+    breadcrumbs([{ name: "News", path: "/news" }, { name: s.title, path: "/news/" + s.slug }]),
   ];
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-14">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd nodes={jsonLd} />
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-muted">
         <Link href="/" className="hover:underline">Home</Link>
         <span aria-hidden>/</span>

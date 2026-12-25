@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { citationGap } from "../../data/kinds";
 import { getPeptide, type CitationNeeded as Marker, type Source } from "@/lib/peptides";
-import { site } from "@/lib/site";
+import { breadcrumbs, type serialize } from "@/lib/structured-data";
+import { JsonLd } from "./JsonLd";
 import { CitationNeeded } from "./CitationNeeded";
 
 export type Passage = { text: string; source: Source | Marker | null };
@@ -88,25 +89,19 @@ export function CompoundLinks({ slugs, label = "In the catalog" }: { slugs: stri
 }
 
 /** Page frame: the visible trail and its structured copy come from one list. */
-export function RecordPage({ trail, title, eyebrow, children }: {
+export function RecordPage({ trail, title, eyebrow, nodes = [], children }: {
   /** Ancestors after Home, then this page. */
   trail: { name: string; path: string }[];
   title: string;
   eyebrow?: string;
+  /** What the page is, for search engines. Built from the same record. */
+  nodes?: Parameters<typeof serialize>;
   children?: React.ReactNode;
 }) {
   const crumbs = [{ name: "Home", path: "" }, ...trail];
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: crumbs.map((c, i) => ({
-      "@type": "ListItem", position: i + 1, name: c.name, item: site.url + c.path,
-    })),
-  };
   return (
     <main className="mx-auto max-w-3xl px-6 py-14">
-      <script type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <JsonLd nodes={[breadcrumbs(trail), ...nodes]} />
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-muted">
         {crumbs.slice(0, -1).map(c => (
           <span key={c.path} className="contents">
