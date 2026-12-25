@@ -35,7 +35,7 @@ const LOCKS: Readonly<Record<string, string>> = {
   "tb-500": "2026-12-25",
   "ss-31": "2026-12-25",
   humanin: "2026-12-25",
-  dsip: "2026-12-24",
+  dsip: "2026-12-25",
   kisspeptin: "2026-12-25",
 };
 

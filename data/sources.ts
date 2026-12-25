@@ -24,6 +24,7 @@ const documents = new Map([
   ["certain-bulk-drug-substances-use-compounding", "ref-6b2b6b7f5b303448d763"],
   ["2013-04827", "ref-85fb596afb21f791826d"], // Geref withdrawal determination
   ["selank-instructions", "ref-1b3e5673566769b1ce1f"],
+  ["deltaran-instructions", "ref-59d618b8bcd7310bde12"], // DSIP nasal product, reprint
   ["semax-instructions", "ref-2f523201c7914a9eb8c3"],
 ]);
 

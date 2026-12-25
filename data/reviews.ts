@@ -486,10 +486,10 @@ const authored: (Pair & Record<Field, Passage>)[] = [
     // Dihexa's mechanism paper is retracted. Cite the notice, never the paper.
     pair: ["semax", "dihexa"],
     updated: "2026-12-25",
-    hook: [cite("A stroke study in people versus animal data and a retraction.", "29798983", "40312093")],
+    hook: [cite("A stroke study in people versus animal data, a failed trial of a related drug and a retraction.", "29798983", "41393340", "40312093")],
     summary: [
       cite("Semax has been studied in people after a stroke.", "29798983"),
-      cite("FDA found no human exposure data for Dihexa acetate.", "certain-bulk-drug-substances-use-compounding"),
+      cite("Fosgonimeton, a drug that the body converts to dihexa, did no better than placebo in people with Alzheimer’s disease. FDA found no human exposure data for Dihexa acetate itself.", "41393340", "certain-bulk-drug-substances-use-compounding"),
       cite("Each peptide improved memory tests in mice bred to model Alzheimer’s disease, in separate experiments that cannot be ranked.", "41479572", "34827486"),
       cite("In 2025 a journal retracted the paper that proposed how Dihexa works.", "40312093"),
     ],
@@ -503,7 +503,7 @@ const authored: (Pair & Record<Field, Passage>)[] = [
       cite("The Dihexa question is whether the early animal results hold up. A 2013 rat study carries a notice of concern.", "34551989"),
       cite("In 2024, Dihexa did not protect rats in a model of Huntington’s disease.", "38489193"),
     ],
-    records: ["29798983", "41479572", "16996037", "34827486", "40312093", "34551989", "38489193", "certain-bulk-drug-substances-use-compounding", "semax-instructions"],
+    records: ["29798983", "41479572", "16996037", "34827486", "40312093", "34551989", "38489193", "41393340", "certain-bulk-drug-substances-use-compounding", "semax-instructions"],
   },
   {
     pair: ["melanotan-ii", "afamelanotide"],

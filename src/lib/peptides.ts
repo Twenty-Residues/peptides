@@ -1957,7 +1957,7 @@ export const peptides: Peptide[] = [
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: C3B_REVIEW, id: "product-identity", note: "Replaced a blanket claim about human research with a dated search and FDA’s product-specific finding. Distinguished KPV from K(D)PT and nanoparticle formulations." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Stated that no record we found says who should not use it. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Stated that no record we found says who should not use it. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
 
@@ -2143,7 +2143,7 @@ export const peptides: Peptide[] = [
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the registered Phase 2a trial (NCT07505745, no results)." },
       { date: C3B_REVIEW, id: "mots-met", note: "Checked MOTS-MET recruitment, medication exclusions and separate assessment windows. Distinguished endogenous levels and analog exposure from the trial of injected MOTS-c." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed people that the Phase 2a trial excluded for safety reasons. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed people that the Phase 2a trial excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -2276,7 +2276,7 @@ export const peptides: Peptide[] = [
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: C3B_REVIEW, id: "extract-follow-up", note: "Separated the synthetic peptide from pineal extract cohorts. Added the retinal report, animal reproductive findings and limits of cancer follow-up." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Stated that no record we found says who should not use it. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Stated that no record we found says who should not use it. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
 
@@ -4347,7 +4347,7 @@ export const peptides: Peptide[] = [
     class: "Angiotensin IV analog",
     hook: "The journal retracted a key paper on Dihexa’s proposed mechanism.",
     summary:
-      "The original rat study carries a notice of concern. In 2025 the journal retracted a different paper on how Dihexa might affect brain cells. An independent mouse study reported better spatial learning, leaving benefits in people unresolved.",
+      "The original rat study carries a notice of concern. In 2025 the journal retracted a different paper on how Dihexa might affect brain cells. An independent mouse study reported better spatial learning. In people with Alzheimer’s disease, fosgonimeton, a drug that the body converts to dihexa, did no better than placebo.",
     mechanism:
       "Dihexa is an analog of angiotensin IV. The retracted paper proposed that Dihexa acted through hepatocyte growth factor (HGF) and its receptor, c-Met. The mouse study examined a different question about PI3K/AKT signaling during inflammation.",
     sequence: {
@@ -4368,6 +4368,13 @@ export const peptides: Peptide[] = [
       },
     },
     safety: [
+      {
+        text: "In a 26-week trial of fosgonimeton, a drug that the body converts to dihexa, 14.2% of people on the drug stopped because of adverse events, against 4.6% on placebo. Most stopped because of injection site reactions. Serious adverse events affected 4.2% on the drug and 6.9% on placebo. The trial cannot establish the safety of other dihexa products.",
+        source: {
+          label: "Porsteinsson et al., 2025 (LIFT-AD, fosgonimeton)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/41393340/",
+        },
+      },
       {
         text: "FDA found no human exposure data for drug products containing Dihexa acetate by any route. That finding applies to the named ingredient. It cannot establish the safety of other formulations or related molecules.",
         source: {
@@ -4441,6 +4448,10 @@ export const peptides: Peptide[] = [
     ],
     faqs: [
       {
+        q: "Has dihexa been tested in people?",
+        a: "Not directly in any trial we found. Trials have tested fosgonimeton, which is dihexa with a phosphate group attached. The body removes that group. The largest trial enrolled people with Alzheimer’s disease and missed its primary and secondary endpoints.",
+      },
+      {
         q: "Did the journal retract the rat study?",
         a: "The journal issued a notice of concern about the 2013 rat study in 2021. The 2025 retraction applies to the separate 2014 mechanism paper.",
       },
@@ -4455,6 +4466,15 @@ export const peptides: Peptide[] = [
     ],
     tags: ["neuro", "nootropic", "frontier", "investigational"],
     claims: [
+      // A related drug that the body converts to dihexa, so Tier 2 and not Tier 1.
+      {
+        text: "In a phase 2/3 trial, people with mild-to-moderate Alzheimer’s disease took fosgonimeton, a drug that the body converts to dihexa. At 26 weeks it did no better than placebo on the primary or secondary endpoints.",
+        tier: 2,
+        source: {
+          label: "Porsteinsson et al., 2025 (LIFT-AD, fosgonimeton)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/41393340/",
+        },
+      },
       {
         text: "McCoy and colleagues reported better performance in rat memory tests. The journal later issued a notice of concern about this study.",
         tier: 3,
@@ -4495,7 +4515,8 @@ export const peptides: Peptide[] = [
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: C3B_REVIEW, id: "journal-notices", note: "Separated the two journal notices from the independent mouse study. Scoped FDA’s exposure finding to Dihexa acetate." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed people that a trial of fosgonimeton, which the body converts to dihexa, excluded for safety reasons. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed people that a trial of fosgonimeton, which the body converts to dihexa, excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Added the LIFT-AD trial of fosgonimeton, which the body converts to dihexa. The entry now cites human evidence, so its strongest tier moves from 3 to 2. The trial found no benefit over placebo." },
     ],
   },
   // ── Mitochondrial peptides, sleep and reproduction (added December 2026) ──
@@ -4859,7 +4880,7 @@ export const peptides: Peptide[] = [
     reviewed: "2026-12-25",
     changelog: [
       { date: "2026-12-24", id: "human-exposure", note: "Entry added. Checked seven papers and the trial registry. Separated studies of natural humanin levels from experiments that gave humanin or its analog HNG to animals. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Stated that no record we found says who should not use it. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Stated that no record we found says who should not use it. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
   // DSIP: thin and dated evidence. The controlled insomnia studies enrolled 16
@@ -4872,7 +4893,7 @@ export const peptides: Peptide[] = [
     class: "Sleep-research nonapeptide",
     hook: "Small insomnia studies, all decades old, disagree on whether DSIP improves sleep.",
     summary:
-      "DSIP is a nine-residue peptide isolated from rabbit blood in 1977. Small insomnia studies reached conflicting results, and two judged the effect too small to matter clinically. Researchers have not identified a gene or receptor for it, and it has no FDA approval.",
+      "DSIP is a nine-residue peptide isolated from rabbit blood in 1977. Small insomnia studies reached conflicting results, and two judged the effect too small to matter clinically. Researchers have not identified a gene or receptor for it. A nasal product is registered in Russia, and DSIP has no FDA approval.",
     mechanism:
       "The mechanism is unknown. Infusing DSIP into the brains of rabbits increased slow-wave activity, which gave the peptide its name. A 2006 review noted that no gene, precursor protein or receptor had been isolated, and called the evidence for a role in sleep weak.",
     sequence: {
@@ -4884,12 +4905,12 @@ export const peptides: Peptide[] = [
       },
     },
     regulatory: {
-      status: "research-only",
+      status: "approved-abroad",
       detail:
-        "DSIP is not an FDA-approved medicine. Under the name emideltide, it appears on FDA’s list of bulk substances that may present significant safety risks in compounded drugs. FDA says it lacks enough information to know whether the drug would harm people.",
+        "A nasal product, Deltaran, is registered in Russia. Its instructions describe use alongside other care for alcohol withdrawal and craving, and for stress-related conditions. We read a reprint of them, not an official copy. DSIP is not an FDA-approved medicine. Under the name emideltide, it appears on FDA’s list of bulk substances that may present significant safety risks in compounded drugs. FDA says it lacks enough information to know whether the drug would harm people.",
       source: {
-        label: "FDA – Compounding safety risks for bulk drug substances",
-        href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
+        label: "Russian product instructions – Deltaran nasal solution (RLS reprint)",
+        href: "https://www.rlsnet.ru/drugs/deltaran-78384",
       },
     },
     safety: [
@@ -4929,6 +4950,40 @@ export const peptides: Peptide[] = [
         },
       },
     ],
+    contraindications: [
+      {
+        text: "Hypersensitivity to the nasal product sold in Russia.",
+        basis: "label",
+        source: {
+          label: "Russian product instructions – Deltaran nasal solution (RLS reprint)",
+          href: "https://www.rlsnet.ru/drugs/deltaran-78384",
+        },
+      },
+      {
+        text: "Pregnancy or breastfeeding.",
+        basis: "label",
+        source: {
+          label: "Russian product instructions – Deltaran nasal solution (RLS reprint)",
+          href: "https://www.rlsnet.ru/drugs/deltaran-78384",
+        },
+      },
+      {
+        text: "Age under 18.",
+        basis: "label",
+        source: {
+          label: "Russian product instructions – Deltaran nasal solution (RLS reprint)",
+          href: "https://www.rlsnet.ru/drugs/deltaran-78384",
+        },
+      },
+      {
+        text: "A severely slow heart rate. The instructions advise against use.",
+        basis: "label",
+        source: {
+          label: "Russian product instructions – Deltaran nasal solution (RLS reprint)",
+          href: "https://www.rlsnet.ru/drugs/deltaran-78384",
+        },
+      },
+    ],
     faqs: [
       {
         q: "Does DSIP cause deep sleep in people?",
@@ -4943,7 +4998,7 @@ export const peptides: Peptide[] = [
       "Does the human body make DSIP, and if so, from which gene?",
       "Would the sleep changes reported in the 1980s appear in a larger trial with modern sleep recordings?",
     ],
-    tags: ["neuro", "sleep", "investigational"],
+    tags: ["neuro", "sleep", "approved-abroad"],
     claims: [
       // Weak: eight people per group.
       {
@@ -4999,10 +5054,11 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-24",
-    reviewed: "2026-12-24",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     changelog: [
       { date: "2026-12-24", id: "insomnia-studies", note: "Entry added. Checked six papers and the FDA compounding page. Recorded why the insomnia studies disagree and which findings lacked a placebo group. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Added Deltaran, a nasal product registered in Russia, and the contraindications in its instructions. The regulatory status changed from research only to approved abroad. The source is a reprint. No claim or tier changed." },
     ],
   },
   // Kisspeptin: human evidence, but from small single-center studies. Most used

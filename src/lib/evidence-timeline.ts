@@ -36,7 +36,7 @@ const dates = {
   "16847171": "2006", NCT07437586: "2026-02-27",
   "38382158": "2024", NCT07487363: "2026-03-23",
   "8637402": "1996", "11018622": "2000", "23537392": "2013", NCT07437560: "2026-02-27",
-  "23055539": "2013", "25187433": "2014", "34551989": "2021", "34827486": "2021", "40312093": "2025",
+  "23055539": "2013", "25187433": "2014", "34551989": "2021", "34827486": "2021", "40312093": "2025", "41393340": "2025-12-12",
   "23813215": "2013", "33077895": "2021", "37268435": "2023", "39605874": "2025", NCT07531251: "2026-04-15",
   "11371646": "2001", "19623253": "2009", "32444831": "2020", "34351816": "2021",
   "265572": "1977", "3622582": "1987", "1299794": "1992", "16539679": "2006",
@@ -359,6 +359,9 @@ export const timelines: Partial<Record<string, Event[]>> = {
     { source: "40312093", kind: "Retraction", title: "The journal retracted the 2014 paper",
       action: "retraction", target: "25187433",
       text: "The retraction applies to the mechanism paper by Benoist and colleagues." },
+    { source: "41393340", kind: "Clinical study", title: "A related drug in Alzheimer’s disease",
+      excerpt: "did no better than placebo",
+      text: "The LIFT-AD trial tested fosgonimeton, which the body converts to dihexa. It missed its primary and secondary endpoints." },
   ],
   "ss-31": [
     { source: "23813215", kind: "Animal study", title: "Cardiolipin binding in injured rat kidneys",

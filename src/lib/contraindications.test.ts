@@ -70,6 +70,12 @@ test("dihexa rows name the related drug that the trial gave", () => {
   for (const slug of ["kpv", "epithalon", "humanin"]) assert.deepEqual(rows(slug).map(r => r.basis), ["unresolved"]);
 });
 
+test("DSIP lists the Russian product's contraindications and says the source is a reprint", () => {
+  assert.ok(rows("dsip").every(r => r.basis === "label"));
+  assert.match(text("dsip"), /sold in Russia.*breastfeeding.*under 18.*slow heart rate/);
+  assert.match(getPeptide("dsip")!.regulatory!.detail, /reprint.*not an official copy.*not an FDA-approved/);
+});
+
 test("the basis is stated and an unresolved row has no citation", () => {
   const source = { label: "Record", href: "https://pubmed.ncbi.nlm.nih.gov/1/" };
   const sample: Contraindication[] = [

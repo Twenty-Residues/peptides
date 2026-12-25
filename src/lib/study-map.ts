@@ -249,7 +249,7 @@ export function resolveStudyMap(p: Peptide, g: ResolvedGlance): StudyMapData | n
           "A separate group studied spatial learning in a mouse model of Alzheimer’s disease."),
       },
     ],
-    takeaway: "Human benefit remains unresolved",
+    takeaway: "A related drug did not beat placebo",
     findings: [g.human, g.trial],
   };
 }

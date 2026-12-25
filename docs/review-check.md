@@ -9,7 +9,6 @@ Named medical reviewer: 0 / 32 entries.
 | Entry | Reviewed | Age (days) | Updated | Status | Medical reviewer |
 |---|---|---|---|---|---|
 | selank | 2026-12-21 | 4 | 2026-12-21 | ok | pending |
-| dsip | 2026-12-24 | 1 | 2026-12-24 | ok | pending |
 | afamelanotide | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | aod-9604 | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | bpc-157 | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
@@ -17,6 +16,7 @@ Named medical reviewer: 0 / 32 entries.
 | cagrilintide | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | cjc-1295 | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | dihexa | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
+| dsip | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | epithalon | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | ghk-cu | 2026-12-25 | 0 | 2026-12-25 | ok | pending |
 | ghrp-2 | 2026-12-25 | 0 | 2026-12-25 | ok | pending |

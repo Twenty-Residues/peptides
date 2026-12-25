@@ -588,7 +588,7 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
       {
         aspect: "Regulatory status",
         a: "Russian instructions describe a nasal product used alongside other care for acute ischemic stroke.",
-        b: "Investigational. FDA found no human exposure data for Dihexa acetate.",
+        b: "Investigational. FDA found no human exposure data for Dihexa acetate products.",
         source: fromCatalog("semax", "semax-instructions"),
         second: fromCatalog("dihexa", "certain-bulk-drug-substances-use-compounding"),
       },
@@ -625,6 +625,7 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
         "Does either improve memory in healthy people?",
         cite("The studies cited here do not show that. The Semax study enrolled people after a stroke.", "29798983"),
         cite("The Dihexa results come from rats and mice.", "34827486", "38489193"),
+        cite("Fosgonimeton, a drug that the body converts to dihexa, did no better than placebo in people with Alzheimer’s disease.", "41393340"),
       ),
     ],
   },
