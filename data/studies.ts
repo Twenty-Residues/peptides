@@ -93,7 +93,7 @@ const needed: Record<string, string> = {
   semax: "The stroke rehabilitation study would fill this table if its full report confirms random assignment and gives the amount for each group.",
   humanin: "No study cited here gave humanin to people. Measuring the natural level in blood does not count. A randomized trial that administers the peptide would be needed.",
   dsip: "The 1992 insomnia study reports an amount, but its abstract does not say how patients were assigned. The full paper would fill this table if assignment was random.",
-  dihexa: "No study cited here gave Dihexa to people, so a first human trial would have to run and report. The animal table is empty too. It needs a paper that states one route and one amount, and that carries no journal notice.",
+  dihexa: "No study cited here gave Dihexa itself to people, so a first human trial would have to run and report. The animal table is empty too. It needs a paper that states one route and one amount, and that carries no journal notice.",
 };
 
 export function coverage(slug: string) {
