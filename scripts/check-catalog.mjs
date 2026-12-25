@@ -49,6 +49,8 @@ const FDA_SAFETY_RECORDS = new Set([
 const PRODUCT_RECORDS = new Set([
   "https://www.govinfo.gov/content/pkg/FR-2013-03-04/html/2013-04827.htm",
   "https://selank.ru/o-selanke/instruktsiya/",
+  "https://assets.hpra.ie/products/Human/16600/LicenseSPC_PA0285-006-001_13072006155719.pdf",
+  "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/GeneralList/7223407D1027",
   "https://semax.ru/upload/iblock/fcd/fcd41345266f1ee84ac10364c17c904e.pdf",
 ]);
 const RECORD_HOSTS = [

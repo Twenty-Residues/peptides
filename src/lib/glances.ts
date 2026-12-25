@@ -573,7 +573,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "cjc-1295",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "Two trials of CJC-1295 with DAC followed healthy adults for 28 and 49 days.",
@@ -621,7 +621,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "ipamorelin",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "A postoperative trial enrolled 117 adults and included 114 in its safety analysis. A separate study measured hormone release.",
@@ -669,7 +669,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "sermorelin",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "Children with growth hormone deficiency grew faster over 12 months. A separate six-week study followed 11 older men.",
@@ -718,7 +718,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "ghrp-2",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "Researchers studied growth hormone release in children and compared tests for growth hormone deficiency in adults.",
@@ -766,7 +766,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "ghrp-6",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "Researchers studied sleep in healthy men and growth hormone responses in children of short stature.",
@@ -807,7 +807,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "hexarelin",
-    reviewedWith: "2026-12-21",
+    reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
       text: "One study measured cardiac output during bypass surgery. Another tracked growth hormone over one day in healthy men.",
