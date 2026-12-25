@@ -25,7 +25,9 @@ const sources = {
 
 export const usBulkDrugSubstances: JurisdictionRecord = {
   slug: "us-bulk-drug-substances",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   region: "US",
   title: "Bulk drug substances",
   authority: "FDA",

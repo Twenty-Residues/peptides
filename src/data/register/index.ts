@@ -3,7 +3,9 @@ import type { RegisterRecord } from "../../../data/kinds";
 export const register: RegisterRecord[] = [
   {
     slug: "concern-25187433",
-    status: "draft",
+    status: "published",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     kind: "concern",
     affected: { label: "Benoist et al., 2014 (J Pharmacol Exp Ther)", href: "https://pubmed.ncbi.nlm.nih.gov/25187433/" },
     notices: [
@@ -14,7 +16,9 @@ export const register: RegisterRecord[] = [
   },
   {
     slug: "correction-11371646",
-    status: "draft",
+    status: "published",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     kind: "correction",
     affected: { label: "Hashimoto et al., 2001 (PNAS)", href: "https://pubmed.ncbi.nlm.nih.gov/11371646/" },
     notices: [
@@ -25,7 +29,9 @@ export const register: RegisterRecord[] = [
   },
   {
     slug: "correction-28237263",
-    status: "draft",
+    status: "published",
+    updated: "2026-12-25",
+    reviewed: "2026-12-25",
     kind: "correction",
     affected: { label: "le Roux et al., 2017 (SCALE, 160 weeks)", href: "https://pubmed.ncbi.nlm.nih.gov/28237263/" },
     notices: [

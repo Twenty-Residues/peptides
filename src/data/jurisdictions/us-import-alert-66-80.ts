@@ -9,7 +9,9 @@ const sources = {
 
 export const usImportAlert6680: JurisdictionRecord = {
   slug: "us-import-alert-66-80",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   region: "US",
   title: "Import Alert 66-80",
   authority: "FDA",

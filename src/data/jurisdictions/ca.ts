@@ -13,7 +13,9 @@ const sources = {
 
 export const ca: JurisdictionRecord = {
   slug: "ca",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   region: "CA",
   title: "Canadian rules on peptide drugs",
   authority: "Health Canada",

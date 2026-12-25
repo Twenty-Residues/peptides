@@ -30,6 +30,7 @@ export const footerNav: readonly NavItem[] = [
   { href: "/compare", label: "Compare" },
   { href: "/stacks", label: "Stacks" },
   { href: "/regulatory", label: "Regulatory status" },
+  { href: "/jurisdictions", label: "Jurisdictions" },
   { href: "/retractions", label: "Retractions" },
   { href: "/data", label: "Open data" },
   { href: "/methodology", label: "Methodology" },

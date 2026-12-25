@@ -17,7 +17,9 @@ const sources = {
 
 export const au: JurisdictionRecord = {
   slug: "au",
-  status: "draft",
+  status: "published",
+  updated: "2026-12-25",
+  reviewed: "2026-12-25",
   region: "AU",
   title: "Australian medicines scheduling",
   authority: "Therapeutic Goods Administration",
