@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { TIERS, TierBadge, type Tier } from "@/lib/evidence";
 
 export const metadata: Metadata = {
@@ -47,10 +48,20 @@ export default function MethodologyPage() {
       <div className="mt-8 max-w-prose rounded-2xl border border-line bg-surface p-5 text-sm leading-relaxed text-ink/75">
         <p className="font-semibold text-plum">Worked example</p>
         <p className="mt-1">
-          Semaglutide carries a Tier 1 badge because its weight-loss claim
-          rests on a pivotal trial and an FDA approval. Its Tier 4 claims, such
-          as early signals in addiction, sit in the same entry with their own
-          badge. The entry badge never upgrades a claim.
+          <Link
+            href="/peptides/retatrutide"
+            className="font-medium text-plum-500 underline-offset-4 hover:underline"
+          >
+            Retatrutide
+          </Link>{" "}
+          carries a Tier 1 badge because phase 3 trials measured its effect on
+          body weight. Its page also has a Tier 2 claim from a phase 2 trial and
+          a Tier 3 claim about how it acts on receptors. Each claim keeps its
+          own badge, and the page badge never upgrades it.
+        </p>
+        <p className="mt-3">
+          Retatrutide has no FDA approval. The page badge grades evidence, not
+          legal status, so claims about approval do not count toward it.
         </p>
       </div>
 

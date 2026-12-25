@@ -170,7 +170,7 @@
   {"id":"compare-mots-c-vs-epithalon","wave":7,"kind":"comparison","path":"data/reviews.ts","leverage":4,"blocked_by":[],"state":"done"},
   {"id":"compare-semax-vs-dihexa","wave":7,"kind":"comparison","path":"data/reviews.ts","leverage":4,"blocked_by":[],"state":"done"},
   {"id":"compare-melanotan-ii-vs-afamelanotide","wave":7,"kind":"comparison","path":"data/reviews.ts","leverage":4,"blocked_by":[],"state":"done"},
-  {"id":"methodology-semaglutide-example","wave":10,"kind":"trust","path":"src/app/methodology/page.tsx","leverage":4,"blocked_by":[],"state":"todo","note":"The worked example cites a Tier 4 addiction claim on the semaglutide entry. The entry has no such claim. The page is part of the Standard, so the owner decides the wording."},
+  {"id":"methodology-semaglutide-example","wave":10,"kind":"trust","path":"src/app/methodology/page.tsx","leverage":4,"blocked_by":[],"state":"done","note":"The worked example now uses retatrutide, as docs/copy/tier-memo.md proposed. A test checks that the entry still matches it."},
   {"id":"search-synonyms","wave":11,"kind":"search","path":"src/lib/synonyms.ts","leverage":4,"blocked_by":[],"state":"todo"},
   {"id":"search-misspellings","wave":11,"kind":"search","path":"src/lib/synonyms.ts","leverage":4,"blocked_by":[],"state":"todo"},
   {"id":"search-editorial-records","wave":11,"kind":"search","path":"src/lib/search.ts","leverage":4,"blocked_by":["route-discovery"],"state":"todo","note":"Published glossary, guide, stack and jurisdiction pages are not in the search index yet."},
