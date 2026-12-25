@@ -2,7 +2,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 import type { ComparatorView } from "../../data/catalog";
 import { getPeptide } from "@/lib/peptides";
 import { TierBadge } from "@/lib/evidence";
-import { site } from "@/lib/site";
 import { entity, faqPage, medicalWebPage } from "@/lib/structured-data";
 import { Cite, Heading, pageSources, RecordPage, SourceList, type Passage } from "./EditorialRecord";
 import { ReviewByline } from "./ReviewByline";
@@ -119,12 +118,12 @@ export function ComparatorPage({ record: c }: { record: ComparatorView }) {
 
 const plain = (items: { text: string }[]) => items.map(p => p.text).join(" ");
 
-export type ComparatorHtml = { title: string; description: string; url: string; html: string };
+export type ComparatorHtml = { title: string; description: string; path: string; hook: string; html: string };
 
 // Pages Router boundary. The record components load the catalog, so they stay on the server.
 export function comparatorPage(c: ComparatorView): ComparatorHtml {
   return {
-    title: c.title, description: plain(c.summary), url: `${site.url}/compare/${c.page}`,
+    title: c.title, description: plain(c.summary), path: "/compare/" + c.page, hook: plain(c.hook),
     html: renderToStaticMarkup(<ComparatorPage record={c} />),
   };
 }

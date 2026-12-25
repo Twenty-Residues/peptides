@@ -3,7 +3,7 @@ import type { GetServerSideProps } from "next";
 import { breadcrumbs, entity, faqPage, medicalWebPage } from "@/lib/structured-data";
 import { JsonLd } from "@/components/JsonLd";
 import { ReviewByline } from "@/components/ReviewByline";
-import Head from "next/head";
+import { PageHead } from "@/components/PageHead";
 import Link from "next/link";
 import { pairEvidence } from "@/components/PairEvidence";
 import { getComparison, pairOf, type Comparison } from "@/lib/comparisons";
@@ -28,17 +28,10 @@ export const getServerSideProps: GetServerSideProps<PairProps | ComparatorHtml> 
 
 export default function ComparisonPage(props: PairProps | ComparatorHtml) {
   if (!("html" in props)) return <PeptidePair {...props} />;
-  const { title, description, url, html } = props;
+  const { title, description, path, hook, html } = props;
   return (
     <>
-      <Head>
-        <title>{title + " · " + site.name}</title>
-        <link rel="canonical" href={url} />
-        <meta name="description" content={description} />
-        <meta property="og:title" content={title} />
-        <meta property="og:url" content={url} />
-        <meta property="og:description" content={description} />
-      </Head>
+      <PageHead title={title} description={description} path={path} image={path} alt={title + ". " + hook} />
       <div id="main" dangerouslySetInnerHTML={{ __html: html }} />
     </>
   );
@@ -74,7 +67,6 @@ function PeptidePair({ c, about, members, evidenceHtml, record, sides, shared, t
     </span>
   ));
 
-  const url = `${site.url}/compare/${c.slug}`;
   const jsonLd = [
     medicalWebPage({ name: title, path: "/compare/" + c.slug, description: c.summary, dates: c, sources: refs,
       about }),
@@ -98,14 +90,7 @@ function PeptidePair({ c, about, members, evidenceHtml, record, sides, shared, t
 
   return (
     <main id="main" className="mx-auto max-w-4xl px-5 py-12 [overflow-wrap:anywhere]">
-      <Head>
-        <title>{title + " · " + site.name}</title>
-        <link rel="canonical" href={url} />
-        <meta name="description" content={c.summary} />
-        <meta property="og:title" content={title} />
-        <meta property="og:url" content={url} />
-        <meta property="og:description" content={c.summary} />
-      </Head>
+      <PageHead title={title} description={c.summary} path={"/compare/" + c.slug} image={"/compare/" + c.slug} alt={title + ". " + c.hook} />
       <JsonLd nodes={jsonLd} />
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <ol className="flex flex-wrap items-center gap-1.5">

@@ -3,7 +3,7 @@ import { Header } from "@/components/Header";
 import { buildSearchIndex } from "@/lib/search";
 import { comparatorPairs } from "@/lib/editorial";
 import { ReviewByline } from "@/components/ReviewByline";
-import Head from "next/head";
+import { PageHead } from "@/components/PageHead";
 import type { GetServerSideProps, InferGetServerSidePropsType } from "next";
 import { parseData } from "../../../data/schema";
 import { authority, regions, selectRegion, type Entry } from "../../../data/regions";
@@ -157,7 +157,6 @@ export default function PeptidePage({
   const refIndex = (href?: string) =>
     href ? refs.findIndex((r) => r.href === href) + 1 : 0;
 
-  const url = `${site.url}/peptides/${p.slug}`;
   const jsonLd = [
     medicalWebPage({ name: p.name, path: "/peptides/" + p.slug, description: p.summary, dates: p, sources: refs, about: [substance(p)] }),
     breadcrumbs([{ name: "Catalog", path: "/peptides" }, { name: p.name, path: "/peptides/" + p.slug }]),
@@ -181,19 +180,8 @@ export default function PeptidePage({
     <>
     <Header index={searchIndex} />
     <main id="main" className="mx-auto max-w-3xl px-6 py-12">
-      <Head>
-        <title>{p.name + " · " + site.name}</title>
-        <meta name="description" content={p.summary} />
-        <link rel="canonical" href={url} />
-        <meta property="og:title" content={p.name + " · " + site.name} />
-        <meta property="og:description" content={p.summary} />
-        <meta property="og:url" content={url} />
-        <meta property="og:image" content={url + "/opengraph-image"} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:type" content="image/png" />
-        <meta property="og:image:alt" content={imageAlt} />
-      </Head>
+      <PageHead title={p.name} share={p.name + " · " + site.name} description={p.summary}
+        path={"/peptides/" + p.slug} image={"/peptides/" + p.slug} alt={imageAlt} />
       <JsonLd nodes={jsonLd} />
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <ol className="flex flex-wrap items-center gap-1.5">

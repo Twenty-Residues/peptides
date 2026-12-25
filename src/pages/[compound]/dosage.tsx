@@ -1,8 +1,9 @@
-import Head from "next/head";
+import { PageHead } from "@/components/PageHead";
 import type { InferGetStaticPropsType } from "next";
 import Link from "next/link";
 import { getPeptide, peptides } from "@/lib/peptides";
 import { site } from "@/lib/site";
+import { monographPreview } from "@/lib/monograph-preview";
 import { breadcrumbs, entity, medicalWebPage } from "@/lib/structured-data";
 import { JsonLd } from "@/components/JsonLd";
 import { loadData } from "../../../data/catalog";
@@ -39,7 +40,7 @@ export function getStaticProps({ params }: { params: { compound: string } }) {
   const ids = new Set([...Object.values(groups).flat().flatMap(r => [r.source_id, r.second_source_id]),
     ...formulations.map(f => f.source_id)]);
   return { props: {
-    amounts, p: { name: p.name, slug: p.slug }, about: [entity(p)], groups, formulations, note, reference,
+    amounts, p: { name: p.name, slug: p.slug }, about: [entity(p)], imageAlt: monographPreview(p).alt, groups, formulations, note, reference,
     state: states[status] + (status === "none" ? " for dosing in this review" : ""),
     gap: doseLink(status).line,
     status,
@@ -71,7 +72,7 @@ function Citation({ source }: { source: Source }) {
   return <a className={link} href={source.url} rel="noopener noreferrer">{sourceLabel(source)}</a>;
 }
 
-export default function DosagePage({ amounts, p, about, groups, formulations, note, reference, state, gap, status, lastVerified, labelSource, citations }:
+export default function DosagePage({ amounts, p, about, imageAlt, groups, formulations, note, reference, state, gap, status, lastVerified, labelSource, citations }:
   InferGetStaticPropsType<typeof getStaticProps>) {
   const sources = new Map(citations.map(s => [s.id, s]));
   const rows = Object.values(groups).flat();
@@ -90,15 +91,8 @@ export default function DosagePage({ amounts, p, about, groups, formulations, no
   ];
   return (
     <main id="main" className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
-      <Head>
-        <title>{p.name + " dosage in research · Peptides.info"}</title>
-        <meta name="description" content={note} />
-        <link rel="canonical" href={url} />
-        <meta property="og:title" content={p.name + " dosage in research"} />
-        <meta property="og:description" content={note} />
-        <meta property="og:url" content={url} />
-        <link rel="icon" href="/icon.svg" />
-      </Head>
+      <PageHead title={p.name + " dosage in research"} description={note} path={"/" + p.slug + "/dosage"}
+        image={"/peptides/" + p.slug} alt={imageAlt} />
       <JsonLd nodes={graph} />
       <nav className="flex flex-wrap gap-2 text-sm text-muted" aria-label="Breadcrumb">
         {crumbs.slice(0, -1).map(([name, path]) => <span key={path}><Link className="hover:underline" href={path}>{name}</Link> /</span>)}
