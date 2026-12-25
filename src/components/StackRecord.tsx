@@ -1,14 +1,17 @@
 import Link from "next/link";
 import type { StackView } from "../../data/catalog";
 import { TierBadge } from "@/lib/evidence";
+import { medicalWebPage } from "@/lib/structured-data";
 import { ReviewByline } from "./ReviewByline";
 import { Heading, Passages, pageSources, RecordPage, SourceList } from "./EditorialRecord";
 
 /** The gap comes first. A tier shown before it would read as a grade for the combination. */
 export function StackRecord({ record: s }: { record: StackView }) {
   const refs = pageSources(s.evidenceGap);
+  const dates = { updated: s.updated ?? undefined, reviewed: s.reviewed ?? undefined };
+  const page = medicalWebPage({ name: s.name, path: "/stacks/" + s.slug, description: s.evidenceGap[0].text, dates, sources: refs });
   return (
-    <RecordPage title={s.name} eyebrow="Stack" trail={[{ name: "Stacks", path: "/stacks" }, { name: s.name, path: "/stacks/" + s.slug }]}>
+    <RecordPage title={s.name} eyebrow="Stack" nodes={[page]} trail={[{ name: "Stacks", path: "/stacks" }, { name: s.name, path: "/stacks/" + s.slug }]}>
       {s.aka.length > 0 && <p className="mt-2 text-sm text-muted">Also called: {s.aka.join(", ")}</p>}
       <section className="mt-8 rounded-2xl border border-caution-ring/20 bg-caution-bg px-6 pt-5 pb-6">
         <h2 className="text-xl font-medium text-plum">What is not known</h2>
@@ -32,7 +35,7 @@ export function StackRecord({ record: s }: { record: StackView }) {
       </section>
       <SourceList refs={refs} />
       <div className="mt-10 text-sm text-muted">
-        <ReviewByline entry={{ updated: s.updated ?? undefined, reviewed: s.reviewed ?? undefined }} />
+        <ReviewByline entry={dates} />
       </div>
     </RecordPage>
   );

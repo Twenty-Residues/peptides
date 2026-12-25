@@ -35,7 +35,9 @@ import { ProposeQuestion } from "@/components/ProposeQuestion";
 import { Contraindications } from "@/components/Contraindications";
 import { ShareRow } from "@/components/ShareRow";
 import { SupersededBanner } from "@/components/SupersededBanner";
-import { reviewMetadata, reviewOverdue, todayIso } from "@/lib/review";
+import { reviewOverdue, todayIso } from "@/lib/review";
+import { breadcrumbs, medicalWebPage } from "@/lib/structured-data";
+import { JsonLd } from "@/components/JsonLd";
 import {
   CORRECTION_LINES,
   DISCLAIMER_LEADS,
@@ -157,39 +159,11 @@ export default function PeptidePage({
 
   const url = `${site.url}/peptides/${p.slug}`;
   const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "MedicalWebPage",
-      name: p.name,
-      alternateName: p.aka,
-      url,
-      description: p.summary,
-      ...reviewMetadata(p, editorial.writtenBy),
-      author: { "@type": "Organization", name: editorial.writtenBy },
-      citation: refs.map((r) => ({
-        "@type": "CreativeWork",
-        name: r.label,
-        url: r.href,
-      })),
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Catalog",
-          item: `${site.url}/peptides`,
-        },
-        { "@type": "ListItem", position: 3, name: p.name, item: url },
-      ],
-    },
+    medicalWebPage({ name: p.name, path: "/peptides/" + p.slug, description: p.summary, dates: p, sources: refs }),
+    breadcrumbs([{ name: "Catalog", path: "/peptides" }, { name: p.name, path: "/peptides/" + p.slug }]),
     ...(p.faqs && p.faqs.length > 0
       ? [
           {
-            "@context": "https://schema.org",
             "@type": "FAQPage",
             mainEntity: p.faqs.map((f) => ({
               "@type": "Question",
@@ -231,10 +205,7 @@ export default function PeptidePage({
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:alt" content={imageAlt} />
       </Head>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd nodes={jsonLd} />
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <ol className="flex flex-wrap items-center gap-1.5">
           <li>

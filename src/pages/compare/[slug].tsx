@@ -1,6 +1,7 @@
 import type { Passage } from "../../../data/reviews";
 import type { GetServerSideProps } from "next";
-import { reviewMetadata } from "@/lib/review";
+import { breadcrumbs, medicalWebPage } from "@/lib/structured-data";
+import { JsonLd } from "@/components/JsonLd";
 import { ReviewByline } from "@/components/ReviewByline";
 import Head from "next/head";
 import Link from "next/link";
@@ -75,43 +76,12 @@ function PeptidePair({ c, members, evidenceHtml, record, sides, shared, total }:
 
   const url = `${site.url}/compare/${c.slug}`;
   const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "MedicalWebPage",
-      name: title,
-      url,
-      description: c.summary,
-      ...reviewMetadata(c, editorial.writtenBy),
-      author: { "@type": "Organization", name: editorial.writtenBy },
-      about: [a, b].map((p) => ({
-        "@type": "Drug",
-        name: p.name,
-        url: `${site.url}/peptides/${p.slug}`,
-      })),
-      citation: refs.map((r) => ({
-        "@type": "CreativeWork",
-        name: r.label,
-        url: r.href,
-      })),
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Compare",
-          item: `${site.url}/compare`,
-        },
-        { "@type": "ListItem", position: 3, name: title, item: url },
-      ],
-    },
+    medicalWebPage({ name: title, path: "/compare/" + c.slug, description: c.summary, dates: c, sources: refs,
+      about: [a, b].map(p => ({ "@type": "Drug", name: p.name, url: `${site.url}/peptides/${p.slug}` })) }),
+    breadcrumbs([{ name: "Compare", path: "/compare" }, { name: title, path: "/compare/" + c.slug }]),
     ...(c.faqs && c.faqs.length > 0
       ? [
           {
-            "@context": "https://schema.org",
             "@type": "FAQPage",
             mainEntity: c.faqs.map((f) => ({
               "@type": "Question",
@@ -150,10 +120,7 @@ function PeptidePair({ c, members, evidenceHtml, record, sides, shared, total }:
         <meta property="og:url" content={url} />
         <meta property="og:description" content={c.summary} />
       </Head>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd nodes={jsonLd} />
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <ol className="flex flex-wrap items-center gap-1.5">
           <li>

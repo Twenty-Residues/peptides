@@ -3,6 +3,8 @@ import type { InferGetStaticPropsType } from "next";
 import Link from "next/link";
 import { getPeptide, peptides } from "@/lib/peptides";
 import { site } from "@/lib/site";
+import { breadcrumbs, medicalWebPage } from "@/lib/structured-data";
+import { JsonLd } from "@/components/JsonLd";
 import { loadData } from "../../../data/catalog";
 import { amount, studies, coverage, states } from "../../../data/studies";
 import type { Data } from "../../../data/schema";
@@ -57,12 +59,16 @@ function Cell({ label, children }: { label: string; children: React.ReactNode })
   );
 }
 
-function Citation({ source }: { source: Source }) {
+function sourceLabel(source: Source) {
   const url = new URL(source.url);
   const id = url.pathname.split("/").filter(Boolean).at(-1);
   const label = source.kind === "label" ? "FDA label · " + source.url.split("/label/")[1]?.slice(0, 4)
     : url.hostname === "pubmed.ncbi.nlm.nih.gov" ? "PMID " + id : id;
-  return <a className={link} href={source.url} rel="noopener noreferrer">{source.title ?? label}</a>;
+  return source.title ?? label ?? source.url;
+}
+
+function Citation({ source }: { source: Source }) {
+  return <a className={link} href={source.url} rel="noopener noreferrer">{sourceLabel(source)}</a>;
 }
 
 export default function DosagePage({ amounts, p, groups, formulations, note, reference, state, gap, status, lastVerified, labelSource, citations }:
@@ -72,8 +78,9 @@ export default function DosagePage({ amounts, p, groups, formulations, note, ref
   const url = site.url + "/" + p.slug + "/dosage";
   const crumbs = [["Home", "/"], ["Catalog", "/peptides"], [p.name, "/peptides/" + p.slug], ["Dosage", "/" + p.slug + "/dosage"]];
   const graph = [
-    { "@type": "BreadcrumbList", itemListElement: crumbs.map(([name, path], i) =>
-      ({ "@type": "ListItem", position: i + 1, name, item: site.url + path })) },
+    medicalWebPage({ name: p.name + " dosage in research", path: "/" + p.slug + "/dosage", description: note,
+      sources: citations.map(s => ({ label: sourceLabel(s), href: s.url })) }),
+    breadcrumbs(crumbs.slice(1).map(([name, path]) => ({ name, path }))),
     ...(rows.length && status !== "none" ? [{
       "@type": "Dataset", name: p.name + " research doses and concentrations", description: note, url,
       creator: { "@type": "Organization", name: site.org },
@@ -92,9 +99,7 @@ export default function DosagePage({ amounts, p, groups, formulations, note, ref
         <meta property="og:url" content={url} />
         <link rel="icon" href="/icon.svg" />
       </Head>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{
-        __html: JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c"),
-      }} />
+      <JsonLd nodes={graph} />
       <nav className="flex flex-wrap gap-2 text-sm text-muted" aria-label="Breadcrumb">
         {crumbs.slice(0, -1).map(([name, path]) => <span key={path}><Link className="hover:underline" href={path}>{name}</Link> /</span>)}
         <span aria-current="page">Dosage</span>
