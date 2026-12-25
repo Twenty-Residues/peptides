@@ -4,9 +4,9 @@ import { loadData } from "./catalog";
 import { overlap } from "./comparison";
 import { validate } from "./validate";
 
-test("the 23 reviewed pairs have distinct questions and complete structured records", () => {
+test("the 24 reviewed pairs have distinct questions and complete structured records", () => {
   const data = loadData();
-  assert.equal(data.comparisons.length, 23);
+  assert.equal(data.comparisons.length, 24);
   assert.equal(overlap(["semaglutide", "tirzepatide"]).score, 80);
   assert.throws(() => overlap(["selank", "tirzepatide"]), /shared uses/);
   for (const c of data.comparisons) assert.equal(Object.keys(c.differentiators).length, 8);

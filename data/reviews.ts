@@ -35,7 +35,8 @@ export const researchUses: Record<string, readonly string[]> = {
   "ll-37": ["Antimicrobial activity", "Inflammatory signaling", "Wound healing"],
   "melanotan-ii": ["Sexual response", "Pigmentation", "Toxicity reports"],
   "ss-31": ["Physical performance in aged mice", "Skeletal muscle metabolism", "Barth syndrome", "Mitochondrial myopathy", "Dry macular degeneration"],
-  "mots-c": ["Physical performance in aged mice", "Skeletal muscle metabolism", "Insulin sensitivity", "Response to exercise"],
+  "mots-c": ["Physical performance in aged mice", "Skeletal muscle metabolism", "Insulin sensitivity", "Response to exercise", "Aging in mice", "Cell aging in the laboratory"],
+  epithalon: ["Aging in mice", "Cell aging in the laboratory", "Retinal disease"],
 };
 
 export const narrativeFields = ["hook", "summary", "mechanism", "combination", "focusA", "focusB"] as const;
@@ -454,6 +455,29 @@ const authored: (Pair & Record<Field, Passage>)[] = [
       cite("A trial in diabetic foot ulcers reported more granulation tissue, an earlier sign of repair.", "37480520"),
     ],
     records: ["34687253", "37480520", "18061177", "10670585", "19092131", "16716248", "certain-bulk-drug-substances-use-compounding", "21762664"],
+  },
+  {
+    pair: ["mots-c", "epithalon"],
+    updated: "2026-12-25",
+    hook: [cite("Neither has shown slower aging in people.", "NCT07505745", "42884164")],
+    summary: [
+      cite("Older mice given MOTS-c performed better on physical tests.", "33473109"),
+      cite("In a separate mouse study, Epithalon did not change average lifespan, although the longest-lived animals lived longer.", "14501183"),
+      cite("In the laboratory, MOTS-c reduced signs of aging in mouse pancreatic cells.", "40855115"),
+      cite("Epithalon lengthened telomeres in human cells.", "12937682"),
+      cite("These are different measures of aging, and none of them shows a longer or healthier life in people.", "33473109", "14501183", "40855115", "12937682"),
+    ],
+    mechanism: [
+      cite("MOTS-c is a 16-residue peptide encoded in mitochondrial DNA. It activated AMPK, an enzyme involved in energy use.", "25738459"),
+      cite("Epithalon is a synthetic peptide of 4 residues that switched on telomerase in cultured cells.", "12937682"),
+    ],
+    combination: [cite("No study cited here gave MOTS-c with Epithalon. Each of the 2 mouse studies tested one peptide alone.", "33473109", "14501183")],
+    focusA: [cite("The MOTS-c question is whether injections change insulin sensitivity in people. A trial planned for 120 adults with prediabetes is recruiting and has no posted results.", "NCT07505745")],
+    focusB: [
+      cite("The Epithalon question is whether effects on cells mean anything for lifespan. Average lifespan did not differ between groups of 54 mice.", "14501183"),
+      cite("Often-cited human survival reports used Epithalamin, a different preparation.", "42884164"),
+    ],
+    records: ["33473109", "14501183", "40855115", "12937682", "NCT07505745", "42884164", "25738459", "12195242"],
   },
 ];
 

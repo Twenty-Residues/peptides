@@ -44,6 +44,8 @@ const direct: Record<string, Source> = {
   "10670585": { label: "Cutuli et al., 2000 · α-MSH peptides and microbes", href: "https://pubmed.ncbi.nlm.nih.gov/10670585/" },
   "19092131": { label: "Rauch et al., 2009 · repeat of the yeast experiment", href: "https://pubmed.ncbi.nlm.nih.gov/19092131/" },
   "21762664": { label: "Koon et al., 2011 · cathelicidin and colitis in mice", href: "https://pubmed.ncbi.nlm.nih.gov/21762664/" },
+  "14501183": { label: "Anisimov et al., 2003 · lifespan in mice", href: "https://pubmed.ncbi.nlm.nih.gov/14501183/" },
+  "40855115": { label: "Kong et al., 2025 · pancreatic islet aging", href: "https://pubmed.ncbi.nlm.nih.gov/40855115/" },
   "32342318": { label: "Panikratova et al., 2020 · functional connectivity", href: "https://pubmed.ncbi.nlm.nih.gov/32342318/" },
   "28702721": { label: "Slominsky et al., 2017 · behavior in rats", href: "https://pubmed.ncbi.nlm.nih.gov/28702721/" },
 };
@@ -526,6 +528,50 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
       faq(
         "Has either been tested for ulcerative colitis in people?",
         cite("None of the studies cited here did so. The KPV colitis results come from mice.", "18061177", "34687253", "37480520"),
+      ),
+    ],
+  },
+  {
+    slug: "mots-c-vs-epithalon",
+    differences: [
+      {
+        aspect: "What it is",
+        a: "A natural 16-residue peptide encoded in mitochondrial DNA.",
+        b: "A synthetic four-residue peptide, also called Epitalon.",
+        source: fromCatalog("mots-c", "25738459"),
+        second: fromCatalog("epithalon", "12937682"),
+      },
+      {
+        aspect: "Aging studies in mice",
+        a: "Treatment started late in life improved physical capacity.",
+        b: "No change in average lifespan. The last 10% of survivors lived 13.3% longer than those in the control group.",
+        source: fromCatalog("mots-c", "33473109"),
+        second: direct["14501183"],
+      },
+      {
+        aspect: "Laboratory cell studies",
+        a: "Reduced signs of aging in pancreatic islets from older mice.",
+        b: "Increased telomerase activity and telomere length in human fibroblasts.",
+        source: direct["40855115"],
+        second: fromCatalog("epithalon", "12937682"),
+      },
+      {
+        aspect: "Human treatment evidence",
+        a: "One randomized trial in prediabetes is recruiting. It has no posted results.",
+        b: "A retinal disease study reported improvement. Its abstract does not say how patients were assigned or how improvement was defined.",
+        source: fromCatalog("mots-c", "NCT07505745"),
+        second: fromCatalog("epithalon", "12195242"),
+      },
+    ],
+    faqs: [
+      faq(
+        "Does Epithalon extend lifespan?",
+        cite("Average lifespan did not change in the mouse study cited here. The longest-lived mice did live longer.", "14501183"),
+        cite("A 2026 review found insufficient evidence for a longevity benefit in people.", "42884164"),
+      ),
+      faq(
+        "Are Epithalon and Epithalamin the same?",
+        cite("No. Epithalon is one synthetic peptide. Epithalamin is a mixture extracted from the pineal gland, so its study results do not transfer.", "42884164"),
       ),
     ],
   },
