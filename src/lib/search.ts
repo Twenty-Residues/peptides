@@ -1,4 +1,4 @@
-import { codeKey } from "./synonyms";
+import { codeKey, plainNames } from "./synonyms";
 import { peptides } from "./peptides";
 import { compareRank } from "./compare";
 import { glances, type Glance } from "./glances";
@@ -36,6 +36,7 @@ export function buildSearchIndex(): SearchEntry[] {
     const g = glances.find(record => record.slug === p.slug);
     const current = g && !p.supersededBy && g.reviewedWith === p.reviewed;
     const aliasCodes = (p.aka ?? []).map(codeKey).filter(code => code !== undefined);
+    const names = plainNames(p.aka);
     const floor = current ? compareRank(p, g.notices).floor : null;
     out.push({
       kind: "peptide",
@@ -43,6 +44,7 @@ export function buildSearchIndex(): SearchEntry[] {
       sub: current ? peptideSubtitle(g) : "Summary unavailable",
       href: `/peptides/${p.slug}`,
       slug: p.slug,
+      ...(names.length ? { names } : {}),
       ...(aliasCodes.length ? { aliasCodes } : {}),
       meta: floor ? `T${floor}` : undefined,
       keywords: [p.name, ...(p.aka ?? []), p.class, p.hook, ...p.tags, p.slug]
@@ -58,7 +60,7 @@ export function buildSearchIndex(): SearchEntry[] {
     // different compound or a combination, e.g. CagriSema (with semaglutide).
     const comparisonNames = pair.map(p => [
       p.name.toLowerCase(),
-      ...(p.aka ?? []).filter(alias => /^[a-z0-9-]+$/i.test(alias)).map(alias => alias.toLowerCase()),
+      ...plainNames(p.aka).map(alias => alias.toLowerCase()),
     ]);
     out.push({
       kind: "comparison",

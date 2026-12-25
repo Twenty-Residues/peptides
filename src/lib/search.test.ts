@@ -1,11 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { codeKey } from "./synonyms";
+import { codeKey, plainNames, SPELLINGS } from "./synonyms";
 import { compareRow } from "./compare";
 import { glances } from "./glances";
 import { peptides } from "./peptides";
 import { published } from "./editorial";
-import { buildSearchIndex, peptideSubtitle, scoreEntry } from "./search";
+import { buildSearchIndex, peptideSubtitle, scoreEntry, searchIndex } from "./search";
 
 const results = buildSearchIndex().filter(e => e.kind === "peptide");
 
@@ -18,6 +18,7 @@ test("peptide results retain catalog order, original matching text and current t
     const aliasCodes = (p.aka ?? []).map(codeKey).filter(Boolean);
     assert.deepEqual(results[i], {
       kind: "peptide", title: p.name, slug: p.slug, href: `/peptides/${p.slug}`,
+      ...(plainNames(p.aka).length ? { names: plainNames(p.aka) } : {}),
       ...(aliasCodes.length ? { aliasCodes } : {}),
       sub: peptideSubtitle(g), meta: row.floor ? `T${row.floor}` : undefined,
       keywords: [p.name, ...(p.aka ?? []), p.class, p.hook, ...p.tags, p.slug].join(" ").toLowerCase(),
@@ -63,6 +64,58 @@ test("comparison search accepts catalog aliases in either order and keeps every 
 });
 
 const index = buildSearchIndex();
+const hits = (query: string) => searchIndex(index, query).flatMap(([, list]) => list.map(e => e.href));
+const top = (query: string) => hits(query)[0]?.replace("/peptides/", "");
+
+test("the first result is the page a reader means", () => {
+  const cases: Record<string, string[]> = {
+    // Names, brands and codes, however they are typed
+    "bpc-157": ["bpc 157", "BPC157", "bcp 157", "bpc‑157?", "what is bpc 157", "bpc-157 dosage", "bpc 157 side effects", "is bpc-157 safe"],
+    "tb-500": ["tb 500", "TB500"],
+    "melanotan-ii": ["mt2", "melanotan 2", "MT-II", "melanotan ii"],
+    afamelanotide: ["melanotan 1", "mt1", "scenesse"],
+    "thymosin-beta-4": ["tb4", "Tβ4", "thymosin beta 4", "dry eye"],
+    "thymosin-alpha-1": ["ta1", "thymosin alpha 1", "zadaxin", "hepatitis"],
+    bremelanotide: ["pt 141", "pt141", "vyleesi", "erectile dysfunction"],
+    semaglutide: ["ozempic", "ozempik", "wegovi", "semaglutdie", "semiglutide", "sema", "weight loss peptides", "glp-1", "glp1", "obesity"],
+    tirzepatide: ["mounjaro", "monjaro", "manjaro", "zepbound", "trizepatide", "tirz"],
+    cagrilintide: ["cagrisema"], retatrutide: ["reta", "LY3437943"],
+    "ss-31": ["elamipretide", "forzinity", "barth syndrome", "heart failure"],
+    hexarelin: ["examorelin"], epithalon: ["epitalin", "telomeres"], dsip: ["deltaran", "insomnia"],
+    "ghk-cu": ["ghk cu", "copper peptide", "wrinkles", "collagen"], tesamorelin: ["egrifta", "belly fat", "visceral fat"],
+    // Everything that is not a peptide
+    "/compare/semaglutide-vs-tirzepatide": ["semaglutide vs tirzepatide", "Ozempic vs Zepbound"],
+    "/compare/bremelanotide-vs-melanotan-ii": ["mt2 vs pt 141"],
+    "/stacks/bpc-157-tb-500": ["wolverine"],
+    "/jurisdictions/us-503a": ["503a"], "/jurisdictions/us-import-alert-66-80": ["import alert"], "/jurisdictions/ca": ["canada"],
+    "/compare": ["compare"], "/news": ["news"], "/retractions": ["retractions"],
+  };
+  for (const [want, queries] of Object.entries(cases)) for (const q of queries) assert.equal(top(q), want, q);
+});
+
+test("any one-letter slip in a peptide or brand name still finds it first", () => {
+  for (const p of peptides) for (const name of [p.name, ...plainNames(p.aka)].filter(n => /^[a-z]{6,}$/i.test(n))) {
+    const w = name.toLowerCase();
+    for (let i = 1; i < w.length; i++) {
+      assert.equal(top(w.slice(0, i) + w.slice(i + 1)), p.slug, `${w} without letter ${i}`);
+      if (i < w.length - 1) assert.equal(top(w.slice(0, i) + w[i + 1] + w[i] + w.slice(i + 2)), p.slug, `${w} swapped at ${i}`);
+    }
+  }
+});
+
+test("a substance the site does not cover is not mistaken for one it does", () => {
+  for (const q of ["melatonin", "glutathione", "oxytocin", "nad", "tesofensine", "bpc-158", "ghrp-3", "zzzzzz"])
+    assert.deepEqual(hits(q), [], q);
+});
+
+test("a respelling leads to a name in the catalog and never to itself", () => {
+  const names = new Set(peptides.flatMap(p => [p.name, ...(p.aka ?? [])]).map(n => n.toLowerCase()));
+  for (const [from, to] of Object.entries(SPELLINGS)) {
+    assert.ok(names.has(to), `${from}: ${to}`);
+    assert.notEqual(from, to);
+    assert.ok(hits(from).length > 0, from);
+  }
+});
 
 test("published records are searchable once each, and drafts never are", () => {
   const hrefs = index.map(e => e.href);

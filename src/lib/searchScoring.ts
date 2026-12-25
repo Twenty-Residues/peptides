@@ -1,4 +1,4 @@
-import { codeKey, fuzzyNameHit, matchesCode, synonymWords } from "./synonyms";
+import { codeKey, matchesCode, queryWords, synonymWords, typoDistance } from "./synonyms";
 
 /**
  * One static index for the whole site. Built on the server at render time
@@ -19,6 +19,8 @@ export type SearchEntry = {
   keywords: string;
   /** Catalog slug, for peptide entries: lets synonyms (src/lib/synonyms.ts) reach them. */
   slug?: string;
+  /** Brand and other names, for typo matching only. */
+  names?: string[];
   /** Compact forms of standalone hyphenated aliases, e.g. PT-141. */
   aliasCodes?: string[];
   /** Lowercase names and aliases grouped by compound for head-to-head searches. */
@@ -41,10 +43,11 @@ export const KIND_LABEL: Record<SearchKind, string> = {
  * Two fallbacks widen recall without outranking a real match:
  *   - a synonym ("fat loss", "healing", see src/lib/synonyms.ts) that maps to
  *     this entry's slug scores like a keyword hit (+2), once per entry;
- *   - a word within one edit of a title word ("tirzepatid") scores +1.
- *     Titles only, never keywords, so typos can't match prose.
+ *   - with `typos`, a near miss on a title or other name ("tirzepatid")
+ *     scores +1, or +0.5 at two edits. Never keywords, so typos can't match
+ *     prose.
  */
-export function scoreEntry(e: SearchEntry, words: string[]): number {
+export function scoreEntry(e: SearchEntry, words: string[], typos = true): number {
   // Two names for the same compound do not identify a head-to-head page.
   if (e.comparisonNames) {
     const separator = words.findIndex(w => w === "vs" || w === "versus");
@@ -62,14 +65,41 @@ export function scoreEntry(e: SearchEntry, words: string[]): number {
   for (const w of words) {
     if (title.startsWith(w) || matchesCode(w, title)) score += 6;
     else if (title.split(/[\s\-–]+/).some((t) => t.startsWith(w))) score += 4;
-    else if (title.includes(w)) score += 3;
+    else if (w.length > 3 && title.includes(w)) score += 3;
     else if (e.aliasCodes?.includes(codeKey(w) ?? w)) score += 2;
     else if (e.comparisonNames?.some(names => names.some(name => name.startsWith(w) || matchesCode(w, name)))) score += 2;
     else if (e.keywords.split(/[\s\-–/(),.]+/).some((k) => k.startsWith(w)))
       score += 2;
     else if (consumed?.has(w)) continue;
-    else if (fuzzyNameHit(w, e.title)) score += 1;
-    else return 0;
+    else {
+      const near = typos ? [e.title, ...(e.names ?? []), ...(e.comparisonNames?.flat() ?? [])]
+        .map(name => typoDistance(w, name)).filter(d => d !== null) : [];
+      if (!near.length) return 0;
+      score += Math.min(...near) <= 1 ? 1 : 0.5;
+    }
   }
   return score;
+}
+
+const KINDS: SearchKind[] = ["peptide", "comparison", "news", "page"];
+
+/**
+ * Results grouped by kind. Peptides lead whenever one matches, because a
+ * brand or a goal is nearly always a question about the peptide. The other
+ * groups follow by best score. Typos are tried only when
+ * nothing matches as typed, so a near miss never sits beside a real match.
+ */
+export function searchIndex(index: readonly SearchEntry[], query: string, limit = 12): [SearchKind, SearchEntry[]][] {
+  const words = queryWords(query);
+  if (!words.length) return [];
+  const rank = (typos: boolean) => index
+    .map(e => ({ e, s: scoreEntry(e, words, typos) }))
+    .filter(x => x.s > 0)
+    .sort((a, b) => Number(b.e.kind === "peptide") - Number(a.e.kind === "peptide") || b.s - a.s || KINDS.indexOf(a.e.kind) - KINDS.indexOf(b.e.kind));
+  const exact = rank(false);
+  const groups = new Map<SearchKind, SearchEntry[]>();
+  for (const { e } of (exact.length ? exact : rank(true)).slice(0, limit)) {
+    groups.set(e.kind, [...(groups.get(e.kind) ?? []), e]);
+  }
+  return [...groups];
 }
