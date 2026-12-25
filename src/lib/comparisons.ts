@@ -229,7 +229,7 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
         cite("BPC-157 has a small safety pilot and TB-500 has a registered cardiovascular study. Neither establishes human tendon recovery.", "40131143", "NCT07487363"),
       ),
       // No controlled human data exist for the pair. Searched PubMed and
-      // ClinicalTrials.gov on 2026-12-24; the draft stack record has the details.
+      // ClinicalTrials.gov on 2026-12-24; the stack record has the details.
       faq(
         "Has the “Wolverine” pair of BPC-157 and TB-500 been tested in people?",
         cite("Our search found no controlled human trial of the two together.", "42542926", "34324435"),
