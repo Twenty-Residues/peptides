@@ -3810,7 +3810,7 @@ export const peptides: Peptide[] = [
     updated: "2026-12-24",
     reviewed: "2026-12-24",
     changelog: [
-      { date: "2026-12-24", id: "approval-basis", note: "Entry added. Checked the Forzinity label, five trial reports and two registrations. Separated the approval, which rests on an open-label extension, from the randomized results." },
+      { date: "2026-12-24", id: "approval-basis", note: "Entry added. Checked the Forzinity label, five trial reports and two registrations. Separated the approval, which rests on an open-label extension, from the randomized results. Signed off by the site editor." },
     ],
   },
   // Humanin: thin evidence. The Tier 2 claims measured natural humanin levels in
@@ -3958,7 +3958,7 @@ export const peptides: Peptide[] = [
     updated: "2026-12-24",
     reviewed: "2026-12-24",
     changelog: [
-      { date: "2026-12-24", id: "human-exposure", note: "Entry added. Checked seven papers and the trial registry. Separated studies of natural humanin levels from experiments that gave humanin or its analog HNG to animals." },
+      { date: "2026-12-24", id: "human-exposure", note: "Entry added. Checked seven papers and the trial registry. Separated studies of natural humanin levels from experiments that gave humanin or its analog HNG to animals. Signed off by the site editor." },
     ],
   },
   // DSIP: thin and dated evidence. The controlled insomnia studies enrolled 16
@@ -4101,7 +4101,7 @@ export const peptides: Peptide[] = [
     updated: "2026-12-24",
     reviewed: "2026-12-24",
     changelog: [
-      { date: "2026-12-24", id: "insomnia-studies", note: "Entry added. Checked six papers and the FDA compounding page. Recorded why the insomnia studies disagree and which findings lacked a placebo group." },
+      { date: "2026-12-24", id: "insomnia-studies", note: "Entry added. Checked six papers and the FDA compounding page. Recorded why the insomnia studies disagree and which findings lacked a placebo group. Signed off by the site editor." },
     ],
   },
   // Kisspeptin: human evidence, but from small single-center studies. Most used
@@ -4267,7 +4267,7 @@ export const peptides: Peptide[] = [
     updated: "2026-12-24",
     reviewed: "2026-12-24",
     changelog: [
-      { date: "2026-12-24", id: "trial-endpoints", note: "Entry added. Checked eight papers, one registration and the FDA compounding page. Distinguished kisspeptin-54, used in most trials, from kisspeptin-10, named in the FDA listing." },
+      { date: "2026-12-24", id: "trial-endpoints", note: "Entry added. Checked eight papers, one registration and the FDA compounding page. Distinguished kisspeptin-54, used in most trials, from kisspeptin-10, named in the FDA listing. Signed off by the site editor." },
     ],
   },
 ];
