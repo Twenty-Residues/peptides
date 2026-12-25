@@ -234,6 +234,18 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/16822960/",
       "kind": "animal",
       "retrieved_at": "2026-12-25"
+    },
+    {
+      "id": "ref-6dca5fd3e81b7e757192",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12209581/",
+      "kind": "animal",
+      "retrieved_at": "2026-12-25"
+    },
+    {
+      "id": "ref-3e5ef4fc68f7d11e030e",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14501183/",
+      "kind": "animal",
+      "retrieved_at": "2026-12-25"
     }
   ],
   "dose_rows": [
@@ -1497,6 +1509,44 @@
       "verified_at": "2026-12-25",
       "shows": "A fixed amount per mouse, tested at three intervals.",
       "not_shown": "A human dose, or an effect in animals that make their own GHRH."
+    },
+    {
+      "id": "epithalon-67",
+      "compound_id": "epithalon",
+      "source_id": "ref-6dca5fd3e81b7e757192",
+      "study": "Mammary tumor study",
+      "population": "Female HER-2/neu transgenic mice",
+      "dose_low": 1,
+      "dose_high": 1,
+      "unit": "µg",
+      "basis": "per_day",
+      "frequency": "Five consecutive days each month",
+      "route": "Subcutaneous",
+      "duration": "From 2 months of age",
+      "tier": 3,
+      "confidence": "single_source",
+      "verified_at": "2026-12-25",
+      "shows": "A fixed daily amount per mouse, given in monthly courses.",
+      "not_shown": "Protection from cancer in people."
+    },
+    {
+      "id": "epithalon-68",
+      "compound_id": "epithalon",
+      "source_id": "ref-3e5ef4fc68f7d11e030e",
+      "study": "Lifespan study",
+      "population": "Female SHR mice",
+      "dose_low": 1,
+      "dose_high": 1,
+      "unit": "µg",
+      "basis": "per_day",
+      "frequency": "Five consecutive days each month",
+      "route": "Subcutaneous",
+      "duration": "From 3 months of age until death",
+      "tier": 3,
+      "confidence": "single_source",
+      "verified_at": "2026-12-25",
+      "shows": "The same monthly course, continued for life.",
+      "not_shown": "A longer average life; mean lifespan did not change."
     }
   ],
   "reconstitution": [

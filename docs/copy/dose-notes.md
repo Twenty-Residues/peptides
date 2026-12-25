@@ -190,6 +190,13 @@ One short note per record in `data/records.json` → `dose_rows`, shown under th
 |---|---|---|
 | cjc-1295-66 · Growth study | A fixed amount per mouse, tested at three intervals. | A human dose, or an effect in animals that make their own GHRH. |
 
+### Epithalon
+
+| Record | Shows | Doesn't show |
+|---|---|---|
+| epithalon-67 · Mammary tumor study | A fixed daily amount per mouse, given in monthly courses. | Protection from cancer in people. |
+| epithalon-68 · Lifespan study | The same monthly course, continued for life. | A longer average life; mean lifespan did not change. |
+
 ## Data problems found while drafting (please confirm)
 
 1. **Fixed: kpv-38 and mots-c-40 were filed as in-vitro records**, but both studied live mice. On the dosage page they appear under "In vitro" and not "Animal". Both now set `model: "animal"`.
