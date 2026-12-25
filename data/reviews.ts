@@ -34,7 +34,8 @@ export const researchUses: Record<string, readonly string[]> = {
   bremelanotide: ["Sexual response", "Pigmentation", "Low sexual desire"],
   kpv: ["Antimicrobial activity", "Inflammatory signaling", "Colitis in mice"],
   "ll-37": ["Antimicrobial activity", "Inflammatory signaling", "Wound healing"],
-  "melanotan-ii": ["Sexual response", "Pigmentation", "Toxicity reports"],
+  "melanotan-ii": ["Sexual response", "Pigmentation", "Toxicity reports", "Changes in moles", "Vitiligo with phototherapy"],
+  afamelanotide: ["Pigmentation", "Changes in moles", "Vitiligo with phototherapy", "Light sensitivity in protoporphyria"],
   "ss-31": ["Physical performance in aged mice", "Skeletal muscle metabolism", "Barth syndrome", "Mitochondrial myopathy", "Dry macular degeneration"],
   "mots-c": ["Physical performance in aged mice", "Skeletal muscle metabolism", "Insulin sensitivity", "Response to exercise", "Aging in mice", "Cell aging in the laboratory"],
   epithalon: ["Aging in mice", "Cell aging in the laboratory", "Retinal disease"],
@@ -502,6 +503,29 @@ const authored: (Pair & Record<Field, Passage>)[] = [
       cite("In 2024, Dihexa did not protect rats in a model of Huntington’s disease.", "38489193"),
     ],
     records: ["29798983", "41479572", "16996037", "34827486", "40312093", "34551989", "38489193", "certain-bulk-drug-substances-use-compounding", "semax-instructions"],
+  },
+  {
+    pair: ["melanotan-ii", "afamelanotide"],
+    updated: "2026-12-25",
+    hook: [cite("An approved implant and an unapproved peptide with toxicity reports.", "210797", "23121206")],
+    summary: [
+      cite("Both peptides mimic a hormone that darkens skin.", "8637402", "11045725"),
+      cite("Afamelanotide is approved as an implant for adults with erythropoietic protoporphyria, a rare disorder that makes light painful.", "210797"),
+      cite("Two randomized trials support that use.", "26132941"),
+      cite("Melanotan II’s pigment data come from three men, and a case report describes muscle breakdown after injection.", "8637402", "23121206"),
+      cite("Approval of the implant says nothing about the safety of melanotan II.", "210797", "23121206"),
+    ],
+    mechanism: [
+      cite("Afamelanotide copies α-MSH with 2 residues changed. In seven volunteers it raised eumelanin, the darker skin pigment.", "11045725"),
+      cite("Melanotan II is a shorter, ring-shaped copy that also caused erections in its first study.", "8637402"),
+    ],
+    combination: [cite("No study cited here gave the two together. The 2 afamelanotide trials compared the implant with placebo.", "26132941")],
+    focusA: [
+      cite("The melanotan II question starts with safety. In the first study, 2 of 3 men had darker skin a week after the last injection.", "8637402"),
+      cite("A trial in vitiligo is recruiting and has no posted results.", "NCT07437560"),
+    ],
+    focusB: [cite("The afamelanotide question is time in sunlight without pain. In the US trial of 94 people, the median was 69.4 hours with the implant and 40.8 hours with placebo.", "26132941")],
+    records: ["210797", "26132941", "8637402", "11045725", "23121206", "NCT07437560", "24334249", "33721252", "25230094"],
   },
 ];
 

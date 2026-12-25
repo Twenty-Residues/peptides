@@ -48,6 +48,11 @@ const direct: Record<string, Source> = {
   "40855115": { label: "Kong et al., 2025 · pancreatic islet aging", href: "https://pubmed.ncbi.nlm.nih.gov/40855115/" },
   "41479572": { label: "Radchenko et al., 2025 · Semax in an Alzheimer’s mouse model", href: "https://pubmed.ncbi.nlm.nih.gov/41479572/" },
   "38489193": { label: "Wells et al., 2024 · Dihexa in a Huntington’s rat model", href: "https://pubmed.ncbi.nlm.nih.gov/38489193/" },
+  "24334249": { label: "Schulze et al., 2014 · moles after one melanotan II injection", href: "https://pubmed.ncbi.nlm.nih.gov/24334249/" },
+  "33721252": { label: "Arisi et al., 2021 · moles during afamelanotide treatment", href: "https://pubmed.ncbi.nlm.nih.gov/33721252/" },
+  "25230094": { label: "Lim et al., 2015 · afamelanotide in vitiligo", href: "https://pubmed.ncbi.nlm.nih.gov/25230094/" },
+  "11045725": { label: "Dorr et al., 2000 · tanning in seven volunteers", href: "https://pubmed.ncbi.nlm.nih.gov/11045725/" },
+  "28063031": { label: "Minder et al., 2017 · afamelanotide review", href: "https://pubmed.ncbi.nlm.nih.gov/28063031/" },
   "32342318": { label: "Panikratova et al., 2020 · functional connectivity", href: "https://pubmed.ncbi.nlm.nih.gov/32342318/" },
   "28702721": { label: "Slominsky et al., 2017 · behavior in rats", href: "https://pubmed.ncbi.nlm.nih.gov/28702721/" },
 };
@@ -620,6 +625,58 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
         "Does either improve memory in healthy people?",
         cite("The studies cited here do not show that. The Semax study enrolled people after a stroke.", "29798983"),
         cite("The Dihexa results come from rats and mice.", "34827486", "38489193"),
+      ),
+    ],
+  },
+  {
+    slug: "melanotan-ii-vs-afamelanotide",
+    differences: [
+      {
+        aspect: "Regulatory status",
+        a: "Investigational. A vitiligo trial is recruiting.",
+        b: "FDA-approved as an implant for erythropoietic protoporphyria. The approval does not cover cosmetic tanning.",
+        source: fromCatalog("melanotan-ii", "NCT07437560"),
+        second: fromCatalog("afamelanotide", "210797"),
+      },
+      {
+        aspect: "Main human evidence",
+        a: "A placebo-controlled pilot in three men.",
+        b: "Two randomized trials in 168 people with erythropoietic protoporphyria.",
+        source: fromCatalog("melanotan-ii", "8637402"),
+        second: fromCatalog("afamelanotide", "26132941"),
+      },
+      {
+        // One case against a small series. Neither gives a rate.
+        aspect: "Moles",
+        a: "A case report describes new moles, and darkening of old ones, within 24 hours of one injection.",
+        b: "In 15 patients, moles changed temporarily under treatment. No new moles were recorded.",
+        source: direct["24334249"],
+        second: direct["33721252"],
+      },
+      {
+        aspect: "Vitiligo with light treatment",
+        a: "A randomized trial is recruiting. It has no posted results.",
+        b: "In 55 people, more skin regained color with the implant plus light treatment than with light alone.",
+        source: fromCatalog("melanotan-ii", "NCT07437560"),
+        second: direct["25230094"],
+      },
+      {
+        aspect: "Known harms",
+        a: "A case report describes muscle breakdown and kidney dysfunction after injection.",
+        b: "The label warns of serious allergic reactions and advises regular skin examinations.",
+        source: fromCatalog("melanotan-ii", "23121206"),
+        second: fromCatalog("afamelanotide", "210797"),
+      },
+    ],
+    faqs: [
+      faq(
+        "Is afamelanotide the same as Melanotan II?",
+        cite("No. They are different molecules. Early studies called afamelanotide Melanotan-I.", "28063031", "11045725", "8637402"),
+      ),
+      faq(
+        "Is either approved for tanning?",
+        cite("No. The US afamelanotide label covers pain-free light exposure in erythropoietic protoporphyria.", "210797"),
+        cite("Melanotan II is still being studied in a registered trial.", "NCT07437560"),
       ),
     ],
   },
