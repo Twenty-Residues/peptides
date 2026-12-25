@@ -123,7 +123,7 @@ Retired 2026-12-22: the per-compound vendor price matrix, the vendors and offers
 
 ## Phase 1D comparison pages
 
-[Reviews](data/reviews.ts) select 20 ordered pairs, including the seven existing URLs. Each has a distinct research question, a 40–80 word introduction and fixed source records. Shared uses include specific study endpoints and mechanistic questions. They do not imply approved indications, efficacy or identical study populations. The TB-500 tendon study uses ambiguous terminology and the page flags the unresolved molecular identity.
+[Reviews](data/reviews.ts) select ordered pairs, including the seven existing URLs. One side may be a comparator, under the rules in Editorial record kinds. Each has a distinct research question, a 40–80 word introduction and fixed source records. Shared uses include specific study endpoints and mechanistic questions. They do not imply approved indications, efficacy or identical study populations. The TB-500 tendon study uses ambiguous terminology and the page flags the unresolved molecular identity.
 
 [Comparison data](data/comparison.ts) derives the rounded overlap percentage from the intersection divided by the union of the two topic sets. At least two topics must match. The four-tier scale uses each monograph’s strongest efficacy claim. The study rows preserve route, basis and frequency and exclude unverified and preclinical amounts. Half-lives link to a label or pharmacokinetic study. Missing values on either side suppress the corresponding paired difference.
 
@@ -151,7 +151,7 @@ See the [link audit and next ten candidates](docs/tier-1-link-audit.md) for meas
 
 ## Editorial record kinds
 
-[kinds.ts](data/kinds.ts) defines five record kinds and the check for monograph contraindications. Records are typed modules in `src/data/<kind>/`. `loadEditorial` in [catalog.ts](data/catalog.ts) validates and projects them. They stay outside [records.json](data/records.json), so the tables, the public exports and their counts do not change. `npm run data:validate` checks both.
+[kinds.ts](data/kinds.ts) defines six record kinds and the check for monograph contraindications. Records are typed modules in `src/data/<kind>/`. `loadEditorial` in [catalog.ts](data/catalog.ts) validates and projects them. They stay outside [records.json](data/records.json), so the tables, the public exports and their counts do not change. `npm run data:validate` checks both.
 
 Every record has a slug, a status (draft or published) and optional `updated` and `reviewed` dates. A draft is validated but never routed or listed. A published record needs an editorial review no older than its last update.
 
@@ -162,6 +162,17 @@ Every record has a slug, a status (draft or published) and optional `updated` an
 | stacks | At least two catalog compounds and a nonempty evidence gap. The tier is derived, never authored: the weakest of the members' current best tiers. A member with no tier leaves the stack without one. |
 | jurisdictions | A rule or register in one region, with a source for every fact and the date an editor last read it. The per-compound regional status stays in records.json. |
 | register | Publication notices. Monograph notices in glances.ts feed it automatically. An authored entry covers only a notice no monograph carries. The affected paper is never its own notice. |
+| comparators | A treatment outside the catalog that one comparison page needs. It has a name, a type (drug, supplement or procedure), a plain description, research topics and sourced findings. It has no page, tier or study amounts. |
+
+**Comparators.** A comparator exists only as the second side of a comparison. The first side is always a catalog peptide. The pair must share at least two research topics.
+
+Each finding cites a PMID, PMCID, DOI, NCT or label URL and names its study type in words. Comparators carry no tier because the Standard grades peptide claims. The page says so.
+
+The page must state whether any cited study tested the two directly. A study of a drug class or group of procedures must be described as that, never as a result for one member.
+
+The page never says which treatment to choose. It gives no amounts, schedules or prices for the comparator.
+
+A comparator starts as a draft. Its comparison stays unrouted and unlisted until the comparator is published, which requires an editorial review no older than its last update. Comparators stay outside records.json, the compound count and the public exports.
 
 **Contraindications.** An optional block on the monograph. Each row has a basis (label, trial-exclusion, reported-harm or unresolved) and a source. Leave the block unset until it is reviewed. An empty list fails. The monograph shows it at the top of the safety section.
 
