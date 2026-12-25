@@ -222,7 +222,7 @@
   {"id":"dosage-ghk-cu","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"todo","note":"No numeric row passes review. The page already carries a sourced coverage note, so it is not empty."},
   {"id":"dosage-ghrp-2","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"done"},
   {"id":"dosage-ghrp-6","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"done"},
-  {"id":"dosage-hexarelin","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"todo","note":"No numeric row passes review. The page already carries a sourced coverage note, so it is not empty."},
+  {"id":"dosage-hexarelin","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"done"},
   {"id":"dosage-melanotan-ii","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"done"},
   {"id":"dosage-selank","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"todo","note":"No numeric row passes review. The page already carries a sourced coverage note, so it is not empty."},
   {"id":"dosage-sermorelin","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"done"},

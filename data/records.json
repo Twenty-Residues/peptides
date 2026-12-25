@@ -204,6 +204,18 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/9156038/",
       "kind": "rct",
       "retrieved_at": "2026-12-25"
+    },
+    {
+      "id": "ref-3996293eff512093d9da",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7586608/",
+      "kind": "rct",
+      "retrieved_at": "2026-12-25"
+    },
+    {
+      "id": "ref-c8447212729b8e1b6fab",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8762732/",
+      "kind": "rct",
+      "retrieved_at": "2026-12-25"
     }
   ],
   "dose_rows": [
@@ -1334,6 +1346,44 @@
       "verified_at": "2026-12-25",
       "shows": "A weight-based test amount, compared with GHRH on separate days.",
       "not_shown": "A treatment for hypothyroidism or for low growth hormone."
+    },
+    {
+      "id": "hexarelin-60",
+      "compound_id": "hexarelin",
+      "source_id": "ref-3996293eff512093d9da",
+      "study": "Naloxone interaction trial",
+      "population": "Twelve healthy volunteers",
+      "dose_low": 2,
+      "dose_high": 2,
+      "unit": "µg",
+      "basis": "per_kg",
+      "frequency": "One injection",
+      "route": "Intravenous",
+      "duration": "Single exposure",
+      "tier": 2,
+      "confidence": "single_source",
+      "verified_at": "2026-12-25",
+      "shows": "The amount given with or without an opioid blocker in a double-blind trial.",
+      "not_shown": "An effect on health; cortisol and prolactin rose along with growth hormone."
+    },
+    {
+      "id": "hexarelin-61",
+      "compound_id": "hexarelin",
+      "source_id": "ref-c8447212729b8e1b6fab",
+      "study": "Repeated bolus study",
+      "population": "Six healthy men",
+      "dose_low": 1,
+      "dose_high": 1,
+      "unit": "µg",
+      "basis": "per_kg",
+      "frequency": "One or two boluses, 60 or 120 minutes apart",
+      "route": "Intravenous",
+      "duration": "Single test days",
+      "tier": 2,
+      "confidence": "single_source",
+      "verified_at": "2026-12-25",
+      "shows": "The amount in each bolus, with tests run in random order.",
+      "not_shown": "What repeated daily use would do."
     }
   ],
   "reconstitution": [
