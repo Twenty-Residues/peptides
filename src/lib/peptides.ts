@@ -415,7 +415,7 @@ export const peptides: Peptide[] = [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added the MASH accelerated approval (Aug 2025), the oral cardiovascular indication (Oct 2025), Wegovy tablets (Dec 2025), a higher Wegovy injection dose (Mar 2026) and a higher Ozempic tablet dose (Dec 2026)." },
       { date: HEALTH_REVIEW, id: "formulation-guidance", note: "Separated oral and injectable indications, pregnancy and lactation data. Added eye warnings, oral drug interactions, reproductive endpoints and withdrawal follow-up." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -594,7 +594,7 @@ export const peptides: Peptide[] = [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added pediatric type 2 diabetes (Dec 2025) and the cardiovascular risk-reduction indication from SURPASS-CVOT (Aug 2026)." },
       { date: HEALTH_REVIEW, id: "oral-contraception", note: "Added oral contraception precautions, pregnancy and milk data, interaction warnings and the limits of observational sexual health findings. Distinguished maintenance from initial weight loss." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -977,7 +977,7 @@ export const peptides: Peptide[] = [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added the Egrifta WR formulation (Mar 2025); indication unchanged." },
       { date: HEALTH_REVIEW, id: "egrifta-pregnancy", note: "Distinguished WR and SV. Added pituitary and pregnancy contraindications, interaction evidence, lactation limits and uncertainty about prolonged IGF-1 elevation and cardiovascular outcomes." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -2456,7 +2456,7 @@ export const peptides: Peptide[] = [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA; no change to the indication." },
       { date: HEALTH_REVIEW, id: "reconnect-endpoints", note: "Updated to the October 2026 label. Clarified the indication, unknown mechanism, RECONNECT endpoints, adverse reactions, pregnancy and lactation data. Added extension eligibility, withdrawals, hepatitis and oral medicine precautions." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -2786,7 +2786,7 @@ export const peptides: Peptide[] = [
       { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA; no change to the indications." },
       { date: HEALTH_REVIEW, id: "product-labels", note: "Separated Saxenda and Victoza indications and pregnancy guidance. Added interaction studies, PCOS outcomes, trial withdrawals and limits of follow-up." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -3423,7 +3423,7 @@ export const peptides: Peptide[] = [
       { date: DEC_REVIEW, note: "US regulatory status re-checked against Drugs@FDA; no change to the indication." },
       { date: HEALTH_REVIEW, id: "postmarketing-reports", note: "Added the postmarketing anaphylaxis warning and severe hypersensitivity contraindication, skin monitoring, reproductive evidence limits and the absence of interaction studies." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -3967,7 +3967,7 @@ export const peptides: Peptide[] = [
     reviewed: "2026-12-25",
     changelog: [
       { date: "2026-12-24", id: "approval-basis", note: "Entry added. Checked the Forzinity label, five trial reports and two registrations. Separated the approval, which rests on an open-label extension, from the randomized results. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
   // Humanin: thin evidence. The Tier 2 claims measured natural humanin levels in
