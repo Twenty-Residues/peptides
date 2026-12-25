@@ -5,6 +5,7 @@ import { usImportAlert6680 } from "./us-import-alert-66-80";
 import { usCustoms } from "./us-customs";
 import { eu } from "./eu";
 import { uk } from "./uk";
+import { ca } from "./ca";
 import type { JurisdictionRecord } from "../../../data/kinds";
 
 export const jurisdictions: JurisdictionRecord[] = [
@@ -15,4 +16,5 @@ export const jurisdictions: JurisdictionRecord[] = [
   usCustoms,
   eu,
   uk,
+  ca,
 ];
