@@ -31,6 +31,8 @@ export const researchUses: Record<string, readonly string[]> = {
   selank: ["Anxiety behavior", "Brain connectivity", "Anxiety symptom scores"],
   semax: ["Anxiety behavior", "Brain connectivity", "Stroke rehabilitation"],
   bremelanotide: ["Sexual response", "Pigmentation", "Low sexual desire"],
+  kpv: ["Antimicrobial activity", "Inflammatory signaling", "Colitis in mice"],
+  "ll-37": ["Antimicrobial activity", "Inflammatory signaling", "Wound healing"],
   "melanotan-ii": ["Sexual response", "Pigmentation", "Toxicity reports"],
   "ss-31": ["Physical performance in aged mice", "Skeletal muscle metabolism", "Barth syndrome", "Mitochondrial myopathy", "Dry macular degeneration"],
   "mots-c": ["Physical performance in aged mice", "Skeletal muscle metabolism", "Insulin sensitivity", "Response to exercise"],
@@ -429,6 +431,29 @@ const authored: (Pair & Record<Field, Passage>)[] = [
     ],
     focusB: [cite("Over six months, visceral fat fell 10.9% with tesamorelin and 0.6% with placebo. The early loss was rapidly reversed in people who switched to placebo.", "20101189")],
     records: ["18031173", "20101189", "1379256", "9005976", "2013-04827", "022505s018", "022505s020"],
+  },
+  {
+    pair: ["kpv", "ll-37"],
+    updated: "2026-12-25",
+    hook: [cite("One has wound trials in people; the other has no human exposure data.", "34687253", "certain-bulk-drug-substances-use-compounding")],
+    summary: [
+      cite("Researchers have tested both peptides against microbes and for effects on inflammation.", "10670585", "18061177", "16716248"),
+      cite("Only LL-37 has reached trials in people, and the larger one found no overall advantage for healing leg ulcers.", "34687253", "certain-bulk-drug-substances-use-compounding"),
+      cite("KPV’s evidence comes from cells and mice.", "18061177", "10670585"),
+      cite("When a second group repeated the yeast experiment, it found at most a mild effect.", "19092131"),
+      cite("Killing microbes in a dish does not show that either peptide treats an infection.", "10670585", "16716248"),
+    ],
+    mechanism: [
+      cite("KPV is a 3-residue fragment of the hormone α-MSH. In cultured cells, the PepT1 transporter carried it inside and inflammatory signaling fell.", "18061177"),
+      cite("LL-37 is a 37-residue human peptide that acts on microbes and on immune cells.", "16716248"),
+    ],
+    combination: [cite("No study cited here tested KPV with LL-37. FDA found no human exposure data for KPV products and lists possible immune reactions for LL-37.", "certain-bulk-drug-substances-use-compounding")],
+    focusA: [cite("The KPV question is whether the fragment calms inflammation in the gut. It did so in two mouse models of colitis, and its uptake depended on PepT1.", "18061177")],
+    focusB: [
+      cite("The LL-37 question is whether it helps wounds heal. In 148 people with venous leg ulcers, it did not beat placebo overall.", "34687253"),
+      cite("A trial in diabetic foot ulcers reported more granulation tissue, an earlier sign of repair.", "37480520"),
+    ],
+    records: ["34687253", "37480520", "18061177", "10670585", "19092131", "16716248", "certain-bulk-drug-substances-use-compounding", "21762664"],
   },
 ];
 

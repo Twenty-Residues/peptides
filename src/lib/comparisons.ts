@@ -41,6 +41,9 @@ const direct: Record<string, Source> = {
   "42876687": { label: "Froum et al., 2026 · three dental nerve injury cases", href: "https://pubmed.ncbi.nlm.nih.gov/42876687/" },
   "20101189": { label: "Falutz et al., 2010 · visceral fat in HIV", href: "https://pubmed.ncbi.nlm.nih.gov/20101189/" },
   "1379256": { label: "Corpas et al., 1992 · GHRH(1–29) in older men", href: "https://pubmed.ncbi.nlm.nih.gov/1379256/" },
+  "10670585": { label: "Cutuli et al., 2000 · α-MSH peptides and microbes", href: "https://pubmed.ncbi.nlm.nih.gov/10670585/" },
+  "19092131": { label: "Rauch et al., 2009 · repeat of the yeast experiment", href: "https://pubmed.ncbi.nlm.nih.gov/19092131/" },
+  "21762664": { label: "Koon et al., 2011 · cathelicidin and colitis in mice", href: "https://pubmed.ncbi.nlm.nih.gov/21762664/" },
   "32342318": { label: "Panikratova et al., 2020 · functional connectivity", href: "https://pubmed.ncbi.nlm.nih.gov/32342318/" },
   "28702721": { label: "Slominsky et al., 2017 · behavior in rats", href: "https://pubmed.ncbi.nlm.nih.gov/28702721/" },
 };
@@ -470,6 +473,59 @@ const earlier: Pick<Comparison, "slug" | "differences" | "faqs">[] = [
       faq(
         "Does sermorelin reduce belly fat?",
         cite("A six-week study of 11 older men found no change in body fat or waist-to-hip ratio. It was small and had no placebo group.", "9005976"),
+      ),
+    ],
+  },
+  {
+    slug: "kpv-vs-ll-37",
+    differences: [
+      {
+        aspect: "What it is",
+        a: "The last three amino acids of the hormone α-MSH.",
+        b: "A 37-residue antimicrobial peptide made by human cells.",
+        source: fromCatalog("kpv", "18061177"),
+        second: fromCatalog("ll-37", "16716248"),
+      },
+      {
+        aspect: "Human evidence",
+        a: "FDA found no human exposure data for KPV products by any route.",
+        b: "In 148 people with venous leg ulcers, no significant improvement in healing over placebo.",
+        source: fromCatalog("kpv", "certain-bulk-drug-substances-use-compounding"),
+        second: fromCatalog("ll-37", "34687253"),
+      },
+      {
+        aspect: "Effect on microbes",
+        a: "One laboratory group reported that KPV slowed Staphylococcus aureus and Candida albicans.",
+        b: "Broad antimicrobial activity in laboratory studies.",
+        source: direct["10670585"],
+        second: fromCatalog("ll-37", "16716248"),
+      },
+      {
+        aspect: "Colitis in mice",
+        a: "KPV reduced inflammation in two mouse models.",
+        b: "Mice lacking the cathelicidin gene had worse colitis. That gene makes the mouse relative of LL-37, not LL-37 itself.",
+        source: fromCatalog("kpv", "18061177"),
+        second: direct["21762664"],
+      },
+      {
+        aspect: "Known safety",
+        a: "FDA lacks the information to say whether KPV products would harm people.",
+        b: "Topical use was well tolerated in the leg ulcer trial. FDA cites laboratory signals that LL-37 may promote some tumors.",
+        source: fromCatalog("kpv", "certain-bulk-drug-substances-use-compounding"),
+        second: fromCatalog("ll-37", "34687253"),
+      },
+    ],
+    faqs: [
+      faq(
+        "Do KPV and LL-37 both kill bacteria?",
+        cite("LL-37 shows broad antimicrobial activity in laboratory studies.", "16716248"),
+        cite("One laboratory study reported that KPV slowed Staphylococcus aureus and the yeast Candida albicans.", "10670585"),
+        cite("A second group repeated the yeast experiment and found at most a mild effect.", "19092131"),
+        cite("Neither finding shows that the peptide treats an infection in people.", "16716248", "10670585"),
+      ),
+      faq(
+        "Has either been tested for ulcerative colitis in people?",
+        cite("None of the studies cited here did so. The KPV colitis results come from mice.", "18061177", "34687253", "37480520"),
       ),
     ],
   },
