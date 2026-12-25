@@ -14,8 +14,9 @@ const shaw = { label: "Shaw et al., 2017 · gelatin and collagen synthesis", hre
 
 export const collagen: ComparatorRecord = {
   slug: "collagen",
-  status: "draft",
+  status: "published",
   updated: "2026-12-25",
+  reviewed: "2026-12-25",
   name: "Collagen peptides",
   type: "supplement",
   description: "Collagen peptides are a food supplement made by breaking collagen protein into small pieces. They are a mixture, not one defined peptide.",

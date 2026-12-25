@@ -14,8 +14,9 @@ const bariStep = { label: "BARI-STEP, 2026 · semaglutide after surgery", href: 
 
 export const bariatricSurgery: ComparatorRecord = {
   slug: "bariatric-surgery",
-  status: "draft",
+  status: "published",
   updated: "2026-12-25",
+  reviewed: "2026-12-25",
   name: "Bariatric surgery",
   type: "procedure",
   description: "Bariatric surgery is a group of operations on the stomach or gut that treat obesity. Results differ between operations.",

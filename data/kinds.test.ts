@@ -37,7 +37,7 @@ test("glossary names, slugs and links are unambiguous", () => {
 });
 
 test("a comparator is ungraded, paired with one peptide and free of amounts", () => {
-  const c = drafts.comparators[0];
+  const c = { ...drafts.comparators[0], status: "draft", updated: null, reviewed: null };
   const one = (patch: object) => load({ comparators: [{ ...c, ...patch }] });
   const [view] = one({}).comparators;
   assert.equal(view.page, "ghk-cu-vs-tretinoin");

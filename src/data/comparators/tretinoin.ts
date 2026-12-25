@@ -12,8 +12,9 @@ const griffiths = { label: "Griffiths et al., 1993 · tretinoin and collagen for
 
 export const tretinoin: ComparatorRecord = {
   slug: "tretinoin",
-  status: "draft",
+  status: "published",
   updated: "2026-12-25",
+  reviewed: "2026-12-25",
   name: "Tretinoin",
   type: "drug",
   description: "Tretinoin is a drug applied to the skin. It is not a peptide.",
