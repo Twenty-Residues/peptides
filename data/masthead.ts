@@ -29,7 +29,12 @@ export type Masthead = {
 export const masthead: Masthead = {
   operator: site.org,
   people: [],
-  funding: { paidBy: null, interests: null, confirmed: null },
+  // Stated by the site owner on 2026-12-25.
+  funding: {
+    paidBy: "The site is run pro bono and is free to read.",
+    interests: "None.",
+    confirmed: "2026-12-25",
+  },
 };
 
 export function checkMasthead(m: Masthead = masthead, today = todayIso()) {

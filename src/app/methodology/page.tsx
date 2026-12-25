@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TIERS, TierBadge, type Tier } from "@/lib/evidence";
-import { masthead } from "../../../data/masthead";
 
 export const metadata: Metadata = {
   title: "Methodology",
@@ -85,18 +84,8 @@ export default function MethodologyPage() {
         revise the entry and log what changed and when.
       </p>
 
-      <h2 className="mt-12 text-2xl font-medium text-plum">Funding and interests</h2>
-      <p className="mt-3 max-w-prose text-ink/75">
-        {masthead.funding.paidBy
-          ? "We publish who pays for the site and any interest in a peptide business. "
-          : "We have not yet published who covers our costs, or whether anyone behind the site has a stake in a peptide business. "}
-        <Link
-          href="/about#funding"
-          className="font-medium text-plum-500 underline-offset-4 hover:underline"
-        >
-          Read about our funding
-        </Link>
-        .
+      <p className="mt-12 max-w-prose font-semibold text-plum">
+        No conflict of interest.
       </p>
 
       <h2 className="mt-12 text-2xl font-medium text-plum">Corrections</h2>
