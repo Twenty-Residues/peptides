@@ -834,6 +834,13 @@ export const peptides: Peptide[] = [
     },
     safety: [
       {
+        text: "In an earlier 12-week oral trial of 300 adults with obesity, five participants had serious adverse events. Four were cancers: two skin carcinomas, a melanoma and a breast cancer. The fifth was a lipoma, a benign fatty lump. All five were taking AOD-9604, as were about 250 of the 300 participants. The investigator judged none related to the drug and noted none at the highest dose. The trial was too small and short to show whether AOD-9604 affects cancer risk.",
+        source: {
+          label: "Stier et al., 2013 (six human safety studies)",
+          href: "https://doi.org/10.4021/jem157w",
+        },
+      },
+      {
         text: "In a 24-week oral trial, researchers randomized 502 adults with obesity. Across all groups, including placebo, 18 participants reported at least one serious adverse event. The authors reported similar distributions across groups and attributed no serious event or withdrawal to AOD-9604.",
         source: {
           label: "Stier et al., 2013 (six human safety studies)",
@@ -895,7 +902,8 @@ export const peptides: Peptide[] = [
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: HEALTH_REVIEW, id: "weight-claim", note: "Removed an unsupported human weight-loss conclusion and added the later oral safety report and FDA assessment." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Stated that no record we found says who should not use it. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Stated that no record we found says who should not use it. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Added five serious adverse events, four of them cancers, from the 12-week oral trial. The safety section had described only the 24-week trial." },
     ],
   },
 
@@ -1537,7 +1545,7 @@ export const peptides: Peptide[] = [
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-24", note: "Replaced a mislabeled citation for animal healing. A systematic review now supports the muscle and tendon claim, and a rat study supports a separate stomach ulcer claim." },
       { date: "2026-12-24", note: "Added a rat tendon study that tested BPC-157 alone and with TB-500, and a completed gummies study with no posted results. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed people that two registered studies excluded for safety reasons. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed people that two registered studies excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -1830,7 +1838,7 @@ export const peptides: Peptide[] = [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: C1A_REVIEW, id: "skin-density", note: "Removed a skin density claim tied to a moisturizer registry that did not identify GHK-Cu. Separated measured outcomes from satisfaction after laser resurfacing." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed people that a trial of a skin gel excluded for safety reasons. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed people that a trial of a skin gel excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -3013,7 +3021,7 @@ export const peptides: Peptide[] = [
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the registered Phase 2 vitiligo trial (NCT07437560, no results)." },
       { date: HEALTH_REVIEW, id: "case-reports", note: "Separated the pigmentation pilot from the erectile dysfunction study and linked each serious event to its case report." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed people that the vitiligo trial excluded for safety reasons. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed people that the vitiligo trial excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
   // ── Added 2026-10-01: a deliberate widening, one batch per browse gap ──
@@ -4104,7 +4112,7 @@ export const peptides: Peptide[] = [
       { date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, id: "december-review", note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register). The later trial attribution in this review was withdrawn on December 20." },
       { date: C1A_REVIEW, id: "trial-attribution", note: "Correction to the December 15 entry. The terminated ILP100-Topical study (NCT05608187) tested a different intervention and does not describe the LL-37 program. Added route-specific safety and nonclinical reproductive findings." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed people that a topical trial and an injection trial excluded for safety reasons. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed people that a topical trial and an injection trial excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
   {
@@ -4270,7 +4278,7 @@ export const peptides: Peptide[] = [
       { date: C1A_REVIEW, note: "Corrected the FAQ to distinguish TB-500 trial registration from published outcomes." },
       { date: HEALTH_REVIEW, id: "iv-volunteers", note: "Added the IV volunteer study and distinguished ARISE-3 enrollment from primary outcome counts." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
-      { date: "2026-12-25", note: "Listed people that an injection trial and an eye drop trial excluded for safety reasons. No claim, tier or figure changed." },
+      { date: "2026-12-25", note: "Listed people that an injection trial and an eye drop trial excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
     ],
   },
   {
