@@ -46,6 +46,15 @@ test("trial exclusions cite a trial and are never presented as label text", () =
   assert.match(title("tesamorelin"), /Contraindications<\/h3>/);
 });
 
+test("GH peptides cite their own product documents and state the gaps", () => {
+  const bases = (slug: string) => [...new Set(rows(slug).map(r => r.basis))];
+  assert.deepEqual(bases("sermorelin"), ["label"]);
+  assert.deepEqual(bases("ghrp-2"), ["label", "reported-harm"]);
+  assert.match(text("ghrp-2"), /not repeated use.*not established/);
+  for (const slug of ["ipamorelin", "cjc-1295"]) assert.deepEqual(bases(slug), ["trial-exclusion"]);
+  for (const slug of ["ghrp-6", "hexarelin"]) assert.deepEqual(bases(slug), ["unresolved"]);
+});
+
 test("the basis is stated and an unresolved row has no citation", () => {
   const source = { label: "Record", href: "https://pubmed.ncbi.nlm.nih.gov/1/" };
   const sample: Contraindication[] = [
