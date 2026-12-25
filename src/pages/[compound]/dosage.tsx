@@ -35,12 +35,12 @@ export function getStaticProps({ params }: { params: { compound: string } }) {
   const { groups, formulations: all, sources } = studies(loadData(), p.slug);
   // Label formulations only for an approved product: the label is the record.
   const formulations = p.regulatory?.status === "approved" ? all : [];
-  const { status, note, reference } = coverage(p.slug);
+  const { status, note, reference, needed } = coverage(p.slug);
   const amounts = Object.fromEntries(Object.values(groups).flat().map(r => [r.id, amount(r)]));
   const ids = new Set([...Object.values(groups).flat().flatMap(r => [r.source_id, r.second_source_id]),
     ...formulations.map(f => f.source_id)]);
   return { props: {
-    amounts, p: { name: p.name, slug: p.slug }, about: [entity(p)], imageAlt: monographPreview(p).alt, groups, formulations, note, reference,
+    amounts, p: { name: p.name, slug: p.slug }, about: [entity(p)], imageAlt: monographPreview(p).alt, groups, formulations, note, reference, needed,
     state: states[status] + (status === "none" ? " for dosing in this review" : ""),
     gap: doseLink(status).line,
     status,
@@ -63,7 +63,7 @@ function Cell({ label, children }: { label: string; children: React.ReactNode })
 function sourceLabel(source: Source) {
   const url = new URL(source.url);
   const id = url.pathname.split("/").filter(Boolean).at(-1);
-  const label = source.kind === "label" ? "FDA label · " + source.url.split("/label/")[1]?.slice(0, 4)
+  const label = source.kind === "label" ? "FDA label · " + (source.url.match(/\/label\/(\d{4})\//)?.[1] ?? "DailyMed")
     : url.hostname === "pubmed.ncbi.nlm.nih.gov" ? "PMID " + id : id;
   return source.title ?? label ?? source.url;
 }
@@ -72,7 +72,7 @@ function Citation({ source }: { source: Source }) {
   return <a className={link} href={source.url} rel="noopener noreferrer">{sourceLabel(source)}</a>;
 }
 
-export default function DosagePage({ amounts, p, about, imageAlt, groups, formulations, note, reference, state, gap, status, lastVerified, labelSource, citations }:
+export default function DosagePage({ amounts, p, about, imageAlt, groups, formulations, note, reference, needed, state, gap, status, lastVerified, labelSource, citations }:
   InferGetStaticPropsType<typeof getStaticProps>) {
   const sources = new Map(citations.map(s => [s.id, s]));
   const rows = Object.values(groups).flat();
@@ -120,7 +120,10 @@ export default function DosagePage({ amounts, p, about, imageAlt, groups, formul
           {key === "human" && <p className="mt-2 text-sm text-muted">Only product labels, randomized trials and meta-analyses qualify for this table. Amounts are what specific studies or dated labels used, not starting doses.</p>}
           {key === "human" && labelSource && <p className="mt-2 text-sm">For prescribing, the label is the authority: see Section 2, Dosage and Administration, in the <Citation source={labelSource} />.</p>}
           {groups[key].length === 0 ?
-            <p className="mt-3 text-ink">No {label.toLowerCase()} dose records have been verified for {p.name} yet.</p> :
+            <>
+              <p className="mt-3 text-ink">No {label.toLowerCase()} dose records have been verified for {p.name} yet.</p>
+              {key === "human" && needed && <p className="mt-3 max-w-prose leading-relaxed text-ink"><strong className="font-semibold text-plum">What would fill this table.</strong> {needed}</p>}
+            </> :
             <>
               {key !== "human" && <p className="mt-2 text-sm text-caution">These findings cannot establish a human dose.</p>}
               <div className={frame} tabIndex={0} role="region" aria-label={label + " study records"}>

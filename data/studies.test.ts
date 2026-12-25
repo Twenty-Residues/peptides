@@ -27,6 +27,17 @@ test("coverage is reviewed by study design and tied to fixed citations", () => {
   assert.equal(groups.human.length, 0);
 });
 
+test("a dosage page shows a study record or names the one that is missing", () => {
+  const data = loadData();
+  for (const { slug } of data.compounds) {
+    const rows = Object.values(studies(data, slug).groups).flat().length;
+    assert.ok(rows || coverage(slug).needed, slug);
+  }
+  assert.equal(coverage("ss-31").status, "established");
+  data.dose_rows = data.dose_rows.filter(r => r.compound_id !== "sermorelin");
+  assert.throws(() => checkCoverage(data), /sermorelin: an empty human table/);
+});
+
 test("contested arms require two different eligible sources", () => {
   const data = loadData();
   const row = data.dose_rows.find(r => r.second_source_id)!;
