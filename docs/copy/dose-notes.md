@@ -184,6 +184,12 @@ One short note per record in `data/records.json` → `dose_rows`, shown under th
 | ghk-cu-64 · Knee ligament reconstruction · lower arm | One of two concentrations injected into the knee after surgery. | The mass each rat received, or a lasting gain. |
 | ghk-cu-65 · Knee ligament reconstruction · higher arm | One of two concentrations injected into the knee after surgery. | The mass each rat received, or a lasting gain. |
 
+### CJC-1295
+
+| Record | Shows | Doesn't show |
+|---|---|---|
+| cjc-1295-66 · Growth study | A fixed amount per mouse, tested at three intervals. | A human dose, or an effect in animals that make their own GHRH. |
+
 ## Data problems found while drafting (please confirm)
 
 1. **Fixed: kpv-38 and mots-c-40 were filed as in-vitro records**, but both studied live mice. On the dosage page they appear under "In vitro" and not "Animal". Both now set `model: "animal"`.

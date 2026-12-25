@@ -228,6 +228,12 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/25731775/",
       "kind": "animal",
       "retrieved_at": "2026-12-25"
+    },
+    {
+      "id": "ref-c0a61e22f5e1546d6bcb",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16822960/",
+      "kind": "animal",
+      "retrieved_at": "2026-12-25"
     }
   ],
   "dose_rows": [
@@ -1472,6 +1478,25 @@
       "verified_at": "2026-12-25",
       "shows": "One of two concentrations injected into the knee after surgery.",
       "not_shown": "The mass each rat received, or a lasting gain."
+    },
+    {
+      "id": "cjc-1295-66",
+      "compound_id": "cjc-1295",
+      "source_id": "ref-c0a61e22f5e1546d6bcb",
+      "study": "Growth study",
+      "population": "Mice that lack the GHRH gene",
+      "dose_low": 2,
+      "dose_high": 2,
+      "unit": "µg",
+      "basis": "single",
+      "frequency": "Every 24, 48 or 72 hours",
+      "route": "Injection, site not verified",
+      "duration": "5 weeks",
+      "tier": 3,
+      "confidence": "single_source",
+      "verified_at": "2026-12-25",
+      "shows": "A fixed amount per mouse, tested at three intervals.",
+      "not_shown": "A human dose, or an effect in animals that make their own GHRH."
     }
   ],
   "reconstitution": [
