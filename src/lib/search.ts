@@ -3,6 +3,7 @@ import { peptides } from "./peptides";
 import { compareRank } from "./compare";
 import { glances, type Glance } from "./glances";
 import { comparisons, pairOf } from "./comparisons";
+import { comparatorPairs } from "./editorial";
 import { CATEGORY_LABEL, sortedNews } from "./news";
 import { footerNav } from "./site";
 import type { SearchEntry } from "./searchScoring";
@@ -67,6 +68,17 @@ export function buildSearchIndex(): SearchEntry[] {
       keywords: [...names, ...c.pair, c.hook, "compare", "vs", "versus"]
         .join(" ")
         .toLowerCase(),
+    });
+  }
+
+  for (const c of comparatorPairs()) {
+    out.push({
+      kind: "comparison",
+      title: c.title,
+      sub: c.hook,
+      href: `/compare/${c.slug}`,
+      comparisonNames: [[c.peptide.name.toLowerCase()], [c.name.toLowerCase()]],
+      keywords: [c.title, c.slug, c.hook, "compare", "versus"].join(" ").toLowerCase(),
     });
   }
 

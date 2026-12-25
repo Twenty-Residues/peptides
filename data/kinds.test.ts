@@ -36,6 +36,23 @@ test("glossary names, slugs and links are unambiguous", () => {
   assert.throws(() => load({ glossary: [{ ...term, compounds: ["missing"] }] }), /unknown compound/);
 });
 
+test("a comparator is ungraded, paired with one peptide and free of amounts", () => {
+  const c = drafts.comparators[0];
+  const one = (patch: object) => load({ comparators: [{ ...c, ...patch }] });
+  const [view] = one({}).comparators;
+  assert.equal(view.page, "ghk-cu-vs-tretinoin");
+  assert.equal(view.shared.length, 2);
+  assert.throws(() => one({ tier: 1 }), /unknown field/);
+  assert.throws(() => one({ slug: "bpc-157" }), /catalog peptide/);
+  assert.throws(() => one({ compounds: ["ghk-cu", "bpc-157"] }), /exactly one/);
+  assert.throws(() => one({ topics: [c.topics[0]] }), /two shared/);
+  assert.throws(() => one({ direct: [] }), /missing direct/);
+  assert.throws(() => one({ hook: [{ text: "Uncited.", source: null }] }), /comparators/);
+  for (const text of ["They took 15 g daily.", "It cost $90."])
+    assert.throws(() => one({ hook: [{ ...c.hook[0], text }] }), /amount or price/);
+  assert.throws(() => one({ status: "published" }), /editorial review/);
+});
+
 test("nothing is published without an editorial review", () => {
   const published = { ...term, status: "published" };
   assert.throws(() => load({ glossary: [published] }), /editorial review/);

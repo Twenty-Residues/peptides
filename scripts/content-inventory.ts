@@ -5,7 +5,7 @@ import { categoriesFor } from "../src/lib/categories";
 import { news } from "../src/lib/news";
 import { sharedTopics } from "../src/lib/related";
 import { site } from "../src/lib/site";
-import { sections } from "../src/lib/editorial";
+import { comparatorPairs, sections } from "../src/lib/editorial";
 import { loadData, loadEditorial } from "../data/catalog";
 
 const { price_ranges } = loadData();
@@ -19,11 +19,15 @@ const compounds = peptides.map(p => ({
 }));
 
 console.log(JSON.stringify({
-  origin: site.url, prices: price_ranges.length > 0, compounds, pairs: comparisons.map(c => c.pair), news: news.map(n => n.slug),
+  origin: site.url, prices: price_ranges.length > 0, compounds, pairs: comparisons.map(c => c.pair),
+  comparators: comparatorPairs().map(c => ({ path: "/compare/" + c.slug, compound: c.peptide.slug })), news: news.map(n => n.slug),
   sections: sections().map(s => ({
     path: s.path, live: s.count > 0, compounds: s.compounds,
     entries: s.entries.map(e => ({ path: s.path + "/" + e.slug, compounds: e.compounds })),
   })),
-  drafts: Object.entries(PATHS).flatMap(([kind, path]) =>
-    editorial[kind as keyof typeof PATHS].filter(r => r.status === "draft").map(r => path + "/" + r.slug)),
+  drafts: [
+    ...Object.entries(PATHS).flatMap(([kind, path]) =>
+      editorial[kind as keyof typeof PATHS].filter(r => r.status === "draft").map(r => path + "/" + r.slug)),
+    ...editorial.comparators.filter(c => c.status === "draft").map(c => "/compare/" + c.page),
+  ],
 }));

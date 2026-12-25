@@ -7,7 +7,7 @@ import { compareRank } from "../src/lib/compare";
 import { comparisons } from "../src/lib/comparisons";
 import type { Tier } from "../src/lib/evidence";
 import { glances } from "../src/lib/glances";
-import { checkEditorial, noticeSlug, parseEditorial, type Editorial } from "./kinds";
+import { checkEditorial, noticeSlug, parseEditorial, sharedUses, type Editorial } from "./kinds";
 import * as drafts from "../src/data";
 import records from "./records.json";
 import { parseData, type Data } from "./schema";
@@ -73,7 +73,10 @@ export function loadData(input: unknown = records): Data {
  */
 export function loadEditorial(input: unknown = drafts) {
   const data = checkEditorial(parseEditorial(input, "editorial"));
-  return { ...data, stacks: data.stacks.map(gradeStack), register: noticeRegister(data.register) };
+  return {
+    ...data, stacks: data.stacks.map(gradeStack), register: noticeRegister(data.register),
+    comparators: data.comparators.map(pairComparator),
+  };
 }
 
 /**
@@ -93,6 +96,17 @@ function gradeStack(stack: Editorial["stacks"][number]) {
   });
   return { ...stack, parts, tier: weakestTier(parts.map(p => p.tier)) };
 }
+
+/** The comparison a comparator exists for, with the peptide always first. */
+function pairComparator(c: Editorial["comparators"][number]) {
+  const p = peptides.find(p => p.slug === c.compounds[0])!;
+  return {
+    ...c, page: `${p.slug}-vs-${c.slug}`, title: `${p.name} vs ${c.name}`, shared: sharedUses(c),
+    peptide: { slug: p.slug, name: p.name, tier: compareRank(p, glances.find(g => g.slug === p.slug)?.notices).floor },
+  };
+}
+
+export type ComparatorView = ReturnType<typeof pairComparator>;
 
 export type StackView = ReturnType<typeof gradeStack>;
 

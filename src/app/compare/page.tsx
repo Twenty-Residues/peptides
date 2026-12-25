@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CompareTable } from "@/components/CompareTable";
 import { compareGroups } from "@/lib/compare";
 import { comparisons, pairOf } from "@/lib/comparisons";
+import { comparatorPairs } from "@/lib/editorial";
 import { DATASET_CREATOR } from "@/lib/dataset";
 import { site } from "@/lib/site";
 
@@ -120,8 +121,13 @@ export default function ComparePage() {
           of difference cited.
         </p>
         <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-          {comparisons.map((c) => {
-            const [a, b] = pairOf(c);
+          {[
+            ...comparisons.map((c) => {
+              const [a, b] = pairOf(c);
+              return { slug: c.slug, hook: c.hook, a: a.name, b: b.name };
+            }),
+            ...comparatorPairs().map((c) => ({ slug: c.slug, hook: c.hook, a: c.peptide.name, b: c.name })),
+          ].map((c) => {
             return (
               <li key={c.slug}>
                 <Link
@@ -129,9 +135,9 @@ export default function ComparePage() {
                   className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-5 shadow-sm transition hover:-translate-y-px hover:border-plum-500/30 hover:shadow-md"
                 >
                   <span className="font-serif text-lg font-semibold text-plum group-hover:text-plum-500">
-                    {a.name}{" "}
+                    {c.a}{" "}
                     <span className="font-sans text-sm text-muted">vs</span>{" "}
-                    {b.name}
+                    {c.b}
                   </span>
                   <span className="mt-2 text-sm leading-relaxed text-ink/75">
                     {c.hook}

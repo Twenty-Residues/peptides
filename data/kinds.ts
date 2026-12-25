@@ -4,6 +4,7 @@
  */
 import { peptides, type CitationNeeded, type Peptide, type Source } from "../src/lib/peptides";
 import { reviewFields, todayIso } from "../src/lib/review";
+import { researchUses } from "./reviews";
 import { choice, date, list, nullable, object, recordUrl, slug, text, type Parser } from "./schema";
 
 const source = object({ label: text, href: recordUrl });
@@ -70,6 +71,27 @@ const registerEntry = object({
   affected: source, notices: list(source), text, compounds: list(slug),
 });
 
+const cited = object({ text, source: citation });
+
+/**
+ * A treatment outside the catalog, and the one comparison page that needs it.
+ * No tier field: the Standard grades peptide claims, so a finding names its
+ * study type in words. The peptide is always the first side.
+ */
+const comparator = object({
+  ...common, name: text, type: choice("drug", "supplement", "procedure"), description: text,
+  /** Exactly one: the peptide on the other side. */
+  compounds: list(slug),
+  topics: list(text),
+  findings: list(object({ study: text, text, source: citation })),
+  hook: list(cited), summary: list(cited),
+  /** Whether any cited study tested the two directly. */
+  direct: list(cited),
+  mechanism: list(cited), combination: list(cited), focusA: list(cited), focusB: list(cited),
+  differences: list(object({ aspect: text, a: cited, b: cited })),
+  faqs: list(object({ q: text, a: list(cited) })),
+});
+
 /** One notice per paper and kind, so the slug follows from the record. */
 export function noticeSlug(kind: string, affected: string) {
   return kind + "-" + new URL(affected).pathname.split("/").filter(Boolean).at(-1)!.toLowerCase();
@@ -78,6 +100,7 @@ export function noticeSlug(kind: string, affected: string) {
 export const parseEditorial = object({
   glossary: list(glossary), guides: list(guide), stacks: list(stack),
   jurisdictions: list(jurisdiction), register: list(registerEntry),
+  comparators: list(comparator),
 });
 
 export type Editorial = ReturnType<typeof parseEditorial>;
@@ -91,6 +114,7 @@ export type GlossaryRecord = Authored<Editorial["glossary"][number]>;
 export type StackRecord = Authored<Editorial["stacks"][number]>;
 export type JurisdictionRecord = Authored<Editorial["jurisdictions"][number]>;
 export type RegisterRecord = Authored<Editorial["register"][number]>;
+export type ComparatorRecord = Authored<Editorial["comparators"][number]>;
 export type GuideRecord = Authored<Editorial["guides"][number]>;
 
 const known = new Set(peptides.map(p => p.slug));
@@ -115,6 +139,13 @@ export function checkContraindications(entries: Pick<Peptide, "slug" | "contrain
         throw new Error(`${owner}[${i}]: a citation marker and the unresolved basis go together`);
     }
   }
+}
+
+/** Study amounts and prices never appear on a comparator page. */
+const AMOUNT = /[$€£]\s?\d|\d\s?(?:mg|mcg|µg|μg|g|mL|IU|units)\b/i;
+
+export function sharedUses(c: Editorial["comparators"][number]) {
+  return (researchUses[c.compounds[0]] ?? []).filter(use => c.topics.includes(use));
 }
 
 export function checkEditorial(data: Editorial) {
@@ -174,6 +205,19 @@ export function checkEditorial(data: Editorial) {
     if (r.slug !== noticeSlug(r.kind, r.affected.href)) throw new Error(`${owner}: expected slug ${noticeSlug(r.kind, r.affected.href)}`);
     if (!r.notices.length) throw new Error(owner + ": no notice cited");
     if (r.notices.some(n => n.href === r.affected.href)) throw new Error(owner + ": the affected paper cannot be its own notice");
+  }
+
+  for (const c of data.comparators) {
+    const owner = "comparator/" + c.slug;
+    if (known.has(c.slug)) throw new Error(owner + ": already a catalog peptide");
+    if (c.compounds.length !== 1) throw new Error(owner + ": needs exactly one peptide");
+    if (sharedUses(c).length < 2) throw new Error(owner + ": fewer than two shared research topics");
+    for (const key of ["findings", "hook", "summary", "direct", "mechanism", "combination", "focusA", "focusB", "differences"] as const)
+      if (!c[key].length) throw new Error(`${owner}: missing ${key}`);
+    const words = c.summary.map(s => s.text).join(" ").split(/\s+/).length;
+    if (words < 40 || words > 80) throw new Error(owner + ": expected a 40–80 word summary");
+    const amount = AMOUNT.exec(JSON.stringify(c));
+    if (amount) throw new Error(`${owner}: states an amount or price (${amount[0]})`);
   }
   return data;
 }

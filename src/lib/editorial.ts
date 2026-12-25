@@ -18,10 +18,19 @@ export function publish(view: View): View {
     stacks: live(view.stacks),
     jurisdictions: live(view.jurisdictions),
     register: live(view.register),
+    comparators: live(view.comparators),
   };
 }
 
 export const published = publish(loadEditorial());
+
+/** Published comparisons with a treatment outside the catalog, for every list that shows pairs. */
+export function comparatorPairs(view: View = published) {
+  return view.comparators.map(c => ({
+    slug: c.page, title: c.title, hook: c.hook.map(h => h.text).join(" "), updated: c.updated,
+    peptide: c.peptide, name: c.name,
+  }));
+}
 
 export type SectionEntry = { slug: string; title: string; line: string; updated: string | null; compounds: string[] };
 export type Section = {
