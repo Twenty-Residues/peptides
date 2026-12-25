@@ -211,7 +211,7 @@
   {"id":"markup-medical-entity","wave":8,"kind":"metadata","path":"src/lib/structured-data.ts","leverage":3,"blocked_by":[],"state":"done"},
   {"id":"markup-citation","wave":8,"kind":"metadata","path":"src/lib/structured-data.ts","leverage":3,"blocked_by":[],"state":"done"},
   {"id":"markup-og-images","wave":8,"kind":"metadata","path":"src/lib/og.tsx","leverage":3,"blocked_by":[],"state":"todo"},
-  {"id":"markup-speakable","wave":8,"kind":"metadata","path":"src/lib/structured-data.ts","leverage":3,"blocked_by":["route-glossary"],"state":"todo"},
+  {"id":"markup-speakable","wave":8,"kind":"metadata","path":"src/lib/structured-data.ts","leverage":3,"blocked_by":["route-glossary"],"state":"done"},
   {"id":"dosage-bpc-157","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"todo","note":"No numeric row passes review. The page already carries a sourced coverage note, so it is not empty."},
   {"id":"dosage-cjc-1295","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"todo","note":"No numeric row passes review. The page already carries a sourced coverage note, so it is not empty."},
   {"id":"dosage-dihexa","wave":9,"kind":"dosage","path":"data/studies.ts","leverage":3,"blocked_by":[],"state":"todo","note":"No numeric row passes review. The page already carries a sourced coverage note, so it is not empty."},

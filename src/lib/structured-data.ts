@@ -105,3 +105,21 @@ export function substance(p: Subject & Pick<Peptide, "aka" | "class" | "mechanis
     } : {}),
   };
 }
+
+/** The element that holds a term's one-line definition. */
+export const DEFINITION_ID = "definition";
+
+/** A definition, not a medical claim. Only that one line is marked for reading aloud. */
+export function glossaryTerm({ term, aka, definition, about, ...facts }: Omit<PageFacts, "name" | "description"> & {
+  term: string; aka: string[]; definition: string;
+}): Node {
+  return {
+    ...webPage({ ...facts, name: term, description: definition }),
+    ...(about?.length ? { mentions: about } : {}),
+    speakable: { "@type": "SpeakableSpecification", cssSelector: ["#" + DEFINITION_ID] },
+    mainEntity: {
+      "@type": "DefinedTerm", name: term, ...(aka.length ? { alternateName: aka } : {}), description: definition,
+      inDefinedTermSet: { "@type": "DefinedTermSet", name: site.name + " glossary", url: site.url + "/glossary" },
+    },
+  };
+}
