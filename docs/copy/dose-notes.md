@@ -197,6 +197,12 @@ One short note per record in `data/records.json` → `dose_rows`, shown under th
 | epithalon-67 · Mammary tumor study | A fixed daily amount per mouse, given in monthly courses. | Protection from cancer in people. |
 | epithalon-68 · Lifespan study | The same monthly course, continued for life. | A longer average life; mean lifespan did not change. |
 
+### Selank
+
+| Record | Shows | Doesn't show |
+|---|---|---|
+| selank-69 · Chronic mild stress study | The amount given into the nose of rats, with and without stress. | A human dose, or the safety of combining it with diazepam. |
+
 ## Data problems found while drafting (please confirm)
 
 1. **Fixed: kpv-38 and mots-c-40 were filed as in-vitro records**, but both studied live mice. On the dosage page they appear under "In vitro" and not "Animal". Both now set `model: "animal"`.

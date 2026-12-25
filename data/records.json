@@ -246,6 +246,12 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/14501183/",
       "kind": "animal",
       "retrieved_at": "2026-12-25"
+    },
+    {
+      "id": "ref-4f4bfb300f0996b8499e",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28280289/",
+      "kind": "animal",
+      "retrieved_at": "2026-12-25"
     }
   ],
   "dose_rows": [
@@ -1547,6 +1553,25 @@
       "verified_at": "2026-12-25",
       "shows": "The same monthly course, continued for life.",
       "not_shown": "A longer average life; mean lifespan did not change."
+    },
+    {
+      "id": "selank-69",
+      "compound_id": "selank",
+      "source_id": "ref-4f4bfb300f0996b8499e",
+      "study": "Chronic mild stress study",
+      "population": "Rats",
+      "dose_low": 300,
+      "dose_high": 300,
+      "unit": "µg",
+      "basis": "per_kg",
+      "frequency": "Once daily",
+      "route": "Intranasal",
+      "duration": "14 days",
+      "tier": 3,
+      "confidence": "single_source",
+      "verified_at": "2026-12-25",
+      "shows": "The amount given into the nose of rats, with and without stress.",
+      "not_shown": "A human dose, or the safety of combining it with diazepam."
     }
   ],
   "reconstitution": [
