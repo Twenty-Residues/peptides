@@ -26,6 +26,7 @@ export const researchUses: Record<string, readonly string[]> = {
   "ghrp-2": [gh, adrenal, reserve, growth],
   "ghrp-6": [gh, kinetics, adrenal, growth, "Sleep architecture"],
   sermorelin: [gh, reserve, growth, "Height velocity", "IGF-1 response"],
+  "ghk-cu": ["Wrinkles and skin quality", "Collagen production in skin", "Acute wound healing"],
   "bpc-157": ["Tendon strength", "Collagen remodeling", "Intravenous safety"],
   "tb-500": ["Tendon strength", "Collagen remodeling", "Cardiovascular biomarkers"],
   selank: ["Anxiety behavior", "Brain connectivity", "Anxiety symptom scores"],

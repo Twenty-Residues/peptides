@@ -8,19 +8,42 @@ import { pairEvidence } from "@/components/PairEvidence";
 import { getComparison, pairOf, type Comparison } from "@/lib/comparisons";
 import { loadData } from "../../../data/catalog";
 import { compare } from "../../../data/comparison";
+import { comparatorPage, type ComparatorHtml } from "@/components/ComparatorPage";
+import { published } from "@/lib/editorial";
 import { TierBadge } from "@/lib/evidence";
 import { editorial, site } from "@/lib/site";
 import { PeptideCard } from "@/components/PeptideCard";
 
-type Props = ReturnType<typeof compare> & ReturnType<typeof pairEvidence> & { c: Comparison };
+type PairProps = ReturnType<typeof compare> & ReturnType<typeof pairEvidence> & { c: Comparison };
 
-export const getServerSideProps: GetServerSideProps<Props> = async ({ params }) => {
+export const getServerSideProps: GetServerSideProps<PairProps | ComparatorHtml> = async ({ params }) => {
   const c = getComparison(String(params?.slug));
-  if (!c) return { notFound: true };
+  if (!c) {
+    const record = published.comparators.find(r => r.page === params?.slug);
+    return record ? { props: comparatorPage(record) } : { notFound: true };
+  }
   return { props: { c, ...pairEvidence(pairOf(c)), ...compare(loadData(), c) } };
 };
 
-export default function ComparisonPage({ c, members, evidenceHtml, record, sides, shared, total }: Props) {
+export default function ComparisonPage(props: PairProps | ComparatorHtml) {
+  if (!("html" in props)) return <PeptidePair {...props} />;
+  const { title, description, url, html } = props;
+  return (
+    <>
+      <Head>
+        <title>{title + " · " + site.name}</title>
+        <link rel="canonical" href={url} />
+        <meta name="description" content={description} />
+        <meta property="og:title" content={title} />
+        <meta property="og:url" content={url} />
+        <meta property="og:description" content={description} />
+      </Head>
+      <div id="main" dangerouslySetInnerHTML={{ __html: html }} />
+    </>
+  );
+}
+
+function PeptidePair({ c, members, evidenceHtml, record, sides, shared, total }: PairProps) {
   const [a, b] = members;
   const [sa, sb] = sides;
   const d = record.differentiators;

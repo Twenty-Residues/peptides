@@ -1,6 +1,7 @@
 import { historySnapshot } from "@/components/EvidenceHistory";
 import { Header } from "@/components/Header";
 import { buildSearchIndex } from "@/lib/search";
+import { comparatorPairs } from "@/lib/editorial";
 import { ReviewByline } from "@/components/ReviewByline";
 import Head from "next/head";
 import type { GetServerSideProps, InferGetServerSidePropsType } from "next";
@@ -112,9 +113,12 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
   if (!entry) throw new Error(p.slug + ": missing " + region);
   const floor = evidenceFloor(efficacyTiers(p));
   const overdue = reviewOverdue(p.reviewed, todayIso());
-  const headToHead = comparisonsFor(p).map(c => ({
-    slug: c.slug, hook: c.hook, other: pairOf(c).find(x => x.slug !== p.slug)!.name,
-  }));
+  const headToHead = [
+    ...comparisonsFor(p).map(c => ({
+      slug: c.slug, hook: c.hook, other: pairOf(c).find(x => x.slug !== p.slug)!.name,
+    })),
+    ...comparatorPairs().filter(c => c.peptide.slug === p.slug).map(c => ({ slug: c.slug, hook: c.hook, other: c.name })),
+  ];
   const history = historySnapshot(p);
   const archive = history && p.changelog
     ? [...p.changelog].sort((a, b) => b.date.localeCompare(a.date))

@@ -152,6 +152,12 @@ def audit(get, inventory, static_pages):
         required[path] = {"/peptides/" + slug for slug in pair}
         for member in required[path]:
             required[member].add(path)
+    # A comparator has no page of its own, so only the peptide side is linked.
+    for pair in inventory.get("comparators", []):
+        path, member = pair["path"], "/peptides/" + pair["compound"]
+        trails[path] = ["/", "/compare"]
+        required[path] = {member}
+        required[member].add(path)
     for slug in inventory["news"]:
         trails["/news/" + slug] = ["/", "/news"]
     # A page with no records is served but unlisted: /prices without ranges
