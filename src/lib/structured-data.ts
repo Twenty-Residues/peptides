@@ -24,7 +24,22 @@ export function breadcrumbs(trail: { name: string; path: string }[]): Node {
   };
 }
 
+const RECORDS = [
+  ["PMID", /^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)\/?$/],
+  ["PMCID", /^https:\/\/pmc\.ncbi\.nlm\.nih\.gov\/articles\/(PMC\d+)\/?$/],
+  ["DOI", /^https:\/\/doi\.org\/(10\..+)$/],
+  ["NCT", /^https:\/\/clinicaltrials\.gov\/study\/(NCT\d{8})\/?$/],
+] as const;
+
+/** A cited record, with the identifier its URL carries. Only a PubMed or PMC record is called an article. */
 export function citation(s: Source): Node {
+  for (const [propertyID, pattern] of RECORDS) {
+    const value = pattern.exec(s.href)?.[1];
+    if (value) return {
+      "@type": propertyID.startsWith("PM") ? "ScholarlyArticle" : "CreativeWork", name: s.label, url: s.href,
+      identifier: { "@type": "PropertyValue", propertyID, value },
+    };
+  }
   return { "@type": "CreativeWork", name: s.label, url: s.href };
 }
 
