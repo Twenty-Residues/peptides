@@ -3514,6 +3514,7 @@ export const peptides: Peptide[] = [
       { date: HEALTH_REVIEW, id: "phase-two-safety", note: "Separated phase 2 safety counts and withdrawals from combination outcomes and off-treatment follow-up." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed the people that trials excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-25", note: "Recorded the December 17, 2026 FDA approval of Glemway (cagrilintide with semaglutide). Added the label's contraindications, boxed warning, stopping rates, pregnancy guidance and group comparison. No tier changed. Signed off by the site editor." },
     ],
   },
   {
