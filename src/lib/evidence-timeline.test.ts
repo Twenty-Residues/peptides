@@ -27,7 +27,7 @@ test("all 32 timelines retain their editorial archives", () => {
     ipamorelin: ["1999", "2014", "2023-09-29"],
     sermorelin: ["1997", "1999", "2013-03-04"],
     "ghrp-2": ["1995", "1997", "2013", "2023-09-29"],
-    "ghrp-6": ["1995-05", "1995-10", "2023-09-29"],
+    "ghrp-6": ["1995-05", "1995-10", "2023-09-29", "2026-07-16"],
     hexarelin: ["1999", "2002-03", "2002-07"],
     "thymosin-beta-4": ["2010", "2015", "2026-08-28"],
     "mots-c": ["2015", "2018", "2026-04-01"],
@@ -114,7 +114,7 @@ test("E2C2 follows exact sources after reordering and keeps diagnostic limits", 
     ipamorelin: ["10496658", "25331030", fda],
     sermorelin: ["9005976", "18031173", "2013-04827.htm"],
     "ghrp-2": ["7559885", "9390009", "23079545", fda],
-    "ghrp-6": ["7617137", "7581965", fda],
+    "ghrp-6": ["7617137", "7581965", fda, "42462342"],
     hexarelin: ["10469018", "11888836", "12144941"],
   })) {
     const p = getPeptide(slug)!;
@@ -133,7 +133,7 @@ test("E2C2 follows exact sources after reordering and keeps diagnostic limits", 
 test("FDA listing dates require a matching compound-specific safety passage", () => {
   const p = getPeptide("ghrp-6")!;
   const rows = timelines[p.slug]!;
-  const listing = rows.at(-1)!;
+  const listing = rows.find(r => r.kind === "FDA 503B listing")!;
   assert.throws(() => resolveTimeline(p, [rows[0], { ...listing, kind: "Clinical trial" }]), /FDA listing/);
   assert.throws(() => resolveTimeline(p, [rows[0], timelines.ipamorelin!.at(-1)!]), /safety support/);
   assert.throws(() => resolveTimeline(p, [rows[0], { ...listing, safetyExcerpt: undefined }]), /FDA listing/);

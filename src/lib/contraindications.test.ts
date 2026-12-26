@@ -59,7 +59,10 @@ test("GH peptides cite their own product documents and state the gaps", () => {
   assert.deepEqual(bases("ghrp-2"), ["label", "reported-harm"]);
   assert.match(text("ghrp-2"), /not repeated use.*not established/);
   for (const slug of ["ipamorelin", "cjc-1295"]) assert.deepEqual(bases(slug), ["trial-exclusion"]);
-  for (const slug of ["ghrp-6", "hexarelin"]) assert.deepEqual(bases(slug), ["unresolved"]);
+  assert.deepEqual(bases("hexarelin"), ["unresolved"]);
+  // The only GHRP-6 trial with stated exclusions also gave EGF.
+  assert.deepEqual(bases("ghrp-6"), ["trial-exclusion"]);
+  assert.ok(rows("ghrp-6").every(r => /with EGF|same trial/.test(r.text)));
 });
 
 test("mixed-route entries name the trial each exclusion came from", () => {

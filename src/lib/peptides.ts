@@ -666,6 +666,13 @@ export const peptides: Peptide[] = [
           href: "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss",
         },
       },
+      {
+        text: "In TRIUMPH-2, low blood pressure was reported in 14 of 284 people on 9 mg and 18 of 286 on 12 mg, versus 1 of 287 on placebo. Abnormal skin sensations affected 16, 21 and 2 people in the same groups. Between 4% and 12% of people in the retatrutide groups stopped because of adverse events or death, versus 5% on placebo.",
+        source: {
+          label: "Bellido et al., 2026 (Lancet, TRIUMPH-2)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42810372/",
+        },
+      },
     ],
     contraindications: [
       {
@@ -798,15 +805,32 @@ export const peptides: Peptide[] = [
           href: "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss",
         },
       },
+      {
+        text: "In 1,152 adults with type 2 diabetes and a body-mass index of 27 or higher, mean weight loss at 80 weeks was 11.9% to 18.8% across doses versus 5.1% on placebo (treatment-regimen estimand, TRIUMPH-2, Phase 3).",
+        tier: 1,
+        source: {
+          label: "Bellido et al., 2026 (Lancet, TRIUMPH-2)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42810372/",
+        },
+      },
+      {
+        text: "In 537 adults with type 2 diabetes managed by diet and exercise, HbA1c fell by 1.69 to 1.94 percentage points across doses versus 0.81 on placebo at 40 weeks (treatment-regimen estimand, TRANSCEND-T2D-1, Phase 3).",
+        tier: 1,
+        source: {
+          label: "Bajaj et al., 2026 (Lancet, TRANSCEND-T2D-1)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42250575/",
+        },
+      },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Added the published Phase 3 TRIUMPH-1 result (NEJM, 2026) as Tier 1; confirmed no approval in Drugs@FDA." }, { date: DEC_REVIEW, id: "triumph-outcomes", note: "Added the published TRIUMPH-4 knee-osteoarthritis and TRIUMPH-2 sleep-apnea results (NEJM, 2026) as Tier 1 claims, so the entry matches the news desk. Reviewed against those records." },
       { date: HEALTH_REVIEW, note: "Corrected positions 2 and 13 and the Lys17 attachment against Figure 1g. Updated safety, US status and the limits of the trial outcomes." },
       { date: HEALTH_REVIEW, note: "Added TRIUMPH-4 safety denominators, follow-up and separate records for contraceptive exposure and cardiovascular outcomes." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed the people that trials excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Added human trials missing from the evidence record." },
     ],
   },
   {
@@ -1053,14 +1077,39 @@ export const peptides: Peptide[] = [
           href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/022505s018lbl.pdf",
         },
       },
+      {
+        text: "In 61 people with HIV and fatty liver disease, tesamorelin lowered liver fat by 4.1 percentage points more than placebo over 12 months. The study did not establish an effect on liver scarring.",
+        tier: 2,
+        source: {
+          label: "Stanley et al., 2019 (Lancet HIV)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/31611038/",
+        },
+      },
+      {
+        text: "In a 12-week placebo-controlled trial of 53 people with type 2 diabetes, tesamorelin did not significantly change insulin response or glucose control.",
+        tier: 2,
+        source: {
+          label: "Clemmons et al., 2017 (PLoS One)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/28617838/",
+        },
+      },
+      {
+        text: "In a six-month open-label trial of 73 people with HIV and cognitive impairment, tesamorelin did not improve cognitive performance over standard care.",
+        tier: 2,
+        source: {
+          label: "Ellis et al., 2025 (J Infect Dis)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/39813152/",
+        },
+      },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added the Egrifta WR formulation (Mar 2025); indication unchanged." },
       { date: HEALTH_REVIEW, id: "egrifta-pregnancy", note: "Distinguished WR and SV. Added pituitary and pregnancy contraindications, interaction evidence, lactation limits and uncertainty about prolonged IGF-1 elevation and cardiovascular outcomes." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Added human trials missing from the evidence record." },
     ],
   },
   {
@@ -2406,9 +2455,17 @@ export const peptides: Peptide[] = [
           href: "https://selank.ru/o-selanke/instruktsiya/",
         },
       },
+      {
+        text: "In a Russian study of anxiety disorders, 40 people who took Selank with the tranquilizer phenazepam had fewer side effects than 30 who took phenazepam alone. The abstract mentions no placebo group.",
+        tier: 4,
+        source: {
+          label: "Medvedev et al., 2015 (Zh Nevrol Psikhiatr)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/26356395/",
+        },
+      },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       ...VERIFIED_LOG,
       { date: "2026-10-01", note: "Added safety section." },
@@ -2416,6 +2473,7 @@ export const peptides: Peptide[] = [
       { date: HEALTH_REVIEW, id: "nasal-product", note: "Corrected prescription status using nasal product instructions. Qualified sedation, withdrawal and interaction claims." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed the contraindications in the Russian instructions, from a reprint revised in July 2025. The manufacturer’s page could not be opened from our checks. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Added human trials missing from the evidence record." },
     ],
   },
   {
@@ -2580,9 +2638,17 @@ export const peptides: Peptide[] = [
           href: "https://semax.ru/upload/iblock/fcd/fcd41345266f1ee84ac10364c17c904e.pdf",
         },
       },
+      {
+        text: "In a 1997 study, 30 people with acute ischemic stroke received Semax and 80 similar patients had usual care. Researchers reported faster neurological recovery with Semax. The abstract mentions no random assignment or placebo.",
+        tier: 4,
+        source: {
+          label: "Gusev et al., 1997 (Zh Nevrol Psikhiatr)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/11517472/",
+        },
+      },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       ...VERIFIED_LOG,
       {
@@ -2593,6 +2659,7 @@ export const peptides: Peptide[] = [
       { date: HEALTH_REVIEW, id: "nasal-restrictions", note: "Replaced historical safety reassurance with formulation-specific restrictions and the outcomes of the rehabilitation study." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed the contraindications in the Russian 1% instructions separately. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Added human trials missing from the evidence record." },
     ],
   },
 
@@ -2741,14 +2808,57 @@ export const peptides: Peptide[] = [
           href: "https://pubmed.ncbi.nlm.nih.gov/15992078/",
         },
       },
+      {
+        text: "In a double-blind trial of 508 people with predicted severe necrotizing pancreatitis, infected necrosis developed in 15.7% with thymosin alpha-1 versus 18.1% with placebo. The difference was not statistically significant.",
+        tier: 2,
+        source: {
+          label: "Ke et al., 2022 (Intensive Care Med)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/35713670/",
+        },
+      },
+      {
+        text: "In a phase 3 placebo-controlled trial of 97 people with chronic hepatitis B, 14% had a complete response with thymosin alpha-1 versus 4% with placebo. The difference was not statistically significant (P = 0.084).",
+        tier: 1,
+        source: {
+          label: "Mutchnick et al., 1999 (J Viral Hepat)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/10607256/",
+        },
+      },
+      {
+        text: "In 488 people with metastatic melanoma, median survival was 9.4 months with thymosin alpha-1 plus other treatment versus 6.6 months in the control group. The difference was not statistically significant (P = 0.08).",
+        tier: 2,
+        source: {
+          label: "Maio et al., 2010 (J Clin Oncol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/20194853/",
+        },
+      },
+      // Weak: open-label, and the result depended on the analysis.
+      {
+        text: "In an open-label trial of 120 people with liver failure from hepatitis B, 75.0% were alive without a transplant at 90 days with thymosin alpha-1 versus 53.4% with standard care. A second survival analysis found no significant difference.",
+        tier: 2,
+        source: {
+          label: "Chen et al., 2022 (Hepatol Int)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/35616850/",
+        },
+      },
+      // Weak: labeled phase 3, but with eight deaths.
+      {
+        text: "In a placebo-controlled trial of 105 people with COVID-19, researchers reported a lower death rate with thymosin alpha-1. Eight people died in total, too few to settle the question.",
+        tier: 2,
+        source: {
+          label: "Shetty et al., 2022 (Indian J Crit Care Med)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/36042753/",
+        },
+      },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA); no centralized EU authorization (EMA register). Approvals in other countries were not individually re-verified." },
       { date: C1A_REVIEW, id: "tests-analysis", note: "Revised the ETASS survival claim and added the corrected TESTS trial. The phase 3 evidence grade describes the trial design, not a demonstrated benefit." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed the people that trials excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Added human trials missing from the evidence record." },
     ],
   },
 
@@ -3091,23 +3201,24 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "No approved human indication in any jurisdiction.",
+        text: "Melanotan II remains investigational. A phase 2 vitiligo study is recruiting and has no posted results.",
         tier: 1,
         kind: "regulatory",
         source: {
-          label: "Dorr et al., 1996 (Life Sci, Phase I)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/8637402/",
+          label: "ClinicalTrials.gov – Melanotan II Phase 2 (NCT07437560)",
+          href: "https://clinicaltrials.gov/study/NCT07437560",
         },
       },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       ...VERIFIED_LOG,
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the registered Phase 2 vitiligo trial (NCT07437560, no results)." },
       { date: HEALTH_REVIEW, id: "case-reports", note: "Separated the pigmentation pilot from the erectile dysfunction study and linked each serious event to its case report." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed people that the vitiligo trial excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Narrowed the approval statement to what its source supports." },
     ],
   },
   // ── Added 2026-10-01: a deliberate widening, one batch per browse gap ──
@@ -3504,9 +3615,17 @@ export const peptides: Peptide[] = [
           href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74b84f50-f8c6-43f9-97a0-5e3f83b4990e",
         },
       },
+      {
+        text: "In 1,206 adults with type 2 diabetes, cagrilintide with semaglutide produced 13.7% mean weight loss versus 3.4% on placebo at 68 weeks (REDEFINE 2, Phase 3). The trial did not test cagrilintide alone.",
+        tier: 2,
+        source: {
+          label: "Davies et al., 2025 (NEJM, REDEFINE 2)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/40544432/",
+        },
+      },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Confirmed no approval in Drugs@FDA; noted the December 2025 US filing for CagriSema." },
@@ -3515,6 +3634,7 @@ export const peptides: Peptide[] = [
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed the people that trials excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Recorded the December 17, 2026 FDA approval of Glemway (cagrilintide with semaglutide). Added the label's contraindications, boxed warning, stopping rates, pregnancy guidance and group comparison. No tier changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Added human trials missing from the evidence record." },
     ],
   },
   {
@@ -3673,7 +3793,7 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "approved-abroad",
       detail:
-        "Used in Japan as a GH stimulation test (pralmorelin) for diagnosing adult GH deficiency. Not approved as a treatment anywhere, and not approved in any form by the FDA or EMA.",
+        "Used in Japan as a GH stimulation test (pralmorelin) for diagnosing adult GH deficiency. We found no approval as a treatment, and none in any form from the FDA or EMA.",
       source: {
         label: "Kinoshita et al., 2013 (Endocr J)",
         href: "https://pubmed.ncbi.nlm.nih.gov/23079545/",
@@ -3749,7 +3869,7 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "Used as a diagnostic agent in Japan; no approved therapeutic indication anywhere.",
+        text: "Used as a diagnostic agent in Japan.",
         tier: 1,
         kind: "regulatory",
         source: {
@@ -3757,24 +3877,34 @@ export const peptides: Peptide[] = [
           href: "https://pubmed.ncbi.nlm.nih.gov/23079545/",
         },
       },
+      // Weak: small, with no control group described.
+      {
+        text: "Ten children with GH deficiency took oral GHRP-2 for 12 months. Seven reported more appetite in the first six months, but body-mass index did not change significantly. The abstract mentions no control group.",
+        tier: 2,
+        source: {
+          label: "Mericq et al., 2003 (J Pediatr Endocrinol Metab)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/14513874/",
+        },
+      },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Re-checked: Japan's PMDA still lists pralmorelin as a diagnostic agent (label revised July 2025); no US approval or EU authorization." },
       { date: HEALTH_REVIEW, id: "pediatric-follow-up", note: "Added two pediatric follow-up studies, the GHRH combination period and FDA safety signals." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed the contraindication in the Japanese insert for a diagnostic GHRP-2 injection, and the deaths FDA cites in critically ill participants. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Added human trials missing from the evidence record. Narrowed the statement about approval outside the US." },
     ],
   },
   {
     slug: "ghrp-6",
     name: "GHRP-6",
     class: "Ghrelin-receptor / GH secretagogue",
-    hook: "GHRP-6 raised growth hormone and cortisol overnight in healthy men.",
+    hook: "A Phase 3 stroke trial of GHRP-6 with EGF missed its endpoint.",
     summary:
-      "In a placebo-controlled sleep study, GHRP-6 increased stage 2 sleep and several hormones. Overnight sampling cannot show whether these changes persist or improve health.",
+      "GHRP-6 has not been shown to treat any condition. A phase 3 stroke trial gave it with epidermal growth factor (EGF) and found no difference in disability or survival. In a separate sleep study, GHRP-6 alone increased stage 2 sleep and several hormones overnight.",
     mechanism:
       "GHRP-6 activates the ghrelin receptor. This pathway influences growth hormone (GH) release and appetite. Increased hunger could affect food intake, but the sleep study did not measure long-term weight changes.",
     sequence: {
@@ -3788,13 +3918,27 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "Never approved in any jurisdiction. A research tool with a short human-study record in the 1990s, now sold in gray markets.",
+        "GHRP-6 is not an FDA-approved medicine. Two randomized trials have given it with EGF to people with acute stroke. The phase 3 trial missed its primary endpoint. GHRP-6 is also sold in gray markets.",
       source: {
-        label: "Bowers, 2001 (J Clin Endocrinol Metab review)",
-        href: "https://pubmed.ncbi.nlm.nih.gov/11297568/",
+        label: "Hernández-Bernal et al., 2026 (J Clin Neurosci)",
+        href: "https://pubmed.ncbi.nlm.nih.gov/42462342/",
       },
     },
     safety: [
+      {
+        text: "In the phase 3 stroke trial, 30 of 95 people given GHRP-6 with EGF had severe adverse events. The total across both groups was 48 of 188. The odds ratio was 1.92 (95% CI 0.98 to 3.77), so the trial cannot rule out harm. The authors attributed none of the events to treatment.",
+        source: {
+          label: "Hernández-Bernal et al., 2026 (J Clin Neurosci)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42462342/",
+        },
+      },
+      {
+        text: "In the earlier stroke trial, serious adverse events affected 5 of 20 people given GHRP-6 with EGF and 9 of 16 given standard care. The authors attributed two events in one person to treatment. Neither stroke trial was blinded, and neither tested GHRP-6 alone.",
+        source: {
+          label: "Hernández-Bernal et al., 2024 (Front Neurol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/38638315/",
+        },
+      },
       {
         text: "Healthy men had higher overnight GH, ACTH and cortisol after IV GHRP-6 than after placebo. The experiment cannot quantify lasting changes in adrenal function.",
         source: {
@@ -3819,12 +3963,43 @@ export const peptides: Peptide[] = [
     ],
     contraindications: [
       {
-        text: "Who should not use GHRP-6. We found no product label or registered trial that says.",
-        basis: "unresolved",
-        source: "[CITATION NEEDED: a product label or trial record that says who should not use GHRP-6]",
+        text: "Cancer, in a stroke trial of GHRP-6 with EGF.",
+        basis: "trial-exclusion",
+        source: {
+          label: "Hernández-Bernal et al., 2024 (Front Neurol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/38638315/",
+        },
+      },
+      {
+        text: "Pregnancy or the weeks after childbirth, in the same trial.",
+        basis: "trial-exclusion",
+        source: {
+          label: "Hernández-Bernal et al., 2024 (Front Neurol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/38638315/",
+        },
+      },
+      {
+        text: "Seizures or a mental disorder, in the same trial.",
+        basis: "trial-exclusion",
+        source: {
+          label: "Hernández-Bernal et al., 2024 (Front Neurol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/38638315/",
+        },
+      },
+      {
+        text: "Severe high or low blood pressure that did not respond to treatment, in the same trial.",
+        basis: "trial-exclusion",
+        source: {
+          label: "Hernández-Bernal et al., 2024 (Front Neurol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/38638315/",
+        },
       },
     ],
     faqs: [
+      {
+        q: "Does GHRP-6 help after a stroke?",
+        a: "The phase 3 trial does not show that it does. Disability, daily function and survival did not differ from standard care in the full group. A better result in 27 people with severe strokes came from a subgroup, so it needs its own trial. Both stroke trials combined GHRP-6 with EGF.",
+      },
       {
         q: "How does GHRP-6 differ from ipamorelin?",
         a: "GHRP-6 increased cortisol in a human sleep study. The often-cited selectivity comparison with ipamorelin involved pigs. These studies cannot rank safety in people.",
@@ -3836,6 +4011,23 @@ export const peptides: Peptide[] = [
     ],
     tags: ["GH-axis", "secretagogue", "investigational"],
     claims: [
+      // Weak: open-label, and every treated person also received EGF.
+      {
+        text: "In a phase 3 stroke trial of 188 people, GHRP-6 with EGF did not differ from standard care in disability, daily function or survival. The trial missed its primary endpoint.",
+        tier: 2,
+        source: {
+          label: "Hernández-Bernal et al., 2026 (J Clin Neurosci)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42462342/",
+        },
+      },
+      {
+        text: "In an open-label phase 1/2 trial of 36 people with stroke, those given GHRP-6 with EGF had better function at six months than those given standard care. The larger phase 3 trial did not confirm this.",
+        tier: 2,
+        source: {
+          label: "Hernández-Bernal et al., 2024 (Front Neurol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/38638315/",
+        },
+      },
       {
         text: "Raised overnight GH, ACTH and cortisol and increased stage 2 sleep in healthy men (placebo-controlled).",
         tier: 2,
@@ -3861,14 +4053,15 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: HEALTH_REVIEW, id: "glucose-signal", note: "Added the FDA glucose signal and distinguished an overnight hormone study from longer-term metabolic outcomes." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Stated that no product label or registered trial we found says who should not use it. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Added two stroke trials that gave GHRP-6 with EGF, including a phase 3 trial that missed its endpoint." },
     ],
   },
   {
@@ -3892,7 +4085,7 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "Never approved in any jurisdiction. Studied as a diagnostic test of pituitary reserve and as an experimental secretagogue; no therapeutic program reached registration.",
+        "Hexarelin is not an FDA-approved medicine. Researchers studied it as a diagnostic test of pituitary reserve and as an experimental secretagogue.",
       source: {
         label: "Korbonits et al., 1999 (Clin Endocrinol)",
         href: "https://pubmed.ncbi.nlm.nih.gov/10469018/",
@@ -3965,15 +4158,33 @@ export const peptides: Peptide[] = [
           href: "https://pubmed.ncbi.nlm.nih.gov/11322492/",
         },
       },
+      {
+        text: "Over 16 weeks of twice-daily injections in adults, the GH response to hexarelin fell by nearly half. It recovered four weeks after stopping. IGF-1, body fat, lean mass and bone density did not change significantly.",
+        tier: 2,
+        source: {
+          label: "Rahim et al., 1998 (J Clin Endocrinol Metab)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/9589671/",
+        },
+      },
+      // Weak: small, with no control group described.
+      {
+        text: "Eight short children took intranasal hexarelin for up to eight months. Growth velocity rose from 5.3 to 8.3 cm per year. The abstract mentions no control group.",
+        tier: 2,
+        source: {
+          label: "Laron et al., 1995 (Clin Endocrinol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/8548949/",
+        },
+      },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: HEALTH_REVIEW, id: "cardiac-research", note: "Corrected the animal-only description of cardiac research and distinguished short-term physiology from clinical outcomes." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Stated that no product label or registered trial we found says who should not use it. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Added human trials missing from the evidence record. Narrowed the statement about approval outside the US." },
     ],
   },
   {
@@ -4249,14 +4460,32 @@ export const peptides: Peptide[] = [
           href: "https://pubmed.ncbi.nlm.nih.gov/16716248/",
         },
       },
+      {
+        text: "In the first trial in people, 34 people with venous leg ulcers received LL-37 or placebo for four weeks. Healing was faster at the lowest strength and no different from placebo at the highest. The larger trial did not confirm a benefit.",
+        tier: 2,
+        source: {
+          label: "Grönberg et al., 2014 (Wound Repair Regen)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/25041740/",
+        },
+      },
+      // Weak: an engineered bacterium, not the peptide, and a laboratory endpoint.
+      {
+        text: "In a trial of 238 hospital patients with COVID-19, a swallowed bacterium engineered to make LL-37 shortened viral clearance when given early. The study measured viral tests, not recovery, and its report calls it both open-label and placebo-controlled.",
+        tier: 2,
+        source: {
+          label: "Zhao et al., 2023 (J Med Virol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/37605995/",
+        },
+      },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       { date: "2026-10-01", note: "Entry added." }, { date: DEC_REVIEW, id: "december-review", note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register). The later trial attribution in this review was withdrawn on December 20." },
       { date: C1A_REVIEW, id: "trial-attribution", note: "Correction to the December 15 entry. The terminated ILP100-Topical study (NCT05608187) tested a different intervention and does not describe the LL-37 program. Added route-specific safety and nonclinical reproductive findings." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed people that a topical trial and an injection trial excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Added human trials missing from the evidence record." },
     ],
   },
   {
@@ -4309,7 +4538,7 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "The separate RGN-259 trial in neurotrophic keratopathy is complete. Its registry has no posted results.",
+        text: "A separately registered RGN-259 trial in neurotrophic keratopathy is complete. Its registry has no posted results.",
         source: {
           label: "ClinicalTrials.gov – neurotrophic keratopathy",
           href: "https://clinicaltrials.gov/study/NCT05555589",
@@ -4413,9 +4642,18 @@ export const peptides: Peptide[] = [
           href: "https://clinicaltrials.gov/study/NCT03937882",
         },
       },
+      // Weak: labeled phase 3, but with 18 people.
+      {
+        text: "In a phase 3 trial of 18 people with neurotrophic keratopathy, a corneal nerve disease, eye drops led to complete healing at four weeks in 6 of 10 people versus 1 of 8 on placebo. The difference was not statistically significant (P = 0.066).",
+        tier: 2,
+        source: {
+          label: "Sosne et al., 2022 (Int J Mol Sci)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/36613994/",
+        },
+      },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Replaced the “Phase 3 ongoing” claim with ARISE-3’s posted Phase 3 results (no difference from placebo) and noted the completed neurotrophic keratopathy Phase 3 (NCT05555589, no results posted)." },
@@ -4423,6 +4661,7 @@ export const peptides: Peptide[] = [
       { date: HEALTH_REVIEW, id: "iv-volunteers", note: "Added the IV volunteer study and distinguished ARISE-3 enrollment from primary outcome counts." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed people that an injection trial and an eye drop trial excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Added human trials missing from the evidence record." },
     ],
   },
   {
@@ -4804,12 +5043,29 @@ export const peptides: Peptide[] = [
           href: "https://clinicaltrials.gov/study/NCT07531251",
         },
       },
+      {
+        text: "In the phase 2 MMPOWER-2 crossover trial of 30 people with primary mitochondrial myopathy, walking distance did not differ significantly from placebo after four weeks. Participants reported less fatigue, a finding the phase 3 trial did not confirm.",
+        tier: 2,
+        source: {
+          label: "Karaa et al., 2020 (MMPOWER-2)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/32096613/",
+        },
+      },
+      {
+        text: "In 12 people with Leber hereditary optic neuropathy, elamipretide eye drops did not significantly improve visual acuity over 52 weeks. The trial missed its primary efficacy endpoint.",
+        tier: 2,
+        source: {
+          label: "Karanjia et al., 2024 (Ophthalmology)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/37923251/",
+        },
+      },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       { date: "2026-12-24", id: "approval-basis", note: "Entry added. Checked the Forzinity label, five trial reports and two registrations. Separated the approval, which rests on an open-label extension, from the randomized results. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Added human trials missing from the evidence record." },
     ],
   },
   // Humanin: thin evidence. The Tier 2 claims measured natural humanin levels in
@@ -4921,7 +5177,7 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "Humanin improved cognition in aged mice. In separate human cohorts, a genetic variant linked to lower humanin levels tracked with faster cognitive aging.",
+        text: "The analog HNG improved some measures of memory in aged mice. In separate human cohorts, a genetic variant linked to lower humanin levels tracked with faster cognitive aging.",
         tier: 3,
         source: {
           label: "Yen et al., 2018 (Sci Rep)",
@@ -4961,11 +5217,12 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       { date: "2026-12-24", id: "human-exposure", note: "Entry added. Checked seven papers and the trial registry. Separated studies of natural humanin levels from experiments that gave humanin or its analog HNG to animals. Signed off by the site editor." },
       { date: "2026-12-25", note: "Stated that no record we found says who should not use it. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Clarified that the mouse memory result came from the analog HNG, not humanin." },
     ],
   },
   // DSIP: thin and dated evidence. The controlled insomnia studies enrolled 16
@@ -5274,7 +5531,7 @@ export const peptides: Peptide[] = [
     ],
     openQuestions: [
       "How does kisspeptin-54 compare directly with the established triggers used in IVF?",
-      "Can any schedule restore regular ovulation without the hormone response fading?",
+      "Can any schedule restore regular ovulation in women without the hormone response fading?",
     ],
     tags: ["reproductive", "investigational"],
     claims: [
@@ -5322,6 +5579,14 @@ export const peptides: Peptide[] = [
         },
       },
       {
+        text: "In a small placebo-controlled study of healthy men, daily eight-hour infusions of kisspeptin-10 still raised LH after 12 days. Continuous infusion for five days did not keep LH or FSH above placebo.",
+        tier: 2,
+        source: {
+          label: "Yeung et al., 2026 (Eur J Endocrinol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42549827/",
+        },
+      },
+      {
         text: "In women with absent periods, LH rose after the first injection. The response was much smaller after two weeks of repeated injections.",
         tier: 2,
         source: {
@@ -5347,12 +5612,29 @@ export const peptides: Peptide[] = [
           href: "https://clinicaltrials.gov/study/NCT07224438",
         },
       },
+      {
+        text: "In a placebo-controlled crossover study, kisspeptin-54 nasal spray raised LH in healthy men and women and in women with absent periods. The study measured hormones, not fertility.",
+        tier: 2,
+        source: {
+          label: "Mills et al., 2025 (EBioMedicine)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/40215751/",
+        },
+      },
+      {
+        text: "In a crossover trial of 95 healthy adults, one kisspeptin-54 infusion did not significantly change anxiety, cortisol, blood pressure or heart rate compared with placebo.",
+        tier: 2,
+        source: {
+          label: "Mills et al., 2025 (J Clin Endocrinol Metab)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/40036336/",
+        },
+      },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       { date: "2026-12-24", id: "trial-endpoints", note: "Entry added. Checked eight papers, one registration and the FDA compounding page. Distinguished kisspeptin-54, used in most trials, from kisspeptin-10, named in the FDA listing. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed the people that trials excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Added human trials missing from the evidence record." },
     ],
   },
 ];

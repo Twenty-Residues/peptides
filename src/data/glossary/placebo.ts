@@ -15,6 +15,6 @@ export const placebo: GlossaryRecord = {
   sources: [
     { label: "Hopewell et al., 2025 (CONSORT explanation)", href: "https://pubmed.ncbi.nlm.nih.gov/40228832/" },
   ],
-  compounds: ["semaglutide", "tirzepatide", "retatrutide", "aod-9604", "tesamorelin", "ipamorelin", "bpc-157", "tb-500", "mots-c", "thymosin-alpha-1", "bremelanotide", "melanotan-ii", "liraglutide", "cagrilintide", "ghrp-6", "hexarelin", "afamelanotide", "ll-37", "thymosin-beta-4", "dihexa", "ss-31", "dsip", "kisspeptin"],
+  compounds: ["semaglutide", "tirzepatide", "retatrutide", "aod-9604", "tesamorelin", "ipamorelin", "bpc-157", "tb-500", "mots-c", "selank", "semax", "thymosin-alpha-1", "bremelanotide", "melanotan-ii", "liraglutide", "cagrilintide", "ghrp-6", "hexarelin", "afamelanotide", "ll-37", "thymosin-beta-4", "dihexa", "ss-31", "dsip", "kisspeptin"],
   related: ["randomized-controlled-trial"],
 };

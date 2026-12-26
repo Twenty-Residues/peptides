@@ -85,7 +85,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "retatrutide",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "TRIUMPH-1 followed adults with obesity and no diabetes for 80 weeks.",
@@ -380,7 +380,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "tesamorelin",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "Two randomized trials studied excess abdominal fat in adults with HIV-associated lipodystrophy.",
@@ -476,7 +476,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "cagrilintide",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "A 26-week study tested cagrilintide alone. REDEFINE 1 also tested it with semaglutide over 68 weeks.",
@@ -719,7 +719,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "ghrp-2",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "Researchers studied growth hormone release in children and compared tests for growth hormone deficiency in adults.",
@@ -761,26 +761,28 @@ export const glances: readonly Glance[] = [
       scope: "US",
       text: "GHRP-2 has no FDA approval. Its use in Japan is diagnostic.",
       support: [
-        { from: "regulatory", sourceId: "ref-bb655751439d2f7e24db", excerpt: "not approved in any form by the FDA or EMA." },
+        { from: "regulatory", sourceId: "ref-bb655751439d2f7e24db", excerpt: "none in any form from the FDA or EMA." },
       ],
     },
   },
   {
     slug: "ghrp-6",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
-      text: "Researchers studied sleep in healthy men and growth hormone responses in children of short stature.",
+      text: "Two trials gave GHRP-6 with EGF after stroke. Smaller studies measured sleep in healthy men and hormone responses in children.",
       support: [
+        { from: "claim", sourceId: "ref-3f6fcbc016ac5309f5de", excerpt: "In a phase 3 stroke trial of 188 people" },
+        { from: "claim", sourceId: "ref-8797347294c6e1c219f2", excerpt: "In an open-label phase 1/2 trial of 36 people with stroke" },
         { from: "claim", sourceId: "ref-3abecc41751c22a1afde", excerpt: "Raised overnight GH, ACTH and cortisol and increased stage 2 sleep in healthy men (placebo-controlled)." },
         { from: "safety", sourceId: "ref-c0d20aaaf38d403cf5c8", excerpt: "Of 13 children of short stature, seven took part in a comparison of oral GHRP-6 with IV" },
       ],
     },
     trial: {
       state: "reported",
-      text: "Compared with placebo, GHRP-6 increased stage 2 sleep and overnight levels of growth hormone, ACTH and cortisol.",
+      text: "In a phase 3 stroke trial, GHRP-6 with EGF did not improve disability or survival over standard care.",
       support: [
-        { from: "claim", sourceId: "ref-3abecc41751c22a1afde", excerpt: "Raised overnight GH, ACTH and cortisol and increased stage 2 sleep in healthy men (placebo-controlled)." },
+        { from: "claim", sourceId: "ref-3f6fcbc016ac5309f5de", excerpt: "did not differ from standard care in disability, daily function or survival" },
       ],
     },
     longTerm: {
@@ -808,7 +810,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "hexarelin",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "One study measured cardiac output during bypass surgery. Another tracked growth hormone over one day in healthy men.",
@@ -1067,7 +1069,7 @@ export const glances: readonly Glance[] = [
   {
     slug: "selank",
     searchCue: "Active comparator",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "Researchers compared Selank with medazepam in 62 patients with anxiety symptoms.",
@@ -1106,7 +1108,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "semax",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "A rehabilitation study followed 110 people after ischemic stroke. Researchers measured blood BDNF levels and daily function.",
@@ -1146,7 +1148,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "thymosin-alpha-1",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "The phase 3 TESTS trial studied adults with sepsis. Separate studies examined chronic viral hepatitis.",
@@ -1203,7 +1205,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "melanotan-ii",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "A crossover study examined erections and sexual desire in ten men with erectile dysfunction.",
@@ -1244,7 +1246,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "ll-37",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "Researchers studied topical LL-37 alongside compression for venous leg ulcers. A separate study tested cream on diabetic foot ulcers.",
@@ -1285,7 +1287,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "thymosin-beta-4",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "Researchers studied eye drops in people with dry eye and IV exposure in volunteers. TB-500 is a fragment of the full peptide.",
@@ -1326,7 +1328,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "ss-31",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "Trials enrolled people with Barth syndrome, mitochondrial myopathy, dry macular degeneration and heart failure.",
@@ -1375,7 +1377,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "humanin",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "observational",
       text: "Researchers measured natural humanin in people. No study cited here gave them the peptide.",
@@ -1457,7 +1459,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "kisspeptin",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "Small trials enrolled women having IVF, women with absent periods and adults with low sexual desire.",

@@ -15,6 +15,6 @@ export const efficacy: GlossaryRecord = {
   sources: [
     { label: "Salahudeen and Nishtala, 2017 (pharmacodynamics overview)", href: "https://pubmed.ncbi.nlm.nih.gov/28344466/" },
   ],
-  compounds: ["selank", "ll-37"],
+  compounds: ["selank", "ll-37", "ss-31"],
   related: ["potency", "agonist"],
 };

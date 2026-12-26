@@ -58,8 +58,8 @@ test("ETASS drops out of comparison sorting without moving TESTS or its correcti
   const row = compareRow(p);
   assert.ok(row.state === "current");
   assert.equal(row.floor, 1);
-  assert.equal(row.humanClaims, 2);
-  assert.equal(snapshot(p).humanClaims, 3);
+  assert.equal(row.humanClaims, 7);
+  assert.equal(snapshot(p).humanClaims, 8);
   assert.match(row.trial.text, /no clear survival benefit/);
   const refs = monographReferences(p);
   assert.match(refs[row.notices[0].citations[0] - 1].href, /PMC12123687/);
