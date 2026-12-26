@@ -15,6 +15,6 @@ export const clearance: GlossaryRecord = {
   sources: [
     { label: "Toutain and Bousquet-Mélou, 2004 (plasma clearance)", href: "https://pubmed.ncbi.nlm.nih.gov/15601437/" },
   ],
-  compounds: ["cjc-1295"],
+  compounds: ["cjc-1295", "ll-37"],
   related: ["half-life", "pharmacokinetics"],
 };

@@ -666,6 +666,13 @@ export const peptides: Peptide[] = [
           href: "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss",
         },
       },
+      {
+        text: "In TRIUMPH-2, low blood pressure was reported in 14 of 284 people on 9 mg and 18 of 286 on 12 mg, versus 1 of 287 on placebo. Abnormal skin sensations affected 16, 21 and 2 people in the same groups. Between 4% and 12% of people in the retatrutide groups stopped because of adverse events or death, versus 5% on placebo.",
+        source: {
+          label: "Bellido et al., 2026 (Lancet, TRIUMPH-2)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42810372/",
+        },
+      },
     ],
     contraindications: [
       {
@@ -796,6 +803,22 @@ export const peptides: Peptide[] = [
         source: {
           label: "FDA – Unapproved GLP-1 drugs and weight loss",
           href: "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss",
+        },
+      },
+      {
+        text: "In 1,152 adults with type 2 diabetes and a body-mass index of 27 or higher, mean weight loss at 80 weeks was 11.9% to 18.8% across doses versus 5.1% on placebo (treatment-regimen estimand, TRIUMPH-2, Phase 3).",
+        tier: 1,
+        source: {
+          label: "Bellido et al., 2026 (Lancet, TRIUMPH-2)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42810372/",
+        },
+      },
+      {
+        text: "In 537 adults with type 2 diabetes managed by diet and exercise, HbA1c fell by 1.69 to 1.94 percentage points across doses versus 0.81 on placebo at 40 weeks (treatment-regimen estimand, TRANSCEND-T2D-1, Phase 3).",
+        tier: 1,
+        source: {
+          label: "Bajaj et al., 2026 (Lancet, TRANSCEND-T2D-1)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42250575/",
         },
       },
     ],
@@ -1051,6 +1074,30 @@ export const peptides: Peptide[] = [
         source: {
           label: "FDA label – Egrifta SV, 2024 (accessdata)",
           href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/022505s018lbl.pdf",
+        },
+      },
+      {
+        text: "In 61 people with HIV and fatty liver disease, tesamorelin lowered liver fat by 4.1 percentage points more than placebo over 12 months. The study did not establish an effect on liver scarring.",
+        tier: 2,
+        source: {
+          label: "Stanley et al., 2019 (Lancet HIV)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/31611038/",
+        },
+      },
+      {
+        text: "In a 12-week placebo-controlled trial of 53 people with type 2 diabetes, tesamorelin did not significantly change insulin response or glucose control.",
+        tier: 2,
+        source: {
+          label: "Clemmons et al., 2017 (PLoS One)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/28617838/",
+        },
+      },
+      {
+        text: "In a six-month open-label trial of 73 people with HIV and cognitive impairment, tesamorelin did not improve cognitive performance over standard care.",
+        tier: 2,
+        source: {
+          label: "Ellis et al., 2025 (J Infect Dis)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/39813152/",
         },
       },
     ],
@@ -2406,6 +2453,14 @@ export const peptides: Peptide[] = [
           href: "https://selank.ru/o-selanke/instruktsiya/",
         },
       },
+      {
+        text: "In a Russian study of anxiety disorders, 40 people who took Selank with the tranquilizer phenazepam had fewer side effects than 30 who took phenazepam alone. The abstract mentions no placebo group.",
+        tier: 4,
+        source: {
+          label: "Medvedev et al., 2015 (Zh Nevrol Psikhiatr)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/26356395/",
+        },
+      },
     ],
     updated: "2026-12-25",
     reviewed: "2026-12-25",
@@ -2580,6 +2635,14 @@ export const peptides: Peptide[] = [
           href: "https://semax.ru/upload/iblock/fcd/fcd41345266f1ee84ac10364c17c904e.pdf",
         },
       },
+      {
+        text: "In a 1997 study, 30 people with acute ischemic stroke received Semax and 80 similar patients had usual care. Researchers reported faster neurological recovery with Semax. The abstract mentions no random assignment or placebo.",
+        tier: 4,
+        source: {
+          label: "Gusev et al., 1997 (Zh Nevrol Psikhiatr)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/11517472/",
+        },
+      },
     ],
     updated: "2026-12-25",
     reviewed: "2026-12-25",
@@ -2739,6 +2802,48 @@ export const peptides: Peptide[] = [
         source: {
           label: "Naylor, 1999 (Expert Opin Investig Drugs)",
           href: "https://pubmed.ncbi.nlm.nih.gov/15992078/",
+        },
+      },
+      {
+        text: "In a double-blind trial of 508 people with predicted severe necrotizing pancreatitis, infected necrosis developed in 15.7% with thymosin alpha-1 versus 18.1% with placebo. The difference was not statistically significant.",
+        tier: 2,
+        source: {
+          label: "Ke et al., 2022 (Intensive Care Med)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/35713670/",
+        },
+      },
+      {
+        text: "In a phase 3 placebo-controlled trial of 97 people with chronic hepatitis B, 14% had a complete response with thymosin alpha-1 versus 4% with placebo. The difference was not statistically significant (P = 0.084).",
+        tier: 1,
+        source: {
+          label: "Mutchnick et al., 1999 (J Viral Hepat)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/10607256/",
+        },
+      },
+      {
+        text: "In 488 people with metastatic melanoma, median survival was 9.4 months with thymosin alpha-1 plus other treatment versus 6.6 months in the control group. The difference was not statistically significant (P = 0.08).",
+        tier: 2,
+        source: {
+          label: "Maio et al., 2010 (J Clin Oncol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/20194853/",
+        },
+      },
+      // Weak: open-label, and the result depended on the analysis.
+      {
+        text: "In an open-label trial of 120 people with liver failure from hepatitis B, 75.0% were alive without a transplant at 90 days with thymosin alpha-1 versus 53.4% with standard care. A second survival analysis found no significant difference.",
+        tier: 2,
+        source: {
+          label: "Chen et al., 2022 (Hepatol Int)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/35616850/",
+        },
+      },
+      // Weak: labeled phase 3, but with eight deaths.
+      {
+        text: "In a placebo-controlled trial of 105 people with COVID-19, researchers reported a lower death rate with thymosin alpha-1. Eight people died in total, too few to settle the question.",
+        tier: 2,
+        source: {
+          label: "Shetty et al., 2022 (Indian J Crit Care Med)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/36042753/",
         },
       },
     ],
@@ -3504,6 +3609,14 @@ export const peptides: Peptide[] = [
           href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74b84f50-f8c6-43f9-97a0-5e3f83b4990e",
         },
       },
+      {
+        text: "In 1,206 adults with type 2 diabetes, cagrilintide with semaglutide produced 13.7% mean weight loss versus 3.4% on placebo at 68 weeks (REDEFINE 2, Phase 3). The trial did not test cagrilintide alone.",
+        tier: 2,
+        source: {
+          label: "Davies et al., 2025 (NEJM, REDEFINE 2)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/40544432/",
+        },
+      },
     ],
     updated: "2026-12-25",
     reviewed: "2026-12-25",
@@ -3755,6 +3868,15 @@ export const peptides: Peptide[] = [
         source: {
           label: "Kinoshita et al., 2013 (Endocr J)",
           href: "https://pubmed.ncbi.nlm.nih.gov/23079545/",
+        },
+      },
+      // Weak: small, with no control group described.
+      {
+        text: "Ten children with GH deficiency took oral GHRP-2 for 12 months. Seven reported more appetite in the first six months, but body-mass index did not change significantly. The abstract mentions no control group.",
+        tier: 2,
+        source: {
+          label: "Mericq et al., 2003 (J Pediatr Endocrinol Metab)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/14513874/",
         },
       },
     ],
@@ -4025,6 +4147,23 @@ export const peptides: Peptide[] = [
         source: {
           label: "Torsello et al., 2001 (Endocrine)",
           href: "https://pubmed.ncbi.nlm.nih.gov/11322492/",
+        },
+      },
+      {
+        text: "Over 16 weeks of twice-daily injections in adults, the GH response to hexarelin fell by nearly half. It recovered four weeks after stopping. IGF-1, body fat, lean mass and bone density did not change significantly.",
+        tier: 2,
+        source: {
+          label: "Rahim et al., 1998 (J Clin Endocrinol Metab)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/9589671/",
+        },
+      },
+      // Weak: small, with no control group described.
+      {
+        text: "Eight short children took intranasal hexarelin for up to eight months. Growth velocity rose from 5.3 to 8.3 cm per year. The abstract mentions no control group.",
+        tier: 2,
+        source: {
+          label: "Laron et al., 1995 (Clin Endocrinol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/8548949/",
         },
       },
     ],
@@ -4311,6 +4450,23 @@ export const peptides: Peptide[] = [
           href: "https://pubmed.ncbi.nlm.nih.gov/16716248/",
         },
       },
+      {
+        text: "In the first trial in people, 34 people with venous leg ulcers received LL-37 or placebo for four weeks. Healing was faster at the lowest strength and no different from placebo at the highest. The larger trial did not confirm a benefit.",
+        tier: 2,
+        source: {
+          label: "Grönberg et al., 2014 (Wound Repair Regen)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/25041740/",
+        },
+      },
+      // Weak: an engineered bacterium, not the peptide, and a laboratory endpoint.
+      {
+        text: "In a trial of 238 hospital patients with COVID-19, a swallowed bacterium engineered to make LL-37 shortened viral clearance when given early. The study measured viral tests, not recovery, and its report calls it both open-label and placebo-controlled.",
+        tier: 2,
+        source: {
+          label: "Zhao et al., 2023 (J Med Virol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/37605995/",
+        },
+      },
     ],
     updated: "2026-12-25",
     reviewed: "2026-12-25",
@@ -4371,7 +4527,7 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "The separate RGN-259 trial in neurotrophic keratopathy is complete. Its registry has no posted results.",
+        text: "A separately registered RGN-259 trial in neurotrophic keratopathy is complete. Its registry has no posted results.",
         source: {
           label: "ClinicalTrials.gov – neurotrophic keratopathy",
           href: "https://clinicaltrials.gov/study/NCT05555589",
@@ -4473,6 +4629,15 @@ export const peptides: Peptide[] = [
         source: {
           label: "ClinicalTrials.gov – ARISE-3 (NCT03937882), posted results",
           href: "https://clinicaltrials.gov/study/NCT03937882",
+        },
+      },
+      // Weak: labeled phase 3, but with 18 people.
+      {
+        text: "In a phase 3 trial of 18 people with neurotrophic keratopathy, a corneal nerve disease, eye drops led to complete healing at four weeks in 6 of 10 people versus 1 of 8 on placebo. The difference was not statistically significant (P = 0.066).",
+        tier: 2,
+        source: {
+          label: "Sosne et al., 2022 (Int J Mol Sci)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/36613994/",
         },
       },
     ],
@@ -4864,6 +5029,22 @@ export const peptides: Peptide[] = [
         source: {
           label: "ClinicalTrials.gov – 4TAZPower (NCT07531251)",
           href: "https://clinicaltrials.gov/study/NCT07531251",
+        },
+      },
+      {
+        text: "In the phase 2 MMPOWER-2 crossover trial of 30 people with primary mitochondrial myopathy, walking distance did not differ significantly from placebo after four weeks. Participants reported less fatigue, a finding the phase 3 trial did not confirm.",
+        tier: 2,
+        source: {
+          label: "Karaa et al., 2020 (MMPOWER-2)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/32096613/",
+        },
+      },
+      {
+        text: "In 12 people with Leber hereditary optic neuropathy, elamipretide eye drops did not significantly improve visual acuity over 52 weeks. The trial missed its primary efficacy endpoint.",
+        tier: 2,
+        source: {
+          label: "Karanjia et al., 2024 (Ophthalmology)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/37923251/",
         },
       },
     ],
@@ -5415,6 +5596,22 @@ export const peptides: Peptide[] = [
         source: {
           label: "ClinicalTrials.gov – Kisspeptin in hypothalamic amenorrhea (NCT07224438)",
           href: "https://clinicaltrials.gov/study/NCT07224438",
+        },
+      },
+      {
+        text: "In a placebo-controlled crossover study, kisspeptin-54 nasal spray raised LH in healthy men and women and in women with absent periods. The study measured hormones, not fertility.",
+        tier: 2,
+        source: {
+          label: "Mills et al., 2025 (EBioMedicine)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/40215751/",
+        },
+      },
+      {
+        text: "In a crossover trial of 95 healthy adults, one kisspeptin-54 infusion did not significantly change anxiety, cortisol, blood pressure or heart rate compared with placebo.",
+        tier: 2,
+        source: {
+          label: "Mills et al., 2025 (J Clin Endocrinol Metab)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/40036336/",
         },
       },
     ],

@@ -15,6 +15,6 @@ export const doubleBlind: GlossaryRecord = {
   sources: [
     { label: "Hopewell et al., 2025 (CONSORT explanation)", href: "https://pubmed.ncbi.nlm.nih.gov/40228832/" },
   ],
-  compounds: ["ll-37", "dsip"],
+  compounds: ["thymosin-alpha-1", "ll-37", "dsip"],
   related: ["placebo", "randomized-controlled-trial"],
 };
