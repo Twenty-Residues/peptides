@@ -156,7 +156,7 @@ const authored: (Pair & Record<Field, Passage>)[] = [
   },
   {
     pair: ["tirzepatide", "liraglutide"],
-    updated: "2026-12-20",
+    updated: "2026-12-26",
     hook: [cite("Diabetes status changes which outcome a trial can answer.", "35658024", "27295427")],
     summary: [
       cite("Tirzepatide’s SURMOUNT-1 excluded people with diabetes and focused on weight change.", "35658024"),

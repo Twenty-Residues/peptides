@@ -1288,6 +1288,7 @@ export const peptides: Peptide[] = [
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed. Signed off by the site editor." },
       { date: "2026-12-26", note: "Added human trials missing from the evidence record." },
+      { date: "2026-12-26", note: "Added human studies missing from the evidence record." },
     ],
   },
   {
@@ -1771,8 +1772,8 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       ...VERIFIED_LOG,
       { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) or EU authorization (EMA register); added the registered rotator-cuff Phase 1 trial. No new published human trial." },
@@ -1781,6 +1782,7 @@ export const peptides: Peptide[] = [
       { date: "2026-12-24", note: "Replaced a mislabeled citation for animal healing. A systematic review now supports the muscle and tendon claim, and a rat study supports a separate stomach ulcer claim." },
       { date: "2026-12-24", note: "Added a rat tendon study that tested BPC-157 alone and with TB-500, and a completed gummies study with no posted results. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed people that two registered studies excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Added human studies missing from the evidence record." },
     ],
   },
   {
@@ -2084,13 +2086,14 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Re-checked: no US approval (Drugs@FDA) and no EU authorization (EMA register); no new published human trial since the last review." },
       { date: C1A_REVIEW, id: "skin-density", note: "Removed a skin density claim tied to a moisturizer registry that did not identify GHK-Cu. Separated measured outcomes from satisfaction after laser resurfacing." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed people that a trial of a skin gel excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Added human studies missing from the evidence record." },
     ],
   },
   {
@@ -3531,6 +3534,7 @@ export const peptides: Peptide[] = [
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed people that the vitiligo trial excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
       { date: "2026-12-26", note: "Narrowed the approval statement to what its source supports." },
+      { date: "2026-12-26", note: "Added human studies missing from the evidence record." },
     ],
   },
   // ── Added 2026-10-01: a deliberate widening, one batch per browse gap ──
@@ -4187,14 +4191,15 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Re-checked: Geref remains listed as discontinued in Drugs@FDA; no other approved product." },
       { date: HEALTH_REVIEW, id: "adult-study", note: "Corrected the withdrawal timeline and added older adult GHRH research and medication effects on testing." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed the contraindications in the Irish product document for Geref 50, a diagnostic sermorelin injection. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Added human studies missing from the evidence record." },
     ],
   },
   {
@@ -4337,6 +4342,7 @@ export const peptides: Peptide[] = [
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed the contraindication in the Japanese insert for a diagnostic GHRP-2 injection, and the deaths FDA cites in critically ill participants. No claim, tier or figure changed. Signed off by the site editor." },
       { date: "2026-12-26", note: "Added human trials missing from the evidence record. Narrowed the statement about approval outside the US." },
+      { date: "2026-12-26", note: "Added human studies missing from the evidence record." },
     ],
   },
   {
