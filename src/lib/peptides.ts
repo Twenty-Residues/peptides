@@ -323,6 +323,13 @@ export const peptides: Peptide[] = [
           href: "https://pubmed.ncbi.nlm.nih.gov/39511836/",
         },
       },
+      {
+        text: "In a 68-week trial of 201 adolescents, 4% of the semaglutide group had gallstones versus none on placebo. Digestive side effects affected 62% versus 42%.",
+        source: {
+          label: "Weghuber et al., 2022 (NEJM, adolescents)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/36322838/",
+        },
+      },
     ],
     contraindications: [
       {
@@ -406,6 +413,88 @@ export const peptides: Peptide[] = [
         source: {
           label: "FDA label – Ozempic tablets, 2026 (accessdata)",
           href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/213051s032s035lbl.pdf",
+        },
+      },
+      {
+        text: "In the evoke and evoke+ trials, 3,808 people with early Alzheimer’s disease took oral semaglutide or placebo. Cognitive and functional decline did not differ significantly at two years, and both trials were stopped.",
+        tier: 1,
+        source: {
+          label: "Cummings et al., 2026 (Lancet, evoke and evoke+)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/41865758/",
+        },
+      },
+      // Weak: open-label.
+      {
+        text: "In 751 adults with obesity and no diabetes, mean weight loss at 72 weeks was 13.7% with semaglutide versus 20.2% with tirzepatide. Participants and investigators knew the treatment (SURMOUNT-5).",
+        tier: 2,
+        source: {
+          label: "Aronne et al., 2025 (NEJM, SURMOUNT-5)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/40353578/",
+        },
+      },
+      // Weak: open-label.
+      {
+        text: "In 338 adults without diabetes, mean weight loss at 68 weeks was 15.8% with semaglutide versus 6.4% with liraglutide. That comparison was open-label (STEP 8).",
+        tier: 2,
+        source: {
+          label: "Rubino et al., 2022 · STEP 8",
+          href: "https://pubmed.ncbi.nlm.nih.gov/35015037/",
+        },
+      },
+      {
+        text: "In 3,533 adults with type 2 diabetes and chronic kidney disease, major kidney events or cardiovascular death occurred in 331 people with semaglutide versus 410 with placebo (FLOW).",
+        tier: 1,
+        source: {
+          label: "Perkovic et al., 2024 (NEJM, FLOW)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/38785209/",
+        },
+      },
+      {
+        text: "In 9,650 adults with type 2 diabetes and cardiovascular or kidney disease, major cardiovascular events occurred in 12.0% with oral semaglutide versus 13.8% with placebo. Major kidney events did not differ significantly (SOUL).",
+        tier: 1,
+        source: {
+          label: "McGuire et al., 2025 (NEJM, SOUL)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/40162642/",
+        },
+      },
+      {
+        text: "In a planned analysis of 800 people with MASH and liver fibrosis, liver inflammation resolved in 62.9% with semaglutide versus 34.3% with placebo at 72 weeks. Fibrosis improved in 36.8% versus 22.4% (ESSENCE).",
+        tier: 1,
+        source: {
+          label: "Sanyal et al., 2025 (NEJM, ESSENCE)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/40305708/",
+        },
+      },
+      {
+        text: "In 529 people with obesity and heart failure with preserved ejection fraction, symptom scores improved by 7.8 points more than placebo on a 100-point scale at one year (STEP-HFpEF).",
+        tier: 1,
+        source: {
+          label: "Kosiborod et al., 2023 (NEJM, STEP-HFpEF)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/37622681/",
+        },
+      },
+      {
+        text: "In 407 people with obesity and knee osteoarthritis, pain fell by 41.7 points with semaglutide versus 27.5 with placebo on a 100-point scale at 68 weeks.",
+        tier: 1,
+        source: {
+          label: "Bliddal et al., 2024 (NEJM, knee osteoarthritis)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/39476339/",
+        },
+      },
+      {
+        text: "In 201 adolescents, body-mass index fell 16.1% with semaglutide and rose 0.6% with placebo over 68 weeks (STEP TEENS).",
+        tier: 1,
+        source: {
+          label: "Weghuber et al., 2022 (NEJM, adolescents)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/36322838/",
+        },
+      },
+      {
+        text: "In a single-center trial of 108 people with alcohol use disorder and obesity, heavy drinking days fell by 13.7 percentage points more with semaglutide than with placebo over 26 weeks. Everyone also received therapy.",
+        tier: 2,
+        source: {
+          label: "Klausen et al., 2026 (Lancet, alcohol use disorder)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42070571/",
         },
       },
     ],
@@ -510,6 +599,13 @@ export const peptides: Peptide[] = [
           href: "https://pubmed.ncbi.nlm.nih.gov/40614622/",
         },
       },
+      {
+        text: "In the SUMMIT heart failure trial, cardiovascular deaths numbered 8 with tirzepatide and 5 with placebo. That difference was too uncertain to show harm or rule it out.",
+        source: {
+          label: "Packer et al., 2025 (NEJM, SUMMIT)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/39555826/",
+        },
+      },
     ],
     contraindications: [
       {
@@ -585,6 +681,63 @@ export const peptides: Peptide[] = [
         source: {
           label: "FDA label – Mounjaro, 2026 (accessdata)",
           href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215866s044s045lbl.pdf",
+        },
+      },
+      // Weak: open-label.
+      {
+        text: "In 751 adults with obesity and no diabetes, mean weight loss at 72 weeks was 20.2% with tirzepatide versus 13.7% with semaglutide. Participants and investigators knew the treatment (SURMOUNT-5).",
+        tier: 2,
+        source: {
+          label: "Aronne et al., 2025 (NEJM, SURMOUNT-5)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/40353578/",
+        },
+      },
+      {
+        text: "In 13,165 adults with type 2 diabetes and cardiovascular disease, major cardiovascular events occurred in 12.2% with tirzepatide versus 13.1% with dulaglutide. Tirzepatide was no worse, but it was not shown to be better (SURPASS-CVOT).",
+        tier: 1,
+        source: {
+          label: "Nicholls et al., 2025 (NEJM, SURPASS-CVOT)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/41406444/",
+        },
+      },
+      {
+        text: "In adults with type 2 diabetes and obesity or overweight, mean weight loss at 72 weeks was 12.8% to 14.7% with tirzepatide versus 3.2% with placebo (SURMOUNT-2).",
+        tier: 1,
+        source: {
+          label: "Garvey et al., 2023 (Lancet, SURMOUNT-2)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/37385275/",
+        },
+      },
+      {
+        text: "In two 52-week trials of adults with obesity and sleep apnea, breathing interruptions fell by 20.0 and 23.8 more per hour than with placebo (SURMOUNT-OSA).",
+        tier: 1,
+        source: {
+          label: "Malhotra et al., 2024 (NEJM, SURMOUNT-OSA)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/38912654/",
+        },
+      },
+      {
+        text: "In 1,032 adults with obesity and prediabetes, 1.3% developed type 2 diabetes with tirzepatide versus 13.3% with placebo over 176 weeks. Seventeen weeks after stopping, the figures were 2.4% and 13.7%.",
+        tier: 1,
+        source: {
+          label: "Jastreboff et al., 2025 (NEJM, diabetes prevention)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/39536238/",
+        },
+      },
+      {
+        text: "In 731 people with obesity and heart failure with preserved ejection fraction, cardiovascular death or worsening heart failure occurred in 9.9% with tirzepatide versus 15.3% with placebo. The gap came from worsening heart failure, not deaths (SUMMIT).",
+        tier: 1,
+        source: {
+          label: "Packer et al., 2025 (NEJM, SUMMIT)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/39555826/",
+        },
+      },
+      {
+        text: "In a phase 2 trial of 190 people with MASH and liver fibrosis, liver inflammation resolved in 44% to 62% with tirzepatide versus 10% with placebo at 52 weeks.",
+        tier: 2,
+        source: {
+          label: "Loomba et al., 2024 (NEJM, SYNERGY-NASH)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/38856224/",
         },
       },
     ],
@@ -2850,6 +3003,39 @@ export const peptides: Peptide[] = [
           href: "https://pubmed.ncbi.nlm.nih.gov/36042753/",
         },
       },
+      {
+        text: "In 552 people whose hepatitis C had not responded to earlier treatment, adding thymosin alpha-1 cleared the virus in 12.7% versus 10.5% with placebo. The difference was not statistically significant.",
+        tier: 2,
+        source: {
+          label: "Ciancio et al., 2012 (J Viral Hepat)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/22233415/",
+        },
+      },
+      {
+        text: "In a placebo-controlled trial of 98 people with chronic hepatitis B, adding thymosin alpha-1 to interferon did not significantly improve the main viral marker (P = 0.067).",
+        tier: 2,
+        source: {
+          label: "Lim et al., 2006 (Antivir Ther)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/16640105/",
+        },
+      },
+      {
+        text: "In an open-label trial of 49 people in the hospital with COVID-19, recovery did not differ significantly between thymosin alpha-1 and standard care.",
+        tier: 2,
+        source: {
+          label: "Shehadeh et al., 2023 (J Infect Dis)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/36056913/",
+        },
+      },
+      // Weak: matched controls, not randomized.
+      {
+        text: "In 69 people having chemoradiation for lung cancer, moderate or worse lung inflammation occurred in 36.2% with thymosin alpha-1 versus 53.6% of matched patients. The groups were not randomized.",
+        tier: 2,
+        source: {
+          label: "Liu et al., 2022 (radiation pneumonitis)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/35870709/",
+        },
+      },
     ],
     updated: "2026-12-26",
     reviewed: "2026-12-26",
@@ -3387,6 +3573,13 @@ export const peptides: Peptide[] = [
           href: "https://pubmed.ncbi.nlm.nih.gov/27295427/",
         },
       },
+      {
+        text: "In 300 people recently in the hospital for heart failure with a weak heart muscle, liraglutide did not improve stability. Deaths and return hospital stays for heart failure did not differ significantly from placebo.",
+        source: {
+          label: "Margulies et al., 2016 (JAMA)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/27483064/",
+        },
+      },
     ],
     contraindications: [
       {
@@ -3453,6 +3646,48 @@ export const peptides: Peptide[] = [
         source: {
           label: "US label – Victoza (DailyMed)",
           href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4",
+        },
+      },
+      // Weak: open-label.
+      {
+        text: "In 338 adults without diabetes, mean weight loss at 68 weeks was 6.4% with liraglutide versus 15.8% with semaglutide. That comparison was open-label (STEP 8).",
+        tier: 2,
+        source: {
+          label: "Rubino et al., 2022 · STEP 8",
+          href: "https://pubmed.ncbi.nlm.nih.gov/35015037/",
+        },
+      },
+      {
+        text: "In 251 adolescents with obesity, body-mass index fell 4.6 percentage points more with liraglutide than with placebo over 56 weeks. It rose faster after stopping than in the placebo group.",
+        tier: 1,
+        source: {
+          label: "Kelly et al., 2020 (NEJM, adolescents)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/32233338/",
+        },
+      },
+      {
+        text: "In 82 children aged 6 to 11 with obesity, body-mass index fell 5.8% with liraglutide and rose 1.6% with placebo over 56 weeks.",
+        tier: 1,
+        source: {
+          label: "Fox et al., 2025 (NEJM, children)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/39258838/",
+        },
+      },
+      {
+        text: "In a phase 2b trial of 204 people with Alzheimer’s disease, liraglutide did not significantly change brain glucose use, the primary outcome, compared with placebo.",
+        tier: 2,
+        source: {
+          label: "Edison et al., 2026 (Nat Med, ELAD)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/41326666/",
+        },
+      },
+      // Weak: open-label.
+      {
+        text: "In an open-label trial of 636 people with type 2 diabetes and a minor stroke or warning stroke, another stroke occurred within 90 days in 7.9% with liraglutide versus 13.8% with standard care.",
+        tier: 2,
+        source: {
+          label: "Zhu et al., 2026 (JAMA Intern Med, LAMP)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/41182740/",
         },
       },
     ],
@@ -3562,6 +3797,20 @@ export const peptides: Peptide[] = [
         source: {
           label: "ClinicalTrials.gov – NCT06207877",
           href: "https://clinicaltrials.gov/study/NCT06207877",
+        },
+      },
+      {
+        text: "In 105 healthy adults, cagrilintide alone did not meaningfully prolong the QT interval, a measure of heart rhythm risk.",
+        source: {
+          label: "Gabe et al., 2024 (heart rhythm study)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/39279639/",
+        },
+      },
+      {
+        text: "After one dose, cagrilintide blood levels were similar in people with normal and reduced kidney or liver function. Only five people had severe kidney impairment and four had severe liver impairment.",
+        source: {
+          label: "Nielsen et al., 2026 (Clin Pharmacokinet)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42228334/",
         },
       },
     ],
@@ -3674,6 +3923,22 @@ export const peptides: Peptide[] = [
         source: {
           label: "Davies et al., 2025 (NEJM, REDEFINE 2)",
           href: "https://pubmed.ncbi.nlm.nih.gov/40544432/",
+        },
+      },
+      {
+        text: "In 2,713 adults with type 2 diabetes, HbA1c fell by 1.91 percentage points with cagrilintide plus semaglutide versus 1.75 with semaglutide alone at 68 weeks (REIMAGINE 2, Phase 3, assuming continued treatment).",
+        tier: 2,
+        source: {
+          label: "Buse et al., 2026 (Lancet Diabetes Endocrinol, REIMAGINE 2)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42251859/",
+        },
+      },
+      {
+        text: "In 331 adults in Japan and Taiwan, mean weight loss at 68 weeks was 18.4% with cagrilintide plus semaglutide versus 11.9% with semaglutide alone (REDEFINE 5, Phase 3, assuming continued treatment).",
+        tier: 2,
+        source: {
+          label: "Yamauchi et al., 2026 (Lancet Diabetes Endocrinol, REDEFINE 5)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42009015/",
         },
       },
     ],
@@ -5785,6 +6050,38 @@ export const peptides: Peptide[] = [
         source: {
           label: "Mills et al., 2025 (J Clin Endocrinol Metab)",
           href: "https://pubmed.ncbi.nlm.nih.gov/40036336/",
+        },
+      },
+      {
+        text: "In 53 women having IVF, one injection of kisspeptin-54 prompted egg maturation, and 23% had a clinical pregnancy. There was no comparison group.",
+        tier: 2,
+        source: {
+          label: "Jayasena et al., 2014 (J Clin Invest)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/25036713/",
+        },
+      },
+      {
+        text: "In a small pilot study of women with polycystic ovary syndrome, kisspeptin-54 raised LH slightly and two women ovulated. The others had little or no lasting follicle response.",
+        tier: 2,
+        source: {
+          label: "Romero-Ruiz et al., 2019 (Hum Reprod)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/31820802/",
+        },
+      },
+      {
+        text: "In 27 healthy men, one kisspeptin infusion did not change appetite or brain responses to food images compared with placebo.",
+        tier: 2,
+        source: {
+          label: "Yang et al., 2021 (J Clin Endocrinol Metab)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/33075807/",
+        },
+      },
+      {
+        text: "In 15 healthy men, kisspeptin increased insulin release after intravenous glucose. It did not change appetite or food intake.",
+        tier: 2,
+        source: {
+          label: "Izzi-Engbeaya et al., 2018 (Diabetes Obes Metab)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/29974637/",
         },
       },
     ],
