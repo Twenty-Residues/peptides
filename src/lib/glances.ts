@@ -947,10 +947,11 @@ export const glances: readonly Glance[] = [
     reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
-      text: "Thirteen people finished a skin study after laser resurfacing. A separate trial examines wound closure with GHK-Cu gel.",
+      text: "Thirteen people finished a skin study after laser resurfacing. In older trials, a cream did not beat placebo on leg ulcers, while a gel improved closure of diabetic foot ulcers.",
       support: [
         { from: "safety", sourceId: "ref-3832076dde214849fb08", excerpt: "Thirteen participants completed the post-laser study." },
-        { from: "claim", sourceId: "ref-5d1762ddde6f5372530b", excerpt: "A registered study compares GHK-Cu gel with vehicle gel on acute wounds." },
+        { from: "claim", sourceId: "ref-d8c9c0ca0e83a66047bc", excerpt: "In 86 people with venous leg ulcers, a tripeptide copper cream did not shrink ulcers" },
+        { from: "claim", sourceId: "ref-57dea7ac7fc1a2f3e212", excerpt: "median ulcer closure was 98.5% with a GHK-Cu gel versus 60.8% with the gel alone." },
       ],
     },
     trial: {
@@ -970,7 +971,7 @@ export const glances: readonly Glance[] = [
     },
     reproduction: {
       basis: "protocol",
-      text: "The wound trial requires pregnancy testing and contraception for people who could become pregnant. Fetal risk remains uncertain.",
+      text: "A registered wound trial requires pregnancy testing and contraception for people who could become pregnant. Fetal risk remains uncertain.",
       support: [
         { from: "safety", sourceId: "ref-5d1762ddde6f5372530b", excerpt: "A separate wound study requires pregnancy testing and contraception for participants who" },
       ],
@@ -1208,17 +1209,19 @@ export const glances: readonly Glance[] = [
     reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
-      text: "A crossover study examined erections and sexual desire in ten men with erectile dysfunction.",
+      text: "Two crossover studies measured erections in ten men each with erectile dysfunction. One also asked about sexual desire.",
       support: [
         { from: "claim", sourceId: "ref-31f140a2af2ac400beea", excerpt: "In ten men with erectile dysfunction, participants reported erections after 12 of 19" },
         { from: "safety", sourceId: "ref-31f140a2af2ac400beea", excerpt: "four of 19 active injections in the crossover study." },
+        { from: "claim", sourceId: "ref-b5042cd334ec848cc737", excerpt: "eight had erections after melanotan II." },
       ],
     },
     trial: {
       state: "reported",
-      text: "Men reported erections after 12 of 19 active injections and 1 of 21 placebo injections.",
+      text: "Men reported erections after 12 of 19 active injections and 1 of 21 placebo injections. In a separate study, eight of ten men had them.",
       support: [
         { from: "claim", sourceId: "ref-31f140a2af2ac400beea", excerpt: "In ten men with erectile dysfunction, participants reported erections after 12 of 19" },
+        { from: "claim", sourceId: "ref-b5042cd334ec848cc737", excerpt: "eight had erections after melanotan II." },
       ],
     },
     longTerm: {
