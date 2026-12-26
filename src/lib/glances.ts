@@ -132,7 +132,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "bremelanotide",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "RECONNECT enrolled premenopausal women with acquired, generalized hypoactive sexual desire disorder.",
@@ -428,7 +428,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "afamelanotide",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "Two randomized trials studied pain-free sunlight exposure in adults with erythropoietic protoporphyria.",
@@ -1418,7 +1418,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "dsip",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "Small placebo-controlled studies gave DSIP to people with chronic insomnia. All date from 1987 to 1992.",

@@ -15,6 +15,6 @@ export const expressionOfConcern: GlossaryRecord = {
   sources: [
     { label: "Vaught et al., 2017 (expressions of concern)", href: "https://pubmed.ncbi.nlm.nih.gov/28758029/" },
   ],
-  compounds: ["dihexa"],
+  compounds: ["bremelanotide", "dihexa"],
   related: ["retraction"],
 };

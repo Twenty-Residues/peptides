@@ -15,6 +15,6 @@ export const randomizedControlledTrial: GlossaryRecord = {
   sources: [
     { label: "Hopewell et al., 2025 (CONSORT explanation)", href: "https://pubmed.ncbi.nlm.nih.gov/40228832/" },
   ],
-  compounds: ["aod-9604", "tesamorelin", "ipamorelin", "ghk-cu", "kpv", "mots-c", "semax", "bremelanotide", "melanotan-ii", "liraglutide", "ghrp-6", "afamelanotide", "ll-37", "ss-31", "humanin"],
+  compounds: ["aod-9604", "tesamorelin", "ipamorelin", "ghk-cu", "kpv", "mots-c", "semax", "bremelanotide", "melanotan-ii", "liraglutide", "ghrp-6", "afamelanotide", "ll-37", "ss-31", "humanin", "dsip"],
   related: [],
 };

@@ -16,6 +16,6 @@ export const growthHormone: GlossaryRecord = {
     { label: "Møller and Jørgensen, 2009 (growth hormone in humans)", href: "https://pubmed.ncbi.nlm.nih.gov/19240267/" },
     { label: "Howard et al., 1996 (the ghrelin receptor)", href: "https://pubmed.ncbi.nlm.nih.gov/8688086/" },
   ],
-  compounds: ["aod-9604", "tesamorelin", "cjc-1295", "ipamorelin", "sermorelin", "ghrp-2", "ghrp-6", "hexarelin"],
+  compounds: ["aod-9604", "tesamorelin", "cjc-1295", "ipamorelin", "sermorelin", "ghrp-2", "ghrp-6", "hexarelin", "dsip"],
   related: ["ghrh", "ghrelin-receptor"],
 };

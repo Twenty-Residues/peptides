@@ -15,6 +15,6 @@ export const intranasal: GlossaryRecord = {
   sources: [
     { label: "Illum, 2012 (nasal drug delivery)", href: "https://pubmed.ncbi.nlm.nih.gov/22300620/" },
   ],
-  compounds: ["ghrp-2", "hexarelin"],
+  compounds: ["bremelanotide", "ghrp-2", "hexarelin"],
   related: ["bioavailability"],
 };
