@@ -2094,6 +2094,7 @@ export const peptides: Peptide[] = [
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed people that a trial of a skin gel excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
       { date: "2026-12-26", note: "Added human studies missing from the evidence record." },
+      { date: "2026-12-26", note: "Updated the summary to cover studies already in the evidence record. No claim, tier or figure changed." },
     ],
   },
   {
@@ -3535,6 +3536,7 @@ export const peptides: Peptide[] = [
       { date: "2026-12-25", note: "Listed people that the vitiligo trial excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
       { date: "2026-12-26", note: "Narrowed the approval statement to what its source supports." },
       { date: "2026-12-26", note: "Added human studies missing from the evidence record." },
+      { date: "2026-12-26", note: "Updated the summary to cover studies already in the evidence record. No claim, tier or figure changed." },
     ],
   },
   // ── Added 2026-10-01: a deliberate widening, one batch per browse gap ──
