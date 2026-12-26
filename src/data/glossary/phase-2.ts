@@ -15,6 +15,6 @@ export const phase2: GlossaryRecord = {
   sources: [
     { label: "21 CFR 312.21 (phases of an investigation)", href: "https://www.govinfo.gov/link/cfr/21/312?sectionnum=21&year=mostrecent" },
   ],
-  compounds: ["retatrutide", "ipamorelin", "bpc-157", "melanotan-ii", "cagrilintide", "thymosin-beta-4", "dihexa", "ss-31", "kisspeptin"],
+  compounds: ["tirzepatide", "retatrutide", "ipamorelin", "bpc-157", "melanotan-ii", "cagrilintide", "thymosin-beta-4", "dihexa", "ss-31", "kisspeptin"],
   related: ["phase-1"],
 };

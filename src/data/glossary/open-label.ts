@@ -15,6 +15,6 @@ export const openLabel: GlossaryRecord = {
   sources: [
     { label: "Hopewell et al., 2025 (CONSORT explanation)", href: "https://pubmed.ncbi.nlm.nih.gov/40228832/" },
   ],
-  compounds: ["semaglutide", "tesamorelin", "thymosin-alpha-1", "bremelanotide", "ghrp-6", "afamelanotide", "ll-37", "ss-31", "kisspeptin"],
+  compounds: ["semaglutide", "tesamorelin", "thymosin-alpha-1", "bremelanotide", "liraglutide", "ghrp-6", "afamelanotide", "ll-37", "ss-31", "kisspeptin"],
   related: ["double-blind"],
 };

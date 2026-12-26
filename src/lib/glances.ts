@@ -44,7 +44,7 @@ export type Glance = {
 export const glances: readonly Glance[] = [
   {
     slug: "semaglutide",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "STEP 1 studied adults with obesity. SELECT studied adults with cardiovascular disease, excess weight and no diabetes.",
@@ -284,7 +284,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "tirzepatide",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "SURMOUNT-1 measured weight change over 72 weeks. SURMOUNT-4 followed people who continued or stopped treatment.",
@@ -332,7 +332,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "liraglutide",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "SCALE studied weight loss in adults without diabetes. LEADER studied people with type 2 diabetes at high cardiovascular risk.",

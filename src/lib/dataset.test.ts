@@ -77,10 +77,10 @@ test("monograph JSON distinguishes affected papers from the notices about them",
 test("monograph JSON separates historical counts from current comparison evidence", async () => {
   const { data } = await GET().json();
   const thymosin = data[peptides.findIndex(p => p.slug === "thymosin-alpha-1")];
-  assert.equal(thymosin.human_claims, 8);
-  assert.equal(thymosin.total_claims, 8);
+  assert.equal(thymosin.human_claims, 12);
+  assert.equal(thymosin.total_claims, 12);
   assert.deepEqual(thymosin.current_evidence, {
-    evidence_floor: 1, human_claims: 7, total_claims: 7,
+    evidence_floor: 1, human_claims: 11, total_claims: 11,
   });
   for (const [i, p] of peptides.entries()) {
     const row = compareRow(p);

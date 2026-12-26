@@ -15,6 +15,6 @@ export const intravenous: GlossaryRecord = {
   sources: [
     { label: "Toutain and Bousquet-Mélou, 2004 (bioavailability)", href: "https://pubmed.ncbi.nlm.nih.gov/15601440/" },
   ],
-  compounds: ["ghrp-6", "ll-37", "ss-31"],
+  compounds: ["ghrp-6", "ll-37", "ss-31", "kisspeptin"],
   related: ["bioavailability", "subcutaneous"],
 };
