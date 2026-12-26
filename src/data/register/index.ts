@@ -93,4 +93,43 @@ export const register: RegisterRecord[] = [
     text: "The journal retracted this trial of bremelanotide in women with arousal disorder. Reviewers questioned its methods and results, and the author did not supply the original data.",
     compounds: ["bremelanotide"],
   },
+  {
+    slug: "correction-38856224",
+    status: "draft",
+    updated: null,
+    reviewed: null,
+    kind: "correction",
+    affected: { label: "Loomba et al., 2024 (NEJM, SYNERGY-NASH)", href: "https://pubmed.ncbi.nlm.nih.gov/38856224/" },
+    notices: [
+      { label: "NEJM correction, March 2026", href: "https://pubmed.ncbi.nlm.nih.gov/41880634/" },
+    ],
+    text: "The journal corrected this tirzepatide liver disease trial report in 2026. PubMed links the notice but does not say what changed, and we have not read it.",
+    compounds: ["tirzepatide"],
+  },
+  {
+    slug: "correction-38912654",
+    status: "draft",
+    updated: null,
+    reviewed: null,
+    kind: "correction",
+    affected: { label: "Malhotra et al., 2024 (NEJM, SURMOUNT-OSA)", href: "https://pubmed.ncbi.nlm.nih.gov/38912654/" },
+    notices: [
+      { label: "NEJM correction, October 2024", href: "https://pubmed.ncbi.nlm.nih.gov/39413392/" },
+    ],
+    text: "The journal corrected this report of two tirzepatide sleep apnea trials in 2024. PubMed links the notice but does not say what changed, and we have not read it.",
+    compounds: ["tirzepatide"],
+  },
+  {
+    slug: "correction-42251859",
+    status: "draft",
+    updated: null,
+    reviewed: null,
+    kind: "correction",
+    affected: { label: "Buse et al., 2026 (Lancet Diabetes Endocrinol, REIMAGINE 2)", href: "https://pubmed.ncbi.nlm.nih.gov/42251859/" },
+    notices: [
+      { label: "Lancet Diabetes Endocrinol correction, August 2026", href: "https://pubmed.ncbi.nlm.nih.gov/42320507/" },
+    ],
+    text: "The journal corrected this trial report on cagrilintide with semaglutide in 2026. PubMed links the notice but does not say what changed, and we have not read it.",
+    compounds: ["cagrilintide"],
+  },
 ];
