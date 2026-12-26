@@ -2961,6 +2961,34 @@ export const peptides: Peptide[] = [
           href: "https://pubmed.ncbi.nlm.nih.gov/43209787/",
         },
       },
+      {
+        text: "In earlier studies, more than one third of participants developed patches of darker skin after up to 16 days in a row of use. The approved use is occasional.",
+        source: {
+          label: "Clayton et al., 2022 (43-study safety review)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/35147466/",
+        },
+      },
+      {
+        text: "In 24 healthy adults, one intranasal dose taken with alcohol caused no significant drop in blood pressure. The study cannot establish the safety of repeated or heavier drinking.",
+        source: {
+          label: "Clayton et al., 2017 (alcohol interaction)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/28189361/",
+        },
+      },
+      {
+        text: "A journal retracted a 2008 trial in women with arousal disorder because its results could not be verified. The author did not supply the original data.",
+        source: {
+          label: "Retracted: Safarinejad, 2008 (J Sex Med)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/18179455/",
+        },
+      },
+      {
+        text: "In 2023, a journal issued an expression of concern about a 2008 trial by the same author in 342 men with erectile dysfunction. We do not count either trial as evidence of benefit.",
+        source: {
+          label: "Expression of concern, 2023 (J Urol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/36626345/",
+        },
+      },
     ],
     contraindications: [
       {
@@ -3035,6 +3063,30 @@ export const peptides: Peptide[] = [
         source: {
           label: "FDA label – Vyleesi (October 2026)",
           href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf",
+        },
+      },
+      {
+        text: "In a 12-week dose-finding trial with results for 327 women, the two higher doses added 0.7 satisfying sexual events a month versus 0.2 with placebo. The later phase 3 trials did not confirm that difference.",
+        tier: 2,
+        source: {
+          label: "Clayton et al., 2016 (Womens Health)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/27181790/",
+        },
+      },
+      {
+        text: "A 2021 reanalysis of FDA data on the phase 3 trials found similar benefits to the published report. It said that report left out 73% of the outcomes listed in the trial protocols. The reanalysis was itself corrected later.",
+        tier: 2,
+        source: {
+          label: "Spielmans, 2021 (J Sex Res)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/33678061/",
+        },
+      },
+      {
+        text: "In a small trial of women with obesity, injections three times a day for 15 days led to 1.3 kg more weight loss than placebo. That schedule differs from the approved as-needed use.",
+        tier: 2,
+        source: {
+          label: "Spana et al., 2022 (Diabetes Obes Metab)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/35170192/",
         },
       },
     ],
@@ -4250,6 +4302,20 @@ export const peptides: Peptide[] = [
           href: "https://pubmed.ncbi.nlm.nih.gov/26132941/",
         },
       },
+      {
+        text: "An observational report followed 115 patients for up to eight years. Investigators recorded only minor adverse events attributed to the implant, mostly nausea.",
+        source: {
+          label: "Biolcati et al., 2015 (Br J Dermatol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/25494545/",
+        },
+      },
+      {
+        text: "In 15 patients, existing moles changed temporarily under magnification and none looked cancerous over 12 months. A group this small cannot rule out melanoma risk.",
+        source: {
+          label: "Arisi et al., 2021 (mole changes)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/33721252/",
+        },
+      },
     ],
     contraindications: [
       {
@@ -4292,6 +4358,31 @@ export const peptides: Peptide[] = [
         source: {
           label: "FDA label – Scenesse, 2024 (accessdata)",
           href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/210797s007lbl.pdf",
+        },
+      },
+      {
+        text: "In 55 adults with vitiligo, adding afamelanotide to ultraviolet B treatment led to 48.6% repigmentation at day 168 versus 33.3% with ultraviolet B alone. The trial had no placebo implant. This use is not FDA-approved.",
+        tier: 2,
+        source: {
+          label: "Lim et al., 2015 (JAMA Dermatol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/25230094/",
+        },
+      },
+      {
+        text: "In a cohort of 117 people with erythropoietic protoporphyria, time outdoors rose by 6.1 hours a week during treatment. The number of phototoxic reactions did not change significantly, and there was no comparison group.",
+        tier: 2,
+        source: {
+          label: "Wensink et al., 2020 (JAMA Dermatol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/32186677/",
+        },
+      },
+      // Weak: six people, open-label.
+      {
+        text: "Six people with acute stroke received afamelanotide in an open-label safety study. One died of another stroke that investigators judged unrelated. The study cannot show benefit.",
+        tier: 2,
+        source: {
+          label: "Stanislaus et al., 2023 (BMC Neurol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/37496004/",
         },
       },
     ],
@@ -4949,7 +5040,7 @@ export const peptides: Peptide[] = [
       },
       {
         q: "Does the approval show that SS-31 slows aging?",
-        a: "No. The approval concerns muscle strength in Barth syndrome. The aging experiment cited here used mice.",
+        a: "No. The approval concerns muscle strength in Barth syndrome. In 39 healthy older adults, one infusion briefly raised muscle energy capacity but did not improve fatigue resistance.",
       },
     ],
     openQuestions: [
@@ -5057,6 +5148,39 @@ export const peptides: Peptide[] = [
         source: {
           label: "Karanjia et al., 2024 (Ophthalmology)",
           href: "https://pubmed.ncbi.nlm.nih.gov/37923251/",
+        },
+      },
+      {
+        text: "In the phase 2a EMBRACE STEMI trial, an infusion during heart attack treatment did not significantly reduce the size of the damaged area compared with placebo.",
+        tier: 2,
+        source: {
+          label: "Gibson et al., 2016 (EMBRACE STEMI)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/26586786/",
+        },
+      },
+      {
+        text: "In 36 people with primary mitochondrial myopathy, five days of the highest dose added 64.5 m to a six-minute walk versus 20.4 m with placebo. The main comparison was not statistically significant (P = 0.053).",
+        tier: 2,
+        source: {
+          label: "Karaa et al., 2018 (MMPOWER)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/29500292/",
+        },
+      },
+      {
+        text: "In 39 healthy older adults, one infusion raised a measure of muscle energy capacity right after treatment. The effect was gone by day 7, and resistance to fatigue did not improve.",
+        tier: 2,
+        source: {
+          label: "Roshanravan et al., 2021 (PLoS One)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/34264994/",
+        },
+      },
+      // Weak: eight people against historical controls.
+      {
+        text: "At 64 weeks, eight people from the Barth syndrome extension had improved their six-minute walk by 79.7 m more than 19 untreated patients from past records. The groups were not randomized.",
+        tier: 2,
+        source: {
+          label: "Hornby et al., 2022 (natural history comparison)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/36056411/",
         },
       },
     ],
@@ -5291,6 +5415,13 @@ export const peptides: Peptide[] = [
           href: "https://pubmed.ncbi.nlm.nih.gov/6548969/",
         },
       },
+      {
+        text: "DSIP raised heart rate in people under anesthesia. The study involved 24 women and cannot establish cardiac safety outside that setting.",
+        source: {
+          label: "Pomfrett et al., 2009 (Eur J Anaesthesiol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/19142086/",
+        },
+      },
     ],
     contraindications: [
       {
@@ -5393,6 +5524,30 @@ export const peptides: Peptide[] = [
         source: {
           label: "Kovalzon and Strekalova, 2006 (J Neurochem)",
           href: "https://pubmed.ncbi.nlm.nih.gov/16539679/",
+        },
+      },
+      {
+        text: "In a double-blind crossover study of six healthy volunteers, daytime sleep rose 59% over about two hours after a DSIP infusion compared with placebo.",
+        tier: 2,
+        source: {
+          label: "Schneider-Helmert et al., 1981 (healthy volunteers)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/6895513/",
+        },
+      },
+      {
+        text: "In a randomized study of 24 women under anesthesia, DSIP made anesthesia lighter, not deeper. It also reduced delta waves, the slow brain activity it is named for.",
+        tier: 2,
+        source: {
+          label: "Pomfrett et al., 2009 (Eur J Anaesthesiol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/19142086/",
+        },
+      },
+      {
+        text: "In eight healthy women, DSIP did not change growth hormone or prolactin levels.",
+        tier: 2,
+        source: {
+          label: "Giusti et al., 1993 (Psychoneuroendocrinology)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/8475226/",
         },
       },
     ],

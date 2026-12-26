@@ -15,6 +15,6 @@ export const retraction: GlossaryRecord = {
   sources: [
     { label: "Fang et al., 2012 (retracted publications)", href: "https://pubmed.ncbi.nlm.nih.gov/23027971/" },
   ],
-  compounds: ["dihexa"],
+  compounds: ["bremelanotide", "dihexa"],
   related: [],
 };
