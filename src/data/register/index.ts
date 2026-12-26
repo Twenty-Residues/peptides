@@ -95,9 +95,9 @@ export const register: RegisterRecord[] = [
   },
   {
     slug: "correction-38856224",
-    status: "draft",
-    updated: null,
-    reviewed: null,
+    status: "published",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     kind: "correction",
     affected: { label: "Loomba et al., 2024 (NEJM, SYNERGY-NASH)", href: "https://pubmed.ncbi.nlm.nih.gov/38856224/" },
     notices: [
@@ -108,9 +108,9 @@ export const register: RegisterRecord[] = [
   },
   {
     slug: "correction-38912654",
-    status: "draft",
-    updated: null,
-    reviewed: null,
+    status: "published",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     kind: "correction",
     affected: { label: "Malhotra et al., 2024 (NEJM, SURMOUNT-OSA)", href: "https://pubmed.ncbi.nlm.nih.gov/38912654/" },
     notices: [
@@ -121,9 +121,9 @@ export const register: RegisterRecord[] = [
   },
   {
     slug: "correction-42251859",
-    status: "draft",
-    updated: null,
-    reviewed: null,
+    status: "published",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     kind: "correction",
     affected: { label: "Buse et al., 2026 (Lancet Diabetes Endocrinol, REIMAGINE 2)", href: "https://pubmed.ncbi.nlm.nih.gov/42251859/" },
     notices: [
