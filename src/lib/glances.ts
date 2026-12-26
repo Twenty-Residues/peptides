@@ -761,7 +761,7 @@ export const glances: readonly Glance[] = [
       scope: "US",
       text: "GHRP-2 has no FDA approval. Its use in Japan is diagnostic.",
       support: [
-        { from: "regulatory", sourceId: "ref-bb655751439d2f7e24db", excerpt: "not approved in any form by the FDA or EMA." },
+        { from: "regulatory", sourceId: "ref-bb655751439d2f7e24db", excerpt: "none in any form from the FDA or EMA." },
       ],
     },
   },

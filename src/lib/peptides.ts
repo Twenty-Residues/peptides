@@ -3091,12 +3091,12 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "No approved human indication in any jurisdiction.",
+        text: "Melanotan II remains investigational. A phase 2 vitiligo study is recruiting and has no posted results.",
         tier: 1,
         kind: "regulatory",
         source: {
-          label: "Dorr et al., 1996 (Life Sci, Phase I)",
-          href: "https://pubmed.ncbi.nlm.nih.gov/8637402/",
+          label: "ClinicalTrials.gov – Melanotan II Phase 2 (NCT07437560)",
+          href: "https://clinicaltrials.gov/study/NCT07437560",
         },
       },
     ],
@@ -3673,7 +3673,7 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "approved-abroad",
       detail:
-        "Used in Japan as a GH stimulation test (pralmorelin) for diagnosing adult GH deficiency. Not approved as a treatment anywhere, and not approved in any form by the FDA or EMA.",
+        "Used in Japan as a GH stimulation test (pralmorelin) for diagnosing adult GH deficiency. We found no approval as a treatment, and none in any form from the FDA or EMA.",
       source: {
         label: "Kinoshita et al., 2013 (Endocr J)",
         href: "https://pubmed.ncbi.nlm.nih.gov/23079545/",
@@ -3749,7 +3749,7 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "Used as a diagnostic agent in Japan; no approved therapeutic indication anywhere.",
+        text: "Used as a diagnostic agent in Japan.",
         tier: 1,
         kind: "regulatory",
         source: {
@@ -3954,7 +3954,7 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "Never approved in any jurisdiction. Studied as a diagnostic test of pituitary reserve and as an experimental secretagogue; no therapeutic program reached registration.",
+        "Hexarelin is not an FDA-approved medicine. Researchers studied it as a diagnostic test of pituitary reserve and as an experimental secretagogue.",
       source: {
         label: "Korbonits et al., 1999 (Clin Endocrinol)",
         href: "https://pubmed.ncbi.nlm.nih.gov/10469018/",
