@@ -16,6 +16,6 @@ export const igf1: GlossaryRecord = {
     { label: "Le Roith et al., 2001 (the somatomedin hypothesis)", href: "https://pubmed.ncbi.nlm.nih.gov/11159816/" },
     { label: "Cardoso et al., 2026 (IGF-1 and growth hormone testing)", href: "https://pubmed.ncbi.nlm.nih.gov/41912292/" },
   ],
-  compounds: ["tesamorelin", "cjc-1295", "sermorelin", "hexarelin"],
+  compounds: ["tesamorelin", "cjc-1295", "sermorelin", "ghrp-2", "hexarelin"],
   related: ["growth-hormone"],
 };

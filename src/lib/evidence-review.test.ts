@@ -19,7 +19,7 @@ test("GHK-Cu human evidence follows the post-laser study, not the moisturizer re
   const p = getPeptide("ghk-cu")!;
   assert.doesNotMatch(JSON.stringify(p), /NCT03103906/);
   const clinical = p.claims.filter(c => c.tier <= 2);
-  assert.equal(clinical.length, 1);
+  assert.equal(clinical.length, 3);
   assert.match(clinical[0].source!.href, /\/16847171\/$/);
   assert.match(clinical[0].text, /satisfaction.*no significant advantage/);
   assert.equal(coverage(p.slug).reference.href, clinical[0].source!.href);

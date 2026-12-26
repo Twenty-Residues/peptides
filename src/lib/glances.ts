@@ -670,7 +670,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "sermorelin",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "Children with growth hormone deficiency grew faster over 12 months. A separate six-week study followed 11 older men.",
@@ -852,7 +852,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "bpc-157",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "mixed",
       text: "A review found two small reports on knee or bladder symptoms and a two-person IV safety study.",
@@ -944,7 +944,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "ghk-cu",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "Thirteen people finished a skin study after laser resurfacing. A separate trial examines wound closure with GHK-Cu gel.",

@@ -156,7 +156,7 @@ const authored: (Pair & Record<Field, Passage>)[] = [
   },
   {
     pair: ["tirzepatide", "liraglutide"],
-    updated: "2026-12-20",
+    updated: "2026-12-26",
     hook: [cite("Diabetes status changes which outcome a trial can answer.", "35658024", "27295427")],
     summary: [
       cite("Tirzepatide’s SURMOUNT-1 excluded people with diabetes and focused on weight change.", "35658024"),
@@ -171,9 +171,12 @@ const authored: (Pair & Record<Field, Passage>)[] = [
       cite("SURMOUNT-1 did not include liraglutide.", "35658024"),
       cite("The Saxenda label advises against combining it with another GLP-1 receptor agonist.", "206321"),
     ],
-    focusA: [cite("SURMOUNT-1 tested three tirzepatide targets across 72 weeks, including 20 weeks of escalation.", "35658024")],
+    focusA: [
+      cite("SURMOUNT-1 tested three tirzepatide targets across 72 weeks, including 20 weeks of escalation.", "35658024"),
+      cite("In a separate trial in type 2 diabetes with cardiovascular disease, tirzepatide was no worse than dulaglutide for major cardiovascular events but was not shown to be better.", "41406444"),
+    ],
     focusB: [cite("LEADER followed people with type 2 diabetes at high cardiovascular risk for a median of 3.8 years. Its results cannot establish long-term safety in people without diabetes.", "27295427")],
-    records: ["35658024", "217806", "27295427", "206321"],
+    records: ["35658024", "217806", "41406444", "27295427", "206321"],
   },
   {
     pair: ["tirzepatide", "cagrilintide"],
