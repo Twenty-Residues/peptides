@@ -85,7 +85,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "retatrutide",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "TRIUMPH-1 followed adults with obesity and no diabetes for 80 weeks.",
@@ -380,7 +380,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "tesamorelin",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "Two randomized trials studied excess abdominal fat in adults with HIV-associated lipodystrophy.",
@@ -476,7 +476,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "cagrilintide",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "A 26-week study tested cagrilintide alone. REDEFINE 1 also tested it with semaglutide over 68 weeks.",
@@ -719,7 +719,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "ghrp-2",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "Researchers studied growth hormone release in children and compared tests for growth hormone deficiency in adults.",
@@ -767,7 +767,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "ghrp-6",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "Two trials gave GHRP-6 with EGF after stroke. Smaller studies measured sleep in healthy men and hormone responses in children.",
@@ -810,7 +810,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "hexarelin",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "One study measured cardiac output during bypass surgery. Another tracked growth hormone over one day in healthy men.",
@@ -1069,7 +1069,7 @@ export const glances: readonly Glance[] = [
   {
     slug: "selank",
     searchCue: "Active comparator",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "Researchers compared Selank with medazepam in 62 patients with anxiety symptoms.",
@@ -1108,7 +1108,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "semax",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "A rehabilitation study followed 110 people after ischemic stroke. Researchers measured blood BDNF levels and daily function.",
@@ -1148,7 +1148,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "thymosin-alpha-1",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "The phase 3 TESTS trial studied adults with sepsis. Separate studies examined chronic viral hepatitis.",
@@ -1205,7 +1205,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "melanotan-ii",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "A crossover study examined erections and sexual desire in ten men with erectile dysfunction.",
@@ -1246,7 +1246,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "ll-37",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "Researchers studied topical LL-37 alongside compression for venous leg ulcers. A separate study tested cream on diabetic foot ulcers.",
@@ -1287,7 +1287,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "thymosin-beta-4",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "Researchers studied eye drops in people with dry eye and IV exposure in volunteers. TB-500 is a fragment of the full peptide.",
@@ -1328,7 +1328,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "ss-31",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "Trials enrolled people with Barth syndrome, mitochondrial myopathy, dry macular degeneration and heart failure.",
@@ -1377,7 +1377,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "humanin",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "observational",
       text: "Researchers measured natural humanin in people. No study cited here gave them the peptide.",
@@ -1459,7 +1459,7 @@ export const glances: readonly Glance[] = [
   },
   {
     slug: "kisspeptin",
-    reviewedWith: "2026-12-25",
+    reviewedWith: "2026-12-26",
     human: {
       basis: "intervention",
       text: "Small trials enrolled women having IVF, women with absent periods and adults with low sexual desire.",
