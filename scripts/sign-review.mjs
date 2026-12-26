@@ -70,6 +70,6 @@ writeFileSync(file, src);
 // against; signing an entry re-confirms its summary too.
 const gfile = join(root, "src/lib/glances.ts");
 let g = readFileSync(gfile, "utf8");
-g = g.replace(/(slug: "([^"]+)",\s*\n\s*reviewedWith: )"[^"]+"/g, (m, head, slug) => (targets.includes(slug) ? `${head}"${date}"` : m));
+g = g.replace(/(slug: "([^"]+)",\s*\n(?:\s*searchCue: "[^"]*",\s*\n)?\s*reviewedWith: )"[^"]+"/g, (m, head, slug) => (targets.includes(slug) ? `${head}"${date}"` : m));
 writeFileSync(gfile, g);
 console.log(`✓ Signed ${targets.length} entr${targets.length === 1 ? "y" : "ies"} on ${date}: ${targets.join(", ")}`);
