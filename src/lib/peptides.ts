@@ -1947,7 +1947,7 @@ export const peptides: Peptide[] = [
     class: "Copper-binding tripeptide",
     hook: "After laser resurfacing, wrinkle scores showed no advantage with GHK-Cu.",
     summary:
-      "In a small randomized study after laser resurfacing, participants using GHK-Cu reported higher satisfaction. Objective assessments found no significant difference in wrinkles or overall skin quality between groups. GHK-Cu is a copper-binding tripeptide.",
+      "After laser resurfacing, people using GHK-Cu were more satisfied, but objective skin scores did not differ significantly. In older trials, a cream did not beat placebo on leg ulcers, while a gel improved closure of diabetic foot ulcers. GHK-Cu is a copper-binding tripeptide.",
     mechanism:
       "The amino acids glycine, histidine and lysine form GHK, which binds copper. Researchers have studied the resulting complex in cell and tissue models of collagen production and repair.",
     sequence: {
@@ -2094,6 +2094,7 @@ export const peptides: Peptide[] = [
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed people that a trial of a skin gel excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
       { date: "2026-12-26", note: "Added human studies missing from the evidence record." },
+      { date: "2026-12-26", note: "Updated the summary to cover studies already in the evidence record. No claim, tier or figure changed." },
     ],
   },
   {
@@ -3347,7 +3348,7 @@ export const peptides: Peptide[] = [
     class: "Melanocortin receptor agonist",
     hook: "Small studies recorded erections and case reports describe serious harm.",
     summary:
-      "A three-man pigmentation pilot recorded spontaneous erections. A separate crossover study measured erections and desire in ten men with erectile dysfunction. Neither establishes long-term benefit or safety.",
+      "A three-man pigmentation pilot recorded spontaneous erections. Two crossover studies measured erections in ten men each with erectile dysfunction. None of these studies establishes long-term benefit or safety.",
     mechanism:
       "Melanotan II is a potent full agonist across MC1R, MC3R, MC4R, and MC5R. MC1R activation drives melanin production (tanning); MC3R/MC4R activity affects appetite and sexual response. Bremelanotide also activates several melanocortin receptors.",
     sequence: {
@@ -3535,6 +3536,7 @@ export const peptides: Peptide[] = [
       { date: "2026-12-25", note: "Listed people that the vitiligo trial excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
       { date: "2026-12-26", note: "Narrowed the approval statement to what its source supports." },
       { date: "2026-12-26", note: "Added human studies missing from the evidence record." },
+      { date: "2026-12-26", note: "Updated the summary to cover studies already in the evidence record. No claim, tier or figure changed." },
     ],
   },
   // ── Added 2026-10-01: a deliberate widening, one batch per browse gap ──

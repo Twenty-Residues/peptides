@@ -65,7 +65,7 @@ export type Review = Pair & Record<Field, string> & { passages: Record<Field, Pa
 const authored: (Pair & Record<Field, Passage>)[] = [
   {
     pair: ["semaglutide", "tirzepatide"],
-    updated: "2026-12-20",
+    updated: "2026-12-26",
     hook: [cite("A direct test of weight and waist change over 72 weeks.", "40353578")],
     summary: [cite("SURMOUNT-5 randomly assigned 751 adults with obesity and no diabetes to tirzepatide or semaglutide. Mean weight loss reached 20.2% with tirzepatide and 13.7% with semaglutide. The open-label design matters when interpreting that gap. The trial measured weight and waist circumference, leaving cardiovascular events to separate studies.", "40353578")],
     mechanism: [
@@ -74,11 +74,15 @@ const authored: (Pair & Record<Field, Passage>)[] = [
     ],
     combination: [cite("SURMOUNT-5 assigned each participant to one drug. Its 72-week results cannot establish the safety of using the two together.", "40353578")],
     focusA: [cite("SELECT addresses cardiovascular events with semaglutide in people with established cardiovascular disease and no diabetes over a mean follow-up of nearly 40 months.", "37952131")],
-    focusB: [cite("For waist circumference, the tirzepatide arm in SURMOUNT-5 averaged an 18.4 cm reduction against 13.0 cm with semaglutide.", "40353578")],
-    records: ["40353578", "37952131", "215256", "217806"],
+    focusB: [
+      cite("For waist circumference, the tirzepatide arm in SURMOUNT-5 averaged an 18.4 cm reduction against 13.0 cm with semaglutide.", "40353578"),
+      cite("In type 2 diabetes with cardiovascular disease, tirzepatide was no worse than dulaglutide for major cardiovascular events but was not shown to be better.", "41406444"),
+    ],
+    records: ["40353578", "37952131", "215256", "217806", "41406444"],
   },
   {
     pair: ["tirzepatide", "retatrutide"],
+    updated: "2026-12-26",
     hook: [cite("Two phase 3 programs with different endpoints and follow-up.", "35658024", "42814954")],
     summary: [
       cite("Retatrutide adds a glucagon target to the two receptors activated by tirzepatide.", "217806", "PMC11255275"),
@@ -91,9 +95,12 @@ const authored: (Pair & Record<Field, Passage>)[] = [
       cite("Retatrutide adds glucagon receptor activity.", "PMC11255275"),
     ],
     combination: [cite("The 80-week trial tested retatrutide against placebo. It cannot estimate adverse events from adding tirzepatide.", "42814954")],
-    focusA: [cite("SURMOUNT-1 reports weight and waist outcomes for 2,539 adults assigned to tirzepatide or placebo.", "35658024")],
+    focusA: [
+      cite("SURMOUNT-1 reports weight and waist outcomes for 2,539 adults assigned to tirzepatide or placebo.", "35658024"),
+      cite("Two separate 52-week trials tested tirzepatide against placebo in adults with obesity and sleep apnea.", "38912654"),
+    ],
     focusB: [cite("TRIUMPH-1 separates retatrutide outcomes for people with knee osteoarthritis and obstructive sleep apnea at 80 weeks.", "42814954")],
-    records: ["35658024", "217806", "42814954", "PMC11255275"],
+    records: ["35658024", "217806", "42814954", "PMC11255275", "38912654"],
   },
   {
     pair: ["semaglutide", "liraglutide"],
@@ -128,21 +135,22 @@ const authored: (Pair & Record<Field, Passage>)[] = [
   },
   {
     pair: ["semaglutide", "cagrilintide"],
+    updated: "2026-12-26",
     hook: [cite("REDEFINE 1 included each component separately.", "40544433")],
     summary: [cite("REDEFINE 1 enrolled 3,417 adults and included semaglutide alone, cagrilintide alone, the combination and placebo. Most participants received the combination. Its reported 20.4% mean weight reduction belongs to that combined arm. Assigning the whole change to either component would erase the central distinction in the trial design.", "40544433")],
     mechanism: [cite("Semaglutide stimulates the GLP-1 receptor, while cagrilintide is a long-acting analogue of the satiety hormone amylin.", "215256", "34798060")],
     combination: [
-      cite("REDEFINE 1 directly studied the combination for 68 weeks.", "40544433"),
       cite("FDA approved the combination, as Glemway, but not cagrilintide alone.", GLEMWAY),
       cite("The Glemway label compares the groups: mean weight change was −20.4% with both drugs, −14.9% with semaglutide alone and −11.3% with cagrilintide alone.", GLEMWAY),
+      cite("In 2,713 adults with type 2 diabetes, HbA1c fell by 1.91 percentage points with both drugs and 1.75 with semaglutide alone at 68 weeks.", "42251859"),
     ],
     focusA: [cite("STEP 1 isolates semaglutide in a placebo-controlled study of 1,961 adults without diabetes.", "33567185")],
     focusB: [cite("The cagrilintide dose-finding study compared 5 active amounts over 26 weeks and included a liraglutide arm.", "34798060")],
-    records: ["40544433", GLEMWAY, "33567185", "34798060", "215256"],
+    records: ["40544433", GLEMWAY, "33567185", "34798060", "215256", "42251859"],
   },
   {
     pair: ["liraglutide", "cagrilintide"],
-    updated: "2026-12-20",
+    updated: "2026-12-26",
     hook: [cite("One dose-finding study included a daily active comparator.", "34798060")],
     summary: [cite("In the 26-week cagrilintide trial, the highest cagrilintide arm averaged 10.8% weight loss versus 9.0% with liraglutide under the trial product analysis. Participants could distinguish the different active treatments. The short comparison gives more context than a placebo contrast alone, but it leaves long-term maintenance unresolved.", "34798060")],
     mechanism: [
@@ -151,8 +159,11 @@ const authored: (Pair & Record<Field, Passage>)[] = [
     ],
     combination: [cite("Liraglutide served as a separate comparator in the phase 2 trial. This trial cannot establish the safety of combining cagrilintide with liraglutide.", "34798060")],
     focusA: [cite("Saxenda Study 3 examined liraglutide after a dietary run-in selected participants who had already lost weight.", "206321")],
-    focusB: [cite("The 706-person cagrilintide trial separated a 26-week treatment period from six weeks of observation off treatment.", "34798060")],
-    records: ["34798060", "206321", "40544433"],
+    focusB: [
+      cite("The 706-person cagrilintide trial separated a 26-week treatment period from six weeks of observation off treatment.", "34798060"),
+      cite("A later 68-week trial also tested cagrilintide alone. The Glemway label reports a mean weight change of −11.3% in that group.", GLEMWAY, "40544433"),
+    ],
+    records: ["34798060", "206321", "40544433", GLEMWAY],
   },
   {
     pair: ["tirzepatide", "liraglutide"],
@@ -180,6 +191,7 @@ const authored: (Pair & Record<Field, Passage>)[] = [
   },
   {
     pair: ["tirzepatide", "cagrilintide"],
+    updated: "2026-12-26",
     hook: [cite("A 26-week dose search and a 72-week pivotal trial.", "35658024", "34798060")],
     summary: [
       cite("Cagrilintide researchers compared five weekly targets with placebo and an active comparator.", "34798060"),
@@ -192,8 +204,11 @@ const authored: (Pair & Record<Field, Passage>)[] = [
     ],
     combination: [cite("The REDEFINE 1 combination used semaglutide. Its adverse event rates cannot be transferred to a tirzepatide and cagrilintide pairing.", "40544433")],
     focusA: [cite("The tirzepatide label separates the 72-week obesity study from a second trial in adults with type 2 diabetes.", "217806")],
-    focusB: [cite("The 26-week cagrilintide trial reports nausea separately from overall gastrointestinal events across its active arms.", "34798060")],
-    records: ["35658024", "217806", "34798060", "40544433"],
+    focusB: [
+      cite("The 26-week cagrilintide trial reports nausea separately from overall gastrointestinal events across its active arms.", "34798060"),
+      cite("A later 68-week trial also tested cagrilintide alone. The Glemway label reports a mean weight change of −11.3% in that group.", GLEMWAY, "40544433"),
+    ],
+    records: ["35658024", "217806", "34798060", "40544433", GLEMWAY],
   },
   {
     pair: ["cjc-1295", "ipamorelin"],
@@ -247,6 +262,7 @@ const authored: (Pair & Record<Field, Passage>)[] = [
   },
   {
     pair: ["ghrp-2", "ghrp-6"],
+    updated: "2026-12-26",
     hook: [cite("Different routes complicate the pediatric comparison.", "7559885", "7581965")],
     summary: [
       cite("Children in the GHRP-2 study underwent intravenous testing before a subset received an intranasal challenge.", "7559885"),
@@ -258,9 +274,15 @@ const authored: (Pair & Record<Field, Passage>)[] = [
       cite("In the swine comparison, GHRP-2 showed greater potency but a lower maximum growth hormone response than GHRP-6.", "9849822"),
     ],
     combination: [cite("The pediatric interaction study paired GHRP-2 with GHRH. Its 12-person subgroup provides no evidence for combining two ghrelin receptor agonists.", "7559885")],
-    focusA: [cite("All 15 children selected for nasal GHRP-2 testing had previously responded to intravenous stimulation.", "7559885")],
-    focusB: [cite("GHRP-6 researchers compared an oral stimulus with intravenous GHRH in children and separately measured stage 2 sleep in adults.", "7581965", "7617137")],
-    records: ["7559885", "7581965", "7617137", "9849822", "26811125"],
+    focusA: [
+      cite("All 15 children selected for nasal GHRP-2 testing had previously responded to intravenous stimulation.", "7559885"),
+      cite("In a separate study, 19 healthy adults ate more at lunch during GHRP-2 infusions than during placebo.", "16861611"),
+    ],
+    focusB: [
+      cite("GHRP-6 researchers compared an oral stimulus with intravenous GHRH in children and separately measured stage 2 sleep in adults.", "7581965", "7617137"),
+      cite("A phase 3 stroke trial gave GHRP-6 with a growth factor to 188 people. It found no difference from standard care in disability or survival.", "42462342"),
+    ],
+    records: ["7559885", "7581965", "7617137", "9849822", "26811125", "16861611", "42462342"],
   },
   {
     pair: ["ipamorelin", "ghrp-2"],
@@ -278,6 +300,7 @@ const authored: (Pair & Record<Field, Passage>)[] = [
   },
   {
     pair: ["ipamorelin", "ghrp-6"],
+    updated: "2026-12-26",
     hook: [cite("Similar growth hormone responses can mask adrenal differences.", "9849822")],
     summary: [
       cite("Ipamorelin and GHRP-6 produced similar growth hormone responses in a swine experiment. Cortisol and ACTH separated the two compounds in that model.", "9849822"),
@@ -289,11 +312,15 @@ const authored: (Pair & Record<Field, Passage>)[] = [
     ],
     combination: [cite("The four intravenous GHRP-6 exposures in the sleep study were compared with placebo. The investigators did not study a second GHSR1a agonist alongside them.", "7617137")],
     focusA: [cite("The phase 2 ipamorelin trial found no significant improvement in time to the first tolerated meal after bowel resection.", "25331030")],
-    focusB: [cite("The GHRP-6 sleep experiment distinguished increased stage 2 sleep from unchanged slow-wave sleep.", "7617137")],
-    records: ["9849822", "25331030", "7617137", "26811125"],
+    focusB: [
+      cite("The GHRP-6 sleep experiment distinguished increased stage 2 sleep from unchanged slow-wave sleep.", "7617137"),
+      cite("A phase 3 stroke trial gave GHRP-6 with a growth factor to 188 people. It found no difference from standard care in disability or survival.", "42462342"),
+    ],
+    records: ["9849822", "25331030", "7617137", "26811125", "42462342"],
   },
   {
     pair: ["hexarelin", "ghrp-2"],
+    updated: "2026-12-26",
     hook: [cite("Can one challenge test assess two pituitary functions?", "10469018")],
     summary: [
       cite("The hexarelin study asked whether a single challenge could assess both growth hormone and cortisol reserve. Its authors saw potential for growth hormone screening but found the cortisol response less useful.", "10469018"),
@@ -304,12 +331,16 @@ const authored: (Pair & Record<Field, Passage>)[] = [
       cite("Hexarelin investigators measured the ACTH–cortisol pathway as a second test of pituitary reserve alongside growth hormone.", "10469018"),
     ],
     combination: [cite("The 19-patient hexarelin study compared responses with insulin-induced hypoglycemia. GHRP-2 was not part of that challenge.", "10469018")],
-    focusA: [cite("The hexarelin paper reports why cortisol reserve remained uncertain in 19 patients with possible pituitary disease.", "10469018")],
+    focusA: [
+      cite("The hexarelin paper reports why cortisol reserve remained uncertain in 19 patients with possible pituitary disease.", "10469018"),
+      cite("In adults given hexarelin for 16 weeks, the growth hormone response fell by nearly half. Body fat and lean mass did not change significantly.", "9589671"),
+    ],
     focusB: [cite("The GHRP-2 study estimated 94.5% specificity against a defined severe growth hormone deficiency threshold.", "23079545")],
-    records: ["10469018", "23079545", "26811125", "9849822"],
+    records: ["10469018", "23079545", "26811125", "9849822", "9589671"],
   },
   {
     pair: ["hexarelin", "ghrp-6"],
+    updated: "2026-12-26",
     hook: [cite("A full day of sampling gives a different view from one night.", "11888836", "7617137")],
     summary: [
       cite("The hexarelin experiment followed six men for a full day and analyzed how much growth hormone each pulse released.", "11888836"),
@@ -321,12 +352,19 @@ const authored: (Pair & Record<Field, Passage>)[] = [
       cite("The hexarelin report separated growth hormone pulse size from pulse frequency, whereas the GHRP-6 study tracked sleep stages alongside hormone release.", "11888836", "7617137"),
     ],
     combination: [cite("The 24-hour hexarelin experiment ended with a separate hexarelin challenge. It cannot establish how GHRP-6 would affect the same profile.", "11888836")],
-    focusA: [cite("Hexarelin increased growth hormone output without a measured change in IGF-1 during the one-day schedules.", "11888836")],
-    focusB: [cite("The GHRP-6 report quantified stage 2 sleep at about 270 minutes versus 245 minutes with placebo.", "7617137")],
-    records: ["11888836", "7617137", "26811125"],
+    focusA: [
+      cite("Hexarelin increased growth hormone output without a measured change in IGF-1 during the one-day schedules.", "11888836"),
+      cite("In adults given hexarelin for 16 weeks, the growth hormone response fell by nearly half. Body fat and lean mass did not change significantly.", "9589671"),
+    ],
+    focusB: [
+      cite("The GHRP-6 report quantified stage 2 sleep at about 270 minutes versus 245 minutes with placebo.", "7617137"),
+      cite("A phase 3 stroke trial gave GHRP-6 with a growth factor to 188 people. It found no difference from standard care in disability or survival.", "42462342"),
+    ],
+    records: ["11888836", "7617137", "26811125", "42462342", "9589671"],
   },
   {
     pair: ["hexarelin", "ipamorelin"],
+    updated: "2026-12-26",
     hook: [cite("A pulse measured after infusion versus total daily output.", "11888836", "10496658")],
     summary: [
       cite("Ipamorelin investigators modeled how blood concentrations predicted the timing of a growth hormone pulse after an infusion.", "10496658"),
@@ -338,9 +376,12 @@ const authored: (Pair & Record<Field, Passage>)[] = [
       cite("The ipamorelin study included 5 infusion levels and no hexarelin arm.", "10496658"),
       cite("Concurrent receptor stimulation remains uncharacterized in these studies.", "11888836", "10496658"),
     ],
-    focusA: [cite("The hexarelin study used 20-minute sampling intervals to examine growth hormone secretion in six young men.", "11888836")],
+    focusA: [
+      cite("The hexarelin study used 20-minute sampling intervals to examine growth hormone secretion in six young men.", "11888836"),
+      cite("In adults given hexarelin for 16 weeks, the growth hormone response fell by nearly half. Body fat and lean mass did not change significantly.", "9589671"),
+    ],
     focusB: [cite("Ipamorelin investigators enrolled 8 healthy men at each exposure level to connect drug concentrations with hormone response.", "10496658")],
-    records: ["11888836", "10496658", "26811125", "9849822"],
+    records: ["11888836", "10496658", "26811125", "9849822", "9589671"],
   },
   {
     pair: ["bpc-157", "tb-500"],
@@ -445,11 +486,11 @@ const authored: (Pair & Record<Field, Passage>)[] = [
   },
   {
     pair: ["kpv", "ll-37"],
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     hook: [cite("One has wound trials in people; the other has no human exposure data.", "34687253", "certain-bulk-drug-substances-use-compounding")],
     summary: [
       cite("Researchers have tested both peptides against microbes and for effects on inflammation.", "10670585", "18061177", "16716248"),
-      cite("Only LL-37 has reached trials in people, and the larger one found no overall advantage for healing leg ulcers.", "34687253", "certain-bulk-drug-substances-use-compounding"),
+      cite("Only LL-37 has reached trials in people. The largest leg ulcer trial found no overall advantage for healing.", "34687253", "certain-bulk-drug-substances-use-compounding"),
       cite("KPV’s evidence comes from cells and mice.", "18061177", "10670585"),
       cite("A second group repeated a test against yeast and found at most a mild effect.", "19092131"),
       cite("Killing microbes in a dish does not show that either peptide treats an infection.", "10670585", "16716248"),
