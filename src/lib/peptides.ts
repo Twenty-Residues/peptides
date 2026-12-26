@@ -498,13 +498,14 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added the MASH accelerated approval (Aug 2025), the oral cardiovascular indication (Oct 2025), Wegovy tablets (Dec 2025), a higher Wegovy injection dose (Mar 2026) and a higher Ozempic tablet dose (Dec 2026)." },
       { date: HEALTH_REVIEW, id: "formulation-guidance", note: "Separated oral and injectable indications, pregnancy and lactation data. Added eye warnings, oral drug interactions, reproductive endpoints and withdrawal follow-up." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Added major human trials missing from the evidence record, including trials that found no benefit." },
     ],
   },
   {
@@ -741,13 +742,14 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA: added pediatric type 2 diabetes (Dec 2025) and the cardiovascular risk-reduction indication from SURPASS-CVOT (Aug 2026)." },
       { date: HEALTH_REVIEW, id: "oral-contraception", note: "Added oral contraception precautions, pregnancy and milk data, interaction warnings and the limits of observational sexual health findings. Distinguished maintenance from initial weight loss." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Added major human trials missing from the evidence record." },
     ],
   },
   {
@@ -3045,6 +3047,7 @@ export const peptides: Peptide[] = [
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed the people that trials excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
       { date: "2026-12-26", note: "Added human trials missing from the evidence record." },
+      { date: "2026-12-26", note: "Added major human trials missing from the evidence record, including trials that found no benefit." },
     ],
   },
 
@@ -3691,14 +3694,15 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA; no change to the indications." },
       { date: HEALTH_REVIEW, id: "product-labels", note: "Separated Saxenda and Victoza indications and pregnancy guidance. Added interaction studies, PCOS outcomes, trial withdrawals and limits of follow-up." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Added major human trials missing from the evidence record, including trials that found no benefit." },
     ],
   },
   {
@@ -3953,6 +3957,7 @@ export const peptides: Peptide[] = [
       { date: "2026-12-25", note: "Listed the people that trials excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Recorded the December 17, 2026 FDA approval of Glemway (cagrilintide with semaglutide). Added the label's contraindications, boxed warning, stopping rates, pregnancy guidance and group comparison. No tier changed. Signed off by the site editor." },
       { date: "2026-12-26", note: "Added human trials missing from the evidence record." },
+      { date: "2026-12-26", note: "Added major human trials missing from the evidence record." },
     ],
   },
   {
@@ -6091,6 +6096,7 @@ export const peptides: Peptide[] = [
       { date: "2026-12-24", id: "trial-endpoints", note: "Entry added. Checked eight papers, one registration and the FDA compounding page. Distinguished kisspeptin-54, used in most trials, from kisspeptin-10, named in the FDA listing. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed the people that trials excluded for safety reasons. No claim, tier or figure changed. Signed off by the site editor." },
       { date: "2026-12-26", note: "Added human trials missing from the evidence record." },
+      { date: "2026-12-26", note: "Added major human trials missing from the evidence record." },
     ],
   },
 ];
