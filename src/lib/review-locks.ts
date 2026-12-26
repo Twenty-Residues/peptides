@@ -10,8 +10,8 @@ const LOCKS: Readonly<Record<string, string>> = {
   tirzepatide: "2026-12-25",
   liraglutide: "2026-12-25",
   tesamorelin: "2026-12-26",
-  bremelanotide: "2026-12-25",
-  afamelanotide: "2026-12-25",
+  bremelanotide: "2026-12-26",
+  afamelanotide: "2026-12-26",
   semax: "2026-12-26",
   retatrutide: "2026-12-26",
   cagrilintide: "2026-12-26",
@@ -36,7 +36,7 @@ const LOCKS: Readonly<Record<string, string>> = {
   "tb-500": "2026-12-25",
   "ss-31": "2026-12-26",
   humanin: "2026-12-26",
-  dsip: "2026-12-25",
+  dsip: "2026-12-26",
   kisspeptin: "2026-12-26",
 };
 

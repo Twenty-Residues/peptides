@@ -3090,13 +3090,14 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       ...VERIFIED_LOG, { date: DEC_REVIEW, note: "Regulatory status re-checked against Drugs@FDA; no change to the indication." },
       { date: HEALTH_REVIEW, id: "reconnect-endpoints", note: "Updated to the October 2026 label. Clarified the indication, unknown mechanism, RECONNECT endpoints, adverse reactions, pregnancy and lactation data. Added extension eligibility, withdrawals, hepatitis and oral medicine precautions." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Added missing human studies, and notices about two trials: one retracted, one under an expression of concern." },
     ],
   },
   {
@@ -4386,14 +4387,15 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       { date: "2026-10-01", note: "Entry added." },
       { date: DEC_REVIEW, note: "US regulatory status re-checked against Drugs@FDA; no change to the indication." },
       { date: HEALTH_REVIEW, id: "postmarketing-reports", note: "Added the postmarketing anaphylaxis warning and severe hypersensitivity contraindication, skin monitoring, reproductive evidence limits and the absence of interaction studies." },
       { date: "2026-12-21", note: "Copy edited: deck rewritten as an evidence position, summary reordered, US spelling. No claim, tier, source or figure changed. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Added missing human studies to the evidence record." },
     ],
   },
   {
@@ -5190,6 +5192,7 @@ export const peptides: Peptide[] = [
       { date: "2026-12-24", id: "approval-basis", note: "Entry added. Checked the Forzinity label, five trial reports and two registrations. Separated the approval, which rests on an open-label extension, from the randomized results. Signed off by the site editor." },
       { date: "2026-12-25", note: "Listed the label’s contraindications separately. No claim, tier or figure changed. Signed off by the site editor." },
       { date: "2026-12-26", note: "Added human trials missing from the evidence record." },
+      { date: "2026-12-26", note: "Added missing human studies, including one in older adults, and updated the aging answer." },
     ],
   },
   // Humanin: thin evidence. The Tier 2 claims measured natural humanin levels in
@@ -5551,11 +5554,12 @@ export const peptides: Peptide[] = [
         },
       },
     ],
-    updated: "2026-12-25",
-    reviewed: "2026-12-25",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     changelog: [
       { date: "2026-12-24", id: "insomnia-studies", note: "Entry added. Checked six papers and the FDA compounding page. Recorded why the insomnia studies disagree and which findings lacked a placebo group. Signed off by the site editor." },
       { date: "2026-12-25", note: "Added Deltaran, a nasal product registered in Russia, and the contraindications in its instructions. The regulatory status changed from research only to approved abroad. The source is a reprint. No claim or tier changed. Signed off by the site editor." },
+      { date: "2026-12-26", note: "Added missing human studies to the evidence record." },
     ],
   },
   // Kisspeptin: human evidence, but from small single-center studies. Most used
