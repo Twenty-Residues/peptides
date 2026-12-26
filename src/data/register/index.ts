@@ -42,9 +42,9 @@ export const register: RegisterRecord[] = [
   },
   {
     slug: "concern-18206919",
-    status: "draft",
-    updated: null,
-    reviewed: null,
+    status: "published",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     kind: "concern",
     affected: { label: "Safarinejad et al., 2008 (J Urol)", href: "https://pubmed.ncbi.nlm.nih.gov/18206919/" },
     notices: [
@@ -55,9 +55,9 @@ export const register: RegisterRecord[] = [
   },
   {
     slug: "correction-29500292",
-    status: "draft",
-    updated: null,
-    reviewed: null,
+    status: "published",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     kind: "correction",
     affected: { label: "Karaa et al., 2018 (MMPOWER)", href: "https://pubmed.ncbi.nlm.nih.gov/29500292/" },
     notices: [
@@ -69,9 +69,9 @@ export const register: RegisterRecord[] = [
   },
   {
     slug: "correction-33678061",
-    status: "draft",
-    updated: null,
-    reviewed: null,
+    status: "published",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     kind: "correction",
     affected: { label: "Spielmans, 2021 (J Sex Res)", href: "https://pubmed.ncbi.nlm.nih.gov/33678061/" },
     notices: [
@@ -82,9 +82,9 @@ export const register: RegisterRecord[] = [
   },
   {
     slug: "retraction-18179455",
-    status: "draft",
-    updated: null,
-    reviewed: null,
+    status: "published",
+    updated: "2026-12-26",
+    reviewed: "2026-12-26",
     kind: "retraction",
     affected: { label: "Safarinejad, 2008 (J Sex Med)", href: "https://pubmed.ncbi.nlm.nih.gov/18179455/" },
     notices: [
