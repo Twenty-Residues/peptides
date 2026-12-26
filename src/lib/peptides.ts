@@ -3772,9 +3772,9 @@ export const peptides: Peptide[] = [
     slug: "ghrp-6",
     name: "GHRP-6",
     class: "Ghrelin-receptor / GH secretagogue",
-    hook: "GHRP-6 raised growth hormone and cortisol overnight in healthy men.",
+    hook: "A Phase 3 stroke trial of GHRP-6 with EGF missed its endpoint.",
     summary:
-      "In a placebo-controlled sleep study, GHRP-6 increased stage 2 sleep and several hormones. Overnight sampling cannot show whether these changes persist or improve health.",
+      "GHRP-6 has not been shown to treat any condition. A phase 3 stroke trial gave it with epidermal growth factor (EGF) and found no difference in disability or survival. In a separate sleep study, GHRP-6 alone increased stage 2 sleep and several hormones overnight.",
     mechanism:
       "GHRP-6 activates the ghrelin receptor. This pathway influences growth hormone (GH) release and appetite. Increased hunger could affect food intake, but the sleep study did not measure long-term weight changes.",
     sequence: {
@@ -3788,13 +3788,27 @@ export const peptides: Peptide[] = [
     regulatory: {
       status: "research-only",
       detail:
-        "Never approved in any jurisdiction. A research tool with a short human-study record in the 1990s, now sold in gray markets.",
+        "GHRP-6 is not an FDA-approved medicine. Two randomized trials have given it with EGF to people with acute stroke. The phase 3 trial missed its primary endpoint. GHRP-6 is also sold in gray markets.",
       source: {
-        label: "Bowers, 2001 (J Clin Endocrinol Metab review)",
-        href: "https://pubmed.ncbi.nlm.nih.gov/11297568/",
+        label: "Hernández-Bernal et al., 2026 (J Clin Neurosci)",
+        href: "https://pubmed.ncbi.nlm.nih.gov/42462342/",
       },
     },
     safety: [
+      {
+        text: "In the phase 3 stroke trial, 30 of 95 people given GHRP-6 with EGF had severe adverse events. The total across both groups was 48 of 188. The odds ratio was 1.92 (95% CI 0.98 to 3.77), so the trial cannot rule out harm. The authors attributed none of the events to treatment.",
+        source: {
+          label: "Hernández-Bernal et al., 2026 (J Clin Neurosci)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42462342/",
+        },
+      },
+      {
+        text: "In the earlier stroke trial, serious adverse events affected 5 of 20 people given GHRP-6 with EGF and 9 of 16 given standard care. The authors attributed two events in one person to treatment. Neither stroke trial was blinded, and neither tested GHRP-6 alone.",
+        source: {
+          label: "Hernández-Bernal et al., 2024 (Front Neurol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/38638315/",
+        },
+      },
       {
         text: "Healthy men had higher overnight GH, ACTH and cortisol after IV GHRP-6 than after placebo. The experiment cannot quantify lasting changes in adrenal function.",
         source: {
@@ -3819,12 +3833,43 @@ export const peptides: Peptide[] = [
     ],
     contraindications: [
       {
-        text: "Who should not use GHRP-6. We found no product label or registered trial that says.",
-        basis: "unresolved",
-        source: "[CITATION NEEDED: a product label or trial record that says who should not use GHRP-6]",
+        text: "Cancer, in a stroke trial of GHRP-6 with EGF.",
+        basis: "trial-exclusion",
+        source: {
+          label: "Hernández-Bernal et al., 2024 (Front Neurol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/38638315/",
+        },
+      },
+      {
+        text: "Pregnancy or the weeks after childbirth, in the same trial.",
+        basis: "trial-exclusion",
+        source: {
+          label: "Hernández-Bernal et al., 2024 (Front Neurol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/38638315/",
+        },
+      },
+      {
+        text: "Seizures or a mental disorder, in the same trial.",
+        basis: "trial-exclusion",
+        source: {
+          label: "Hernández-Bernal et al., 2024 (Front Neurol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/38638315/",
+        },
+      },
+      {
+        text: "Severe high or low blood pressure that did not respond to treatment, in the same trial.",
+        basis: "trial-exclusion",
+        source: {
+          label: "Hernández-Bernal et al., 2024 (Front Neurol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/38638315/",
+        },
       },
     ],
     faqs: [
+      {
+        q: "Does GHRP-6 help after a stroke?",
+        a: "The phase 3 trial does not show that it does. Disability, daily function and survival did not differ from standard care in the full group. A better result in 27 people with severe strokes came from a subgroup, so it needs its own trial. Both stroke trials combined GHRP-6 with EGF.",
+      },
       {
         q: "How does GHRP-6 differ from ipamorelin?",
         a: "GHRP-6 increased cortisol in a human sleep study. The often-cited selectivity comparison with ipamorelin involved pigs. These studies cannot rank safety in people.",
@@ -3836,6 +3881,23 @@ export const peptides: Peptide[] = [
     ],
     tags: ["GH-axis", "secretagogue", "investigational"],
     claims: [
+      // Weak: open-label, and every treated person also received EGF.
+      {
+        text: "In a phase 3 stroke trial of 188 people, GHRP-6 with EGF did not differ from standard care in disability, daily function or survival. The trial missed its primary endpoint.",
+        tier: 2,
+        source: {
+          label: "Hernández-Bernal et al., 2026 (J Clin Neurosci)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42462342/",
+        },
+      },
+      {
+        text: "In an open-label phase 1/2 trial of 36 people with stroke, those given GHRP-6 with EGF had better function at six months than those given standard care. The larger phase 3 trial did not confirm this.",
+        tier: 2,
+        source: {
+          label: "Hernández-Bernal et al., 2024 (Front Neurol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/38638315/",
+        },
+      },
       {
         text: "Raised overnight GH, ACTH and cortisol and increased stage 2 sleep in healthy men (placebo-controlled).",
         tier: 2,
@@ -4921,7 +4983,7 @@ export const peptides: Peptide[] = [
         },
       },
       {
-        text: "Humanin improved cognition in aged mice. In separate human cohorts, a genetic variant linked to lower humanin levels tracked with faster cognitive aging.",
+        text: "The analog HNG improved some measures of memory in aged mice. In separate human cohorts, a genetic variant linked to lower humanin levels tracked with faster cognitive aging.",
         tier: 3,
         source: {
           label: "Yen et al., 2018 (Sci Rep)",
@@ -5274,7 +5336,7 @@ export const peptides: Peptide[] = [
     ],
     openQuestions: [
       "How does kisspeptin-54 compare directly with the established triggers used in IVF?",
-      "Can any schedule restore regular ovulation without the hormone response fading?",
+      "Can any schedule restore regular ovulation in women without the hormone response fading?",
     ],
     tags: ["reproductive", "investigational"],
     claims: [
@@ -5319,6 +5381,14 @@ export const peptides: Peptide[] = [
         source: {
           label: "Dhillo et al., 2005 (J Clin Endocrinol Metab)",
           href: "https://pubmed.ncbi.nlm.nih.gov/16174713/",
+        },
+      },
+      {
+        text: "In a small placebo-controlled study of healthy men, daily eight-hour infusions of kisspeptin-10 still raised LH after 12 days. Continuous infusion for five days did not keep LH or FSH above placebo.",
+        tier: 2,
+        source: {
+          label: "Yeung et al., 2026 (Eur J Endocrinol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42549827/",
         },
       },
       {

@@ -28,7 +28,7 @@ const dates = {
   "10496658": "1999", "25331030": "2014",
   "9005976": "1997", "18031173": "1999", "2013-04827": "2013-03-04",
   "7559885": "1995", "9390009": "1997", "23079545": "2013",
-  "7617137": "1995-05", "7581965": "1995-10",
+  "7617137": "1995-05", "7581965": "1995-10", "42462342": "2026-07-16",
   "10469018": "1999", "11888836": "2002-03", "12144941": "2002-07",
   "certain-bulk-drug-substances-use-compounding": "2023-09-29",
   "20536472": "2010", "26056426": "2015", NCT03937882: "2026-08-28",
@@ -281,6 +281,9 @@ export const timelines: Partial<Record<string, Event[]>> = {
     { source: "certain-bulk-drug-substances-use-compounding", kind: "FDA 503B listing", title: "Blood glucose and insulin sensitivity",
       safetyExcerpt: "FDA flags reduced insulin sensitivity",
       text: "FDA added GHRP-6 to category 2 for substances that may pose significant safety risks in compounding. It flagged reduced insulin sensitivity and higher blood glucose as potential risks without estimating their frequency." },
+    { source: "42462342", kind: "Phase 3", title: "A stroke trial missed its endpoint",
+      excerpt: "did not differ from standard care in disability, daily function or survival",
+      text: "Researchers gave GHRP-6 with EGF to 95 people after stroke and standard care to 93. Disability and survival did not differ. The trial was not blinded." },
   ],
   hexarelin: [
     { source: "10469018", kind: "Diagnostic study", title: "Testing pituitary function",

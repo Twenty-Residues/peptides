@@ -50,9 +50,9 @@ export const studyContexts: Readonly<Partial<Record<string, Context>>> = {
     interpretation: "The peak shows how much hormone the test stimulated. It does not tell us whether symptoms improved.",
   },
   "ghrp-6": {
-    state: "reported", population: "Adults and children", endpoint: "Overnight measurements",
-    takeaway: "Which group had sleep measurements?",
-    interpretation: "The sleep findings apply to healthy men. The study in children examined hormone responses.",
+    state: "reported", population: "Adults and children", endpoint: "Recovery after stroke",
+    takeaway: "What the stroke trials tested",
+    interpretation: "Everyone treated in the stroke trials also received EGF. The result cannot isolate the effect of GHRP-6.",
   },
   hexarelin: {
     state: "reported", population: "Surgery and hormone studies", endpoint: "During bypass surgery",

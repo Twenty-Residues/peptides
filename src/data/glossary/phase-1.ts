@@ -15,6 +15,6 @@ export const phase1: GlossaryRecord = {
   sources: [
     { label: "21 CFR 312.21 (phases of an investigation)", href: "https://www.govinfo.gov/link/cfr/21/312?sectionnum=21&year=mostrecent" },
   ],
-  compounds: ["tb-500", "mots-c"],
+  compounds: ["tb-500", "mots-c", "ghrp-6"],
   related: ["pharmacokinetics"],
 };

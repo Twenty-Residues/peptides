@@ -770,17 +770,19 @@ export const glances: readonly Glance[] = [
     reviewedWith: "2026-12-25",
     human: {
       basis: "intervention",
-      text: "Researchers studied sleep in healthy men and growth hormone responses in children of short stature.",
+      text: "Two trials gave GHRP-6 with EGF after stroke. Smaller studies measured sleep in healthy men and hormone responses in children.",
       support: [
+        { from: "claim", sourceId: "ref-3f6fcbc016ac5309f5de", excerpt: "In a phase 3 stroke trial of 188 people" },
+        { from: "claim", sourceId: "ref-8797347294c6e1c219f2", excerpt: "In an open-label phase 1/2 trial of 36 people with stroke" },
         { from: "claim", sourceId: "ref-3abecc41751c22a1afde", excerpt: "Raised overnight GH, ACTH and cortisol and increased stage 2 sleep in healthy men (placebo-controlled)." },
         { from: "safety", sourceId: "ref-c0d20aaaf38d403cf5c8", excerpt: "Of 13 children of short stature, seven took part in a comparison of oral GHRP-6 with IV" },
       ],
     },
     trial: {
       state: "reported",
-      text: "Compared with placebo, GHRP-6 increased stage 2 sleep and overnight levels of growth hormone, ACTH and cortisol.",
+      text: "In a phase 3 stroke trial, GHRP-6 with EGF did not improve disability or survival over standard care.",
       support: [
-        { from: "claim", sourceId: "ref-3abecc41751c22a1afde", excerpt: "Raised overnight GH, ACTH and cortisol and increased stage 2 sleep in healthy men (placebo-controlled)." },
+        { from: "claim", sourceId: "ref-3f6fcbc016ac5309f5de", excerpt: "did not differ from standard care in disability, daily function or survival" },
       ],
     },
     longTerm: {
