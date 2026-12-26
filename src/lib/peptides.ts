@@ -1165,6 +1165,13 @@ export const peptides: Peptide[] = [
           href: "https://pubmed.ncbi.nlm.nih.gov/38766700/",
         },
       },
+      {
+        text: "In the 20-week trial in older adults, 68% of people taking tesamorelin reported side effects versus 36% on placebo. Fasting insulin rose by 35% in those with mild cognitive impairment.",
+        source: {
+          label: "Baker et al., 2012 (Arch Neurol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/22869065/",
+        },
+      },
     ],
     contraindications: [
       {
@@ -1254,6 +1261,22 @@ export const peptides: Peptide[] = [
         source: {
           label: "Ellis et al., 2025 (J Infect Dis)",
           href: "https://pubmed.ncbi.nlm.nih.gov/39813152/",
+        },
+      },
+      {
+        text: "In a 20-week placebo-controlled trial of 152 older adults, some with mild cognitive impairment, tesamorelin improved a combined measure of thinking skills.",
+        tier: 2,
+        source: {
+          label: "Baker et al., 2012 (Arch Neurol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/22869065/",
+        },
+      },
+      {
+        text: "In a 10-week placebo-controlled pilot trial of 22 adults, low-dose tesamorelin was not linked to significant changes in cognition, sleep, body composition or physical performance.",
+        tier: 2,
+        source: {
+          label: "Stewart et al., 2026 (eNeurologicalSci)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/42382101/",
         },
       },
     ],
@@ -1739,6 +1762,14 @@ export const peptides: Peptide[] = [
           href: "https://www.fda.gov/drugs/human-drug-compounding/certain-bulk-drug-substances-use-compounding-may-present-significant-safety-risks",
         },
       },
+      {
+        text: "A review of medical records found 1,039 people with documented BPC-157 use. Among the 354 whose response was clear, 79% had improvement noted, almost always by self-report. The authors say this shows neither benefit nor safety.",
+        tier: 4,
+        source: {
+          label: "Venkatakrishnan et al., 2026 (Biol Methods Protoc)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/43122278/",
+        },
+      },
     ],
     updated: "2026-12-25",
     reviewed: "2026-12-25",
@@ -2033,6 +2064,23 @@ export const peptides: Peptide[] = [
         source: {
           label: "ClinicalTrials.gov – topical GHK-Cu wound study (NCT07437586)",
           href: "https://clinicaltrials.gov/study/NCT07437586",
+        },
+      },
+      {
+        text: "In 86 people with venous leg ulcers, a tripeptide copper cream did not shrink ulcers more than placebo.",
+        tier: 2,
+        source: {
+          label: "Bishop et al., 1992 (J Vasc Surg)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/1495150/",
+        },
+      },
+      // Weak: sample size not in the abstract.
+      {
+        text: "In a randomized trial in people with diabetic foot ulcers, median ulcer closure was 98.5% with a GHK-Cu gel versus 60.8% with the gel alone. The abstract does not say how many people took part.",
+        tier: 2,
+        source: {
+          label: "Mulder et al., 1994 (Wound Repair Regen)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/17147644/",
         },
       },
     ],
@@ -3359,6 +3407,20 @@ export const peptides: Peptide[] = [
           href: "https://clinicaltrials.gov/study/NCT07437560",
         },
       },
+      {
+        text: "A case report describes a loss of blood supply to part of a kidney after melanotan II use. The authors thought the drug was the most likely cause, but one case cannot prove it.",
+        source: {
+          label: "Peters et al., 2020 (renal infarction case)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/31953620/",
+        },
+      },
+      {
+        text: "A 22-year-old woman who used a melanotan II nasal spray developed melanoma inside the mouth. One case cannot show that the spray caused it.",
+        source: {
+          label: "Yassin Alsabbagh et al., 2025 (oral melanoma case)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/40210573/",
+        },
+      },
     ],
     contraindications: [
       {
@@ -3449,6 +3511,14 @@ export const peptides: Peptide[] = [
         source: {
           label: "ClinicalTrials.gov – Melanotan II Phase 2 (NCT07437560)",
           href: "https://clinicaltrials.gov/study/NCT07437560",
+        },
+      },
+      {
+        text: "In a placebo-controlled crossover study of ten men with erectile dysfunction and no known physical cause, eight had erections after melanotan II. The effect was tracked for six hours.",
+        tier: 2,
+        source: {
+          label: "Wessells et al., 1998 (J Urol)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/9679884/",
         },
       },
     ],
@@ -4016,6 +4086,13 @@ export const peptides: Peptide[] = [
           href: "https://pubmed.ncbi.nlm.nih.gov/3124015/",
         },
       },
+      {
+        text: "In a six-month infusion study, 39 of 40 children developed antibodies to GHRH(1–29). The antibodies had almost disappeared nine months after treatment and did not track with growth.",
+        source: {
+          label: "Chen et al., 1993 (Acta Paediatr Suppl)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/8329830/",
+        },
+      },
     ],
     contraindications: [
       {
@@ -4082,6 +4159,31 @@ export const peptides: Peptide[] = [
         source: {
           label: "FDA – Geref withdrawal determination, 2013",
           href: "https://www.govinfo.gov/content/pkg/FR-2013-03-04/html/2013-04827.htm",
+        },
+      },
+      {
+        text: "In 60 children with growth hormone deficiency, six months of continuous GHRH(1–29) infusion led to slower growth than growth hormone itself. Rates were 9.2 to 9.3 cm per year versus 14.6.",
+        tier: 2,
+        source: {
+          label: "Chen et al., 1993 (Acta Paediatr Suppl)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/8329830/",
+        },
+      },
+      // Weak: open-label, single-arm.
+      {
+        text: "In an open-label study of children with growth hormone deficiency, average growth rose from 4.1 to 7.2 cm per year after 12 months. The study enrolled 110 children, analyzed 86 and had no comparison group.",
+        tier: 2,
+        source: {
+          label: "Thorner et al., 1996 (J Clin Endocrinol Metab)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/8772599/",
+        },
+      },
+      {
+        text: "In 24 short, slowly growing children without classic growth hormone deficiency, growth sped up during six months of treatment. Six months after stopping, the overall rate was no longer clearly above the starting rate.",
+        tier: 2,
+        source: {
+          label: "Schwartz et al., 2000 (J Pediatr Endocrinol Metab)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/10905389/",
         },
       },
     ],
@@ -4207,6 +4309,22 @@ export const peptides: Peptide[] = [
         source: {
           label: "Mericq et al., 2003 (J Pediatr Endocrinol Metab)",
           href: "https://pubmed.ncbi.nlm.nih.gov/14513874/",
+        },
+      },
+      {
+        text: "In a placebo-controlled crossover study of 19 healthy adults, people ate 33.5% more at a buffet lunch during the higher GHRP-2 infusion and 10.2% more during the lower one.",
+        tier: 2,
+        source: {
+          label: "Laferrère et al., 2006 (Obesity)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/16861611/",
+        },
+      },
+      {
+        text: "In 17 healthy older adults, a 30-day continuous GHRP-2 infusion kept growth hormone and IGF-1 raised. The study measured hormones, not strength or health.",
+        tier: 2,
+        source: {
+          label: "Bowers et al., 2004 (J Clin Endocrinol Metab)",
+          href: "https://pubmed.ncbi.nlm.nih.gov/15126555/",
         },
       },
     ],
