@@ -22,6 +22,8 @@ class Page(HTMLParser):
         self.in_main = self.in_trail = self.current = False
         self.sections = []
         self.ld = None
+        self.in_next_data = False
+        self.next_data_bytes = 0
         self.noindex = False
         self.feed(html)
         self.close()
@@ -53,6 +55,8 @@ class Page(HTMLParser):
             self.noindex = True
         if tag == "script" and a.get("type") == "application/ld+json":
             self.ld = ""
+        if tag == "script" and a.get("id") == "__NEXT_DATA__":
+            self.in_next_data = True
         if tag == "a" and a.get("href"):
             href = a["href"]
             self.links.add(href)
@@ -66,6 +70,8 @@ class Page(HTMLParser):
     def handle_data(self, data):
         if self.ld is not None:
             self.ld += data
+        if self.in_next_data:
+            self.next_data_bytes += len(data.encode("utf-8"))
 
     def handle_endtag(self, tag):
         if tag == "main":
@@ -74,6 +80,8 @@ class Page(HTMLParser):
             self.in_trail = False
         if tag == "section":
             self.sections.pop()
+        if tag == "script":
+            self.in_next_data = False
         if tag == "script" and self.ld is not None:
             data = json.loads(self.ld)
             nodes = data if isinstance(data, list) else data.get("@graph", [data])
@@ -206,7 +214,7 @@ def audit(get, inventory, static_pages):
                 continue
             dest = target.path or "/"
             if dest in {"/data/claims.json", "/data/claims.csv", "/data/peptides.json",
-                        "/data/news.json", "/news/feed.xml"}:
+                        "/data/news.json", "/data/claim-revisions.json", "/news/feed.xml"}:
                 continue
             if dest == "/peptides" and target.query.startswith("category="):
                 dest += "?" + target.query
@@ -238,6 +246,31 @@ def audit(get, inventory, static_pages):
             urls = [(origin + part).rstrip("/") for part in trails[path] + [path]]
             if actual != list(enumerate(urls, 1)):
                 issues.append(f"{path} incorrect BreadcrumbList")
+    if compounds:
+        claims = json.loads(get("/data/claims.json"))["data"]
+        exported = Counter()
+        for row in claims:
+            dest = "/peptides/" + row["peptide"]
+            fragment = "claim-" + row["claim_id"]
+            exported[dest, fragment] += 1
+            if (row["claim_url"] != origin + dest + "#" + fragment or
+                    dest not in docs or docs[dest].ids[fragment] != 1 or
+                    "#" + fragment not in docs[dest].links):
+                issues.append(f"Invalid exported claim anchor {row['claim_url']}")
+        rendered = Counter((path, fragment) for path, doc in docs.items()
+                           if path.startswith("/peptides/")
+                           for fragment in doc.ids if fragment.startswith("claim-"))
+        if exported != rendered:
+            issues.append("Claim export and rendered anchors differ")
+        print(f"{len(claims)} exported claim permalinks checked against production HTML")
+        # Measure the emitted (escaped) UTF-8 payload, not the gzip size.
+        sizes = {"/peptides/" + p["slug"]: docs["/peptides/" + p["slug"]].next_data_bytes for p in compounds}
+        for path, size in sizes.items():
+            if not 0 < size <= 128_000:
+                issues.append(f"{path} invalid page data size: {size} bytes (budget 128000)")
+        largest = max(sizes, key=sizes.get)
+        print(f"Largest monograph page data: {largest} ({sizes[largest]} / 128000 bytes)")
+
     # Exercise shared URLs without adding query variants to the sitemap inventory.
     if categories:
         first_category = next(iter(categories))

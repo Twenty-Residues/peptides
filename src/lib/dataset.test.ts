@@ -2,6 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { GET as claimsJson } from "../app/data/claims.json/route";
 import { GET as claimsCsv } from "../app/data/claims.csv/route";
+import { GET as claimRevisions } from "../app/data/claim-revisions.json/route";
+import { claimFingerprint, registeredClaims } from "./claim-registry";
 import { GET } from "../app/data/peptides.json/route";
 import { compareRow } from "./compare";
 import { citedRecords, claimCounts, claimRows, evidenceSpread, monographDates } from "./dataset";
@@ -48,12 +50,12 @@ test("claims JSON retains the original record and its supersession context", asy
 
 test("claims CSV keeps ETASS alongside the later inconclusive TESTS finding", async () => {
   const [header, ...rows] = (await claimsCsv().text()).split("\n");
-  assert.match(header, /,superseded_by_url,supersession_note$/);
+  assert.match(header, /,superseded_by_url,supersession_note,claim_id,claim_url,revision,revision_recorded_on,content_sha256$/);
   const etass = rows.find(row => row.includes("23327199/"));
   assert.ok(etass);
   assert.ok(etass.includes("Statistical significance varied by analysis"));
-  assert.ok(etass.endsWith(",https://pmc.ncbi.nlm.nih.gov/articles/PMC11780596/," +
-    "The larger phase 3 TESTS trial found no clear reduction in 28-day mortality."));
+  assert.ok(etass.includes(",https://pmc.ncbi.nlm.nih.gov/articles/PMC11780596/," +
+    "The larger phase 3 TESTS trial found no clear reduction in 28-day mortality.,thymosin-alpha-1-c"));
 });
 
 test("monograph JSON distinguishes affected papers from the notices about them", async () => {
@@ -109,4 +111,26 @@ test("monograph dates never substitute a content change for a review or vice ver
   assert.deepEqual(monographDates({ slug, reviewed }), {
     updated: null, editorially_reviewed_at: reviewed, medical_review: null,
   });
+});
+
+test("claim exports join every current finding to its registered revision history", async () => {
+  const { data } = await claimsJson().json();
+  const { data: history, rows } = await claimRevisions().json();
+  assert.equal(history.length, rows);
+  assert.equal(data.length, new Set(data.map((row: { claim_id: string }) => row.claim_id)).size);
+  let index = 0;
+  for (const p of peptides) {
+    for (const { claim, id, revisions } of registeredClaims(p)) {
+      const row = data[index++];
+      const latest = revisions.at(-1)!;
+      assert.equal(row.claim_id, id);
+      assert.equal(row.page, `${site.url}/peptides/${p.slug}`);
+      assert.equal(row.claim_url, row.page + "#claim-" + id);
+      assert.equal(row.revision, revisions.length);
+      assert.equal(row.revision_recorded_on, latest.recorded_on);
+      assert.equal(row.content_sha256, claimFingerprint(claim));
+      assert.deepEqual(history.filter((r: { claim_id: string }) => r.claim_id === id),
+        revisions.map((r, i) => ({ claim_id: id, claim_url: row.claim_url, revision: i + 1, ...r })));
+    }
+  }
 });

@@ -3,9 +3,9 @@ import {
   CATEGORY_LABEL,
   STATUS_LABEL,
   cardTitle,
-  primaryCount,
   type NewsStory,
 } from "@/lib/news";
+import { compactNewsCard, type NewsCardRecord } from "@/lib/news-card";
 
 export function fmtDate(iso: string) {
   return new Date(iso + "T00:00:00").toLocaleDateString("en-US", {
@@ -31,8 +31,9 @@ export function StatusPill({ status }: { status: NewsStory["status"] }) {
   );
 }
 
-export function NewsCard({ story }: { story: NewsStory }) {
-  const primaries = primaryCount(story);
+export function NewsCard({ story: input }: { story: NewsStory | NewsCardRecord }) {
+  const story = "sources" in input ? compactNewsCard(input) : input;
+  const { primaries, secondaries } = story;
   return (
     <Link
       href={`/news/${story.slug}`}
@@ -56,7 +57,7 @@ export function NewsCard({ story }: { story: NewsStory }) {
       </p>
       <p className="mt-3 text-xs text-muted">
         {primaries} primary {primaries === 1 ? "record" : "records"} ·{" "}
-        {story.sources.length - primaries} secondary
+        {secondaries} secondary
       </p>
     </Link>
   );
