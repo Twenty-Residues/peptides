@@ -20,6 +20,7 @@ The site uses Next.js 16, TypeScript and Tailwind CSS v4. The [App Router](src/a
 | Task | Files |
 | --- | --- |
 | Edit monograph claims, references, regulatory summaries or changelogs | [Peptides](src/lib/peptides.ts) and [evidence tiers](src/lib/evidence.tsx) |
+| Maintain molecular identity, sequence figures or experimental plates | [Molecular records](src/lib/molecular-records.ts) and [figure provenance](docs/molecular-architecture.md) |
 | Check the evidence summary shown across pages | [Glances](src/lib/glances.ts) and [excerpt resolution](src/lib/resolve-glance.ts) |
 | Record news and its effect on existing claims | [News](src/lib/news.ts) and [supersession checks](src/lib/supersession.ts) |
 | Edit comparison narratives, difference rows or FAQs | [Pair narratives](data/reviews.ts), [comparisons](src/lib/comparisons.ts) and [source lookup](data/sources.ts) |

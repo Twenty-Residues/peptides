@@ -27,6 +27,9 @@ const { peptides } = await import(
 const { reviewedStructure } = await import(
   pathToFileURL(join(root, "src/lib/structures.ts")).href
 );
+const { molecularRecord, molecularSources } = await import(
+  pathToFileURL(join(root, "src/lib/molecular-records.ts")).href
+);
 // comparisons.ts imports the catalog at runtime, which Node's type stripping
 // cannot resolve without extensions; its few literal records are scanned instead.
 const comparisonsSrc = readFileSync(
@@ -42,6 +45,7 @@ for (const p of peptides) {
   note(p.slug, p.regulatory?.source);
   for (const s of p.safety ?? []) note(p.slug, s.source);
   note(p.slug, p.sequence?.source);
+  for (const source of molecularSources(molecularRecord(p.slug, p.sequence))) note(p.slug, source);
   if (p.sequence) note(p.slug, reviewedStructure(p.slug, p.sequence)?.diagramSource);
 }
 // An affected paper may no longer be cited as evidence in the monograph.
