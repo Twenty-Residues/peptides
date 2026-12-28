@@ -1,4 +1,5 @@
 // Independent of sitemap generation so a missing sitemap row cannot hide an orphan.
+import { receptorTargets, receptorEdges } from "../src/lib/receptor-intelligence";
 import { peptides } from "../src/lib/peptides";
 import { comparisons } from "../src/lib/comparisons";
 import { categoriesFor } from "../src/lib/categories";
@@ -19,6 +20,7 @@ const compounds = peptides.map(p => ({
 }));
 
 console.log(JSON.stringify({
+  receptors: receptorTargets.map(t => ({ path: "/receptors/" + t.slug, compounds: receptorEdges.filter(e => e.target === t.slug).map(e => e.peptide) })),
   origin: site.url, prices: price_ranges.length > 0, compounds, pairs: comparisons.map(c => c.pair),
   comparators: comparatorPairs().map(c => ({ path: "/compare/" + c.slug, compound: c.peptide.slug })), news: news.map(n => n.slug),
   sections: sections().map(s => ({

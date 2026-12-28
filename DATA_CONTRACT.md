@@ -357,3 +357,21 @@ missing/duplicate compounds, empty families, unmatched or superseded claim ancho
 stale fingerprints and unsupported historical entries. `/data/biological-atlas.json`
 exports the same rows rendered on the atlas with claim revisions, source URLs and
 reciprocal monograph/permalink paths. Production HTML checks enforce both-way links.
+
+### Receptor intelligence pilot
+
+`/receptors` and `/receptors/[slug]` present a selected ligand–target matrix, sourced from
+`src/lib/receptor-sources.ts` and `src/lib/receptor-intelligence.ts`. Human identity records
+use fixed UniProt accessions. Each nested relationship in `/data/receptors.json` has a
+target, catalog slug, distinct evidence kind (functional assay, label pharmacology,
+curated annotation, or model response), experimental system, observation, limitation,
+fixed source, and a permalink. The related atlas claim ID, revision and text provide
+context, not proof of receptor engagement. Human target identity does not imply human
+experimental evidence. Missing matrix entries mean not assessed here, not inactivity.
+The pilot covers three families, not all peptide receptors or selectivity results.
+
+Changes to a target or relationship require rechecking its specific primary, regulatory
+or curated source and its experimental context. Receptor evidence kinds are not efficacy
+tiers, and downstream model observations are not direct receptor measurements.
+No catalog claim or review date is upgraded by this layer; no clinical recommendation,
+potency comparison, or named medical review is asserted.
