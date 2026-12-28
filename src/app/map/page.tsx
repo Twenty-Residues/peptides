@@ -65,6 +65,10 @@ export default function TherapyMapPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
+      <p className="mb-5 text-sm text-muted">
+        Looking for receptor families or molecular pathways? <Link href="/atlas" className="font-medium text-plum-500 underline underline-offset-4">Explore the biological atlas.</Link>
+      </p>
+
       {/* Hero */}
       <header className="max-w-3xl">
         <p className="text-xs font-semibold tracking-widest text-plum-500 uppercase">

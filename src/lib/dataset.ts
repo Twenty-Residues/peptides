@@ -238,6 +238,7 @@ const CORE_FILES: DataFile[] = [
     what: "One row per claim, with stable ID, permalink, revision, text, tier, source and supersession context.",
   },
   { path: "claims.csv", what: "The same rows as CSV, for spreadsheets." },
+  { path: "biological-atlas.json", what: "Biological families, relationship types, mechanism passages and linked claim records." },
   {
     path: "claim-revisions.json",
     what: "Claim registration and revision history, with dates, notes and content fingerprints.",

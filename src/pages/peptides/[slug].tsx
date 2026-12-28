@@ -24,6 +24,7 @@ import { MolecularIdentity } from "@/components/MolecularIdentity";
 import { molecularPresentation } from "@/lib/molecular-presentation";
 import { researchSnapshot } from "@/components/ResearchSnapshot";
 import { monographReferences } from "@/lib/monograph-references";
+import { atlasFamilyFor } from "@/lib/biological-atlas";
 import { registeredClaims } from "@/lib/claim-registry";
 import { editorial, site } from "@/lib/site";
 import { categoriesFor } from "@/lib/categories";
@@ -143,13 +144,14 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
     inTheNews: newsForCompound(p.slug).slice(0, 3).map(compactNewsCard),
     research: researchSnapshot(p, entry, labels[entry.status], floor, overdue),
     molecular: molecularPresentation(p),
+    atlasFamily: atlasFamilyFor(p.slug) ?? null,
     overdue,
     dose: doseLink(coverage(p.slug).status),
   } };
 }) satisfies GetServerSideProps;
 
 export default function PeptidePage({
-  imageAlt, history, p, searchIndex, headToHead, entry, cats, related, terms, inTheNews, research, molecular, overdue, dose,
+  imageAlt, history, p, searchIndex, headToHead, entry, cats, related, terms, inTheNews, research, molecular, overdue, dose, atlasFamily,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const { region, status, detail, citation_url, checked_at } = entry;
   const correction = pick(p.slug, CORRECTION_LINES);
@@ -315,6 +317,7 @@ export default function PeptidePage({
           <p className="max-w-prose leading-relaxed text-ink/85">
             {p.mechanism}
           </p>
+          {atlasFamily && <Link href={`/atlas#${p.slug}`} className="mt-3 inline-block text-sm text-plum-500 underline underline-offset-4">Biological atlas: {atlasFamily.name}</Link>}
         </Section>
       )}
 
