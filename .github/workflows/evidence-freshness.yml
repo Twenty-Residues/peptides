@@ -1,0 +1,51 @@
+name: Evidence freshness
+
+on:
+  schedule:
+    - cron: "37 6 * * 1" # Mondays 06:37 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evidence-freshness
+  cancel-in-progress: false
+
+jobs:
+  evidence:
+    name: Publication notices and archive revisions
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install -g npm@12.2.3 --ignore-scripts
+      - run: npm ci --strict-allow-scripts
+      - name: Build citation inventory
+        run: node --import tsx scripts/evidence-inventory.ts > "$RUNNER_TEMP/evidence-inventory.json"
+      - name: Check official metadata
+        run: python3 -B scripts/evidence_freshness.py "$RUNNER_TEMP/evidence-inventory.json" "$RUNNER_TEMP/evidence-freshness"
+      - name: Publish job summary
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/evidence-freshness/summary.md"; then
+            head -c 500000 "$RUNNER_TEMP/evidence-freshness/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No completed evidence scan. Inspect the failed step." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Retain the full editorial worklist
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: evidence-freshness
+          path: |
+            ${{ runner.temp }}/evidence-inventory.json
+            ${{ runner.temp }}/evidence-freshness/
+          if-no-files-found: warn
+          retention-days: 30

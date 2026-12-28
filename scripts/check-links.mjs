@@ -49,6 +49,7 @@ for (const p of peptides) {
   note(p.slug, p.regulatory?.source);
   for (const s of p.safety ?? []) note(p.slug, s.source);
   note(p.slug, p.sequence?.source);
+  for (const row of p.contraindications ?? []) if (row.source && typeof row.source !== "string") note(p.slug, row.source);
   for (const source of molecularSources(molecularRecord(p.slug, p.sequence))) note(p.slug, source);
   if (p.sequence) note(p.slug, reviewedStructure(p.slug, p.sequence)?.diagramSource);
 }
@@ -105,7 +106,6 @@ async function probe(href) {
   }
 }
 
-const timeouts = new Set(["timeout", "ETIMEDOUT", "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_HEADERS_TIMEOUT"]);
 const queue = [...hrefs.keys()];
 const dead = [];
 const warnings = [];
@@ -117,7 +117,7 @@ async function worker() {
     const r = await probe(href);
     const who = hrefs.get(href).join(", ");
     if (r.error) {
-      (timeouts.has(r.error) ? warnings : dead).push(
+      (r.error === "ENOTFOUND" ? dead : warnings).push(
         `${href} → ${r.error} (${who})`,
       );
     } else if (r.status === 404 || r.status === 410) {
@@ -128,8 +128,15 @@ async function worker() {
       // Unknown regional status may cite a registry root directly. A record
       // that redirects there or to search has lost its specific destination.
       const final = new URL(r.final);
+      const original = new URL(href);
+      const record = u => {
+        if (u.hostname === "pubmed.ncbi.nlm.nih.gov") return /^\/(\d+)\/?$/.exec(u.pathname)?.[1];
+        if (u.hostname === "pmc.ncbi.nlm.nih.gov") return /^\/articles\/(PMC\d+)\/?$/i.exec(u.pathname)?.[1].toUpperCase();
+        if (u.hostname === "www.rcsb.org" || u.hostname === "rcsb.org") return /^\/(?:structure|3d-view)\/([a-z0-9]{4})\/?$/i.exec(u.pathname)?.[1].toUpperCase();
+      };
+      const mismatchedRecord = original.hostname === final.hostname && record(original) && record(final) && record(original) !== record(final);
       if (
-        /[?&]term=|\/search\b/.test(r.final) ||
+        mismatchedRecord || /[?&]term=|\/search\b/.test(r.final) ||
         (final.pathname === "/" && final.href !== new URL(href).href)
       ) {
         dead.push(`${href} → redirected to ${r.final} (${who})`);
@@ -151,5 +158,5 @@ if (dead.length) {
   process.exit(1);
 }
 console.log(
-  `✓ Link check — ${ok} ok, ${warnings.length} unverifiable (bot-walled or slow), 0 dead of ${hrefs.size} unique records.`,
+  `✓ Link check — ${ok} ok, ${warnings.length} unverifiable (blocked or temporarily unavailable), 0 dead of ${hrefs.size} unique records.`,
 );
