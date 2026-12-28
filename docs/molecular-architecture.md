@@ -37,7 +37,7 @@ this curated presentation, not an assertion that no deposition exists.
 
 ## Experimental plate provenance
 
-The owner’s PeptideHormone.com research repository supplies three existing
+The owner’s PeptideHormone research repository supplies three existing
 coordinate-derived PyMOL renders. They are reused as scientific assets, not
 as templates, editorial copy or a second brand. The files are unchanged,
 384 × 576 transparent WebP, each under 27 KB. No new molecular coordinates

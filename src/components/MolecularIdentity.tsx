@@ -96,7 +96,7 @@ export function MolecularIdentity({ name, sequence, molecular }: {
             {record.models.map(model => <ModelPlate key={model.accession} model={model} name={name} total={record.residueCount} />)}
           </div>
           <p className="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-muted">
-            Coordinate-derived PyMOL renders from the PeptideHormone.com research archive. Structural observations do not establish clinical efficacy.
+            Coordinate-derived PyMOL renders from the PeptideHormone research archive. Structural observations do not establish clinical efficacy.
           </p>
         </figure>
       ) : record && <p className="text-xs leading-relaxed text-muted">No experimental 3D model is presented in this molecular record.</p>}
