@@ -7,6 +7,7 @@ import { monographReferences } from "./monograph-references";
 import { compareRow } from "./compare";
 import { reviewFields, type ReviewDates } from "./review";
 import { site } from "./site";
+import { registeredClaims } from "./claim-registry";
 
 /**
  * The open dataset. Everything the site asserts, as rows anyone can reuse:
@@ -57,12 +58,18 @@ export type ClaimRow = {
   page: string;
   superseded_by_url: string | null;
   supersession_note: string | null;
+  claim_id: string;
+  claim_url: string;
+  revision: number;
+  revision_recorded_on: string;
+  content_sha256: string;
 };
 
 export function claimRows(): ClaimRow[] {
   const out: ClaimRow[] = [];
   for (const p of peptides) {
-    for (const c of p.claims) {
+    for (const { claim: c, id, revisions } of registeredClaims(p)) {
+      const latest = revisions.at(-1)!;
       out.push({
         peptide: p.slug,
         peptide_name: p.name,
@@ -75,10 +82,27 @@ export function claimRows(): ClaimRow[] {
         page: `${site.url}/peptides/${p.slug}`,
         superseded_by_url: c.supersededBy ? new URL(c.supersededBy.href, site.url).href : null,
         supersession_note: c.supersededBy?.note ?? null,
+        claim_id: id,
+        claim_url: `${site.url}/peptides/${p.slug}#claim-${id}`,
+        revision: revisions.length,
+        revision_recorded_on: latest.recorded_on,
+        content_sha256: latest.content_sha256,
       });
     }
   }
   return out;
+}
+
+/** Registration history starts at the recorded baseline, not at publication. */
+export function claimRevisionRows() {
+  return peptides.flatMap(p => registeredClaims(p).flatMap(({ id, revisions }) =>
+    revisions.map((r, i) => ({
+      claim_id: id,
+      claim_url: `${site.url}/peptides/${p.slug}#claim-${id}`,
+      revision: i + 1,
+      ...r,
+    })),
+  ));
 }
 
 /** What the counts on the home page and /data count, so the two agree. */
@@ -211,9 +235,13 @@ export type DataFile = { path: string; what: string };
 const CORE_FILES: DataFile[] = [
   {
     path: "claims.json",
-    what: "One row per claim: text, tier, kind, fixed record, page and any supersession note and link.",
+    what: "One row per claim, with stable ID, permalink, revision, text, tier, source and supersession context.",
   },
   { path: "claims.csv", what: "The same rows as CSV, for spreadsheets." },
+  {
+    path: "claim-revisions.json",
+    what: "Claim registration and revision history, with dates, notes and content fingerprints.",
+  },
   {
     path: "peptides.json",
     what: "One row per monograph: class, categories, regulatory status with context and source, historical and current evidence tiers and counts, sequence, open questions, publication notices and review dates.",

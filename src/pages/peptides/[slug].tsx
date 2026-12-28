@@ -23,6 +23,7 @@ import { MolecularIdentity } from "@/components/MolecularIdentity";
 import { molecularPresentation } from "@/lib/molecular-presentation";
 import { researchSnapshot } from "@/components/ResearchSnapshot";
 import { monographReferences } from "@/lib/monograph-references";
+import { registeredClaims } from "@/lib/claim-registry";
 import { editorial, site } from "@/lib/site";
 import { categoriesFor } from "@/lib/categories";
 import { published } from "@/lib/editorial";
@@ -127,7 +128,13 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
     : p.changelog;
   return { props: {
     imageAlt: monographPreview(p).alt,
-    history, p: archive ? { ...p, changelog: archive } : p, searchIndex, headToHead, entry, cats: categoriesFor(p), related: relatedPeptides(p).map(q => ({
+    history, p: {
+      ...p,
+      ...(archive ? { changelog: archive } : {}),
+      claims: registeredClaims(p).map(({ claim, id, revisions }) => ({
+        ...claim, id, revision: revisions.length,
+      })),
+    }, searchIndex, headToHead, entry, cats: categoriesFor(p), related: relatedPeptides(p).map(q => ({
       ...compactCard(q), topic: sharedTopics(p, q)[0].label,
     })),
     terms: published.glossary.filter(g => g.compounds.includes(p.slug)).map(g => ({ slug: g.slug, term: g.term })),
@@ -154,6 +161,31 @@ export default function PeptidePage({
   const refs = monographReferences(p);
   const refIndex = (href?: string) =>
     href ? refs.findIndex((r) => r.href === href) + 1 : 0;
+
+  const claimCard = (c: typeof p.claims[number]) => (
+    <li key={c.id} id={`claim-${c.id}`}
+      className="scroll-mt-24 rounded-2xl border border-line bg-surface p-5 shadow-sm target:outline-2 target:outline-plum-500">
+      <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+        <p className="leading-relaxed text-ink">{c.text}</p>
+        <div className="shrink-0">
+          {c.kind === "regulatory" ? (
+            <span title="Regulatory provenance, not efficacy"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line px-2 py-0.5 text-xs font-medium text-muted">
+              <span className="font-mono">T{c.tier}</span> Regulatory
+            </span>
+          ) : <TierBadge tier={c.tier} />}
+        </div>
+      </div>
+      {c.source && <Cite s={c.source} index={refIndex(c.source.href)} className="mt-3" />}
+      {c.supersededBy && <SupersededBanner s={c.supersededBy} scope="claim" className="mt-3" />}
+      <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs text-muted">
+        <a href={`#claim-${c.id}`} aria-label={`Permalink to claim ${c.id}`}
+          className="font-mono underline underline-offset-4 hover:text-plum">{c.id}</a>
+        <span>· Revision {c.revision}</span>
+      </div>
+    </li>
+  );
+  const regulatoryClaims = p.claims.filter(c => c.kind === "regulatory");
 
   const jsonLd = [
     medicalWebPage({ name: p.name, path: "/peptides/" + p.slug, description: p.summary, dates: p, sources: refs, about: [substance(p)] }),
@@ -301,28 +333,11 @@ export default function PeptidePage({
         <p className="mb-5 max-w-prose text-sm text-muted">
           One claim per card, each with its own tier and source. Tiers 1 and 2
           are human clinical data. Tier 3 is animal and cell work; Tier 4 is
-          early signals and theory.
+          early signals and theory. Each finding has a permanent claim link and a revision number.
+          See the <Link href="/data" className="underline underline-offset-4 hover:text-plum">open data</Link> for revision records.
         </p>
         <ul className="space-y-4">
-          {p.claims
-            .filter((c) => c.kind !== "regulatory")
-            .map((c, i) => (
-              <li
-                key={i}
-                className="rounded-2xl border border-line bg-surface p-5 shadow-sm"
-              >
-                <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-                  <p className="leading-relaxed text-ink">{c.text}</p>
-                  <div className="shrink-0">
-                    <TierBadge tier={c.tier} />
-                  </div>
-                </div>
-                {c.source && <Cite s={c.source} index={refIndex(c.source.href)} className="mt-3" />}
-                {c.supersededBy && (
-                  <SupersededBanner s={c.supersededBy} scope="claim" className="mt-3" />
-                )}
-              </li>
-            ))}
+          {p.claims.filter(c => c.kind !== "regulatory").map(claimCard)}
         </ul>
         {/* Dose records: after the evidence, never in the lead */}
         <div className="mt-6 max-w-prose text-sm">
@@ -393,6 +408,16 @@ export default function PeptidePage({
             )}
           </div>}
         </div>
+        {regulatoryClaims.length > 0 && (
+          <div className="mt-6">
+            <h3 className="font-serif text-lg text-plum">Regulatory claim records</h3>
+            <p className="mt-2 max-w-prose text-sm text-muted">
+              These cited regulatory facts retain their own identifiers and are not evidence of efficacy.
+              They do not replace the region-specific status above.
+            </p>
+            <ul className="mt-4 space-y-4">{regulatoryClaims.map(claimCard)}</ul>
+          </div>
+        )}
       </Section>
 
       {/* In the news */}

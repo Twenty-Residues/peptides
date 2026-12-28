@@ -131,6 +131,13 @@ export default function DataPage() {
           </code>{" "}
           array.
         </p>
+        <p className="mt-3 max-w-prose text-sm text-muted">
+          Claim IDs stay with their findings across revisions. The claim URL leads to the
+          current registered wording or its supersession notice, not a frozen historical page.
+          Revision dates record changes to the claim registry, not study publication or
+          medical review. The first revision is the registration snapshot; earlier changes
+          are not reconstructed.
+        </p>
       </section>
 
       <section className="mt-12">

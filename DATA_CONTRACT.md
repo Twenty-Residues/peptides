@@ -303,3 +303,33 @@ Execution follows 1A through 1F, one PR each, at most 15 files per PR. Rank meas
 | 20 | 1D | Review 20 eligible pairs for nine fields, specific prose, unique 40–80 word intros and similarity | 5 | 0.55 | 8 | 0.34 |
 
 All future tables require RUO framing and a medical-advice disclaimer. Keep HTML readable without JavaScript. Release budgets are LCP under 2.0 seconds, CLS under 0.05 and gzipped JS under 150 KB. Coverage targets never justify manufacturing evidence.
+
+### Claim identity and revision provenance
+
+Each authored claim has a permanent, opaque, slug-scoped ID in [the claim registry](data/claim-registry.json).
+The initial numbering was allocated once; order in the monograph is not identity. The ID remains
+attached to the same finding when its wording, grade, citation or supersession context changes.
+Every registered claim, including regulatory facts, has exactly one server-rendered
+`/peptides/{slug}#claim-{claim_id}` target. Regulatory claims stay outside efficacy counts.
+
+The registry starts with a snapshot recorded on 2026-12-27. Its revision dates are registry
+recording dates, not publication dates, editorial checks or medical reviews. No earlier
+claim-level versions are inferred. The v1 fingerprint is SHA-256 of UTF-8 JSON encoding
+the ordered array [text, tier, kind (default efficacy), [source label, source href] or null,
+[supersession href, supersession note] or null]. It is a content-integrity check, not evidence
+verification or identity. Do not hash normalized wording or resolve by approximate matches.
+
+For a new finding, allocate the next unused ID for the compound and register its first
+revision. For a change to an existing finding, retain the ID and append a revision containing
+`recorded_on`, `content_sha256` (from `claimFingerprint`), and a specific editorial note.
+Never overwrite a past revision or recycle an ID. Keep superseded claim records and their
+replacement references; do not remove old registered claims silently. The data validator
+rejects missing, unmatched, duplicate, malformed and orphaned registrations. Existing review
+and supersession checks still apply. Git tracks historical wording; hashes and notes alone
+are not full text archives.
+
+The existing claims JSON and CSV retain all previous fields and add `claim_id`, `claim_url`,
+`revision` (one-based registry revision), `revision_recorded_on` and `content_sha256`.
+`/data/claim-revisions.json` provides one row per registered revision, including its note.
+A claim permalink resolves to the current registered record, not to a frozen version of the
+text. Registry dates do not change monograph review dates or the substantive dataset version.

@@ -206,7 +206,7 @@ def audit(get, inventory, static_pages):
                 continue
             dest = target.path or "/"
             if dest in {"/data/claims.json", "/data/claims.csv", "/data/peptides.json",
-                        "/data/news.json", "/news/feed.xml"}:
+                        "/data/news.json", "/data/claim-revisions.json", "/news/feed.xml"}:
                 continue
             if dest == "/peptides" and target.query.startswith("category="):
                 dest += "?" + target.query
@@ -238,6 +238,24 @@ def audit(get, inventory, static_pages):
             urls = [(origin + part).rstrip("/") for part in trails[path] + [path]]
             if actual != list(enumerate(urls, 1)):
                 issues.append(f"{path} incorrect BreadcrumbList")
+    if compounds:
+        claims = json.loads(get("/data/claims.json"))["data"]
+        exported = Counter()
+        for row in claims:
+            dest = "/peptides/" + row["peptide"]
+            fragment = "claim-" + row["claim_id"]
+            exported[dest, fragment] += 1
+            if (row["claim_url"] != origin + dest + "#" + fragment or
+                    dest not in docs or docs[dest].ids[fragment] != 1 or
+                    "#" + fragment not in docs[dest].links):
+                issues.append(f"Invalid exported claim anchor {row['claim_url']}")
+        rendered = Counter((path, fragment) for path, doc in docs.items()
+                           if path.startswith("/peptides/")
+                           for fragment in doc.ids if fragment.startswith("claim-"))
+        if exported != rendered:
+            issues.append("Claim export and rendered anchors differ")
+        print(f"{len(claims)} exported claim permalinks checked against production HTML")
+
     # Exercise shared URLs without adding query variants to the sitemap inventory.
     if categories:
         first_category = next(iter(categories))
