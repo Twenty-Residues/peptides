@@ -1,13 +1,13 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { Anatomy, residueInfo, type Feature } from "./anatomy";
-import { TIERS, type Tier } from "./evidence";
 import { parseSequence } from "./sequence";
 
 // Server only. Count positions within the displayed chain, excluding caps.
-export function sequenceStrip(text: string, tier: Tier | null) {
+export function sequenceStrip(text: string) {
   const parsed = parseSequence(text);
   if (parsed.kind === "prose") return null;
-  const colors = tier ? TIERS[tier].className : "bg-surface text-plum ring-line";
+  // Structural notation is independent of clinical evidence tiers.
+  const colors = "bg-surface text-plum ring-line";
   const features: Feature[] = [];
   const { residues } = parsed;
   for (let start = 0; start < residues.length;) {

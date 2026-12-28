@@ -5,14 +5,15 @@
  * a "source" that is actually a search query, or a non-https link.
  *
  * A citation is any `href: "..."` in src/lib/peptides.ts,
- * src/lib/structures.ts, src/lib/comparisons.ts, or src/lib/news.ts.
+ * src/lib/structures.ts, src/lib/molecular-records.ts,
+ * src/lib/comparisons.ts, or src/lib/news.ts.
  */
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const src = ["peptides.ts", "structures.ts", "comparisons.ts", "news.ts"]
+const src = ["peptides.ts", "structures.ts", "molecular-records.ts", "comparisons.ts", "news.ts"]
   .map((f) => readFileSync(join(root, "src", "lib", f), "utf8"))
   .join("\n");
 

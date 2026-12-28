@@ -1,14 +1,9 @@
 import { readFileSync } from "node:fs";
 import plugin from "tailwindcss/plugin";
-import { require as loadTSX } from "tsx/cjs/api";
-import { cardData, peptides } from "../src/lib/peptides";
+import { peptides } from "../src/lib/peptides";
 import { sequencePreview } from "../src/lib/sequence-preview";
 
-// Tailwind's plugin loader handles TypeScript but not JSX.
-const { TIERS }: typeof import("../src/lib/evidence") =
-  loadTSX("../src/lib/evidence.tsx", import.meta.url);
-
-// Resolve the same tokens as TierBadge without maintaining a second palette.
+// Sequence marks identify residues, not clinical evidence tiers.
 const css = readFileSync("src/app/globals.css", "utf8");
 function token(name: string) {
   const value = css.match(new RegExp(`--${name}:\\s*(#[a-f0-9]+);`, "i"))?.[1];
@@ -20,13 +15,10 @@ export default plugin(({ addBase }) => {
   for (const p of peptides) {
     const input = p.sequence?.residues;
     if (!input) continue;
-    const { floor } = cardData(p);
-    const classes = floor ? TIERS[floor].className : "";
-    const name = classes.match(/\btext-([\w-]+)/)?.[1];
     const colors = {
-      ink: token(name ?? "plum"),
-      fill: token(name ? `${name}-bg` : "surface"),
-      ring: token(name ? `${name}-ring` : "line"),
+      ink: token("plum"),
+      fill: token("surface"),
+      ring: token("plum-500"),
       muted: token("muted"),
     };
     const image = (width: number | "search") => {

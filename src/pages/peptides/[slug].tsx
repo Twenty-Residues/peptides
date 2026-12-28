@@ -19,10 +19,9 @@ import {
   type Source,
 } from "@/lib/peptides";
 import { evidenceFloor, TierBadge } from "@/lib/evidence";
-import { structureSchematic } from "@/lib/structure-schematic";
+import { molecularIdentity } from "@/components/MolecularIdentity";
 import { researchSnapshot } from "@/components/ResearchSnapshot";
 import { monographReferences } from "@/lib/monograph-references";
-import { sequenceStrip } from "@/lib/sequence-strip";
 import { editorial, site } from "@/lib/site";
 import { categoriesFor } from "@/lib/categories";
 import { published } from "@/lib/editorial";
@@ -133,16 +132,14 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
     terms: published.glossary.filter(g => g.compounds.includes(p.slug)).map(g => ({ slug: g.slug, term: g.term })),
     inTheNews: newsForCompound(p.slug).slice(0, 3),
     research: researchSnapshot(p, entry, labels[entry.status], floor, overdue),
-    strip: p.sequence
-      ? sequenceStrip(p.sequence.residues, floor) ?? structureSchematic(p.slug, p.sequence)
-      : null,
+    molecular: molecularIdentity(p),
     overdue,
     dose: doseLink(coverage(p.slug).status),
   } };
 }) satisfies GetServerSideProps;
 
 export default function PeptidePage({
-  imageAlt, history, p, searchIndex, headToHead, entry, cats, related, terms, inTheNews, research, strip, overdue, dose,
+  imageAlt, history, p, searchIndex, headToHead, entry, cats, related, terms, inTheNews, research, molecular, overdue, dose,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const { region, status, detail, citation_url, checked_at } = entry;
   const correction = pick(p.slug, CORRECTION_LINES);
@@ -165,6 +162,7 @@ export default function PeptidePage({
 
   const toc = [
     p.mechanism && { id: "how-it-works", label: "How it works" },
+    molecular && { id: "molecular-identity", label: "Molecular identity" },
     { id: "evidence", label: "What it's studied for" },
     p.safety?.length && { id: "safety", label: "Safety" },
     p.contraindications && { id: "contraindications", label: contraindicationsTitle(p.contraindications) },
@@ -282,27 +280,17 @@ export default function PeptidePage({
           <p className="max-w-prose leading-relaxed text-ink/85">
             {p.mechanism}
           </p>
-          {p.sequence && (
-            <p className="mt-4 text-sm text-muted">
-              {strip && (
-                <span dangerouslySetInnerHTML={{ __html: strip }} />
-              )}
-              Sequence:{" "}
-              <code className="rounded bg-plum-050 px-1.5 py-0.5 font-mono wrap-anywhere text-plum">
-                {p.sequence.residues}
-              </code>
-              {p.sequence.note && (
-                <span className="mt-1 block max-w-prose">
-                  {p.sequence.note}
-                </span>
-              )}
-            </p>
-          )}
         </Section>
       )}
 
       {/* Standard disclaimer, verbatim, below the first section */}
       {disclaimer}
+
+      {molecular && (
+        <Section id="molecular-identity" title="Molecular identity">
+          <div dangerouslySetInnerHTML={{ __html: molecular }} />
+        </Section>
+      )}
 
       {/* Evidence matrix */}
       {p.supersededBy && (

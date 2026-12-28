@@ -3,7 +3,7 @@ import { parseSequence } from "./sequence";
 type Palette = { ink: string; fill: string; ring: string; muted: string };
 
 // SVG backgrounds cannot inherit CSS variables. The build supplies the
-// resolved tier palette. Only parser-approved residue codes enter the SVG.
+// resolved structural palette. Only parser-approved residue codes enter the SVG.
 export function sequencePreview(input: string, size: number | "search", colors: Palette) {
   const parsed = parseSequence(input);
   if (parsed.kind === "prose") return null;
