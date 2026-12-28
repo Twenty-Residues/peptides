@@ -1,6 +1,7 @@
 import { historySnapshot } from "@/components/EvidenceHistory";
 import { Header } from "@/components/Header";
 import { buildSearchIndex } from "@/lib/search";
+import { packSearchIndex, unpackSearchIndex } from "@/lib/search-transport";
 import { comparatorPairs } from "@/lib/editorial";
 import { ReviewByline } from "@/components/ReviewByline";
 import { PageHead } from "@/components/PageHead";
@@ -105,7 +106,7 @@ const Cite = ({ s, index, className = "" }: { s: Source; index: number; classNam
   </a>
 );
 
-const searchIndex = buildSearchIndex();
+const searchIndex = packSearchIndex(buildSearchIndex());
 const { jurisdictions } = parseData(records, "records");
 
 export const getServerSideProps = (async ({ params, req, query, res }) => {
@@ -211,7 +212,7 @@ export default function PeptidePage({
 
   return (
     <>
-    <Header index={searchIndex} />
+    <Header index={unpackSearchIndex(searchIndex)} />
     <main id="main" className="mx-auto max-w-3xl px-6 py-12">
       <PageHead title={p.name} share={p.name + " · " + site.name} description={p.summary}
         path={"/peptides/" + p.slug} image={"/peptides/" + p.slug} alt={imageAlt} />
