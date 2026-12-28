@@ -4,6 +4,7 @@ import { peptides } from "@/lib/peptides";
 import { comparisons } from "@/lib/comparisons";
 import { news } from "@/lib/news";
 import { comparatorPairs, sections } from "@/lib/editorial";
+import { receptorTargets } from "@/lib/receptor-intelligence";
 import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -12,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: base, changeFrequency: "weekly", priority: 1 },
     { url: `${base}/peptides`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/map`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${base}/receptors`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/atlas`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/compare`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/regulatory`, changeFrequency: "weekly", priority: 0.8 },
@@ -58,6 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticRoutes,
+    ...receptorTargets.map(t => ({ url: `${base}/receptors/${t.slug}`, changeFrequency: "monthly" as const, priority: 0.7 })),
     ...reference,
     ...(records.price_ranges.length ? [{ url: base + "/prices" }] : []),
     ...monographs,

@@ -182,6 +182,12 @@ def audit(get, inventory, static_pages):
         for entry in section["entries"]:
             trails[entry["path"]] = ["/", path]
             required[entry["path"]] = {"/peptides/" + c for c in entry["compounds"]}
+    if inventory.get("receptors"):
+        required["/receptors"] = {d["path"] for d in inventory["receptors"]}
+        for dossier in inventory["receptors"]:
+            path = dossier["path"]
+            trails[path] = ["/", "/receptors"]
+            required[path] = {"/receptors"} | {"/peptides/" + c for c in dossier["compounds"]}
     pages.update(trails)
     issues = []
     for path in inventory.get("drafts", []):
@@ -214,7 +220,7 @@ def audit(get, inventory, static_pages):
                 continue
             dest = target.path or "/"
             if dest in {"/data/claims.json", "/data/claims.csv", "/data/peptides.json",
-                        "/data/news.json", "/data/claim-revisions.json", "/data/biological-atlas.json", "/news/feed.xml"}:
+                        "/data/news.json", "/data/claim-revisions.json", "/data/biological-atlas.json", "/data/receptors.json", "/news/feed.xml"}:
                 continue
             if dest == "/peptides" and target.query.startswith("category="):
                 dest += "?" + target.query
@@ -279,6 +285,30 @@ def audit(get, inventory, static_pages):
                     exported[path, "claim-" + row["claim_id"]] != 1):
                 issues.append(f"Invalid atlas record or reciprocal monograph link: {slug}")
         print(f"{len(atlas)} atlas records checked against production HTML")
+        if inventory.get("receptors"):
+            receptors = json.loads(get("/data/receptors.json"))["data"]
+            expected_edges = Counter((d["path"], c) for d in inventory["receptors"] for c in d["compounds"])
+            actual_edges = Counter()
+            for row in receptors:
+                path = "/receptors/" + row["slug"]
+                doc = docs.get(path)
+                if not doc or row["identity"]["href"] not in doc.links or row["url"] != origin + path:
+                    issues.append(f"Invalid receptor identity: {path}")
+                    continue
+                for edge in row["ligands"]:
+                    slug = edge["peptide"]
+                    actual_edges[path, slug] += 1
+                    member = "/peptides/" + slug
+                    anchor = path + "#" + slug
+                    if (doc.ids[slug] != 1 or edge["url"] != origin + anchor or
+                            edge["source_record"]["href"] not in doc.links or edge["context_claim_url"] not in doc.links or
+                            anchor not in docs["/receptors"].links or anchor not in atlas_doc.links or
+                            anchor not in docs[member].links or "/atlas#" + slug not in doc.links or
+                            exported[member, "claim-" + edge["context_claim_id"]] != 1):
+                        issues.append(f"Invalid receptor relationship or reciprocal link: {anchor}")
+            if expected_edges != actual_edges:
+                issues.append("Receptor data differs from relationship inventory")
+            print(f"{len(receptors)} receptor identities and {sum(actual_edges.values())} relationships checked against production HTML")
         # Measure the emitted (escaped) UTF-8 payload, not the gzip size.
         sizes = {"/peptides/" + p["slug"]: docs["/peptides/" + p["slug"]].next_data_bytes for p in compounds}
         for path, size in sizes.items():

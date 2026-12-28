@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { atlasFamilies, atlasRows, relations } from "@/lib/biological-atlas";
+import { receptorLinksFor } from "@/lib/receptor-intelligence";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -38,6 +39,7 @@ export default function BiologicalAtlas() {
         <p className="mt-3 text-sm text-muted">A shared family does not establish comparable efficacy, safety or interchangeability.</p>
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
           <Link href="/peptides" className="text-plum-500 underline underline-offset-4">Compound catalog</Link>
+          <Link href="/receptors" className="text-plum-500 underline underline-offset-4">Receptor intelligence</Link>
           <Link href="/map" className="text-plum-500 underline underline-offset-4">Therapy map</Link>
           <a href="/data/biological-atlas.json" className="text-plum-500 underline underline-offset-4">Atlas data (JSON)</a>
         </div>
@@ -67,6 +69,7 @@ export default function BiologicalAtlas() {
                 <p className="mt-1 text-sm font-medium text-ink">{row.focus}</p>
                 <p className="mt-3 text-sm leading-relaxed text-ink/80">{row.mechanism}</p>
                 <Link href={`/peptides/${row.slug}#how-it-works`} className="mt-2 inline-block text-xs text-plum-500 underline underline-offset-4">Monograph mechanism</Link>
+                {receptorLinksFor(row.slug).length > 0 && <div className="mt-3 flex flex-wrap gap-2 text-xs"><span className="text-muted">Receptor records:</span>{receptorLinksFor(row.slug).map(t => <Link key={t.slug} href={`/receptors/${t.slug}#${row.slug}`} className="font-mono text-plum-500 underline underline-offset-4">{t.symbol}</Link>)}</div>}
                 <details className="mt-4 border-t border-line pt-3">
                   <summary className="cursor-pointer text-sm font-medium text-plum">
                     {row.relation === "Retracted hypothesis" ? "Retraction record" : row.source_role === "mechanism" ? "Mechanistic or experimental record" : "Related context record"}
