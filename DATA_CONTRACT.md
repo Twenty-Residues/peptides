@@ -337,3 +337,23 @@ text. Registry dates do not change monograph review dates or the substantive dat
 Keep monograph `__NEXT_DATA__` under 128,000 emitted UTF-8 bytes in the production crawl.
 News cards send only rendered metadata and counts, not full news articles or source lists.
 The monograph search index uses lossless packed tuples on the wire and is decoded before ranking; search coverage, metadata and ordering are unchanged.
+
+
+### Biological atlas
+
+`/atlas` is a navigational taxonomy of the entire monograph catalog. Each compound has
+one primary family, a descriptive relationship label, qualified biological focus, the
+unchanged mechanism passage, and a registered claim link. Families are neither
+exclusive biological ontologies nor therapeutic equivalence classes. Relationship
+labels are not evidence tiers. A context record may report an outcome or regulatory
+fact without establishing a molecular mechanism. Dihexa explicitly cites its
+retraction; KPV is not classified as a melanocortin agonist; TB-500 is not assigned
+the activity of intact thymosin β4. No new clinical claims or review dates are created.
+
+`data/biological-atlas.json` pins the current mechanism SHA-256 (UTF-8 exact text)
+and canonical claim fingerprint for each selection. Re-evaluate the family, relationship,
+focus, source role and record before changing either fingerprint. The build rejects
+missing/duplicate compounds, empty families, unmatched or superseded claim anchors,
+stale fingerprints and unsupported historical entries. `/data/biological-atlas.json`
+exports the same rows rendered on the atlas with claim revisions, source URLs and
+reciprocal monograph/permalink paths. Production HTML checks enforce both-way links.

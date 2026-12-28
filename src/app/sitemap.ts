@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: base, changeFrequency: "weekly", priority: 1 },
     { url: `${base}/peptides`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/map`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${base}/atlas`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/compare`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/regulatory`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/news`, changeFrequency: "daily", priority: 0.9 },

@@ -214,7 +214,7 @@ def audit(get, inventory, static_pages):
                 continue
             dest = target.path or "/"
             if dest in {"/data/claims.json", "/data/claims.csv", "/data/peptides.json",
-                        "/data/news.json", "/data/claim-revisions.json", "/news/feed.xml"}:
+                        "/data/news.json", "/data/claim-revisions.json", "/data/biological-atlas.json", "/news/feed.xml"}:
                 continue
             if dest == "/peptides" and target.query.startswith("category="):
                 dest += "?" + target.query
@@ -263,6 +263,22 @@ def audit(get, inventory, static_pages):
         if exported != rendered:
             issues.append("Claim export and rendered anchors differ")
         print(f"{len(claims)} exported claim permalinks checked against production HTML")
+        atlas = json.loads(get("/data/biological-atlas.json"))["data"]
+        atlas_doc = docs.get("/atlas")
+        if Counter(row["slug"] for row in atlas) != Counter(p["slug"] for p in compounds):
+            issues.append("Atlas export coverage differs from catalog")
+        for row in atlas:
+            slug = row["slug"]
+            path = "/peptides/" + slug
+            anchor = "/atlas#" + slug
+            if (atlas_doc is None or atlas_doc.ids[slug] != 1 or
+                    row["atlas_url"] != origin + anchor or
+                    row["claim_url"] not in atlas_doc.links or
+                    path + "#how-it-works" not in atlas_doc.links or
+                    path not in docs or anchor not in docs[path].links or
+                    exported[path, "claim-" + row["claim_id"]] != 1):
+                issues.append(f"Invalid atlas record or reciprocal monograph link: {slug}")
+        print(f"{len(atlas)} atlas records checked against production HTML")
         # Measure the emitted (escaped) UTF-8 payload, not the gzip size.
         sizes = {"/peptides/" + p["slug"]: docs["/peptides/" + p["slug"]].next_data_bytes for p in compounds}
         for path, size in sizes.items():
