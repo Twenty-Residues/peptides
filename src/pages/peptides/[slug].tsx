@@ -24,6 +24,7 @@ import { MolecularIdentity } from "@/components/MolecularIdentity";
 import { molecularPresentation } from "@/lib/molecular-presentation";
 import { researchSnapshot } from "@/components/ResearchSnapshot";
 import { monographReferences } from "@/lib/monograph-references";
+import { complexLinksFor } from "@/lib/structural-pharmacology";
 import { receptorLinksFor } from "@/lib/receptor-intelligence";
 import { atlasFamilyFor } from "@/lib/biological-atlas";
 import { registeredClaims } from "@/lib/claim-registry";
@@ -147,13 +148,14 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
     molecular: molecularPresentation(p),
     atlasFamily: atlasFamilyFor(p.slug) ?? null,
     receptorLinks: receptorLinksFor(p.slug),
+    complexLinks: complexLinksFor(p.slug),
     overdue,
     dose: doseLink(coverage(p.slug).status),
   } };
 }) satisfies GetServerSideProps;
 
 export default function PeptidePage({
-  imageAlt, history, p, searchIndex, headToHead, entry, cats, related, terms, inTheNews, research, molecular, overdue, dose, atlasFamily, receptorLinks,
+  imageAlt, history, p, searchIndex, headToHead, entry, cats, related, terms, inTheNews, research, molecular, overdue, dose, atlasFamily, receptorLinks, complexLinks,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const { region, status, detail, citation_url, checked_at } = entry;
   const correction = pick(p.slug, CORRECTION_LINES);
@@ -321,6 +323,7 @@ export default function PeptidePage({
           </p>
           {atlasFamily && <Link href={`/atlas#${p.slug}`} className="mt-3 inline-block text-sm text-plum-500 underline underline-offset-4">Biological atlas: {atlasFamily.name}</Link>}
           {receptorLinks.length > 0 && <div className="mt-3 flex flex-wrap gap-3 text-sm"><span className="text-muted">Receptor observations:</span>{receptorLinks.map(t => <Link key={t.slug} href={`/receptors/${t.slug}#${p.slug}`} className="font-mono text-plum-500 underline underline-offset-4">{t.symbol}</Link>)}</div>}
+          {complexLinks.length > 0 && <div className="mt-3 flex flex-wrap gap-3 text-sm"><span className="text-muted">Experimental complexes:</span>{complexLinks.map(c => <Link key={c.pdb} href={`/structures#${c.id}`} className="font-mono text-plum-500 underline underline-offset-4">{c.symbol} · {c.pdb}</Link>)}</div>}
         </Section>
       )}
 

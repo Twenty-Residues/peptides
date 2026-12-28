@@ -19,6 +19,7 @@ export default function ReceptorIndex() {
         <p className="mt-5 text-lg leading-relaxed text-ink/85">Explore {rows.length} human receptor identities and {count} source-linked ligand relationships across three biological families.</p>
         <p className="mt-3 text-sm text-muted">This pilot is not a comprehensive selectivity screen. It does not compare potency, effectiveness, safety or treatment suitability.</p>
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-plum-500">
+          <Link href="/structures" className="underline underline-offset-4">Structural pharmacology</Link>
           <Link href="/atlas" className="underline underline-offset-4">Biological atlas</Link>
           <a href="/data/receptors.json" className="underline underline-offset-4">Receptor data (JSON)</a>
           <Link href="/methodology" className="underline underline-offset-4">Evidence standard</Link>

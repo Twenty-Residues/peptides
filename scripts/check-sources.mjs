@@ -6,14 +6,14 @@
  *
  * A citation is any `href: "..."` in src/lib/peptides.ts,
  * src/lib/structures.ts, src/lib/molecular-records.ts,
- * src/lib/comparisons.ts, src/lib/news.ts, or src/lib/receptor-sources.ts.
+ * src/lib/comparisons.ts, src/lib/news.ts, src/lib/receptor-sources.ts, or src/lib/complex-records.ts.
  */
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const src = ["peptides.ts", "structures.ts", "molecular-records.ts", "comparisons.ts", "news.ts", "receptor-sources.ts"]
+const src = ["peptides.ts", "structures.ts", "molecular-records.ts", "comparisons.ts", "news.ts", "receptor-sources.ts", "complex-records.ts"]
   .map((f) => readFileSync(join(root, "src", "lib", f), "utf8"))
   .join("\n");
 

@@ -375,3 +375,19 @@ or curated source and its experimental context. Receptor evidence kinds are not 
 tiers, and downstream model observations are not direct receptor measurements.
 No catalog claim or review date is upgraded by this layer; no clinical recommendation,
 potency comparison, or named medical review is asserted.
+
+### Receptor structures
+
+`/structures` and `/data/receptor-structures.json` derive from the reviewed
+deposit metadata in `src/lib/complex-records.ts`. Each selected complex records
+a PDB accession and observed archive revision, EMDB map accession, reported
+global resolution in Å, initial archive release, receptor UniProt accession,
+ligand slug, associated G protein, primary paper, observation and limitation.
+The record links to the existing receptor observation and monograph, not a new
+clinical claim. The external archive links identify the latest deposited model;
+the displayed metadata records the revision inspected at editorial selection.
+Review the archive revision and map together before updating the record.
+Coordinate versions may change (e.g. 7F9Z); the local site neither hosts nor
+reconstructs atomic coordinates. Real 3D models are linked to the PDB viewer.
+No in-silico model is presented as experimental evidence. The matrix is a
+selected index, not an exhaustive structural search or an affinity ranking.

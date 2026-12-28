@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbs } from "@/lib/structured-data";
+import { complexLinksFor } from "@/lib/structural-pharmacology";
 import { receptorEvidence, receptorFamilies, receptorRows, receptorTargets } from "@/lib/receptor-intelligence";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -56,6 +57,7 @@ export default async function ReceptorDossier({ params }: Props) {
             <p className="mt-2 leading-relaxed text-ink/85">{e.finding}</p>
             <p className="mt-3 border-l-2 border-line pl-3 text-sm text-muted"><strong>Limit:</strong> {e.limit}</p>
             <a href={e.source_record.href} className="mt-3 inline-block text-sm text-plum-500 underline underline-offset-4">{e.source_record.label}</a>
+            {complexLinksFor(e.peptide, r.slug).length > 0 && <div className="mt-4 border-t border-line pt-3 text-sm text-muted">Experimental structure: {complexLinksFor(e.peptide, r.slug).map(c => <Link key={c.pdb} href={`/structures#${c.id}`} className="font-mono text-plum-500 underline underline-offset-4">PDB {c.pdb}</Link>)}</div>}
             <details className="mt-4 border-t border-line pt-3">
               <summary className="cursor-pointer text-sm font-medium text-plum">Related monograph evidence (separate from the receptor record)</summary>
               <p className="mt-2 text-sm leading-relaxed text-ink/80">{e.context_claim_text}</p>

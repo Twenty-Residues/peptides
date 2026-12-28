@@ -38,9 +38,11 @@ const comparisonsSrc = readFileSync(
 );
 
 const { receptorSources } = await import(pathToFileURL(join(root, "src/lib/receptor-sources.ts")).href);
+const { complexRecords, complexSources } = await import(pathToFileURL(join(root, "src/lib/complex-records.ts")).href);
 const hrefs = new Map(); // href -> [slug, ...]
 const note = (slug, s) =>
   s && hrefs.set(s.href, [...(hrefs.get(s.href) ?? []), slug]);
+for (const record of complexRecords) for (const source of Object.values(complexSources(record))) note("structures/" + record.pdb, source);
 for (const [id, source] of Object.entries(receptorSources)) note("receptors/" + id, source);
 for (const p of peptides) {
   for (const c of p.claims) note(p.slug, c.source);

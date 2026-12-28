@@ -238,6 +238,7 @@ const CORE_FILES: DataFile[] = [
     what: "One row per claim, with stable ID, permalink, revision, text, tier, source and supersession context.",
   },
   { path: "claims.csv", what: "The same rows as CSV, for spreadsheets." },
+  { path: "receptor-structures.json", what: "Selected experimental receptor–ligand complexes: PDB versions, EMDB maps, global resolution, sources and limitations." },
   { path: "receptors.json", what: "Human receptor identities and ligand observations with evidence types, fixed sources, limits and claim permalinks." },
   { path: "biological-atlas.json", what: "Biological families, relationship types, mechanism passages and linked claim records." },
   {
