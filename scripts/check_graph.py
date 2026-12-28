@@ -328,6 +328,22 @@ def audit(get, inventory, static_pages):
                         any(s["href"] not in doc.links for s in r["sources"].values())):
                     issues.append(f"Invalid structural record or reciprocal link: {anchor}")
             print(f"{len(complexes)} structural complexes checked against production HTML")
+        if inventory.get("complexes") and inventory.get("receptors"):
+            scientific = get("/data/scientific-search.json")
+            payload = json.loads(scientific)
+            expected_search = {origin + path + "#" + fragment for path, fragment in exported}
+            expected_search.update(r["url"] for r in receptors)
+            expected_search.update(e["url"] for r in receptors for e in r["ligands"])
+            expected_search.update(r["url"] for r in complexes)
+            entries = payload["entries"]
+            if (payload["schema"] != 1 or len(scientific.encode("utf-8")) > 100_000 or
+                    Counter(origin + e["href"] for e in entries) != Counter(expected_search)):
+                issues.append("Scientific search coverage, schema or payload budget differs from published records")
+            for e in entries:
+                target = urlsplit(e["href"])
+                if target.path not in docs or (target.fragment and docs[target.path].ids[target.fragment] != 1):
+                    issues.append(f"Scientific search has unresolved destination {e['href']}")
+            print(f"{len(entries)} scientific search destinations, {len(scientific.encode('utf-8'))} / 100000 bytes on demand")
         # Measure the emitted (escaped) UTF-8 payload, not the gzip size.
         sizes = {"/peptides/" + p["slug"]: docs["/peptides/" + p["slug"]].next_data_bytes for p in compounds}
         for path, size in sizes.items():

@@ -391,3 +391,19 @@ Coordinate versions may change (e.g. 7F9Z); the local site neither hosts nor
 reconstructs atomic coordinates. Real 3D models are linked to the PDB viewer.
 No in-silico model is presented as experimental evidence. The matrix is a
 selected index, not an exhaustive structural search or an affinity ranking.
+
+### Scientific search
+
+The palette loads `/data/scientific-search.json` (schema 1) on first opening;
+the original catalog/news/page index remains available immediately. The supplemental
+static index contains receptor identities, ligand observations, deposited complexes,
+and registered claims. It is derived from the same validated records as the public
+pages. The query never leaves the browser; only the index is requested. Failure
+keeps basic search available with an explicit retry. A 100,000-byte UTF-8 limit
+applies to the supplemental index, separate from the 128,000-byte monograph budget.
+Exact whole identifiers (PDB, UniProt, EMDB, PMID, PMCID, registered claim IDs,
+supported fixed URLs) take precedence over ordinary words. Namespaced unknown
+identifiers do not fall through to typo search. Literature lookup covers fixed
+PubMed/PMC sources of registered claims, receptor observations and structure
+records, not every reference elsewhere on the site. Claims are ID/source-only
+results; no keyword ranking of clinical evidence or new clinical tiers.
