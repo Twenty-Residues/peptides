@@ -5,6 +5,7 @@ import { compareRow } from "./compare";
 import { glances } from "./glances";
 import { peptides } from "./peptides";
 import { published } from "./editorial";
+import { buildScientificIndex } from "./scientific-search";
 import { buildSearchIndex, peptideSubtitle, scoreEntry, searchIndex } from "./search";
 
 const results = buildSearchIndex().filter(e => e.kind === "peptide");
@@ -63,7 +64,7 @@ test("comparison search accepts catalog aliases in either order and keeps every 
   assert.deepEqual(matches("CagriSema vs Saxenda"), []);
 });
 
-const index = buildSearchIndex();
+const index = [...buildSearchIndex(), ...buildScientificIndex()];
 const hits = (query: string) => searchIndex(index, query).flatMap(([, list]) => list.map(e => e.href));
 const top = (query: string) => hits(query)[0]?.replace("/peptides/", "");
 

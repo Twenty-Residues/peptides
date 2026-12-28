@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { loadScientificIndex } from "@/lib/scientific-search-client";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -18,8 +19,22 @@ export function SearchPalette({ index }: { index: SearchEntry[] }) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [cursor, setCursor] = useState(0);
+  const [scientific, setScientific] = useState<SearchEntry[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const completeIndex = useMemo(() => scientific ? [...index, ...scientific] : index, [index, scientific]);
+
+  useEffect(() => {
+    if (!open || scientific) return;
+    let current = true;
+    loadScientificIndex().then(entries => {
+      if (current) { setScientific(entries); setFailed(false); setCursor(0); }
+    }, () => { if (current) setFailed(true); });
+    return () => { current = false; };
+  }, [open, scientific, attempt]);
   const listId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
+  const retryRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
   const grouped = useMemo((): [SearchKind, SearchEntry[]][] => {
@@ -29,8 +44,8 @@ export function SearchPalette({ index }: { index: SearchEntry[] }) {
       const peps = index.filter((e) => e.kind === "peptide").slice(0, 5);
       return [["peptide", peps], ["news", news]];
     }
-    return searchIndex(index, q);
-  }, [index, q]);
+    return searchIndex(completeIndex, q);
+  }, [index, completeIndex, q]);
 
   const flat = useMemo(() => grouped.flatMap(([, list]) => list), [grouped]);
 
@@ -102,6 +117,7 @@ export function SearchPalette({ index }: { index: SearchEntry[] }) {
       <div
         role="dialog"
         aria-modal="true"
+        onKeyDown={e => { if (e.key === "Escape") close(); }}
         aria-label="Search the site"
         className="w-full max-w-xl overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
       >
@@ -137,7 +153,7 @@ export function SearchPalette({ index }: { index: SearchEntry[] }) {
             onKeyDown={(e) => {
               if (e.nativeEvent.isComposing) return;
               // The input is the only tab stop. Arrow keys navigate its options.
-              if (e.key === "Tab") e.preventDefault();
+              if (e.key === "Tab") { e.preventDefault(); if (failed) retryRef.current?.focus(); }
               else if (e.key === "Escape") close();
               else if (e.key === "ArrowDown") {
                 e.preventDefault();
@@ -150,7 +166,7 @@ export function SearchPalette({ index }: { index: SearchEntry[] }) {
                 go(flat[cursor]);
               }
             }}
-            placeholder="Search peptides, comparisons, news…"
+            placeholder="Search peptides, receptors, PDB, PMID…"
             autoComplete="off"
             spellCheck={false}
             className="w-full bg-transparent py-4 pr-20 pl-11 text-base text-ink outline-none placeholder:text-ink/45"
@@ -160,10 +176,14 @@ export function SearchPalette({ index }: { index: SearchEntry[] }) {
           </kbd>
         </label>
 
-        {flat.length === 0 && (
+        {!scientific && !failed && <p role="status" className="px-5 py-2 text-xs text-muted">Loading scientific index…</p>}
+        {!scientific && failed && <div role="status" className="px-5 py-2 text-xs text-muted">
+          Scientific records unavailable. Basic search remains active.{" "}
+          <button ref={retryRef} type="button" className="text-plum underline" onKeyDown={e => { if (e.key === "Tab") { e.preventDefault(); inputRef.current?.focus(); } }} onClick={() => { setFailed(false); setAttempt(a => a + 1); inputRef.current?.focus(); }}>Retry</button>
+        </div>}
+        {flat.length === 0 && (scientific || failed) && (
           <p role="status" className="px-5 py-8 text-center text-sm text-muted">
-            Nothing matches. Try a peptide name, a brand, “vs”, or a category
-            like “enforcement”.
+            {failed ? "No matches in basic search." : "No matching records. Try a peptide name, receptor symbol, PDB accession, PMID or claim ID."}
           </p>
         )}
         <ul

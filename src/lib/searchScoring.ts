@@ -1,3 +1,4 @@
+import { identifierQuery, matchesIdentifier } from "./scientific-identifiers";
 import { codeKey, matchesCode, queryWords, synonymWords, typoDistance } from "./synonyms";
 
 /**
@@ -5,7 +6,7 @@ import { codeKey, matchesCode, queryWords, synonymWords, typoDistance } from "./
  * and handed to the palette; small enough (a few dozen entries) to ship on
  * every page. No network, no tracking, no third-party search.
  */
-export type SearchKind = "peptide" | "comparison" | "news" | "page";
+export type SearchKind = "peptide" | "comparison" | "news" | "page" | "receptor" | "observation" | "structure" | "evidence";
 
 export type SearchEntry = {
   kind: SearchKind;
@@ -25,6 +26,8 @@ export type SearchEntry = {
   aliasCodes?: string[];
   /** Lowercase names and aliases grouped by compound for head-to-head searches. */
   comparisonNames?: string[][];
+  /** Namespaced exact lookup keys for scientific records. */
+  identifiers?: string[];
 };
 
 export const KIND_LABEL: Record<SearchKind, string> = {
@@ -32,6 +35,10 @@ export const KIND_LABEL: Record<SearchKind, string> = {
   comparison: "Head to head",
   news: "News",
   page: "Pages",
+  receptor: "Receptors",
+  observation: "Receptor observations",
+  structure: "Experimental structures",
+  evidence: "Registered claims",
 };
 
 /**
@@ -48,6 +55,8 @@ export const KIND_LABEL: Record<SearchKind, string> = {
  *     prose.
  */
 export function scoreEntry(e: SearchEntry, words: string[], typos = true): number {
+  if (e.kind === "evidence") return 0;
+  if (e.identifiers) typos = false;
   // Two names for the same compound do not identify a head-to-head page.
   if (e.comparisonNames) {
     const separator = words.findIndex(w => w === "vs" || w === "versus");
@@ -81,7 +90,7 @@ export function scoreEntry(e: SearchEntry, words: string[], typos = true): numbe
   return score;
 }
 
-const KINDS: SearchKind[] = ["peptide", "comparison", "news", "page"];
+const KINDS: SearchKind[] = ["peptide", "comparison", "news", "page", "receptor", "observation", "structure", "evidence"];
 
 /**
  * Results grouped by kind. Peptides lead whenever one matches, because a
@@ -96,6 +105,21 @@ export function searchIndex(index: readonly SearchEntry[], query: string, limit 
   const typed = query.toLowerCase().replace(/[?!.]/g, "").trim().replace(/\s+/g, " ");
   const term = typed.replace(/^(?:what(?:[’']s| is| are|s)|define) (?:an? |the )?/, "");
   const asks = term !== typed;
+  const named = index.find(e => e.kind === "page" && [term, term.replace(/s$/, "")].includes(e.title.toLowerCase()));
+  const lookup = identifierQuery(asks ? term : query);
+  const identifiers = index.filter(e => e.identifiers?.some(id => matchesIdentifier(id, lookup)));
+  if (identifiers.length || lookup.strict) {
+    // Shared literature identifiers can legitimately retrieve several distinct
+    // records, all exact matches. Never fill the list with fuzzy substitutes.
+    const groups = new Map<SearchKind, SearchEntry[]>();
+    // Keep a glossary definition discoverable when a receptor symbol/name is
+    // also a glossary title. Explicit namespaces remain identifier-only.
+    const results = !lookup.strict && named && identifiers.some(e => e.kind === "receptor")
+      ? asks ? [named, ...identifiers] : [...identifiers, named]
+      : identifiers;
+    for (const e of results.slice(0, limit)) groups.set(e.kind, [...(groups.get(e.kind) ?? []), e]);
+    return [...groups];
+  }
   const words = queryWords(asks ? term : query);
   if (!words.length) return [];
   const rank = (typos: boolean) => index
@@ -104,7 +128,6 @@ export function searchIndex(index: readonly SearchEntry[], query: string, limit 
     .sort((a, b) => Number(b.e.kind === "peptide") - Number(a.e.kind === "peptide") || b.s - a.s || KINDS.indexOf(a.e.kind) - KINDS.indexOf(b.e.kind));
   const exact = rank(false);
   let ranked = (exact.length ? exact : rank(true)).slice(0, limit).map(x => x.e);
-  const named = index.find(e => e.kind === "page" && [term, term.replace(/s$/, "")].includes(e.title.toLowerCase()));
   if (named && asks) ranked = [named, ...ranked.filter(e => e !== named)].slice(0, limit);
   else if (named && !ranked.includes(named)) ranked = [...ranked.slice(0, limit - 1), named];
   const groups = new Map<SearchKind, SearchEntry[]>();
