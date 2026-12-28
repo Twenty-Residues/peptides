@@ -115,6 +115,12 @@ class GraphTests(unittest.TestCase):
         self.assertIn("unlisted but indexable", run("", "", listed=False))
         self.assertIn("unexpected page /s", run(link, "", noindex, listed=False))
 
+    def test_monograph_page_data_measures_only_the_emitted_utf8_payload(self):
+        payload = '{"title":"β peptide"}'
+        doc = Page('<script>unrelated JS</script><script id="__NEXT_DATA__" type="application/json">' +
+                   payload + '</script><p>other text</p>')
+        self.assertEqual(doc.next_data_bytes, len(payload.encode("utf-8")))
+
     def test_only_real_links_in_the_right_section_count(self):
         doc = Page('''<main><script>const html = '<a href="/fake">';</script>
           <section id="related"><a href="/a">A</a></section><a href="/b">B</a></main>

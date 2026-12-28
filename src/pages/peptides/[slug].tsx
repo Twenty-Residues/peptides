@@ -32,6 +32,7 @@ import { comparisonsFor, pairOf } from "@/lib/comparisons";
 import { PeptideCard } from "@/components/PeptideCard";
 import { newsForCompound } from "@/lib/news";
 import { NewsCard } from "@/components/NewsCard";
+import { compactNewsCard } from "@/lib/news-card";
 import { ProposeQuestion } from "@/components/ProposeQuestion";
 import { Contraindications, contraindicationsTitle } from "@/components/Contraindications";
 import { ShareRow } from "@/components/ShareRow";
@@ -138,7 +139,7 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
       ...compactCard(q), topic: sharedTopics(p, q)[0].label,
     })),
     terms: published.glossary.filter(g => g.compounds.includes(p.slug)).map(g => ({ slug: g.slug, term: g.term })),
-    inTheNews: newsForCompound(p.slug).slice(0, 3),
+    inTheNews: newsForCompound(p.slug).slice(0, 3).map(compactNewsCard),
     research: researchSnapshot(p, entry, labels[entry.status], floor, overdue),
     molecular: molecularPresentation(p),
     overdue,

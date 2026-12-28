@@ -333,3 +333,6 @@ The existing claims JSON and CSV retain all previous fields and add `claim_id`, 
 `/data/claim-revisions.json` provides one row per registered revision, including its note.
 A claim permalink resolves to the current registered record, not to a frozen version of the
 text. Registry dates do not change monograph review dates or the substantive dataset version.
+
+Keep monograph `__NEXT_DATA__` under 128,000 emitted UTF-8 bytes in the production crawl.
+News cards send only rendered metadata and counts, not full news articles or source lists.
