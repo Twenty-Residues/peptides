@@ -29,6 +29,7 @@ export const footerNav: readonly NavItem[] = [
   { href: "/map", label: "Therapy map" },
   { href: "/atlas", label: "Biological atlas" },
   { href: "/receptors", label: "Receptor intelligence" },
+  { href: "/structures", label: "Structural pharmacology" },
   { href: "/compare", label: "Compare" },
   { href: "/stacks", label: "Stacks" },
   { href: "/guides", label: "Guides" },

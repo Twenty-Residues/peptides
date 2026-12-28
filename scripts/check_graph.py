@@ -220,7 +220,7 @@ def audit(get, inventory, static_pages):
                 continue
             dest = target.path or "/"
             if dest in {"/data/claims.json", "/data/claims.csv", "/data/peptides.json",
-                        "/data/news.json", "/data/claim-revisions.json", "/data/biological-atlas.json", "/data/receptors.json", "/news/feed.xml"}:
+                        "/data/news.json", "/data/claim-revisions.json", "/data/biological-atlas.json", "/data/receptors.json", "/data/receptor-structures.json", "/news/feed.xml"}:
                 continue
             if dest == "/peptides" and target.query.startswith("category="):
                 dest += "?" + target.query
@@ -309,6 +309,25 @@ def audit(get, inventory, static_pages):
             if expected_edges != actual_edges:
                 issues.append("Receptor data differs from relationship inventory")
             print(f"{len(receptors)} receptor identities and {sum(actual_edges.values())} relationships checked against production HTML")
+        if inventory.get("complexes"):
+            complexes = json.loads(get("/data/receptor-structures.json"))["data"]
+            expected = Counter((r["pdb"], r["target"], r["peptide"]) for r in inventory["complexes"])
+            actual = Counter((r["pdb"], r["target"], r["peptide"]) for r in complexes)
+            if expected != actual:
+                issues.append("Structural data differs from deposited-complex inventory")
+            doc = docs["/structures"]
+            for r in complexes:
+                fragment = r["pdb"].lower()
+                anchor = "/structures#" + fragment
+                target = "/receptors/" + r["target"]
+                member = "/peptides/" + r["peptide"]
+                if (doc.ids[fragment] != 1 or r["url"] != origin + anchor or
+                        "#" + fragment not in doc.links or
+                        target + "#" + r["peptide"] not in doc.links or member not in doc.links or
+                        anchor not in docs[target].links or anchor not in docs[member].links or
+                        any(s["href"] not in doc.links for s in r["sources"].values())):
+                    issues.append(f"Invalid structural record or reciprocal link: {anchor}")
+            print(f"{len(complexes)} structural complexes checked against production HTML")
         # Measure the emitted (escaped) UTF-8 payload, not the gzip size.
         sizes = {"/peptides/" + p["slug"]: docs["/peptides/" + p["slug"]].next_data_bytes for p in compounds}
         for path, size in sizes.items():
