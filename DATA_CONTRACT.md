@@ -336,3 +336,4 @@ text. Registry dates do not change monograph review dates or the substantive dat
 
 Keep monograph `__NEXT_DATA__` under 128,000 emitted UTF-8 bytes in the production crawl.
 News cards send only rendered metadata and counts, not full news articles or source lists.
+The monograph search index uses lossless packed tuples on the wire and is decoded before ranking; search coverage, metadata and ordering are unchanged.
