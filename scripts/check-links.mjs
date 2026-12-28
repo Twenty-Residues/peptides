@@ -51,7 +51,7 @@ for (const p of peptides) {
   note(p.slug, p.sequence?.source);
   for (const row of p.contraindications ?? []) if (row.source && typeof row.source !== "string") note(p.slug, row.source);
   for (const source of molecularSources(molecularRecord(p.slug, p.sequence))) note(p.slug, source);
-  if (p.sequence) note(p.slug, reviewedStructure(p.slug, p.sequence)?.diagramSource);
+  if (p.sequence) note(p.slug, reviewedStructure(p.slug, p.sequence)?.basedOn.source);
 }
 // An affected paper may no longer be cited as evidence in the monograph.
 for (const g of glances) {

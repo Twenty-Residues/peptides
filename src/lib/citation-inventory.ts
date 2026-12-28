@@ -30,7 +30,7 @@ export function citationInventory() {
   const byUrl = new Map<string, Citation>();
   const note = (url: string, context: Context) => {
     if (!url.startsWith("https://")) throw new Error("Non-HTTPS citation in " + context.path);
-    const row = byUrl.get(url) ?? { source_id: sourceId(url), url, identifier: sourceIdentifier(url)[0] ?? null, contexts: [] };
+    const row = byUrl.get(url) ?? { source_id: sourceId(url), url, identifier: sourceIdentifier(url.split("#")[0])[0] ?? null, contexts: [] };
     if (!row.contexts.some(c => JSON.stringify(c) === JSON.stringify(context))) row.contexts.push(context);
     byUrl.set(url, row);
   };
@@ -45,7 +45,7 @@ export function citationInventory() {
     const path = "/peptides/" + p.slug;
     for (const s of monographReferences(p)) note(s.href, { path, role: "monograph reference" });
     for (const s of molecularSources(molecularRecord(p.slug, p.sequence))) note(s.href, { path, role: "molecular record" });
-    const diagram = p.sequence && reviewedStructure(p.slug, p.sequence)?.diagramSource;
+    const diagram = p.sequence && reviewedStructure(p.slug, p.sequence)?.basedOn.source;
     if (diagram) note(diagram.href, { path, role: "structure diagram" });
   }
   for (const c of comparisons) for (const s of c.sources) note(s.href, { path: "/compare/" + c.slug, role: "comparison" });

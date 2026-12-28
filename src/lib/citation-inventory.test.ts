@@ -41,3 +41,9 @@ test("all published notices, receptor observations and reviewed structural revis
     assert.ok(Object.values(complex.sources).every(s => urls.has(s.href)));
   }
 });
+
+test("reviewed diagram citations resolve to their underlying PMC record without losing the cited figure", () => {
+  const row = citationInventory().sources.find(s => s.url === "https://pmc.ncbi.nlm.nih.gov/articles/PMC11255275/#Fig1");
+  assert.equal(row?.identifier, "pmcid:pmc11255275");
+  assert.ok(row?.contexts.some(c => c.role === "structure diagram" && c.path === "/peptides/retatrutide"));
+});
