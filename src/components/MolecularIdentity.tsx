@@ -1,15 +1,11 @@
-import { renderToStaticMarkup } from "react-dom/server";
-import type { Peptide, Source } from "../lib/peptides";
-import { molecularRecord, type ExperimentalModel } from "../lib/molecular-records";
-import { parseSequence } from "../lib/sequence";
-import { sequenceStrip } from "../lib/sequence-strip";
-import { structureSchematic } from "../lib/structure-schematic";
+import type { Sequence, Source } from "../lib/peptides";
+import type { MolecularPresentation, ModelPresentation } from "../lib/molecular-presentation";
 
 function SourceLink({ source }: { source: Source }) {
   return <a href={source.href} className="font-medium text-plum-500 underline underline-offset-4">{source.label}</a>;
 }
 
-function ModelPlate({ model, name, total }: { model: ExperimentalModel; name: string; total: number }) {
+function ModelPlate({ model, name, total }: { model: ModelPresentation; name: string; total: number }) {
   const end = model.start + model.modeled - 1;
   return (
     <div className="min-w-0 border-t border-line pt-3">
@@ -42,16 +38,14 @@ function ModelPlate({ model, name, total }: { model: ExperimentalModel; name: st
   );
 }
 
-/** Static, accessible scientific content. Only getServerSideProps calls this. */
-export function molecularIdentity(p: Pick<Peptide, "slug" | "name" | "sequence">) {
-  if (!p.sequence) return null;
-  const sequence = p.sequence;
-  const record = molecularRecord(p.slug, sequence);
-  const parsed = parseSequence(sequence.residues);
-  const schematic = structureSchematic(p.slug, sequence);
-  const strip = schematic ?? sequenceStrip(sequence.residues);
-  const count = record?.residueCount ?? (parsed.kind === "prose" ? null : parsed.residues.length);
-  return renderToStaticMarkup(
+/** Render the curated properties from small data props, not a second copy of the HTML. */
+export function MolecularIdentity({ name, sequence, molecular }: {
+  name: string;
+  sequence: Sequence;
+  molecular: MolecularPresentation;
+}) {
+  const { record, prose, strip, schematic, count } = molecular;
+  return (
     <div className="space-y-4">
       {record && (
         <div className="border-y border-line bg-surface px-4 py-4 sm:px-5">
@@ -77,7 +71,7 @@ export function molecularIdentity(p: Pick<Peptide, "slug" | "name" | "sequence">
         </div>
       )}
       <div className="text-sm leading-relaxed">
-        <p className="font-medium text-plum">{parsed.kind === "prose" ? "Structural description" : "Sequence"}{!record && count !== null && ` · ${count} residues`}</p>
+        <p className="font-medium text-plum">{prose ? "Structural description" : "Sequence"}{!record && count !== null && ` · ${count} residues`}</p>
         <p className="mt-1"><code className="font-mono wrap-anywhere text-ink">{sequence.residues}</code></p>
         {sequence.note && <p className="mt-2 max-w-prose text-muted">{sequence.note}</p>}
         <p className="mt-2 text-xs text-muted">{sequence.source
@@ -99,13 +93,13 @@ export function molecularIdentity(p: Pick<Peptide, "slug" | "name" | "sequence">
             <p className="text-sm leading-relaxed text-ink/80">Orange: peptide. Teal: receptor. These models are bound conformations, not complete free-peptide structures.</p>
           </figcaption>
           <div className={`mt-3 grid gap-4 ${record.models.length > 1 ? "sm:grid-cols-2" : ""}`}>
-            {record.models.map(model => <ModelPlate key={model.accession} model={model} name={p.name} total={record.residueCount} />)}
+            {record.models.map(model => <ModelPlate key={model.accession} model={model} name={name} total={record.residueCount} />)}
           </div>
           <p className="mt-4 border-t border-line pt-3 text-xs leading-relaxed text-muted">
             Coordinate-derived PyMOL renders from the PeptideHormone.com research archive. Structural observations do not establish clinical efficacy.
           </p>
         </figure>
       ) : record && <p className="text-xs leading-relaxed text-muted">No experimental 3D model is presented in this molecular record.</p>}
-    </div>,
+    </div>
   );
 }

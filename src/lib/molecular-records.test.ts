@@ -2,10 +2,20 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { molecularIdentity } from "../components/MolecularIdentity";
-import { getPeptide, peptides } from "./peptides";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MolecularIdentity } from "../components/MolecularIdentity";
+import { molecularPresentation } from "./molecular-presentation";
+import { getPeptide, peptides, type Peptide } from "./peptides";
 import { molecularRecord, molecularSources } from "./molecular-records";
 import { parseSequence } from "./sequence";
+
+function molecularIdentity(p: Pick<Peptide, "slug" | "name" | "sequence">) {
+  const molecular = molecularPresentation(p);
+  return molecular && p.sequence
+    ? renderToStaticMarkup(createElement(MolecularIdentity, { name: p.name, sequence: p.sequence, molecular }))
+    : null;
+}
 
 const pilot = {
   semaglutide: [31, "56843331"],
@@ -102,4 +112,16 @@ test("the three experimental plates have matching files, scoped counts and fixed
     assert.equal(new Set(sources.map(s => s.href)).size, sources.length);
   }
   assert.equal(expected.size, 0);
+});
+
+test("the presentation props omit review locks, hashes and duplicate HTML", () => {
+  const p = getPeptide("semaglutide")!;
+  const props = molecularPresentation(p)!;
+  const payload = JSON.stringify(props);
+  for (const key of ["sequenceText", "sequenceNote", "sequenceSourceHref", "coordinateSha256", "imageSha256"]) {
+    assert.doesNotMatch(payload, new RegExp(key));
+  }
+  assert.ok(payload.length < molecularIdentity(p)!.length);
+  assert.equal(props.record?.models.length, 1);
+  assert.deepEqual(JSON.parse(payload), props);
 });

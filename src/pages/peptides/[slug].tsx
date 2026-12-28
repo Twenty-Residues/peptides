@@ -19,7 +19,8 @@ import {
   type Source,
 } from "@/lib/peptides";
 import { evidenceFloor, TierBadge } from "@/lib/evidence";
-import { molecularIdentity } from "@/components/MolecularIdentity";
+import { MolecularIdentity } from "@/components/MolecularIdentity";
+import { molecularPresentation } from "@/lib/molecular-presentation";
 import { researchSnapshot } from "@/components/ResearchSnapshot";
 import { monographReferences } from "@/lib/monograph-references";
 import { editorial, site } from "@/lib/site";
@@ -132,7 +133,7 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
     terms: published.glossary.filter(g => g.compounds.includes(p.slug)).map(g => ({ slug: g.slug, term: g.term })),
     inTheNews: newsForCompound(p.slug).slice(0, 3),
     research: researchSnapshot(p, entry, labels[entry.status], floor, overdue),
-    molecular: molecularIdentity(p),
+    molecular: molecularPresentation(p),
     overdue,
     dose: doseLink(coverage(p.slug).status),
   } };
@@ -286,9 +287,9 @@ export default function PeptidePage({
       {/* Standard disclaimer, verbatim, below the first section */}
       {disclaimer}
 
-      {molecular && (
+      {molecular && p.sequence && (
         <Section id="molecular-identity" title="Molecular identity">
-          <div dangerouslySetInnerHTML={{ __html: molecular }} />
+          <MolecularIdentity name={p.name} sequence={p.sequence} molecular={molecular} />
         </Section>
       )}
 
