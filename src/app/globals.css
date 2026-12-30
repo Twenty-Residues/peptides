@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./footer.css";
+@import "./header.css";
 @plugin "../../scripts/sequence-previews.ts";
 
 /*
@@ -138,20 +139,6 @@ html {
 }
 .skip-link:focus {
   top: 1rem;
-}
-
-/* <details>-driven mobile menu: swap the icon, no JS. */
-.menu-toggle summary {
-  list-style: none;
-}
-.menu-toggle summary::-webkit-details-marker {
-  display: none;
-}
-.menu-toggle[open] .icon-open {
-  display: none;
-}
-.menu-toggle:not([open]) .icon-close {
-  display: none;
 }
 
 /* The build supplies content only for cards with a complete linear sequence. */

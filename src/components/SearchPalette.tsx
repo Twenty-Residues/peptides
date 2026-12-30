@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { loadScientificIndex } from "@/lib/scientific-search-client";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -254,35 +253,39 @@ export function SearchPalette({ index }: { index: SearchEntry[] }) {
   );
 }
 
-/** A header button that opens the palette. Works with JS on; links to the catalog otherwise. */
-export function SearchButton({ className = "" }: { className?: string }) {
+/** Without JavaScript, send readers to the homepage's GET search form. */
+export function SearchButton() {
   return (
-    <Link
-      href="/peptides"
-      onClick={(e) => {
-        e.preventDefault();
+    <form
+      action="/#home-q"
+      onSubmit={(event) => {
+        event.preventDefault();
         window.dispatchEvent(new Event(OPEN_SEARCH_EVENT));
       }}
-      aria-label="Search"
-      className={`inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-ink/70 transition-colors hover:border-plum-500/40 hover:text-plum ${className}`}
     >
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        aria-hidden
+      <button
+        type="submit"
+        className="header-search"
+        aria-label="Search peptides, receptors and IDs"
+        aria-haspopup="dialog"
+        aria-keyshortcuts="/ Control+k Meta+k"
       >
-        <circle cx="11" cy="11" r="7" />
-        <path d="m21 21-4.3-4.3" />
-      </svg>
-      <span className="hidden md:inline">Search</span>
-      <kbd aria-hidden className="hidden rounded border border-line px-1.5 py-0.5 font-mono text-xs text-muted md:inline">
-        ⌘K
-      </kbd>
-    </Link>
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          aria-hidden
+        >
+          <circle cx="10.5" cy="10.5" r="7" />
+          <path d="m20.5 20.5-5-5" />
+        </svg>
+        <span>Search<span className="search-scope"> peptides, receptors and IDs</span></span>
+        <kbd aria-hidden="true">/</kbd>
+      </button>
+    </form>
   );
 }

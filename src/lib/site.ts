@@ -11,8 +11,14 @@ export const site = {
 
 export type NavItem = { href: string; label: string };
 
-/** Primary header navigation — the main thing a reader comes here to do. */
-export const nav: readonly NavItem[] = [{ href: "/peptides", label: "Catalog" }];
+const compare = { href: "/compare", label: "Compare" };
+const atlas = { href: "/atlas", label: "Biological atlas" };
+
+export const nav: readonly NavItem[] = [
+  { href: "/peptides", label: "Catalog" },
+  compare,
+  atlas,
+];
 
 /** Primary header navigation. */
 export function primaryNav(): readonly NavItem[] {
@@ -20,17 +26,17 @@ export function primaryNav(): readonly NavItem[] {
 }
 
 /**
- * Secondary routes and trust pages — footer only. The footer ships to the
+ * Directory links also supply page entries for search. The footer ships to the
  * browser, so editorial sections are listed by hand. A test keeps the list
  * equal to the sections that have published records.
  */
 export const footerNav: readonly NavItem[] = [
   { href: "/news", label: "News" },
   { href: "/map", label: "Therapy map" },
-  { href: "/atlas", label: "Biological atlas" },
+  atlas,
   { href: "/receptors", label: "Receptor intelligence" },
   { href: "/structures", label: "Structural pharmacology" },
-  { href: "/compare", label: "Compare" },
+  compare,
   { href: "/stacks", label: "Stacks" },
   { href: "/guides", label: "Guides" },
   { href: "/glossary", label: "Glossary" },
