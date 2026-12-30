@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { loadScientificIndex } from "@/lib/scientific-search-client";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -10,9 +9,9 @@ import {
   type SearchEntry,
   type SearchKind,
 } from "@/lib/searchScoring";
+import { OPEN_SEARCH_EVENT } from "./SearchButton";
 
-/** Anything on the site can open the palette by dispatching this event. */
-export const OPEN_SEARCH_EVENT = "peptides:open-search";
+export { OPEN_SEARCH_EVENT, SearchButton } from "./SearchButton";
 
 export function SearchPalette({ index }: { index: SearchEntry[] }) {
   const router = useRouter();
@@ -251,38 +250,5 @@ export function SearchPalette({ index }: { index: SearchEntry[] }) {
         </div>
       </div>
     </div>
-  );
-}
-
-/** A header button that opens the palette. Works with JS on; links to the catalog otherwise. */
-export function SearchButton({ className = "" }: { className?: string }) {
-  return (
-    <Link
-      href="/peptides"
-      onClick={(e) => {
-        e.preventDefault();
-        window.dispatchEvent(new Event(OPEN_SEARCH_EVENT));
-      }}
-      aria-label="Search"
-      className={`inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-sm text-ink/70 transition-colors hover:border-plum-500/40 hover:text-plum ${className}`}
-    >
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        aria-hidden
-      >
-        <circle cx="11" cy="11" r="7" />
-        <path d="m21 21-4.3-4.3" />
-      </svg>
-      <span className="hidden md:inline">Search</span>
-      <kbd aria-hidden className="hidden rounded border border-line px-1.5 py-0.5 font-mono text-xs text-muted md:inline">
-        ⌘K
-      </kbd>
-    </Link>
   );
 }
