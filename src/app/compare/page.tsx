@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SelectedComparison } from "@/components/SelectedComparison";
+import { validPicks } from "@/lib/selection";
+import { peptides } from "@/lib/peptides";
+import { ResidueChain } from "@/components/ResidueChain";
 import { CompareTable } from "@/components/CompareTable";
 import { compareGroups } from "@/lib/compare";
 import { comparisons, pairOf } from "@/lib/comparisons";
@@ -16,7 +20,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/compare" },
 };
 
-export default function ComparePage() {
+export default async function ComparePage({ searchParams }: {
+  searchParams: Promise<{ pick?: string | string[] }>;
+}) {
+  const { pick } = await searchParams;
+  const ids = validPicks(pick, peptides);
+  if (ids.length >= 2) return <SelectedComparison ids={ids} />;
   const groups = compareGroups();
   const jsonLd = {
     "@context": "https://schema.org",
@@ -39,10 +48,17 @@ export default function ComparePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <p className="home-signature mb-4">{site.tagline}<ResidueChain className="home-chain" /></p>
       <h1 className="text-[clamp(1.75rem,9vw,2.25rem)] font-medium text-plum sm:text-[44px]">Compare peptides</h1>
       <p className="mt-3 max-w-prose">
         A study can measure a peptide without testing it as a treatment.
       </p>
+      {pick !== undefined && <p role="status" className="mt-3 text-caution">
+        This selection needs two to four different catalog entries. Showing all groups.
+      </p>}
+      <Link href="/peptides" className="mt-4 inline-flex rounded-full bg-gold px-5 py-3 text-sm font-semibold text-plum">
+        Choose 2–4 peptides from the catalog →
+      </Link>
       <details className="mt-4 max-w-prose text-sm leading-relaxed">
         <summary className="w-fit cursor-pointer font-semibold text-plum-500">
           How to read this table

@@ -33,7 +33,7 @@ export function compactCard(p: Peptide, row = compareRow(p)) {
 
 // Use the same identity checks as the monograph. Never infer a length
 // from prose, a fragment of a description, or a flattened cyclic sequence.
-function catalogMolecule(p: Peptide) {
+export function catalogMolecule(p: Peptide) {
   if (!p.sequence) return null;
   const record = molecularRecord(p.slug, p.sequence);
   const parsed = parseSequence(p.sequence.residues);

@@ -1,6 +1,9 @@
 "use client";
 
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { CopyView } from "./CopyView";
+import { MAX_PICKS, selectionUrl } from "@/lib/selection";
 import type { CatalogCard } from "@/lib/discovery";
 import { TIERS, type Tier } from "@/lib/evidence";
 import { categories } from "@/lib/categories";
@@ -15,37 +18,18 @@ function locationFilters() {
   });
 }
 
-function CopyView({ href, includesQuery }: { href: string; includesQuery: boolean }) {
-  const [feedback, setFeedback] = useState("");
-  async function copy() {
-    const link = new URL(href, window.location.origin).href;
-    try {
-      await navigator.clipboard.writeText(link);
-      setFeedback("Copied");
-    } catch {
-      setFeedback(link);
-    }
-  }
-  return (
-    <>
-      <button type="button" onClick={copy}>
-        {includesQuery ? "Copy link with search" : "Copy view link"}
-      </button>
-      <span role="status" className="catalog-feedback">
-        {feedback === "Copied" && "Copied"}
-        {feedback && feedback !== "Copied" && (
-          <input aria-label="Copy this view link" readOnly value={feedback}
-            onFocus={event => event.currentTarget.select()} />
-        )}
-      </span>
-    </>
-  );
-}
-
-export function CatalogExplorer({ peptides, initial }: {
+export function CatalogExplorer({ peptides, initial, initialPicks = [] }: {
+  initialPicks?: string[];
   peptides: CatalogCard[];
   initial: CatalogFilters;
 }) {
+  const [picks, setPicks] = useState(initialPicks);
+  function toggle(slug: string) {
+    setPicks(old => old.includes(slug)
+      ? old.filter(id => id !== slug)
+      : old.length < MAX_PICKS ? [...old, slug] : old);
+  }
+
   const [filters, setFilters] = useState(initial);
   const deferred = useDeferredValue(filters);
   const results = useMemo(() => filterCatalog(peptides, deferred), [peptides, deferred]);
@@ -119,19 +103,46 @@ export function CatalogExplorer({ peptides, initial }: {
         <CopyView key={href} href={href} includesQuery={Boolean(filters.q.trim())} />
       </div>
 
+      {picks.length > 0 && (
+        <aside className="pick-tray" aria-label="Comparison selection">
+          <span role="status">{picks.length} of {MAX_PICKS} selected</span>
+          <div>
+            {picks.map(id => {
+              const name = peptides.find(p => p.slug === id)!.name;
+              return <button type="button" key={id} aria-label={`Remove ${name}`}
+                onClick={() => toggle(id)}>{name} <span aria-hidden="true">×</span></button>;
+            })}
+          </div>
+          {picks.length > 1 ? (
+            <Link prefetch={false} href={selectionUrl("/compare", picks)}>Compare {picks.length} →</Link>
+          ) : <span>Choose one more</span>}
+        </aside>
+      )}
+
       {results.length === 0 ? (
         <div className="catalog-empty">
           <h2>No matching peptides</h2>
           <p>Try a name or class such as GLP-1, or reset the filters to see the full catalog.</p>
         </div>
       ) : (
-        <ul className="catalog-grid">
-          {results.map(p => (
-            <li key={p.slug}>
-              <PeptideCard p={p} />
-            </li>
-          ))}
-        </ul>
+        <form action="/compare" method="get">
+          <ul className="catalog-grid">
+            {results.map(p => (
+              <li key={p.slug}>
+                <PeptideCard p={p} />
+                <label className="pick-control">
+                  <input type="checkbox" name="pick" value={p.slug} checked={picks.includes(p.slug)}
+                    aria-disabled={picks.length >= MAX_PICKS && !picks.includes(p.slug)}
+                    onChange={() => toggle(p.slug)} />
+                  Compare<span className="sr-only"> {p.name}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+          <noscript><button type="submit" className="my-4 rounded-full bg-gold px-5 py-3 text-plum">
+            Compare 2–4 selected peptides
+          </button></noscript>
+        </form>
       )}
     </div>
   );

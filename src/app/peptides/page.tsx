@@ -4,6 +4,7 @@ import { DATASET_CREATOR, DATASET_LICENSE, dataDownload } from "@/lib/dataset";
 import { site } from "@/lib/site";
 import { readFilters, type CatalogParams } from "@/lib/catalog-filters";
 import { ResidueChain } from "@/components/ResidueChain";
+import { validPicks } from "@/lib/selection";
 import { catalogCard } from "@/lib/discovery";
 import { peptides } from "@/lib/peptides";
 import { CatalogExplorer } from "@/components/CatalogExplorer";
@@ -17,9 +18,11 @@ export const metadata: Metadata = {
 export default async function CatalogPage({
   searchParams,
 }: {
-  searchParams: Promise<CatalogParams>;
+  searchParams: Promise<CatalogParams & { pick?: string | string[] }>;
 }) {
-  const initial = readFilters(await searchParams);
+  const params = await searchParams;
+  const initial = readFilters(params);
+  const picks = validPicks(params.pick, peptides);
   const cards = peptides.map(catalogCard);
   const datasetJsonLd = {
     "@context": "https://schema.org",
@@ -53,7 +56,7 @@ export default async function CatalogPage({
           <Link href="/methodology">How the tiers work</Link>
         </p>
       </header>
-      <CatalogExplorer key={JSON.stringify(initial)} peptides={cards} initial={initial} />
+      <CatalogExplorer key={JSON.stringify([initial, picks])} initialPicks={picks} peptides={cards} initial={initial} />
     </main>
   );
 }

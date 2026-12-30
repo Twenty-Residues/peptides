@@ -1,0 +1,106 @@
+.catalog-grid > li {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.catalog-grid > li > a { flex: 1; height: auto; }
+.pick-control, .pick-tray, .pick-tray > div, .pick-tray a, .pick-tray button {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+
+.pick-control {
+  min-height: 44px;
+  padding-left: .75rem;
+  color: var(--plum);
+  font-size: .875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pick-control input { accent-color: var(--plum); width: 1.1rem; height: 1.1rem; }
+.pick-control:has([aria-disabled="true"]) { color: var(--muted); cursor: default; }
+.catalog-grid > li:has(:checked) > a { outline: 2px solid var(--plum-500); }
+
+.pick-tray {
+  position: sticky;
+  z-index: 10;
+  top: 5rem;
+  border-radius: .875rem;
+  padding: .625rem 1rem;
+  margin-bottom: 1.25rem;
+  background: var(--plum);
+  color: white;
+  font-size: .875rem;
+}
+
+.pick-tray > div { flex: 1 1 16rem; }
+.pick-tray button, .pick-tray a {
+  min-height: 44px;
+  padding-inline: .75rem;
+  cursor: pointer;
+  border-radius: 2rem;
+}
+
+.pick-tray button { background: var(--plum-500); }
+.pick-tray a { background: var(--gold); color: var(--foreground); font-weight: 600; }
+.pick-tray :focus-visible { outline-color: white; }
+.pick-tray + form :focus { scroll-margin-top: 10rem; }
+
+.selected-comparison {
+  max-width: 76rem;
+  margin: auto;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 3vw, 2rem);
+}
+
+.selected-comparison h1 {
+  margin-block: .875rem;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+
+.selected-comparison a { color: var(--plum-500); text-decoration: underline; text-underline-offset: .2em; }
+.selected-comparison .catalog-results-bar { padding-block: .5rem; }
+.selected-comparison .catalog-results-bar a { display: inline-flex; align-items: center; min-height: 44px; }
+.comparison-sheet { border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; }
+.comparison-sheet h2 { padding: .875rem 1rem; font-size: 1.15rem; background: var(--plum-050); }
+.comparison-sheet dl { display: grid; gap: 1px; background: var(--line); }
+.comparison-sheet dl > div { padding: 1rem; background: white; overflow-wrap: anywhere; }
+.comparison-sheet dt { margin-bottom: .5rem; font-weight: 600; }
+.comparison-sheet dd { font-size: .9375rem; line-height: 1.6; }
+.comparison-sheet dd p + a { display: inline-block; margin-top: .375rem; }
+.comparison-sheet dd .whitespace-nowrap { white-space: normal; }
+
+@media (max-width: 58rem) {
+  .pick-tray { display: grid; grid-template-columns: 1fr auto; top: 5rem; gap: .25rem; padding: .5rem; }
+  .pick-tray > div { grid-row: 2; grid-column: 1 / -1; flex-wrap: nowrap; overflow-x: auto; padding: .25rem; }
+  .pick-tray button { flex-shrink: 0; }
+}
+
+@media (max-width: 48rem) {
+  .pick-tray { top: 6.75rem; }
+}
+
+@media (max-height: 36rem) {
+  .pick-tray { position: static; }
+}
+
+@media (max-width: 58rem) {
+  .comparison-sheet dl { display: block; }
+  .comparison-sheet dl > div + div { border-top: 1px solid var(--line); }
+  .comparison-sheet dl > div { display: grid; grid-template-columns: 29% 1fr; gap: 1rem; }
+}
+
+@media (max-width: 32rem) {
+  .comparison-sheet dl > div { display: block; }
+}
+
+@media (scripting: none) {
+  .pick-tray { display: none; }
+  .pick-control:has([aria-disabled]) { color: var(--plum); cursor: pointer; }
+}
