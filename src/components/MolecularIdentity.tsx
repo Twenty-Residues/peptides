@@ -1,11 +1,19 @@
+import dynamic from "next/dynamic";
+import { useState } from "react";
 import type { Sequence, Source } from "../lib/peptides";
 import type { MolecularPresentation, ModelPresentation } from "../lib/molecular-presentation";
+
+const TraceViewer = dynamic(() => import("./TraceViewer"), {
+  ssr: false,
+  loading: ({ error }) => <p role="status">{error ? "Viewer unavailable. Close to return to the figure." : "Opening viewer…"}</p>,
+});
 
 function SourceLink({ source }: { source: Source }) {
   return <a href={source.href} className="font-medium text-plum-500 underline underline-offset-4">{source.label}</a>;
 }
 
 function ModelPlate({ model, name, total }: { model: ModelPresentation; name: string; total: number }) {
+  const [open, setOpen] = useState(false);
   const end = model.start + model.modeled - 1;
   return (
     <div className="min-w-0 border-t border-line pt-3">
@@ -13,11 +21,20 @@ function ModelPlate({ model, name, total }: { model: ModelPresentation; name: st
         <h4 className="font-medium text-plum">{model.receptor}</h4>
         <span className="font-mono text-xs text-muted">{model.method} · {model.resolution.toFixed(2)} Å</span>
       </div>
+      <div className={open ? "hidden print:block" : ""}>
       {/* Fixed, small local scientific plate; preserve the original aspect ratio. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={model.image} width={384} height={576} loading="lazy" decoding="async"
         className="mx-auto my-3 h-60 w-full object-contain"
         alt={`${name} (orange ribbon) bound to ${model.receptor} (teal ribbon), from PDB ${model.accession}.`} />
+      </div>
+      <div className="trace-controls" role="group" aria-label={`PDB ${model.accession} explorer`}>
+        <button type="button" className="trace-toggle" aria-expanded={open}
+          onClick={() => setOpen(value => !value)}>
+          {open ? "Close 3D view" : "Explore in 3D"}
+        </button>
+        {open && <TraceViewer id={model.accession} name={name} receptor={model.receptor} />}
+      </div>
       <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
         <SourceLink source={model.source} />
         <span className="font-mono text-xs text-muted">Chain {model.chain}</span>

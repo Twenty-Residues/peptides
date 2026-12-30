@@ -18,7 +18,7 @@
     "check:supersession:ci": "node --experimental-strip-types --no-warnings scripts/check-supersession.mjs",
     "check": "npm run data:validate && npm run check:commerce && npm run check:sources && npm run check:catalog:ci && npm run check:review:ci && npm run check:supersession:ci && npm run check:voice:ci",
     "typecheck": "tsc --noEmit",
-    "build": "npm run check && node scripts/molecular-traces.mjs && next build",
+    "build": "npm run check && next build",
     "start": "next start",
     "lint": "eslint .",
     "check:catalog:ci": "node --experimental-strip-types --no-warnings scripts/check-catalog.mjs",
