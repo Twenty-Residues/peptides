@@ -1,0 +1,46 @@
+/* Count only residues. A cap never shifts the first position, and each
+   member of an underlined run advances the counter independently. */
+.anatomy { counter-reset: position; }
+.anatomy > label { min-height: 2.75rem; }
+.anatomy [data-residue] {
+  counter-increment: position;
+  height: 3rem;
+  min-width: 2.5rem;
+  grid-template-rows: 1.1rem 1.6rem;
+  padding-top: .125rem;
+}
+.anatomy [data-residue]::before {
+  content: counter(position);
+  color: var(--muted);
+  font: 500 .6875rem/1 var(--font-mono);
+}
+.anatomy > label:has(:checked) :is([data-residue], span:not([data-run])) {
+  background: var(--gold);
+  color: var(--plum);
+}
+.anatomy > label:has(:checked) [data-residue]::before { color: inherit; }
+.anatomy > label + span {
+  border-left: .25rem solid var(--gold);
+  background: var(--plum-050);
+}
+.anatomy > label + span strong {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  margin-bottom: .25rem;
+}
+
+/* Each diagram shares the native selection with its feature description. */
+.structure-map:has(.anatomy > label:nth-of-type(1) :checked) [data-feature="1"],
+.structure-map:has(.anatomy > label:nth-of-type(2) :checked) [data-feature="2"],
+.structure-map:has(.anatomy > label:nth-of-type(3) :checked) [data-feature="3"],
+.structure-map:has(.anatomy > label:nth-of-type(4) :checked) [data-feature="4"] {
+  --site-fill: var(--gold);
+  --site-weight: 700;
+  --site-width: 3;
+}
+.structure-map [data-feature] rect {
+  fill: var(--site-fill, var(--surface));
+  stroke-width: var(--site-width, 1);
+}
+.structure-map [data-feature] { font-weight: var(--site-weight, 400); }
+.structure-map svg path[data-feature] { stroke-width: var(--site-width, 2); }

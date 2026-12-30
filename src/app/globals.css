@@ -5,6 +5,7 @@
 @import "./catalog.css";
 @import "./selection.css";
 @import "./profile.css";
+@import "./molecule.css";
 @plugin "../../scripts/sequence-previews.ts";
 
 /*
