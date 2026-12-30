@@ -44,7 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const stories: MetadataRoute.Sitemap = news.map((n) => ({
     url: `${base}/news/${n.slug}`,
-    lastModified: n.updated ? new Date(n.updated) : undefined,
+    lastModified: new Date(n.updated ?? n.published),
     changeFrequency: "weekly",
     priority: 0.7,
   }));
