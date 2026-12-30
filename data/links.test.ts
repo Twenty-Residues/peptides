@@ -84,3 +84,19 @@ test("the checker includes original papers identified only by publication notice
   assert.ok(result.stderr.includes(url));
   assert.match(result.stderr, /dihexa/);
 });
+
+test("transient network failures are not declared dead citations", () => {
+  const result = checkLinks({
+    "https://products.mhra.gov.uk/": { error: "ECONNRESET" },
+    "https://www.ebs.tga.gov.au/": { error: "EAI_AGAIN" },
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /2 unverifiable .*0 dead/);
+});
+
+test("a redirect to a different PubMed record fails identity checking", () => {
+  const url = "https://pubmed.ncbi.nlm.nih.gov/25187433/";
+  const result = checkLinks({ [url]: { url: "https://pubmed.ncbi.nlm.nih.gov/12345678/" } });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /25187433\/ → redirected to .*12345678/);
+});
