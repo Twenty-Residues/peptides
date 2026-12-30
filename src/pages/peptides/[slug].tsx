@@ -1,3 +1,4 @@
+import { selectionUrl } from "@/lib/selection";
 import { historySnapshot } from "@/components/EvidenceHistory";
 import { Header } from "@/components/Header";
 import { buildSearchIndex } from "@/lib/search";
@@ -203,431 +204,444 @@ export default function PeptidePage({
 
   const toc = [
     p.mechanism && { id: "how-it-works", label: "How it works" },
-    molecular && { id: "molecular-identity", label: "Molecular identity" },
+    molecular && p.sequence && { id: "molecular-identity", label: "Molecular identity" },
     { id: "evidence", label: "What it's studied for" },
     p.safety?.length && { id: "safety", label: "Safety" },
-    p.contraindications && { id: "contraindications", label: contraindicationsTitle(p.contraindications) },
+    p.safety?.length && p.contraindications && { id: "contraindications", label: contraindicationsTitle(p.contraindications) },
     { id: "regulatory", label: "Regulatory status" },
+    inTheNews.length && { id: "news", label: "In the news" },
     p.faqs?.length && { id: "faq", label: "FAQ" },
     p.openQuestions?.length && {
       id: "open-questions",
       label: "Open questions",
     },
     refs.length && { id: "references", label: "References" },
+    terms.length && { id: "terms", label: "Terms used here" },
+    headToHead.length && { id: "head-to-head", label: "Head to head" },
+    related.length && { id: "related", label: "Related entries" },
+    history && { id: "evidence-history", label: "Evidence history" },
   ].filter(Boolean) as { id: string; label: string }[];
 
   return (
     <>
     <Header index={unpackSearchIndex(searchIndex)} />
-    <main id="main" className="mx-auto max-w-3xl px-6 py-12">
+    <main id="main" className="peptide-profile">
       <PageHead title={p.name} share={p.name + " · " + site.name} description={p.summary}
         path={"/peptides/" + p.slug} image={"/peptides/" + p.slug} alt={imageAlt} />
       <JsonLd nodes={jsonLd} />
-      <nav aria-label="Breadcrumb" className="text-sm text-muted">
-        <ol className="flex flex-wrap items-center gap-1.5">
-          <li>
-            <Link prefetch={false} href="/" className="hover:text-plum hover:underline">
-              Home
-            </Link>
-          </li>
-          <li aria-hidden>/</li>
-          <li>
-            <Link prefetch={false} href="/peptides" className="hover:text-plum hover:underline">
-              Catalog
-            </Link>
-          </li>
-          {cats[0] && (
-            <>
-              <li aria-hidden>/</li>
-              <li>
-                <Link prefetch={false}
-                  href={`/peptides?category=${cats[0].slug}`}
-                  className="hover:text-plum hover:underline"
-                >
-                  {cats[0].label}
-                </Link>
-              </li>
-            </>
-          )}
-          <li aria-hidden>/</li>
-          <li aria-current="page" className="text-ink">
-            {p.name}
-          </li>
-        </ol>
-      </nav>
-
-      {/* Header */}
-      <p className="mt-8 text-xs font-medium tracking-wide text-plum-500 uppercase">
-        {p.class}
-      </p>
-      <div className="mt-2 flex flex-wrap items-center gap-3">
-        <h1 className="text-4xl font-medium text-plum sm:text-5xl">{p.name}</h1>
-        {research.headerTier && <TierBadge tier={research.headerTier} />}
-      </div>
-      {p.aka && p.aka.length > 0 && (
-        <p className="mt-2 text-sm text-muted">
-          Also known as {p.aka.join(", ")}
-        </p>
-      )}
-
-      {/* Verdict */}
-      <p className="mt-6 max-w-prose font-serif text-2xl leading-snug font-medium text-plum">
-        {p.hook}
-      </p>
-
-      <div dangerouslySetInnerHTML={{ __html: research.html }} />
-
-      {/* Summary: the lead evidence fact comes first */}
-      <p className="mt-6 max-w-prose text-lg leading-relaxed text-ink/85">
-        {p.summary}
-      </p>
-
-
-      {p.tags.length > 0 && (
-        <div className="mt-5 flex flex-wrap gap-2">
-          {p.tags.map((t) => (
-            <span
-              key={t}
-              className="rounded-full bg-plum-050 px-2.5 py-0.5 text-xs font-medium text-plum-500"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-      )}
-
-      {/* On this page */}
-      <nav
-        aria-label="On this page"
-        className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-line py-3 text-sm"
-      >
-        <span className="text-xs font-semibold tracking-widest text-muted uppercase">
-          On this page
-        </span>
-        {toc.map((t) => (
-          <a
-            key={t.id}
-            href={`#${t.id}`}
-            className="font-medium text-plum-500 underline-offset-4 hover:underline"
-          >
-            {t.label}
-          </a>
-        ))}
-      </nav>
-
-      {/* How it works */}
-      {p.mechanism && (
-        <Section id="how-it-works" title="How it works">
-          <p className="max-w-prose leading-relaxed text-ink/85">
-            {p.mechanism}
-          </p>
-          {atlasFamily && <Link href={`/atlas#${p.slug}`} className="mt-3 inline-block text-sm text-plum-500 underline underline-offset-4">Biological atlas: {atlasFamily.name}</Link>}
-          {receptorLinks.length > 0 && <div className="mt-3 flex flex-wrap gap-3 text-sm"><span className="text-muted">Receptor observations:</span>{receptorLinks.map(t => <Link key={t.slug} href={`/receptors/${t.slug}#${p.slug}`} className="font-mono text-plum-500 underline underline-offset-4">{t.symbol}</Link>)}</div>}
-          {complexLinks.length > 0 && <div className="mt-3 flex flex-wrap gap-3 text-sm"><span className="text-muted">Experimental complexes:</span>{complexLinks.map(c => <Link key={c.pdb} href={`/structures#${c.id}`} className="font-mono text-plum-500 underline underline-offset-4">{c.symbol} · {c.pdb}</Link>)}</div>}
-        </Section>
-      )}
-
-      {/* Standard disclaimer, verbatim, below the first section */}
-      {disclaimer}
-
-      {molecular && p.sequence && (
-        <Section id="molecular-identity" title="Molecular identity">
-          <MolecularIdentity name={p.name} sequence={p.sequence} molecular={molecular} />
-        </Section>
-      )}
-
-      {/* Evidence matrix */}
-      {p.supersededBy && (
-        <SupersededBanner s={p.supersededBy} scope="entry" className="mt-14" />
-      )}
-      <Section id="evidence" title="What it's studied for">
-        <p className="mb-5 max-w-prose text-sm text-muted">
-          One claim per card, each with its own tier and source. Tiers 1 and 2
-          are human clinical data. Tier 3 is animal and cell work; Tier 4 is
-          early signals and theory. Each finding has a permanent claim link and a revision number.
-          See the <Link href="/data" className="underline underline-offset-4 hover:text-plum">open data</Link> for revision records.
-        </p>
-        <ul className="space-y-4">
-          {p.claims.filter(c => c.kind !== "regulatory").map(claimCard)}
-        </ul>
-        {/* Dose records: after the evidence, never in the lead */}
-        <div className="mt-6 max-w-prose text-sm">
-          {dose.line && <p className="leading-relaxed text-ink/80">{dose.line}</p>}
-          <Link prefetch={false} href={`/${p.slug}/dosage`}
-            className={dose.prominent
-              ? "inline-block font-medium text-plum-500 underline underline-offset-4"
-              : "mt-1 inline-block text-muted underline underline-offset-4 hover:text-plum"}>
-            {dose.label}
-          </Link>
-        </div>
-      </Section>
-
-      {/* Safety */}
-      {p.safety && p.safety.length > 0 && (
-        <Section id="safety" title="Safety & limitations">
-          {p.contraindications && (
-            <Contraindications rows={p.contraindications}
-              cite={s => <Cite s={s} index={refIndex(s.href)} className="mt-3" />} />
-          )}
-          <div className="space-y-4">
-            {p.safety.map((s, i) => (
-              <div key={i} className="max-w-prose">
-                <p className="leading-relaxed text-ink/85">{s.text}</p>
-                {s.source && <Cite s={s.source} index={refIndex(s.source.href)} className="mt-1" />}
-              </div>
-            ))}
-          </div>
-        </Section>
-      )}
-
-      {/* Regulatory */}
-      <Section id="regulatory" title="Regulatory status by region">
-        <div className="rounded-2xl border border-line bg-surface p-5 shadow-sm">
-          <form action={`/peptides/${p.slug}#regulatory`} method="get" className="flex flex-wrap items-center gap-2">
-            <label htmlFor="region" className="mr-2 text-sm font-medium">Region</label>
-            <select key={region} name="region" id="region" defaultValue={region}
-              className="rounded-lg border border-line bg-surface px-3 py-2 text-sm text-plum">
-              {Object.entries(regions).map(([code, title]) =>
-                <option key={code} value={code}>{title}</option>)}
-            </select>
-            <button className="rounded-full bg-plum px-4 py-2 text-sm font-medium text-white" type="submit">Apply</button>
-          </form>
-          <h3 className="mt-5 font-serif text-xl text-plum">{regions[region]} · {labels[status]}</h3>
-          {detail && <p className="mt-2">{detail}</p>}
-          {status === "unknown" && <p className="mt-2 leading-relaxed">
-            We could not verify a current medicine classification for {p.name} in this region.
-            An inconclusive search cannot establish whether a use is permitted or prohibited.
-          </p>}
-          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
-            <a className="text-plum-500 underline underline-offset-4" href={citation_url}>
-              {authority[region]} {detail ? "source" : "database"}
-            </a>
-            <span>Checked <time dateTime={checked_at}>{fmtDate(checked_at)}</time></span>
-          </p>
-          <p className="mt-4 border-t border-line pt-4 text-sm leading-relaxed text-muted">
-            Medicine authorizations cover specific products and uses. They do not extend to research-grade material
-            or establish local availability, possession or import rules.
-            {region === "EU" && " The EMA covers central authorizations. National decisions can differ."}
-          </p>
-          {p.regulatory && <div className="mt-5 border-t border-line pt-4">
-            <h3 className="font-serif text-lg text-plum">Regulatory history across markets</h3>
-            <p className="mt-3 leading-relaxed text-ink/85">
-              {p.regulatory.detail}
-            </p>
-            {p.regulatory.source && (
-              <Cite s={p.regulatory.source} index={refIndex(p.regulatory.source.href)} className="mt-3" />
+      <div className="profile-intro">
+        <nav aria-label="Breadcrumb" className="text-sm text-muted">
+          <ol className="flex flex-wrap items-center gap-1.5">
+            <li>
+              <Link prefetch={false} href="/" className="hover:text-plum hover:underline">
+                Home
+              </Link>
+            </li>
+            <li aria-hidden>/</li>
+            <li>
+              <Link prefetch={false} href="/peptides" className="hover:text-plum hover:underline">
+                Catalog
+              </Link>
+            </li>
+            {cats[0] && (
+              <>
+                <li aria-hidden>/</li>
+                <li>
+                  <Link prefetch={false}
+                    href={`/peptides?category=${cats[0].slug}`}
+                    className="hover:text-plum hover:underline"
+                  >
+                    {cats[0].label}
+                  </Link>
+                </li>
+              </>
             )}
-          </div>}
+            <li aria-hidden>/</li>
+            <li aria-current="page" className="text-ink">
+              {p.name}
+            </li>
+          </ol>
+        </nav>
+
+        {/* Header */}
+        <p className="profile-class">
+          {p.class}
+        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          <h1 className="font-medium text-plum">{p.name}</h1>
+          {research.headerTier && <TierBadge tier={research.headerTier} />}
         </div>
-        {regulatoryClaims.length > 0 && (
-          <div className="mt-6">
-            <h3 className="font-serif text-lg text-plum">Regulatory claim records</h3>
-            <p className="mt-2 max-w-prose text-sm text-muted">
-              These cited regulatory facts retain their own identifiers and are not evidence of efficacy.
-              They do not replace the region-specific status above.
-            </p>
-            <ul className="mt-4 space-y-4">{regulatoryClaims.map(claimCard)}</ul>
+        {p.aka && p.aka.length > 0 && (
+          <p className="mt-2 text-sm text-muted">
+            Also known as {p.aka.join(", ")}
+          </p>
+        )}
+
+        <div className="profile-actions">
+          <a href={selectionUrl("/peptides", [p.slug])} aria-label={`Compare ${p.name} with other peptides`}>
+            Compare peptides <span aria-hidden>→</span>
+          </a>
+          <a href="#evidence">Evidence</a>
+          {refs.length > 0 && <a href="#references">References ({refs.length})</a>}
+        </div>
+
+        {/* Verdict */}
+        <p className="mt-6 max-w-prose font-serif text-2xl leading-snug font-medium text-plum">
+          {p.hook}
+        </p>
+
+        <div dangerouslySetInnerHTML={{ __html: research.html }} />
+
+        {/* Summary: the lead evidence fact comes first */}
+        <p className="mt-6 max-w-prose text-lg leading-relaxed text-ink/85">
+          {p.summary}
+        </p>
+
+
+        {p.tags.length > 0 && (
+          <div className="mt-5 flex flex-wrap gap-2">
+            {p.tags.map((t) => (
+              <span
+                key={t}
+                className="rounded-full bg-plum-050 px-2.5 py-0.5 text-xs font-medium text-plum-500"
+              >
+                {t}
+              </span>
+            ))}
           </div>
         )}
-      </Section>
+      </div>
 
-      {/* In the news */}
-      {inTheNews.length > 0 && (
-        <Section id="news" title="In the news">
-          <div className="grid gap-4">
-            {inTheNews.map((n) => (
-              <NewsCard key={n.slug} story={n} />
+      <div className="profile-index">
+        <nav aria-label="On this page">
+          <p>On this page</p>
+          <ol>
+            {toc.map((t) => (
+              <li key={t.id}><a href={`#${t.id}`}>{t.label}</a></li>
             ))}
+          </ol>
+        </nav>
+      </div>
+
+      <div className="profile-body">
+        {/* How it works */}
+        {p.mechanism && (
+          <Section id="how-it-works" title="How it works">
+            <p className="max-w-prose leading-relaxed text-ink/85">
+              {p.mechanism}
+            </p>
+            {atlasFamily && <Link href={`/atlas#${p.slug}`} className="mt-3 inline-block text-sm text-plum-500 underline underline-offset-4">Biological atlas: {atlasFamily.name}</Link>}
+            {receptorLinks.length > 0 && <div className="mt-3 flex flex-wrap gap-3 text-sm"><span className="text-muted">Receptor observations:</span>{receptorLinks.map(t => <Link key={t.slug} href={`/receptors/${t.slug}#${p.slug}`} className="font-mono text-plum-500 underline underline-offset-4">{t.symbol}</Link>)}</div>}
+            {complexLinks.length > 0 && <div className="mt-3 flex flex-wrap gap-3 text-sm"><span className="text-muted">Experimental complexes:</span>{complexLinks.map(c => <Link key={c.pdb} href={`/structures#${c.id}`} className="font-mono text-plum-500 underline underline-offset-4">{c.symbol} · {c.pdb}</Link>)}</div>}
+          </Section>
+        )}
+
+        {/* Standard disclaimer, verbatim, below the first section */}
+        {disclaimer}
+
+        {molecular && p.sequence && (
+          <Section id="molecular-identity" title="Molecular identity">
+            <MolecularIdentity name={p.name} sequence={p.sequence} molecular={molecular} />
+          </Section>
+        )}
+
+        {/* Evidence matrix */}
+        {p.supersededBy && (
+          <SupersededBanner s={p.supersededBy} scope="entry" className="mt-14" />
+        )}
+        <Section id="evidence" title="What it's studied for">
+          <p className="mb-5 max-w-prose text-sm text-muted">
+            One claim per card, each with its own tier and source. Tiers 1 and 2
+            are human clinical data. Tier 3 is animal and cell work; Tier 4 is
+            early signals and theory. Each finding has a permanent claim link and a revision number.
+            See the <Link href="/data" className="underline underline-offset-4 hover:text-plum">open data</Link> for revision records.
+          </p>
+          <ul className="space-y-4">
+            {p.claims.filter(c => c.kind !== "regulatory").map(claimCard)}
+          </ul>
+          {/* Dose records: after the evidence, never in the lead */}
+          <div className="mt-6 max-w-prose text-sm">
+            {dose.line && <p className="leading-relaxed text-ink/80">{dose.line}</p>}
+            <Link prefetch={false} href={`/${p.slug}/dosage`}
+              className={dose.prominent
+                ? "inline-block font-medium text-plum-500 underline underline-offset-4"
+                : "mt-1 inline-block text-muted underline underline-offset-4 hover:text-plum"}>
+              {dose.label}
+            </Link>
           </div>
         </Section>
-      )}
 
-      {/* FAQ */}
-      {p.faqs && p.faqs.length > 0 && (
-        <Section id="faq" title="Frequently asked">
-          <div className="divide-y divide-line rounded-2xl border border-line bg-surface">
-            {p.faqs.map((f, i) => (
-              <details key={i} className="group px-5 py-4" open={i === 0}>
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg font-medium text-plum">
-                  {f.q}
-                  <span
-                    aria-hidden
-                    className="shrink-0 text-muted transition-transform group-open:rotate-45"
-                  >
-                    +
-                  </span>
-                </summary>
-                <p className="mt-2 max-w-prose leading-relaxed text-ink/85">
-                  {f.a}
-                </p>
-              </details>
-            ))}
+        {/* Safety */}
+        {p.safety && p.safety.length > 0 && (
+          <Section id="safety" title="Safety & limitations">
+            {p.contraindications && (
+              <Contraindications rows={p.contraindications}
+                cite={s => <Cite s={s} index={refIndex(s.href)} className="mt-3" />} />
+            )}
+            <div className="space-y-4">
+              {p.safety.map((s, i) => (
+                <div key={i} className="max-w-prose">
+                  <p className="leading-relaxed text-ink/85">{s.text}</p>
+                  {s.source && <Cite s={s.source} index={refIndex(s.source.href)} className="mt-1" />}
+                </div>
+              ))}
+            </div>
+          </Section>
+        )}
+
+        {/* Regulatory */}
+        <Section id="regulatory" title="Regulatory status by region">
+          <div className="rounded-2xl border border-line bg-surface p-5 shadow-sm">
+            <form action={`/peptides/${p.slug}#regulatory`} method="get" className="flex flex-wrap items-center gap-2">
+              <label htmlFor="region" className="mr-2 text-sm font-medium">Region</label>
+              <select key={region} name="region" id="region" defaultValue={region}
+                className="rounded-lg border border-line bg-surface px-3 py-2 text-sm text-plum">
+                {Object.entries(regions).map(([code, title]) =>
+                  <option key={code} value={code}>{title}</option>)}
+              </select>
+              <button className="rounded-full bg-plum px-4 py-2 text-sm font-medium text-white" type="submit">Apply</button>
+            </form>
+            <h3 className="mt-5 font-serif text-xl text-plum">{regions[region]} · {labels[status]}</h3>
+            {detail && <p className="mt-2">{detail}</p>}
+            {status === "unknown" && <p className="mt-2 leading-relaxed">
+              We could not verify a current medicine classification for {p.name} in this region.
+              An inconclusive search cannot establish whether a use is permitted or prohibited.
+            </p>}
+            <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
+              <a className="text-plum-500 underline underline-offset-4" href={citation_url}>
+                {authority[region]} {detail ? "source" : "database"}
+              </a>
+              <span>Checked <time dateTime={checked_at}>{fmtDate(checked_at)}</time></span>
+            </p>
+            <p className="mt-4 border-t border-line pt-4 text-sm leading-relaxed text-muted">
+              Medicine authorizations cover specific products and uses. They do not extend to research-grade material
+              or establish local availability, possession or import rules.
+              {region === "EU" && " The EMA covers central authorizations. National decisions can differ."}
+            </p>
+            {p.regulatory && <div className="mt-5 border-t border-line pt-4">
+              <h3 className="font-serif text-lg text-plum">Regulatory history across markets</h3>
+              <p className="mt-3 leading-relaxed text-ink/85">
+                {p.regulatory.detail}
+              </p>
+              {p.regulatory.source && (
+                <Cite s={p.regulatory.source} index={refIndex(p.regulatory.source.href)} className="mt-3" />
+              )}
+            </div>}
           </div>
+          {regulatoryClaims.length > 0 && (
+            <div className="mt-6">
+              <h3 className="font-serif text-lg text-plum">Regulatory claim records</h3>
+              <p className="mt-2 max-w-prose text-sm text-muted">
+                These cited regulatory facts retain their own identifiers and are not evidence of efficacy.
+                They do not replace the region-specific status above.
+              </p>
+              <ul className="mt-4 space-y-4">{regulatoryClaims.map(claimCard)}</ul>
+            </div>
+          )}
         </Section>
-      )}
 
-      {/* Open questions */}
-      {p.openQuestions && p.openQuestions.length > 0 && (
-        <Section id="open-questions" title="Open questions">
-          <div className="rounded-2xl bg-plum px-6 py-6 text-surface">
-            <ol className="space-y-4">
-              {p.openQuestions.map((q, i) => (
-                <li key={i} className="flex gap-4">
-                  <span
-                    aria-hidden
-                    className="shrink-0 font-mono text-sm text-gold"
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <div className="flex flex-col gap-2">
-                    <p className="max-w-prose font-serif text-lg leading-snug">
-                      {q}
-                    </p>
-                    <div>
-                      <ShareRow
-                        text={q}
-                        path={`/peptides/${p.slug}#open-questions`}
-                      />
+        {/* In the news */}
+        {inTheNews.length > 0 && (
+          <Section id="news" title="In the news">
+            <div className="grid gap-4">
+              {inTheNews.map((n) => (
+                <NewsCard key={n.slug} story={n} />
+              ))}
+            </div>
+          </Section>
+        )}
+
+        {/* FAQ */}
+        {p.faqs && p.faqs.length > 0 && (
+          <Section id="faq" title="Frequently asked">
+            <div className="divide-y divide-line rounded-2xl border border-line bg-surface">
+              {p.faqs.map((f, i) => (
+                <details key={i} className="group px-5 py-4" open={i === 0}>
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg font-medium text-plum">
+                    {f.q}
+                    <span
+                      aria-hidden
+                      className="shrink-0 text-muted transition-transform group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-2 max-w-prose leading-relaxed text-ink/85">
+                    {f.a}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </Section>
+        )}
+
+        {/* Open questions */}
+        {p.openQuestions && p.openQuestions.length > 0 && (
+          <Section id="open-questions" title="Open questions">
+            <div className="rounded-2xl bg-plum px-6 py-6 text-surface">
+              <ol className="space-y-4">
+                {p.openQuestions.map((q, i) => (
+                  <li key={i} className="flex gap-4">
+                    <span
+                      aria-hidden
+                      className="shrink-0 font-mono text-sm text-gold"
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <div className="flex flex-col gap-2">
+                      <p className="max-w-prose font-serif text-lg leading-snug">
+                        {q}
+                      </p>
+                      <div>
+                        <ShareRow
+                          text={q}
+                          path={`/peptides/${p.slug}#open-questions`}
+                        />
+                      </div>
                     </div>
-                  </div>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-5 text-sm text-surface/70">
+                We don&apos;t answer these. {pick(p.slug, OPEN_QUESTION_CODAS)}
+              </p>
+            </div>
+            <ProposeQuestion subject={p.name} />
+          </Section>
+        )}
+
+        {/* References */}
+        {refs.length > 0 && (
+          <Section id="references" title="References">
+            <ol className="space-y-2">
+              {refs.map((r, i) => (
+                <li key={r.href} id={`ref-${i + 1}`} tabIndex={-1}
+                  className="flex scroll-mt-24 gap-2 text-sm text-ink/75 target:bg-plum-050 target:outline-2 target:outline-plum-500">
+                  <span className="shrink-0 font-mono text-muted">[{i + 1}]</span>
+                  <a
+                    href={r.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-plum-500 underline underline-offset-4 hover:text-plum-600"
+                  >
+                    {r.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
                 </li>
               ))}
             </ol>
-            <p className="mt-5 text-sm text-surface/70">
-              We don&apos;t answer these. {pick(p.slug, OPEN_QUESTION_CODAS)}
-            </p>
-          </div>
-          <ProposeQuestion subject={p.name} />
-        </Section>
-      )}
+          </Section>
+        )}
 
-      {/* References */}
-      {refs.length > 0 && (
-        <Section id="references" title="References">
-          <ol className="space-y-2">
-            {refs.map((r, i) => (
-              <li key={r.href} id={`ref-${i + 1}`} tabIndex={-1}
-                className="flex scroll-mt-24 gap-2 text-sm text-ink/75 target:bg-plum-050 target:outline-2 target:outline-plum-500">
-                <span className="shrink-0 font-mono text-muted">[{i + 1}]</span>
-                <a
-                  href={r.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-plum-500 underline underline-offset-4 hover:text-plum-600"
-                >
-                  {r.label}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </Section>
-      )}
-
-      {terms.length > 0 && (
-        <Section id="terms" title="Terms used here">
-          <ul className="flex flex-wrap gap-2">
-            {terms.map((t) => (
-              <li key={t.slug}>
-                <Link prefetch={false} href={`/glossary/${t.slug}`}
-                  className="inline-block rounded-full bg-plum-050 px-3 py-1 text-sm font-medium text-plum-500 hover:underline">
-                  {t.term}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
-
-      {headToHead.length > 0 && (
-        <Section id="head-to-head" title="Head to head">
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {headToHead.map((c) => {
-              return (
-                <li key={c.slug}>
-                  <Link prefetch={false}
-                    href={`/compare/${c.slug}`}
-                    className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-5 shadow-sm transition hover:-translate-y-px hover:border-plum-500/30 hover:shadow-md"
-                  >
-                    <span className="font-serif text-lg font-semibold text-plum group-hover:text-plum-500">
-                      {p.name}{" "}
-                      <span className="font-sans text-sm text-muted">vs</span>{" "}
-                      {c.other}
-                    </span>
-                    <span className="mt-2 text-sm leading-relaxed text-ink/75">
-                      {c.hook}
-                    </span>
+        {terms.length > 0 && (
+          <Section id="terms" title="Terms used here">
+            <ul className="flex flex-wrap gap-2">
+              {terms.map((t) => (
+                <li key={t.slug}>
+                  <Link prefetch={false} href={`/glossary/${t.slug}`}
+                    className="inline-block rounded-full bg-plum-050 px-3 py-1 text-sm font-medium text-plum-500 hover:underline">
+                    {t.term}
                   </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </Section>
-      )}
-
-      {related.length > 0 && (
-        <Section id="related" title="Related entries">
-          <ul className="grid gap-4 sm:grid-cols-3">
-            {related.map((r) => (
-              <li key={r.slug} className="flex flex-col gap-2">
-                <span className="text-xs font-medium text-plum-500">{r.topic}</span>
-                <PeptideCard p={r} />
-              </li>
-            ))}
-          </ul>
-          <ul className="mt-5 space-y-2 text-sm text-muted">
-            {cats.map(c => (
-              <li key={c.slug} className="flex flex-wrap items-baseline gap-x-4">
-                <Link prefetch={false} href={`/peptides?category=${c.slug}`}
-                  className="font-medium text-plum-500 underline underline-offset-4">
-                  Browse {c.label.toLowerCase()}
-                </Link>
-                <Link prefetch={false} href={`/compare#${c.slug}`} className="hover:underline">
-                  Compare {c.label.toLowerCase()} entries →
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
-
-      {history && (
-        <section id="evidence-history" aria-labelledby="history-title" className="mt-14 scroll-mt-24"
-          dangerouslySetInnerHTML={{ __html: history.html }} />
-      )}
-
-      {/* Meta footer */}
-      <div className={history ? "mt-6 text-sm text-muted" : "mt-14 border-t border-line pt-6 text-sm text-muted"}>
-        <ReviewByline entry={p} overdue={overdue} />
-        <p className="mt-3">
-          {correction.before}{" "}
-          <a
-            href={`mailto:${editorial.contact}?subject=${encodeURIComponent(`Correction: ${p.name}`)}`}
-            className="font-medium text-plum-500 underline-offset-4 hover:underline"
-          >
-            Report a correction
-          </a>
-          {correction.after}
-        </p>
-        {p.changelog && p.changelog.length > 0 && (
-          <details className="mt-2">
-            <summary className="cursor-pointer text-plum-500">
-              {history ? `All ${p.changelog.length} editorial notes` : "Update history"}
-            </summary>
-            <ul className="mt-2 space-y-1 pl-4">
-              {p.changelog.map((c, i) => (
-                <li key={i}>
-                  <span className="font-mono text-xs">{c.date}</span> — {c.note}
-                  {history?.correction && c.id === history.correction.target && (
-                    <a className="ml-1 text-plum-500 underline" href="#evidence-history">
-                      See correction from {history.date}
-                    </a>
-                  )}
                 </li>
               ))}
             </ul>
-          </details>
+          </Section>
         )}
+
+        {headToHead.length > 0 && (
+          <Section id="head-to-head" title="Head to head">
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {headToHead.map((c) => {
+                return (
+                  <li key={c.slug}>
+                    <Link prefetch={false}
+                      href={`/compare/${c.slug}`}
+                      className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-5 shadow-sm transition hover:-translate-y-px hover:border-plum-500/30 hover:shadow-md"
+                    >
+                      <span className="font-serif text-lg font-semibold text-plum group-hover:text-plum-500">
+                        {p.name}{" "}
+                        <span className="font-sans text-sm text-muted">vs</span>{" "}
+                        {c.other}
+                      </span>
+                      <span className="mt-2 text-sm leading-relaxed text-ink/75">
+                        {c.hook}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </Section>
+        )}
+
+        {related.length > 0 && (
+          <Section id="related" title="Related entries">
+            <ul className="grid gap-4 sm:grid-cols-3">
+              {related.map((r) => (
+                <li key={r.slug} className="flex flex-col gap-2">
+                  <span className="text-xs font-medium text-plum-500">{r.topic}</span>
+                  <PeptideCard p={r} />
+                  <a className="profile-pair" href={selectionUrl("/compare", [p.slug, r.slug])}
+                    aria-label={`Compare ${p.name} with ${r.name}`}>
+                    Compare pair <span aria-hidden>→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <ul className="mt-5 space-y-2 text-sm text-muted">
+              {cats.map(c => (
+                <li key={c.slug} className="flex flex-wrap items-baseline gap-x-4">
+                  <Link prefetch={false} href={`/peptides?category=${c.slug}`}
+                    className="font-medium text-plum-500 underline underline-offset-4">
+                    Browse {c.label.toLowerCase()}
+                  </Link>
+                  <Link prefetch={false} href={`/compare#${c.slug}`} className="hover:underline">
+                    Compare {c.label.toLowerCase()} entries →
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        )}
+
+        {history && (
+          <section id="evidence-history" aria-labelledby="history-title" className="mt-14 scroll-mt-24"
+            dangerouslySetInnerHTML={{ __html: history.html }} />
+        )}
+
+        {/* Meta footer */}
+        <div className={history ? "mt-6 text-sm text-muted" : "mt-14 border-t border-line pt-6 text-sm text-muted"}>
+          <ReviewByline entry={p} overdue={overdue} />
+          <p className="mt-3">
+            {correction.before}{" "}
+            <a
+              href={`mailto:${editorial.contact}?subject=${encodeURIComponent(`Correction: ${p.name}`)}`}
+              className="font-medium text-plum-500 underline-offset-4 hover:underline"
+            >
+              Report a correction
+            </a>
+            {correction.after}
+          </p>
+          {p.changelog && p.changelog.length > 0 && (
+            <details className="mt-2">
+              <summary className="cursor-pointer text-plum-500">
+                {history ? `All ${p.changelog.length} editorial notes` : "Update history"}
+              </summary>
+              <ul className="mt-2 space-y-1 pl-4">
+                {p.changelog.map((c, i) => (
+                  <li key={i}>
+                    <span className="font-mono text-xs">{c.date}</span> — {c.note}
+                    {history?.correction && c.id === history.correction.target && (
+                      <a className="ml-1 text-plum-500 underline" href="#evidence-history">
+                        See correction from {history.date}
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </div>
       </div>
     </main>
     </>

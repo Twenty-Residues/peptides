@@ -4,6 +4,7 @@
 @import "./home.css";
 @import "./catalog.css";
 @import "./selection.css";
+@import "./profile.css";
 @plugin "../../scripts/sequence-previews.ts";
 
 /*

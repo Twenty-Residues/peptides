@@ -1,0 +1,91 @@
+.peptide-profile {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 1.5rem) 4rem;
+  overflow-wrap: anywhere;
+}
+.profile-class, .profile-index p {
+  color: var(--plum-500);
+  font-size: .75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+.profile-class {
+  margin-top: 2rem;
+  border-left: .25rem solid var(--gold);
+  padding-left: .75rem;
+}
+.profile-intro h1 {
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.profile-actions, .profile-index ol {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+}
+.profile-actions { margin-top: 1.25rem; }
+.profile-actions a, .profile-pair, .profile-index a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--plum-500);
+  text-underline-offset: .25em;
+}
+.profile-actions a:first-child, .profile-pair {
+  justify-content: center;
+  background: var(--plum);
+  color: var(--surface);
+  border-radius: 2rem;
+  padding: .5rem 1rem;
+}
+.profile-pair {
+  margin-top: auto;
+  background: var(--plum-050);
+  color: var(--plum);
+}
+.profile-actions a:hover, .profile-pair:hover, .profile-index a:hover {
+  text-decoration: underline;
+}
+.profile-index nav {
+  margin-top: 2rem;
+  border-block: 1px solid var(--line);
+  padding-block: 1rem;
+}
+.profile-index p { margin-bottom: .5rem; }
+.profile-body section:target > h2 { border-color: var(--gold-600); }
+@media screen and (min-width: 66rem) {
+  .peptide-profile {
+    display: grid;
+    max-width: 67rem;
+    grid-template-columns: minmax(0, 45rem) minmax(0, 15rem);
+    column-gap: 4rem;
+  }
+  .profile-index {
+    grid-row: 1 / 3;
+    grid-column: 2;
+  }
+  .profile-index nav {
+    position: sticky;
+    top: 6rem;
+    max-height: calc(100dvh - 7rem);
+    overflow-y: auto;
+    margin-top: 0;
+    padding: .75rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--surface);
+  }
+  .profile-index ol { display: block; }
+  .profile-index a { min-height: 2.25rem; width: 100%; }
+}
+@media print {
+  .profile-actions, .profile-index, .profile-pair { display: none; }
+}
