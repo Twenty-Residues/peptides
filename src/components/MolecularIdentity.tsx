@@ -48,7 +48,7 @@ export function MolecularIdentity({ name, sequence, molecular }: {
   return (
     <div className="space-y-4">
       {record && (
-        <div className="border-y border-line bg-surface px-4 py-4 sm:px-5">
+        <div className="rounded-xl border border-line bg-surface px-4 py-4 sm:px-5">
           <p className="font-serif text-lg font-medium text-plum">{record.form}</p>
           <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-3">
             <div>
@@ -79,10 +79,16 @@ export function MolecularIdentity({ name, sequence, molecular }: {
           : "No fixed primary sequence citation is recorded in this monograph."}</p>
       </div>
       {strip && (
-        <figure id="molecular-figure-1" className="scroll-mt-24 border-t border-line pt-3">
+        <figure id="molecular-figure-1" className="scroll-mt-24 rounded-xl border border-line bg-surface p-4 sm:p-5">
           <figcaption className="mb-2 text-xs font-medium text-muted">
             Figure 1. {schematic ? "Selected structural features (schematic, not a 3D model)." : "Sequence explorer (linear notation, not a 3D model)."}
           </figcaption>
+          <p className="mb-3 text-sm text-muted">
+            {schematic
+              ? "Choose a feature to highlight its location in the diagram."
+              : "Numbers follow the displayed chain. Terminal groups are excluded from the count."}
+            {" "}Use the arrow keys to move between selections.
+          </p>
           <div dangerouslySetInnerHTML={{ __html: strip }} />
         </figure>
       )}
