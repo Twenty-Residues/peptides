@@ -1,0 +1,177 @@
+.home-opening {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.home-lead,
+.home-counts,
+.home-catalog-search {
+  width: min(61rem, 100% - 3rem);
+  margin-inline: auto;
+}
+
+.home-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: center;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.home-signature,
+.home-tools h2 {
+  font: 600 .75rem/1.5 var(--font-inter, system-ui), system-ui, sans-serif;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--plum-500);
+}
+
+.home-signature {
+  display: flex;
+  align-items: center;
+  gap: .875rem;
+  white-space: nowrap;
+}
+
+.home-chain {
+  --chain-ground: var(--surface);
+  color: var(--plum-500);
+  width: min(8.25rem, 36%);
+}
+
+.home-lead h1 {
+  margin-block: 1rem 1.25rem;
+  font-size: clamp(2.25rem, 5.7vw, 3.875rem);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.home-lead em { display: block; color: var(--plum-500); }
+.home-intro { max-width: 48ch; font-size: 1.0625rem; line-height: 1.7; }
+
+.home-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.home-actions a,
+.home-catalog-search button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  min-height: 2.75rem;
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--plum);
+}
+
+.home-actions a:first-child,
+.home-catalog-search button {
+  background: var(--gold);
+  border-radius: 2rem;
+  padding: .625rem 1.25rem;
+  cursor: pointer;
+}
+
+.home-actions a:first-child:hover,
+.home-catalog-search button:hover { background: var(--gold-600); }
+
+.home-tools h2 { margin-bottom: .875rem; }
+.home-tools a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .25rem .75rem;
+  align-items: baseline;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--plum);
+}
+
+.home-tools a:last-child { border-bottom: 1px solid var(--line); }
+.home-tools a span:first-child {
+  font-family: var(--font-lora, Georgia), Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+}
+
+.home-tools small { font-size: .875rem; line-height: 1.55; color: var(--muted); }
+.home-tools a:hover span:first-child,
+.home-actions a:last-child:hover,
+.home-notes a {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.home-counts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.home-counts div {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: center;
+  align-items: baseline;
+  gap: .75rem;
+}
+
+.home-counts div + div { border-left: 1px solid var(--line); }
+.home-counts dt { color: var(--muted); font-size: .875rem; }
+.home-counts dd {
+  color: var(--plum);
+  font: 500 2rem/1.2 var(--font-lora, Georgia), Georgia, serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-notes {
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.7;
+}
+
+.home-notes a { color: var(--plum-500); }
+
+/* A native GET form for the header's /#home-q fallback. Older browsers
+   without :has() keep the form available. */
+.home-catalog-search {
+  display: flex;
+  gap: .5rem;
+  padding-block: 1rem;
+}
+
+.home-catalog-search:not(:has(#home-q:target)) { display: none; }
+.home-catalog-search input {
+  min-width: 0;
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--muted);
+  border-radius: 2rem;
+  padding-inline: 1rem;
+}
+
+@media (max-width: 49rem) {
+  .home-lead { grid-template-columns: 1fr; gap: 2rem; }
+  .home-lead h1 { font-size: clamp(2rem, 9.5vw, 3.375rem); }
+  .home-intro { max-width: 56ch; font-size: 1rem; }
+  .home-counts div { flex-direction: column-reverse; align-items: center; gap: .25rem; }
+  .home-counts dd { font-size: 1.5rem; }
+  .home-counts dt { font-size: .75rem; text-align: center; }
+}
+
+@media (max-width: 29rem) {
+  .home-actions { align-items: start; flex-direction: column; }
+  .home-actions a:first-child { width: 100%; }
+  .home-actions a:last-child { align-self: center; }
+  .home-tools small { grid-column: 1 / -1; }
+}

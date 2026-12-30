@@ -10,6 +10,7 @@ import { TIERS, TierBadge, type Tier } from "@/lib/evidence";
 import { PeptideCard } from "@/components/PeptideCard";
 import { sortedNews } from "@/lib/news";
 import { NewsCard } from "@/components/NewsCard";
+import { ResidueChain } from "@/components/ResidueChain";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -22,6 +23,24 @@ const FEATURED = [
   "retatrutide",
 ];
 
+const tools = [
+  {
+    href: "/atlas",
+    title: "Biological atlas",
+    description: "Trace a peptide from its family to its targets.",
+  },
+  {
+    href: "/receptors",
+    title: "Receptor intelligence",
+    description: "See which experiments link a peptide to a receptor.",
+  },
+  {
+    href: "/structures",
+    title: "Structural pharmacology",
+    description: "Find experimental structures and their PDB records.",
+  },
+];
+
 export default function Home() {
   const featured = FEATURED.map((s) => peptides.find((p) => p.slug === s)!);
   const claims = claimCounts();
@@ -29,114 +48,57 @@ export default function Home() {
 
   return (
     <main>
-      {/* Hero */}
-      <section className="px-6 pt-16 pb-12 text-center sm:pt-24">
-        <p className="text-xs font-semibold tracking-widest text-plum-500 uppercase">
-          {site.tagline}
-        </p>
-        <h1 className="mx-auto mt-5 max-w-3xl text-4xl leading-[1.1] font-medium text-plum sm:text-6xl">
-          Every claim, graded by how well it&apos;s proven.
-        </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink/80">
-          We cover {peptides.length} research peptides and link the record
-          behind every claim. Only {evidence.pivotal} have a claim that reaches
-          Tier 1, an approval or pivotal trial. For {evidence.early}, the best
-          evidence is animal work, lab work or an early signal.
-        </p>
+      {/* The header's native form and lightweight reference pages link here. */}
+      <form action="/peptides" method="get" role="search" className="home-catalog-search">
+        <label htmlFor="home-q" className="sr-only">Search the catalog</label>
+        <input id="home-q" name="q" type="search" placeholder="Search the catalog" />
+        <button type="submit">Search</button>
+      </form>
 
-        {/* Real search — submits to the catalog */}
-        <form
-          action="/peptides"
-          method="get"
-          role="search"
-          className="mx-auto mt-9 flex max-w-xl items-center gap-2 rounded-xl border border-line bg-surface py-2 pr-2 pl-5 shadow-sm focus-within:border-plum-500 focus-within:shadow-md"
-        >
-          <label htmlFor="home-q" className="sr-only">
-            Search the catalog
-          </label>
-          <input
-            id="home-q"
-            name="q"
-            type="search"
-            placeholder="Search a peptide, brand, or goal"
-            autoComplete="off"
-            className="min-w-0 flex-1 bg-transparent py-1.5 text-ink outline-none placeholder:text-ink/45"
-          />
-          <button
-            type="submit"
-            aria-label="Search"
-            className="grid size-9 shrink-0 place-items-center rounded-lg bg-plum-500 text-surface transition-colors hover:bg-plum-600"
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              aria-hidden
-            >
-              <circle cx="11" cy="11" r="7" />
-              <path d="m21 21-4.3-4.3" />
-            </svg>
-          </button>
-        </form>
-
-        <p className="mt-4 text-sm text-muted">
-          Start with:{" "}
-          {["semaglutide", "bpc-157", "tirzepatide", "ghk-cu"].map((s, i) => {
-            const p = peptides.find((x) => x.slug === s)!;
-            return (
-              <span key={s}>
-                {i > 0 && ", "}
-                <Link
-                  href={`/peptides/${s}`}
-                  className="font-medium text-plum-500 underline-offset-4 hover:underline"
-                >
-                  {p.name}
-                </Link>
-              </span>
-            );
-          })}
-        </p>
-      </section>
-
-      {/* Trust strip */}
-      <section className="mx-auto max-w-5xl px-6">
-        <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
-          {[
-            {
-              k: "No ads, no placements",
-              v: "We take no referral fees and sell no peptides.",
-              more: { href: "/about#funding", label: "Who pays for this" },
-            },
-            {
-              k: `${claims.evidence} evidence claims, each tiered`,
-              v: `Tier 1 is an approval or pivotal trial. Tier 4 is an early signal. The open data adds ${claims.regulatory} regulatory claims, ${claims.all} in all.`,
-            },
-            {
-              k: `${citedRecords()} records cited`,
-              v: "Papers, drug labels, trial registrations and official records. Never a search query.",
-            },
-          ].map((s) => (
-            <div key={s.k} className="bg-surface px-5 py-5">
-              <p className="font-serif text-lg font-semibold text-plum">
-                {s.k}
-              </p>
-              <p className="mt-1 text-sm leading-relaxed text-ink/70">
-                {s.v}
-                {s.more && <>{" "}<Link href={s.more.href} className="font-medium text-plum-500 underline underline-offset-4">{s.more.label}</Link></>}
-              </p>
+      <section className="home-opening" aria-labelledby="home-title">
+        <div className="home-lead">
+          <div>
+            <p className="home-signature">
+              {site.tagline}
+              <ResidueChain className="home-chain" />
+            </p>
+            <h1 id="home-title">
+              Peptide research, <em>claim by claim.</em>
+            </h1>
+            <p className="home-intro">
+              See what researchers tested and how strong the evidence is.
+              Follow each graded claim to the study, trial record or
+              regulatory document behind it.
+            </p>
+            <div className="home-actions">
+              <Link href="/peptides">Browse the catalog <span aria-hidden="true">→</span></Link>
+              <Link href="/methodology">How we grade evidence</Link>
             </div>
-          ))}
+          </div>
+
+          <nav aria-label="Research tools" className="home-tools">
+            <h2>Research tools</h2>
+            {tools.map(({ href, title, description }) => (
+              <Link key={href} href={href} prefetch={false}>
+                <span>{title}</span>
+                <span aria-hidden="true">↗</span>
+                <small>{description}</small>
+              </Link>
+            ))}
+          </nav>
         </div>
+
+        <dl className="home-counts">
+          <div><dt>Peptides</dt><dd>{peptides.length}</dd></div>
+          <div><dt>Claims</dt><dd>{claims.all}</dd></div>
+          <div><dt>Cited records</dt><dd>{citedRecords()}</dd></div>
+        </dl>
       </section>
 
       {/* Browse by goal */}
       <section className="mx-auto max-w-5xl px-6 pt-16">
-        <div className="flex items-baseline justify-between">
-          <h2 className="text-2xl font-medium text-plum">Browse by goal</h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+          <h2 className="text-3xl font-medium tracking-tight text-plum">Browse by goal</h2>
           <Link
             href="/map"
             className="text-sm font-semibold text-plum-500 underline-offset-4 hover:underline"
@@ -144,17 +106,10 @@ export default function Home() {
             Therapy map →
           </Link>
         </div>
-        <p className="mt-2 max-w-prose text-ink/70">
-          Start with the question, not the chemical name. The therapy map lays
-          out every goal with its evidence and what getting each peptide
-          legally involves.
+        <p className="mt-2 max-w-prose text-ink/80">
+          Choose a topic to filter the catalog, or use the therapy map to
+          compare evidence across goals.
         </p>
-        <Link
-          href="/map"
-          className="mt-4 inline-block rounded-full bg-plum px-5 py-2 text-sm font-semibold text-surface transition-colors hover:bg-plum-600"
-        >
-          Open the therapy map
-        </Link>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {categories.map((c) => {
             const n = peptides.filter((p) => inCategory(p, c)).length;
@@ -182,8 +137,8 @@ export default function Home() {
 
       {/* Latest news */}
       <section className="mx-auto max-w-5xl px-6 pt-16">
-        <div className="flex items-baseline justify-between">
-          <h2 className="text-2xl font-medium text-plum">Latest</h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+          <h2 className="text-3xl font-medium tracking-tight text-plum">Latest news</h2>
           <Link
             href="/news"
             className="text-sm font-semibold text-plum-500 underline-offset-4 hover:underline"
@@ -191,9 +146,8 @@ export default function Home() {
             All news →
           </Link>
         </div>
-        <p className="mt-2 max-w-prose text-sm text-ink/70">
-          What&apos;s documented, what isn&apos;t, and what would change it. No
-          verdicts, no ads.
+        <p className="mt-2 max-w-prose text-ink/80">
+          Read the source behind each development and see which questions remain open.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           {sortedNews()
@@ -206,8 +160,8 @@ export default function Home() {
 
       {/* Featured */}
       <section className="mx-auto max-w-5xl px-6 pt-16">
-        <div className="flex items-baseline justify-between">
-          <h2 className="text-2xl font-medium text-plum">Start with these six</h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+          <h2 className="text-3xl font-medium tracking-tight text-plum">Six peptide profiles</h2>
           <Link
             href="/peptides"
             className="text-sm font-semibold text-plum-500 underline-offset-4 hover:underline"
@@ -216,13 +170,9 @@ export default function Home() {
           </Link>
         </div>
         <p className="mt-2 text-ink/70">
-          They span the range, from FDA-approved to no completed human efficacy
-          trial. Or see{" "}
-          <Link
-            href="/compare"
-            className="font-medium text-plum-500 underline-offset-4 hover:underline"
-          >
-            all of them side by side
+          These profiles span several evidence tiers.{" "}
+          <Link href="/compare" className="font-medium text-plum-500 underline underline-offset-4">
+            Compare all {peptides.length} peptides
           </Link>
           .
         </p>
@@ -249,9 +199,13 @@ export default function Home() {
                 How to read a badge
               </h2>
               <p className="mt-3 text-base leading-relaxed text-surface/85">
-                Every claim on the site carries one of four tiers. The badge on
-                an entry shows the strongest tier any of its claims reaches, so
-                you know the ceiling before you read a word.
+                A badge shows the strongest evidence for a claim about a peptide.
+                A pivotal trial can find no benefit, so read the result alongside
+                the grade.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-surface/85">
+                {evidence.pivotal} peptides have a current Tier 1 claim. For {evidence.early},
+                the strongest current evidence is Tier 3 or 4.
               </p>
               <Link
                 href="/methodology"
@@ -271,6 +225,16 @@ export default function Home() {
               ))}
             </ul>
           </div>
+        </div>
+        <div className="home-notes">
+          <p>
+            The <Link href="/data">open dataset</Link> includes {claims.evidence} evidence
+            claims and {claims.regulatory} regulatory claims.
+          </p>
+          <p>
+            We sell no peptides and accept no ads, paid placements or referral fees.{" "}
+            <Link href="/about#funding">How we fund the site</Link>
+          </p>
         </div>
       </section>
     </main>
