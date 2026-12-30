@@ -21,7 +21,7 @@ function dataset(page: ReactElement<{ children: ReactNode }>) {
 test("dataset attribution agrees with the export citation on every dataset page", async () => {
   const catalog = dataset(await CatalogPage({ searchParams: Promise.resolve({}) }));
   const data = dataset(DataPage());
-  const comparison = dataset(ComparePage());
+  const comparison = dataset(await ComparePage({ searchParams: Promise.resolve({}) }));
   for (const record of [catalog, data, comparison]) {
     assert.deepEqual(record.creator, { "@type": "Organization", name: site.org, url: site.url });
   }
