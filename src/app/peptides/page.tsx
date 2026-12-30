@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DATASET_CREATOR, DATASET_LICENSE, dataDownload } from "@/lib/dataset";
 import { site } from "@/lib/site";
-import { getCategory } from "@/lib/categories";
+import { readFilters, type CatalogParams } from "@/lib/catalog-filters";
+import { ResidueChain } from "@/components/ResidueChain";
 import { catalogCard } from "@/lib/discovery";
 import { peptides } from "@/lib/peptides";
 import { CatalogExplorer } from "@/components/CatalogExplorer";
@@ -13,22 +14,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/peptides" },
 };
 
-type Param = string | string[];
-type SearchParams = Promise<{ q?: Param; category?: Param }>;
-
-// Next passes repeated keys as arrays. Match URLSearchParams.get on shared links.
-function first(value?: Param) {
-  return (Array.isArray(value) ? value[0] : value) ?? "";
-}
-
 export default async function CatalogPage({
   searchParams,
 }: {
-  searchParams: SearchParams;
+  searchParams: Promise<CatalogParams>;
 }) {
-  const params = await searchParams;
-  const q = first(params.q).trim();
-  const category = getCategory(first(params.category))?.slug ?? "";
+  const initial = readFilters(await searchParams);
   const cards = peptides.map(catalogCard);
   const datasetJsonLd = {
     "@context": "https://schema.org",
@@ -44,33 +35,25 @@ export default async function CatalogPage({
   };
 
   return (
-    <main className="mx-auto max-w-5xl px-6 py-14">
+    <main className="peptide-catalog">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetJsonLd) }}
       />
-      <h1 className="text-4xl font-medium text-plum">Catalog</h1>
-      <p className="mt-4 max-w-prose leading-relaxed text-ink/75">
-        Compare human research and trial findings for {peptides.length} peptides.
-        Each badge grades the strongest current research claim. A high tier can
-        describe a trial that found no benefit. Open a card for sources and safety.{" "}
-        <Link
-          href="/methodology"
-          className="font-medium text-plum-500 underline-offset-4 hover:underline"
-        >
-          How the tiers work
-        </Link>
-        .
-      </p>
-
-      <div className="mt-8">
-        <CatalogExplorer
-          key={`${q}|${category}`}
-          peptides={cards}
-          initialQuery={q}
-          initialCategory={category}
-        />
-      </div>
+      <header className="catalog-intro">
+        <p className="home-signature">
+          {site.tagline}
+          <ResidueChain className="home-chain" />
+        </p>
+        <h1>Peptide catalog</h1>
+        <p>
+          Explore {peptides.length} peptides by topic and strength of evidence.
+          The badge shows the strongest current evidence for a claim. Even a
+          pivotal trial can find no benefit.{" "}
+          <Link href="/methodology">How the tiers work</Link>
+        </p>
+      </header>
+      <CatalogExplorer key={JSON.stringify(initial)} peptides={cards} initial={initial} />
     </main>
   );
 }

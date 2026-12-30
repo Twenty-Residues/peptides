@@ -2,6 +2,7 @@
 @import "./footer.css";
 @import "./header.css";
 @import "./home.css";
+@import "./catalog.css";
 @plugin "../../scripts/sequence-previews.ts";
 
 /*
