@@ -11,7 +11,7 @@ export function NavLinks({ items }: { items: readonly NavItem[] }) {
       : pathname.startsWith(href + "/") ? "location"
       : undefined;
     return (
-      <Link key={href} href={href} aria-current={current}>
+      <Link prefetch={false} key={href} href={href} aria-current={current}>
         {label}
       </Link>
     );

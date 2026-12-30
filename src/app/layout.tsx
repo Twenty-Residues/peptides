@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Lora } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
-import { SearchPalette } from "@/components/SearchPalette";
 import { Footer } from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/next";
 import { BRAND } from "@/lib/brand";
@@ -66,9 +65,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
-        <Header />
-        {/* Keep the full-screen dialog outside the sticky header’s backdrop filter. */}
-        <SearchPalette index={buildSearchIndex()} />
+        <Header index={buildSearchIndex()} />
         <div id="main" className="flex-1">{children}</div>
         <Footer />
         <Analytics />

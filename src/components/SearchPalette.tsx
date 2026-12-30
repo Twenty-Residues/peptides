@@ -9,9 +9,9 @@ import {
   type SearchEntry,
   type SearchKind,
 } from "@/lib/searchScoring";
+import { OPEN_SEARCH_EVENT } from "./SearchButton";
 
-/** Anything on the site can open the palette by dispatching this event. */
-export const OPEN_SEARCH_EVENT = "peptides:open-search";
+export { OPEN_SEARCH_EVENT, SearchButton } from "./SearchButton";
 
 export function SearchPalette({ index }: { index: SearchEntry[] }) {
   const router = useRouter();
@@ -250,42 +250,5 @@ export function SearchPalette({ index }: { index: SearchEntry[] }) {
         </div>
       </div>
     </div>
-  );
-}
-
-/** Without JavaScript, send readers to the homepage's GET search form. */
-export function SearchButton() {
-  return (
-    <form
-      action="/#home-q"
-      onSubmit={(event) => {
-        event.preventDefault();
-        window.dispatchEvent(new Event(OPEN_SEARCH_EVENT));
-      }}
-    >
-      <button
-        type="submit"
-        className="header-search"
-        aria-label="Search peptides, receptors and IDs"
-        aria-haspopup="dialog"
-        aria-keyshortcuts="/ Control+k Meta+k"
-      >
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          aria-hidden
-        >
-          <circle cx="10.5" cy="10.5" r="7" />
-          <path d="m20.5 20.5-5-5" />
-        </svg>
-        <span>Search<span className="search-scope"> peptides, receptors and IDs</span></span>
-        <kbd aria-hidden="true">/</kbd>
-      </button>
-    </form>
   );
 }

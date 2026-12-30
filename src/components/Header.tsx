@@ -1,25 +1,13 @@
-import Link from "next/link";
-import { primaryNav, site } from "@/lib/site";
-import { NavLinks } from "./NavLinks";
-import { LogoMark, Wordmark } from "./Logo";
-import { SearchButton } from "./SearchPalette";
+import type { SearchEntry } from "@/lib/search";
+import { HeaderBar } from "./HeaderBar";
+import { SearchPalette } from "./SearchPalette";
 
-export function Header() {
+export function Header({ index }: { index: SearchEntry[] }) {
   return (
-    <header className="site-header">
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
-      <div className="header-row">
-        <Link href="/" aria-label={`${site.name} home`} className="header-home">
-          <LogoMark size={30} />
-          <Wordmark className="text-xl" />
-        </Link>
-        <SearchButton />
-        <nav aria-label="Primary">
-          <NavLinks items={primaryNav()} />
-        </nav>
-      </div>
-    </header>
+    <>
+      <HeaderBar palette />
+      {/* Keep the full-screen dialog outside the sticky header's backdrop filter. */}
+      <SearchPalette index={index} />
+    </>
   );
 }
