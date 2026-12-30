@@ -3,29 +3,7 @@ import { editorial, footerNav, primaryNav, site, type NavItem } from "@/lib/site
 import { categories } from "@/lib/categories";
 import { LogoMark, Wordmark } from "./Logo";
 import { Disclaimer } from "./Disclaimer";
-
-// A decorative twenty-residue signature, not a molecular model.
-const heights = [34, 48, 40, 54, 36, 46, 26, 34, 13, 22, 15, 39, 33, 52, 43, 55, 36, 42, 23, 31];
-const points = heights.map((y, i) => [6 + i * 12, y]);
-
-function ResidueChain() {
-  return (
-    <svg className="footer-chain" viewBox="0 0 240 68" aria-hidden="true" focusable="false">
-      <polyline points={points.join(" ")} fill="none" stroke="currentColor" strokeWidth="1.5" />
-      {points.map(([x, y], i) => (
-        <circle
-          key={x}
-          cx={x}
-          cy={y}
-          r={i === 8 ? 5 : 3.5}
-          fill={i === 8 ? "var(--gold)" : i % 3 ? "var(--foreground)" : "currentColor"}
-          stroke={i === 8 ? "var(--gold)" : "currentColor"}
-          strokeWidth="1.5"
-        />
-      ))}
-    </svg>
-  );
-}
+import { ResidueChain } from "./ResidueChain";
 
 function LinkGroup({ title, items }: { title: string; items: NavItem[] }) {
   return (
@@ -76,7 +54,7 @@ export function Footer() {
             </Link>
             <p>{site.tagline}</p>
           </div>
-          <ResidueChain />
+          <ResidueChain className="footer-chain" />
           <div className="footer-actions">
             {actions.map(({ href, label }) => (
               <Link key={href} href={href}>
