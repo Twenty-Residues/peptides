@@ -58,6 +58,7 @@ export default function Discovery() {
       <small>Reading room · December 31, 2026</small>
       <h2>Follow the endpoint.</h2>
       <p>A change in clotting factors, a count of heart attacks and a change in a motor score are different kinds of evidence. When a familiar drug appears in a new specialty, start with the outcome the researchers chose. Then ask who was studied, what the comparison was and how long it lasted.</p>
+      <p><Link href="/the-peptide-century">Explore the complete exhibition · The Peptide Century →</Link></p>
       <Link href="/sources">Explore the literature →</Link>
     </footer>
   </main>;
