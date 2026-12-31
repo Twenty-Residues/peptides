@@ -27,6 +27,7 @@ export function Finder({ records }: { records: RecordEntry[] }) {
   useEffect(()=>{
     function restore() {
       set(fromHash(location.hash));
+      if (location.hash) window.scrollTo(0,0);
       setShare("");
     }
     const frame = requestAnimationFrame(restore);
@@ -87,10 +88,11 @@ export function Finder({ records }: { records: RecordEntry[] }) {
     <ol className="mt-4 divide-y divide-line border-t border-line">
       {results.map(r=>{
         const related = compounds(r);
-        return <li key={r.id} className="break-words py-6">
+        const target = fragment({...empty,record:r.id});
+        return <li id={decodeURIComponent(target.slice(1))} key={r.id} className="break-words py-6">
           <div className="flex flex-wrap justify-between gap-2 text-xs">
             <a href={r.href} className="font-mono text-plum-500 hover:underline">{r.id} ↗</a>
-            <a href={fragment({...empty,record:r.id})} onClick={()=>window.scrollTo(0,0)} className={link} aria-label={"Record link for "+r.id}>Record link</a>
+            <a href={target} className={link} aria-label={"Record link for "+r.id}>Record link</a>
           </div>
           <h2 className="mt-2 font-serif text-xl font-medium leading-snug text-plum">
             <a href={r.href} className="hover:underline">{r.fields?.title ?? r.label}</a>
@@ -98,8 +100,8 @@ export function Finder({ records }: { records: RecordEntry[] }) {
           <p className="mt-2 text-sm text-muted">{[r.fields?.journal,r.fields?.year,r.fields && r.label].filter(Boolean).join(" · ")}</p>
           {related.length>1 && <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
             <span>Explore by compound</span>
-            {related.map(name=><a key={name} className="rounded-md border border-line px-2 py-1 text-plum hover:underline"
-              href={fragment({...empty,compound:name})} onClick={()=>window.scrollTo(0,0)}>{name}</a>)}
+            {related.map(name=><button key={name} className="rounded-md border border-line px-2 py-1 text-plum hover:underline"
+              onClick={()=>{change({...empty,compound:name});window.scrollTo(0,0)}}>{name}</button>)}
           </div>}
           {contexts.map(context=>{
             const uses = r.uses.filter(u=>u.context===context);
