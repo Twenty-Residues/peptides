@@ -17,16 +17,36 @@ jobs:
       (github.event.deployment_status.state == 'success' &&
        github.event.deployment.environment == 'Production' &&
        github.event.deployment_status.creator.login == 'vercel[bot]')
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           persist-credentials: false
-      - uses: actions/cache@v4
+      - name: Restore production snapshot
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          path: .indexnow.json
-          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: indexnow-v1-
-      - run: python3 scripts/indexnow.py
+          ref: indexnow-state
+          path: snapshot
+          sparse-checkout: /.indexnow.json
+          sparse-checkout-cone-mode: false
+      - name: Compare live pages and notify IndexNow
+        working-directory: snapshot
+        run: python3 -u ../scripts/indexnow.py
+      - name: Persist acknowledged changes and verify remote state
+        working-directory: snapshot
+        run: |
+          set -euo pipefail
+          if ! git diff --quiet -- .indexnow.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -- .indexnow.json
+            git commit -m "Record IndexNow receipt for run $GITHUB_RUN_ID [skip ci]"
+            git push origin HEAD:refs/heads/indexnow-state
+          fi
+          remote=$(git ls-remote --exit-code origin refs/heads/indexnow-state | cut -f1)
+          test "$remote" = "$(git rev-parse HEAD)"
+          echo "Verified IndexNow snapshot $remote"
