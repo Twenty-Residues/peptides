@@ -71,6 +71,7 @@ export default function DataPage() {
       <h1 className="mt-3 text-4xl font-medium text-plum">
         Everything we assert, as rows you can reuse.
       </h1>
+      <Link className="mt-4 inline-block text-plum-500 underline underline-offset-4" href="/sources">Find a publication and see where it is cited →</Link>
       <p className="mt-5 max-w-prose text-lg leading-relaxed text-ink/80">
         The site is built from a single record. This is that record: every claim
         with its tier and the fixed source behind it, every monograph, every
