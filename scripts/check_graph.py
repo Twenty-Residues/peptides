@@ -4,6 +4,8 @@ from contextlib import contextmanager
 from html.parser import HTMLParser
 from http.client import HTTPConnection
 import json
+import re
+from urllib.robotparser import RobotFileParser
 from pathlib import Path
 import socket
 import subprocess
@@ -11,6 +13,31 @@ import sys
 import time
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
+
+
+def blocks_index(value):
+    return bool(re.search(r"(?:^|[\s,])(noindex|none)(?=$|[\s,])", value, re.I))
+
+
+def blocked_header(values):
+    for value in values:
+        agent = ""
+        for directive in value.lower().split(","):
+            if ":" in directive:
+                agent, directive = directive.split(":", 1)
+            if agent.strip() in ("", "*", "bingbot") and blocks_index(directive):
+                return True
+    return False
+
+
+def check_robots(text, origin, urls, issues):
+    rules = RobotFileParser()
+    rules.parse(text.splitlines())
+    if origin + "/sitemap.xml" not in (rules.site_maps() or []):
+        issues.append("Missing robots.txt sitemap declaration")
+    for url in urls:
+        if not rules.can_fetch("bingbot", url):
+            issues.append(f"Bingbot blocked by robots.txt: {url}")
 
 
 class Page(HTMLParser):
@@ -25,6 +52,7 @@ class Page(HTMLParser):
         self.in_next_data = False
         self.next_data_bytes = 0
         self.noindex = False
+        self.bing_noindex = False
         self.feed(html)
         self.close()
 
@@ -51,8 +79,10 @@ class Page(HTMLParser):
             self.current = True
         if tag == "link" and a.get("rel") == "canonical":
             self.canonicals.append(a.get("href"))
-        if tag == "meta" and a.get("name") == "robots" and "noindex" in (a.get("content") or ""):
-            self.noindex = True
+        if tag == "meta" and blocks_index(a.get("content") or ""):
+            name = (a.get("name") or "").lower()
+            self.noindex |= name == "robots"
+            self.bing_noindex |= name == "bingbot"
         if tag == "script" and a.get("type") == "application/ld+json":
             self.ld = ""
         if tag == "script" and a.get("id") == "__NEXT_DATA__":
@@ -127,9 +157,13 @@ def production():
                 response = conn.getresponse()
                 if response.status != 200:
                     raise RuntimeError(f"{path} returned HTTP {response.status}")
+                if blocked_header(response.headers.get_all("X-Robots-Tag", [])):
+                    blocked.add(path)
                 return response.read().decode()
             finally:
                 conn.close()
+        blocked = set()
+        get.blocked = blocked
         yield get
     finally:
         server.terminate()
@@ -210,6 +244,9 @@ def audit(get, inventory, static_pages):
 
     # Load each document once so links can target later pages in crawl order.
     docs = {path: Page(get(path)) for path in sorted(pages | categories.keys())}
+    for path in sorted(pages):
+        if docs[path].noindex or docs[path].bing_noindex or path in getattr(get, "blocked", ()):
+            issues.append(f"{path} sitemap page excludes Bing from indexing")
     graph = {}
     anchors = 0
     for path, doc in docs.items():
@@ -400,4 +437,9 @@ if __name__ == "__main__":
                         for p in Path("src/pages").rglob("*.tsx")
                         if "[" not in str(p) and not p.name.startswith("_"))
     with production() as get:
-        sys.exit(0 if audit(get, inventory, static_pages) else 1)
+        issues = []
+        urls = [n.text for n in ElementTree.fromstring(get("/sitemap.xml")).findall(".//{*}loc")]
+        check_robots(get("/robots.txt"), inventory["origin"], urls, issues)
+        for issue in issues:
+            print(issue, file=sys.stderr)
+        sys.exit(0 if audit(get, inventory, static_pages) and not issues else 1)
