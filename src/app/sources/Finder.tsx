@@ -117,10 +117,10 @@ export function Finder({ records }: { records: RecordEntry[] }) {
         <summary className="cursor-pointer">How research areas are assigned</summary>
         <p className="mt-2">Profiles include monographs and guides. Receptor and structure links follow the atlas and the 1992 growth hormone complex. Clinical trials include registrations and papers indexed as trials by Europe PMC. Areas overlap. Counts describe this collection, not the strength of evidence.</p>
       </details>
-      {series.undated>0 && <p className="mt-2 text-sm">{series.undated} matching records have no verified date and appear only in Literature.</p>}
+      {series.undated>0 && <p className="mt-2 text-sm">{series.undated} {series.undated===1?"record has":"records have"} no verified date. Open Literature to see all records.</p>}
     </section>}
     <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm">
-      <p role="status" className="text-muted">{series && series.events.length+" events · "}{results.length} of {records.length} records</p>
+      <p role="status" className="text-muted">{series && series.events.length+(series.events.length===1?" event · ":" events · ")}{results.length} of {records.length} records</p>
       {results.length>0 && <div className="flex flex-wrap gap-3">
         <button className={link} onClick={()=>setShare(location.origin+location.pathname+fragment(filters))}>Share view</button>
         <span>Export</span>
@@ -147,7 +147,7 @@ export function Finder({ records }: { records: RecordEntry[] }) {
             <span aria-hidden="true" className="absolute -left-1.5 top-8 size-3 rounded-full bg-plum-500"/>
             {start && <p className="mb-3 font-serif text-3xl text-plum">{year}</p>}
             <div className="mb-3 flex flex-wrap gap-2 text-xs font-semibold text-plum">
-              <time dateTime={event.date}>{event.date}</time>
+              {(!start || event.date!==year) && <time dateTime={event.date}>{event.date}</time>}
               <span>{event.label}</span>
               {event.tracks.map(t=><span key={t} className="rounded bg-surface px-2">{t}</span>)}
             </div>
@@ -160,7 +160,7 @@ export function Finder({ records }: { records: RecordEntry[] }) {
           <h2 className="mt-2 font-serif text-xl font-medium leading-snug text-plum">
             <a href={r.href} className="hover:underline">{r.fields?.title ?? r.label}</a>
           </h2>
-          <p className="mt-2 text-sm text-muted">{[r.fields?.journal,r.fields?.year,r.fields && r.label].filter(Boolean).join(" · ")}</p>
+          <p className="mt-2 text-sm text-muted">{[r.fields?.journal,!event && r.fields?.year,r.fields && r.label].filter(Boolean).join(" · ")}</p>
           {related.length>1 && <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
             <span>Explore by compound</span>
             {related.map(name=><button key={name} className="rounded-md border border-line px-2 py-1 text-plum hover:underline"
