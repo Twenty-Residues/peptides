@@ -175,6 +175,10 @@
     "html": "79edc9d4cbb7ccd00920b0eacfec1f73d3c653e6b772acaea6257f04ef3214a0",
     "jsonld": "823d95a6aa8d8cb914b6d2367b81756cdefeed1ed95932c2c252dd15f2c9d3f9"
   },
+  "https://peptides.info/evolution-of-peptide-hormones": {
+    "html": "bf40f4bc2e634d8e33ac9b535de4acdde940273d82a8be7aff82abdf4ad23826",
+    "jsonld": "79c6130494af56f7d84f68af0ee6ebb311d7eccb9390e0a0eb4f494382792b4b"
+  },
   "https://peptides.info/ghk-cu/dosage": {
     "html": "4b1be48a9f07da8481166bed4d3db4d4afdc56e93580a61af5a623f4a7e26327",
     "jsonld": "d220b10e7c653a01e7da87bec58c29c1b9531181171228c10f90d9a1094a9ce9"
@@ -692,7 +696,7 @@
     "jsonld": "778228cc6cd72e3e913c9f280f7807cbc2f458e474ad5c8d26f2fb840259d3a7"
   },
   "https://peptides.info/guides/recombinant-human-growth-hormone": {
-    "html": "9151e5a61446df27e0485b05d9f889c8030bda6699a7c4733c0e25df79e494c0",
+    "html": "fb628bd9b601ddb9d891dea378114be87d900be818fb4dd744f679404036163f",
     "jsonld": "3f35c904fcbdbdb418f75500a7c1555fcfdbdb67f03888aa83a40c13226e16a5"
   },
   "https://peptides.info/hexarelin/dosage": {
@@ -780,7 +784,7 @@
     "jsonld": "2c4d7f54532643962f119f8ae620ac040a354fc5edb5d439b62619d38cd6d452"
   },
   "https://peptides.info/museum-of-failed-peptides": {
-    "html": "a38a12a0eebeeaf9df946c920b595cb8e7a5e5b3a4c507ba0a2a48bf306d4aca",
+    "html": "2c1e2549e7295eeeea16d6729058efa4d982431ab81b521b1be3102bedfb6a89",
     "jsonld": "11f9c97c6621c4a3a525c1945c86763b8982709f7beecf2e651bf3ed0ae96474"
   },
   "https://peptides.info/news": {
@@ -1084,7 +1088,7 @@
     "jsonld": "78acdc91ae0207fa5f887dfc8492138a7af4bd4dfa148b215a8418813c906a85"
   },
   "https://peptides.info/sources": {
-    "html": "6067736c11bf51397ecbdd5b5b63a1f55c56b5897a78dbb3594f1ed821982ab4",
+    "html": "b3c1c612cf887d8c219bffcd71b95c88b6d1e13d196c6f0d49aa96ad84e2b179",
     "jsonld": "9b7e471122508664fbfc1742dcde1b0a78722647e6807ce1f2b9958def631167"
   },
   "https://peptides.info/ss-31/dosage": {
