@@ -195,6 +195,14 @@ export default function Home() {
         </ul>
       </section>
 
+      <section className="mx-auto max-w-5xl px-6 pt-16">
+        <Link href="/the-peptide-century" className="group block border-y border-line py-7">
+          <span className="text-xs font-semibold uppercase tracking-widest text-plum-500">Interactive exhibition · 1902–2026</span>
+          <h2 className="mt-2 font-serif text-3xl text-plum group-hover:underline">The Peptide Century →</h2>
+          <p className="mt-2 text-ink">Trace a signal from the intestine to the pancreas, then follow a century of questions about what hormones can do.</p>
+        </Link>
+      </section>
+
       {/* How to read a badge */}
       <section className="mx-auto max-w-5xl px-6 pt-16 pb-24">
         <div className="rounded-2xl bg-plum px-6 py-8 text-surface sm:px-10">

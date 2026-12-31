@@ -36,6 +36,7 @@ export default function Sources() {
     <h1 className="mt-3 font-serif text-4xl text-plum">Scientific literature explorer</h1>
     <p className="mt-4 leading-relaxed text-ink/85">Search cited PubMed, PMC, DOI and ClinicalTrials.gov records. Follow a citation to see where the record appears. Compounds describe the citing pages. A shared citation need not indicate a direct comparison. A trial registration alone does not establish a result.</p>
     <aside className="mt-5 border-l-4 border-gold bg-surface px-4 py-3 text-sm leading-relaxed">
+      <p className="mb-3 border-b border-line pb-3"><a href="/the-peptide-century" className="font-serif text-xl text-plum underline underline-offset-4">The Peptide Century</a><br/>Travel from 1902 to 2026 through six connected essays.</p>
       <a href="/evidence-illusion" className="font-semibold text-plum-500 underline underline-offset-4">The Evidence Illusion</a>
       <span className="ml-2">Trace three semaglutide papers to their trials. See where counting papers goes wrong.</span>
       <p className="mt-2"><a href="/museum-of-failed-peptides" className="font-semibold text-plum-500 underline underline-offset-4">The Museum of Failed Peptides</a> · Follow five hormone therapies through changes in supply, safety, delivery and evidence.</p>
