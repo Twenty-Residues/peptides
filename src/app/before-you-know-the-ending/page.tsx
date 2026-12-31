@@ -46,6 +46,7 @@ export default function Editor() {
     <footer>
       <h2>Now take the dates away.</h2>
       <p>Imagine the later results had gone the other way. Which of your headlines would need a correction? Which would simply need a sequel?</p>
+      <Link href="/the-missing-denominator">Read the SELECT numbers three ways · The Missing Denominator →</Link><br/>
       <Link href="/evidence-illusion">Read The Evidence Illusion →</Link>
     </footer>
   </main>;
