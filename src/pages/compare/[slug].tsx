@@ -331,6 +331,7 @@ function PeptidePair({ c, about, members, evidenceHtml, record, sides, shared, t
         </section>
       )}
 
+      {[a.slug, b.slug].every(slug => ["tesamorelin", "sermorelin", "ipamorelin", "ghrp-2", "ghrp-6", "cjc-1295", "hexarelin"].includes(slug)) && <Link href="/guides/recombinant-human-growth-hormone#signal" className="mt-4 block text-sm text-plum-500 underline underline-offset-4">How does stimulating GH release differ from supplying the hormone?</Link>}
       {refs.length > 0 && (
         <section className="mt-14">
           <h2 className="border-b border-line pb-2 text-2xl font-medium text-plum">
