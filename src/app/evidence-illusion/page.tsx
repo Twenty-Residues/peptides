@@ -127,6 +127,7 @@ export default function EvidenceIllusion() {
         <aside className={st.end}>
           <h3>Try it on another bibliography.</h3>
           <p>Find the registration number in the methods. Look for it again in the next paper. A repeated number is a reason to read both.</p>
+          <Link href="/the-molecules-that-changed-their-minds#exenatide">When a second trial changes the picture →</Link><br/>
           <a href="/sources">Explore the literature →</a><br/>
           <Link href="/museum-of-failed-peptides">Next essay · The Museum of Failed Peptides →</Link>
         </aside>

@@ -55,6 +55,7 @@ export default function Archive() {
         <a href="https://pubmed.ncbi.nlm.nih.gov/?term=%22islet+amyloid+polypeptide%22%5BTitle%5D+AND+1800%3A1990%5Bdp%5D">Islet amyloid polypeptide ↗</a>
       </div>
       <p>These live searches illustrate how wording affects retrieval. The dated sources beside each portrait document the history.</p>
+      <p><Link href="/the-molecules-that-changed-their-minds">The Molecules That Changed Their Minds →</Link></p>
       <Link href="/evidence-illusion">Continue to The Evidence Illusion →</Link>
     </footer>
   </main>;
