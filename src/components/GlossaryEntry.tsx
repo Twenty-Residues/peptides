@@ -20,6 +20,7 @@ export function GlossaryEntry({ record: g, terms = [] }: {
       {g.body.map(text => <p key={text} className="mt-4 max-w-prose leading-relaxed text-ink/85">{text}</p>)}
       <LinkRow label="Related terms" links={terms.map(t => ({ href: "/glossary/" + t.slug, name: t.term }))} />
       <CompoundLinks slugs={g.compounds} label="Used in" />
+      {["growth-hormone", "ghrh", "igf-1", "secretagogue"].includes(g.slug) && <LinkRow label="Molecular portrait" links={[{ href: "/guides/recombinant-human-growth-hormone", name: "191 amino acids · Human growth hormone" }]} />}
       <SourceList refs={refs} />
       <div className="mt-10 text-sm text-muted">
         <ReviewByline entry={dates} />
