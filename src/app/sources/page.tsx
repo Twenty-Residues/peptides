@@ -41,6 +41,7 @@ export default function Sources() {
       <p className="mt-2"><a href="/museum-of-failed-peptides" className="font-semibold text-plum-500 underline underline-offset-4">The Museum of Failed Peptides</a> · Follow five hormone therapies through changes in supply, safety, delivery and evidence.</p>
       <p className="mt-2"><a href="/evolution-of-peptide-hormones" className="font-semibold text-plum-500 underline underline-offset-4">The Evolution of Peptide Hormones</a> · Compare five advances across a century of hormone medicine.</p>
       <p className="mt-2"><a href="/the-hormones-we-forgot" className="font-semibold text-plum-500 underline underline-offset-4">The Hormones We Forgot</a> · Read four original paper titles alongside the hormone names used today.</p>
+      <p className="mt-2"><a href="/the-molecules-that-changed-their-minds" className="font-semibold text-plum-500 underline underline-offset-4">The Molecules That Changed Their Minds</a> · Trace three medicines into new specialties.</p>
     </aside>
     <Finder records={[...records.values()].sort((a,b)=>b.uses.length-a.uses.length || a.id.localeCompare(b.id))}/>
   </main>;
