@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { citation } from "@/lib/structured-data";
+import { site } from "@/lib/site";
 import Link from "next/link";
 import { complexRows, structuralScope } from "@/lib/structural-pharmacology";
 
@@ -12,9 +15,24 @@ const linkStyle = "text-plum-500 underline underline-offset-4";
 
 export default function StructuralPharmacology() {
   const rows = complexRows();
+  const collection = {
+    "@type": "CollectionPage", url: site.url + "/structures", name: metadata.title,
+    hasPart: rows.map(r => ({
+      "@type": "CreativeWork", "@id": r.url, url: r.url,
+      name: `${r.compound_name} · ${r.receptor_symbol} (PDB ${r.pdb})`,
+      identifier: { "@type": "PropertyValue", propertyID: "PDB", value: r.pdb, url: r.sources.pdb.href },
+      citation: [citation(r.sources.paper)],
+      about: [
+        { "@id": site.url + "/peptides/" + r.peptide + "#substance", name: r.compound_name },
+        { "@id": site.url + "/receptors/" + r.target + "#protein", name: r.receptor_symbol,
+          identifier: { "@type": "PropertyValue", propertyID: "UniProt", value: r.accession } },
+      ],
+    })),
+  };
   const compounds = [...new Map(rows.map(row => [row.peptide, row.compound_name]))];
   const receptors = [...new Map(rows.map(row => [row.target, row.receptor_symbol]))];
   return <main className="mx-auto max-w-5xl px-6 py-14">
+    <JsonLd nodes={[collection]} />
     <header className="max-w-3xl">
       <p className="text-xs font-semibold uppercase tracking-widest text-plum-500">Structural pharmacology</p>
       <h1 className="mt-3 font-serif text-4xl font-medium leading-tight text-plum sm:text-5xl">A molecular snapshot.</h1>
@@ -65,10 +83,11 @@ export default function StructuralPharmacology() {
             <a href={r.sources.pdb.href} className={`self-center ${linkStyle}`}>Archive &amp; validation</a>
             <a href={r.sources.map.href} className={`self-center ${linkStyle}`}>{r.map} density map</a>
           </div>
-          <p className="mt-3 text-sm"><a href={r.sources.paper.href} className={linkStyle}>{r.sources.paper.label}</a></p>
+          <p className="mt-3 text-sm"><a href={r.sources.paper.href} className={linkStyle}>{r.sources.paper.label} · PMID {r.sources.paper.href.split("/")[3]}</a></p>
           <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-line pt-3 text-xs">
-            <Link href={`/receptors/${r.target}#${r.peptide}`} className={linkStyle}>Receptor observation</Link>
-            <Link href={`/peptides/${r.peptide}`} className={linkStyle}>Monograph</Link>
+            <Link href={`/receptors/${r.target}#${r.peptide}`} className={linkStyle}>{r.receptor_symbol} observation</Link>
+            <a href={`https://www.uniprot.org/uniprotkb/${r.accession}/entry`} className={linkStyle}>UniProt {r.accession}</a>
+            <Link href={`/peptides/${r.peptide}`} className={linkStyle}>{r.compound_name} monograph</Link>
             <a href={`#${r.pdb.toLowerCase()}`} className={linkStyle}>Permalink</a>
           </div>
         </article>)}

@@ -41,7 +41,12 @@ export default async function ReceptorDossier({ params }: Props) {
       sameAs: r.identity.href,
     },
     citation: sources.map(citation),
-    mentions: r.ligands.map(e => ({ "@id": site.url + "/peptides/" + e.peptide + "#substance", name: e.name })),
+    mentions: [
+      ...r.ligands.map(e => ({ "@id": site.url + "/peptides/" + e.peptide + "#substance", name: e.name })),
+      ...r.ligands.flatMap(e => complexLinksFor(e.peptide, r.slug).map(c => ({
+        "@id": site.url + "/structures#" + c.id, name: "PDB " + c.pdb,
+      }))),
+    ],
   };
   const family = receptorFamilies.find(f => f.id === r.family)!;
   return (

@@ -48,6 +48,7 @@ class Page(HTMLParser):
         self.named_anchors = Counter()
         self.in_main = self.in_trail = self.current = False
         self.sections = []
+        self.nodes = []
         self.ld = None
         self.in_next_data = False
         self.next_data_bytes = 0
@@ -115,8 +116,53 @@ class Page(HTMLParser):
         if tag == "script" and self.ld is not None:
             data = json.loads(self.ld)
             nodes = data if isinstance(data, list) else data.get("@graph", [data])
+            self.nodes.extend(nodes)
             self.breadcrumbs.extend(n["itemListElement"] for n in nodes if n.get("@type") == "BreadcrumbList")
             self.ld = None
+
+
+def check_cids(doc, path, issues):
+    prefix = "https://pubchem.ncbi.nlm.nih.gov/compound/"
+    visible = {url for url in doc.links if url.startswith(prefix) and url[len(prefix):].isdigit()}
+    declared = []
+    for node in doc.nodes:
+        if node.get("@type") != "MedicalWebPage":
+            continue
+        for subject in node.get("about", []):
+            value = subject.get("identifier", {})
+            if value.get("propertyID") == "PubChem CID":
+                url = prefix + value["value"]
+                if value.get("url") != url or not value.get("name"):
+                    issues.append(f"Invalid chemical form identifier: {path}")
+                declared.append(url)
+    if Counter(declared) != Counter(visible):
+        issues.append(f"PubChem identity mismatch: {path}")
+
+
+def check_complex(doc, docs, origin, row, issues):
+    anchor = row["url"]
+    receptor = origin + "/receptors/" + row["target"] + "#protein"
+    peptide = origin + "/peptides/" + row["peptide"] + "#substance"
+    parts = [part for n in doc.nodes if n.get("@type") == "CollectionPage"
+             for part in n.get("hasPart", []) if part.get("@id") == anchor]
+    if len(parts) != 1:
+        issues.append(f"Expected one structured record: {anchor}")
+        return
+    part = parts[0]
+    subjects = {s["@id"]: s for s in part["about"]}
+    paper = row["sources"]["paper"]["href"]
+    pdb = part["identifier"]
+    if (set(subjects) != {peptide, receptor} or
+            subjects[receptor]["identifier"]["value"] != row["accession"] or
+            pdb["propertyID"] != "PDB" or pdb["value"] != row["pdb"] or
+            pdb["url"] != row["sources"]["pdb"]["href"] or
+            [(c["url"], c["identifier"]["propertyID"], c["identifier"]["value"])
+             for c in part["citation"]] != [(paper, "PMID", paper.rstrip("/").split("/")[-1])]):
+        issues.append(f"Structure source mismatch: {anchor}")
+    for subject in (peptide, receptor):
+        page = docs[urlsplit(subject).path]
+        if not any(m.get("@id") == anchor for n in page.nodes for m in n.get("mentions", [])):
+            issues.append(f"Missing structure mention: {subject} -> {anchor}")
 
 
 def distances(graph):
@@ -250,6 +296,8 @@ def audit(get, inventory, static_pages):
     graph = {}
     anchors = 0
     for path, doc in docs.items():
+        if path.startswith("/peptides/"):
+            check_cids(doc, path, issues)
         graph[path] = set()
         for href in sorted(doc.links):
             target = urlsplit(urljoin(origin + path, href))
@@ -332,6 +380,11 @@ def audit(get, inventory, static_pages):
                 if not doc or row["identity"]["href"] not in doc.links or row["url"] != origin + path:
                     issues.append(f"Invalid receptor identity: {path}")
                     continue
+                proteins = [n["mainEntity"] for n in doc.nodes if n.get("@type") == "WebPage" and "mainEntity" in n]
+                if (len(proteins) != 1 or proteins[0].get("@id") != row["url"] + "#protein" or
+                        proteins[0].get("sameAs") != row["identity"]["href"] or
+                        proteins[0]["identifier"]["value"] != row["accession"]):
+                    issues.append(f"UniProt identity mismatch: {path}")
                 for edge in row["ligands"]:
                     slug = edge["peptide"]
                     actual_edges[path, slug] += 1
@@ -354,6 +407,7 @@ def audit(get, inventory, static_pages):
                 issues.append("Structural data differs from deposited-complex inventory")
             doc = docs["/structures"]
             for r in complexes:
+                check_complex(doc, docs, origin, r, issues)
                 fragment = r["pdb"].lower()
                 anchor = "/structures#" + fragment
                 target = "/receptors/" + r["target"]
