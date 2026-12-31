@@ -24,6 +24,13 @@ class IndexNowTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, patch.object(app, "get", get), patch.object(
             app, "STATE", Path(tmp) / "state"
         ):
+            with self.assertRaises(FileNotFoundError):
+                app.run()
+            for bad in [{}, {app.ROOT: "broken"}]:
+                app.STATE.write_text(json.dumps(bad))
+                with self.assertRaises(ValueError):
+                    app.run()
+            app.STATE.write_text(json.dumps({app.ROOT + p: app.fingerprint(app.ROOT + p) for p in pages}))
             app.run()
             build = "two"
             app.run()
@@ -36,12 +43,24 @@ class IndexNowTest(unittest.TestCase):
                 app.run()
             self.assertEqual(before, app.STATE.read_bytes())
             post.side_effect = None
-            post.return_value.__enter__.return_value.status = 202
+            response = post.return_value.__enter__.return_value
+            response.url = "https://api.indexnow.org/indexnow"
+            response.status = 429
+            with self.assertRaises(RuntimeError):
+                app.run()
+            self.assertEqual(before, app.STATE.read_bytes())
+            response.status = 202
             app.run()
             self.assertEqual(json.loads(post.call_args.args[0].data)["urlList"],
                              [app.ROOT, app.ROOT + "/new", app.ROOT + "/old"])
             app.run()
-            self.assertEqual(post.call_count, 2)
+            self.assertEqual(post.call_count, 3)
+            pages[""] = "revised"
+            response.status = 200
+            app.run()
+            self.assertEqual(json.loads(post.call_args.args[0].data)["urlList"], [app.ROOT])
+            app.run()
+            self.assertEqual(post.call_count, 4)
             with self.assertRaises(ValueError):
                 app.validate("https://peptides.info.example.org/")
 
