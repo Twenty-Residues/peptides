@@ -9,6 +9,39 @@ import indexnow as app
 
 class IndexNowTest(unittest.TestCase):
     @patch.object(app, "urlopen")
+    def test_structured_only_and_migration(self, post):
+        ld = '{"name":"GH","id":1}'
+
+        def get(url):
+            if url.endswith(".txt"):
+                return app.KEY.encode()
+            if url.endswith(".xml"):
+                return f"<urlset><url><loc>{app.ROOT}</loc></url></urlset>".encode()
+            return f'<body>GH<script type="application/ld+json">{ld}</script></body>'.encode()
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(app, "get", get), patch.object(
+            app, "STATE", Path(tmp) / "state"
+        ):
+            app.STATE.write_text(json.dumps({app.ROOT: app.fingerprint(app.ROOT)["html"]}))
+            app.run()
+            ld = '{ "id": 1, "name": "GH" }'
+            app.run()
+            post.assert_not_called()
+            before = app.STATE.read_bytes()
+            ld = "{"
+            with self.assertRaises(ValueError):
+                app.run()
+            self.assertEqual(before, app.STATE.read_bytes())
+            ld = '{"id":2,"name":"GH"}'
+            response = post.return_value.__enter__.return_value
+            response.url = "https://api.indexnow.org/indexnow"
+            response.status = 200
+            app.run()
+            app.run()
+            post.assert_called_once()
+            self.assertEqual(json.loads(post.call_args.args[0].data)["urlList"], [app.ROOT])
+
+    @patch.object(app, "urlopen")
     def test_deploys(self, post):
         pages = {"": "home", "/old": "old"}
         build = "one"
