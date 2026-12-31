@@ -199,9 +199,21 @@ export default function PeptidePage({
   );
   const regulatoryClaims = p.claims.filter(c => c.kind === "regulatory");
 
+  const chemical = molecular?.record;
+  const cid = chemical?.pubchem.href.match(/^https:\/\/pubchem\.ncbi\.nlm\.nih\.gov\/compound\/([1-9]\d*)$/)?.[1];
+  const subject = {
+    ...substance(p),
+    ...(chemical && cid ? {
+      identifier: { "@type": "PropertyValue", propertyID: "PubChem CID", value: cid,
+        name: chemical.form, url: chemical.pubchem.href },
+    } : {}),
+  };
   const jsonLd = [
-    { ...medicalWebPage({ name: title, path: "/peptides/" + p.slug, description: p.summary, dates: p, sources: refs, about: [substance(p)] }),
-      mentions: receptorLinks.map(t => ({ "@id": site.url + "/receptors/" + t.slug + "#protein", name: t.symbol })),
+    { ...medicalWebPage({ name: title, path: "/peptides/" + p.slug, description: p.summary, dates: p, sources: refs, about: [subject] }),
+      mentions: [
+        ...receptorLinks.map(t => ({ "@id": site.url + "/receptors/" + t.slug + "#protein", name: t.symbol })),
+        ...complexLinks.map(c => ({ "@id": site.url + "/structures#" + c.id, name: "PDB " + c.pdb })),
+      ],
     },
     breadcrumbs([{ name: "Catalog", path: "/peptides" }, { name: p.name, path: "/peptides/" + p.slug }]),
     ...faqPage(p.faqs),
@@ -530,6 +542,8 @@ export default function PeptidePage({
                     className="text-plum-500 underline underline-offset-4 hover:text-plum-600"
                   >
                     {r.label}
+                    {r.href.match(/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)\/?$/)?.[1] && !/PMID/i.test(r.label) &&
+                      <span className="ml-2 inline-block font-mono text-xs">PMID {r.href.split("/")[3]}</span>}
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </li>
