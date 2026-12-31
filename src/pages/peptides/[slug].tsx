@@ -168,6 +168,9 @@ export default function PeptidePage({
   );
 
   const refs = monographReferences(p);
+  const title = p.name + " — Evidence and regulatory status";
+  const description = p.summary.length <= 165 ? p.summary :
+    `Explore ${p.name} research by evidence tier, review regulatory status by region and trace the findings to ${refs.length} references.`;
   const refIndex = (href?: string) =>
     href ? refs.findIndex((r) => r.href === href) + 1 : 0;
 
@@ -197,7 +200,9 @@ export default function PeptidePage({
   const regulatoryClaims = p.claims.filter(c => c.kind === "regulatory");
 
   const jsonLd = [
-    medicalWebPage({ name: p.name, path: "/peptides/" + p.slug, description: p.summary, dates: p, sources: refs, about: [substance(p)] }),
+    { ...medicalWebPage({ name: title, path: "/peptides/" + p.slug, description: p.summary, dates: p, sources: refs, about: [substance(p)] }),
+      mentions: receptorLinks.map(t => ({ "@id": site.url + "/receptors/" + t.slug + "#protein", name: t.symbol })),
+    },
     breadcrumbs([{ name: "Catalog", path: "/peptides" }, { name: p.name, path: "/peptides/" + p.slug }]),
     ...faqPage(p.faqs),
   ];
@@ -226,7 +231,7 @@ export default function PeptidePage({
     <>
     <Header index={unpackSearchIndex(searchIndex)} />
     <main id="main" className="peptide-profile">
-      <PageHead title={p.name} share={p.name + " · " + site.name} description={p.summary}
+      <PageHead title={title} share={title + " · " + site.name} description={description}
         path={"/peptides/" + p.slug} image={"/peptides/" + p.slug} alt={imageAlt} />
       <JsonLd nodes={jsonLd} />
       <div className="profile-intro">
