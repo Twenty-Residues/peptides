@@ -83,6 +83,7 @@ export default function Museum() {
       <h2>What became obsolete?</h2>
       <p>In the first two cases, a source of supply. In the third, a commercial product. In the fourth, a particular medical use in Europe. In the fifth, a prediction about clinical outcomes failed its test.</p>
       <p>The most revealing object in this museum is the second insulin exhibit. In 1982, innovation changed where insulin came from. In 2008, an inhaler disappeared. Six years later another arrived. The history of one hormone contains all three events.</p>
+      <p><Link href="/evolution-of-peptide-hormones">Continue to The Evolution of Peptide Hormones →</Link></p>
       <Link href="/sources">Return to the literature explorer →</Link>
     </footer>
   </main>;
