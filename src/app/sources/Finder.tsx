@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import {
   compounds, contexts, empty, fragment, fromHash, includesRecord, serialize,
   type RecordEntry, type Format, type Filters,
 } from "@/lib/literature";
 
+import { readingLinks } from "@/lib/evidence-illusion";
 import { timeline, tracks, type Milestone } from "@/lib/literature-timeline";
 
 const control = "mt-2 block w-full min-w-0 rounded-md border border-line bg-white p-2 text-base text-ink focus:outline-plum-500";
@@ -45,6 +46,7 @@ export function Finder({ records }: { records: RecordEntry[] }) {
     setShare("");
   }
 
+  const links = useMemo(()=>readingLinks(records),[records]);
   const matching = records.filter(r=>includesRecord(r,filters));
   const historyView = filters.view==="timeline" && !filters.record;
   const series = historyView ? timeline(matching,filters) : null;
@@ -138,6 +140,7 @@ export function Finder({ records }: { records: RecordEntry[] }) {
     <ol className="mt-4 divide-y divide-line border-t border-line">
       {rows.map(({record:r,event},index)=>{
         const related = compounds(r);
+        const reading = links[r.id];
         const target = fragment({...empty,record:r.id});
         const year = event?.date.slice(0,4);
         const start = year && year!==rows[index-1]?.event?.date.slice(0,4);
@@ -161,6 +164,10 @@ export function Finder({ records }: { records: RecordEntry[] }) {
             <a href={r.href} className="hover:underline">{r.fields?.title ?? r.label}</a>
           </h2>
           <p className="mt-2 text-sm text-muted">{[r.fields?.journal,!event && r.fields?.year,r.fields && r.label].filter(Boolean).join(" · ")}</p>
+          {reading && <a href={"/evidence-illusion#"+reading.section}
+            className="mt-2 inline-block border-l-2 border-gold pl-2 text-sm font-medium text-plum-500 hover:underline">
+            {reading.label} →
+          </a>}
           {related.length>1 && <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
             <span>Explore by compound</span>
             {related.map(name=><button key={name} className="rounded-md border border-line px-2 py-1 text-plum hover:underline"
