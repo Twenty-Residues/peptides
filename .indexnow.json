@@ -172,7 +172,7 @@
     "jsonld": "9a29ab7935ff0843558a0c377a341c51166694be130946e881dc3edabefef272"
   },
   "https://peptides.info/evidence-illusion": {
-    "html": "79edc9d4cbb7ccd00920b0eacfec1f73d3c653e6b772acaea6257f04ef3214a0",
+    "html": "ee919647446dc80beeac0d7247f054e079de5fa2bd5c2cdefb1ee530e02b999d",
     "jsonld": "823d95a6aa8d8cb914b6d2367b81756cdefeed1ed95932c2c252dd15f2c9d3f9"
   },
   "https://peptides.info/evolution-of-peptide-hormones": {
@@ -1088,7 +1088,7 @@
     "jsonld": "78acdc91ae0207fa5f887dfc8492138a7af4bd4dfa148b215a8418813c906a85"
   },
   "https://peptides.info/sources": {
-    "html": "85150e9286d88d7e2267766faa31935a7075df17e0a5cdbb2283aeb58ee12cc8",
+    "html": "1090420e29d0bed434da9f8c44447e2a07fc27e9c8b1a867bc44c5ce7e67618f",
     "jsonld": "9b7e471122508664fbfc1742dcde1b0a78722647e6807ce1f2b9958def631167"
   },
   "https://peptides.info/ss-31/dosage": {
@@ -1128,8 +1128,12 @@
     "jsonld": "4dda6e5a335d2af452a79def8caa2877452aaaef30c4e5a0ddcf425c3ef09c18"
   },
   "https://peptides.info/the-hormones-we-forgot": {
-    "html": "ea0b207905002f32516f06e6badb6fbb548b78933ca2bc10682bee1767cba2a9",
+    "html": "25ace38b3e11ec1bd2b9b8c6a3b87694a9813d9bed03b640cad6547c78737501",
     "jsonld": "d712711434bf1c60147c56468c859ef7ff7e6c2a10424a7a30dea79414c42a08"
+  },
+  "https://peptides.info/the-molecules-that-changed-their-minds": {
+    "html": "c6372fe2af75d9aad151e38896b33f995740570b1f7fe5661e0ed33b4a39d187",
+    "jsonld": "93f33ef739c8fcc7aeb297842d2cbd1eb121b970a88b4054d0bf0d371642aac3"
   },
   "https://peptides.info/thymosin-alpha-1/dosage": {
     "html": "2c072b6fab1bd2be233081546a723fbdee0ad42d2671779505707f995edd7e91",
