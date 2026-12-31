@@ -210,6 +210,34 @@ def production():
                 conn.close()
         blocked = set()
         get.blocked = blocked
+        # One-off print check on the local production build for the year-end review.
+        import shutil
+        import tempfile
+        chrome = shutil.which("google-chrome") or shutil.which("chromium")
+        text_tool = shutil.which("pdftotext")
+        print("Print tools", chrome, text_tool)
+        if chrome:
+            with tempfile.TemporaryDirectory() as directory:
+                for route in ["/guides/recombinant-human-growth-hormone","/the-body-keeps-time","/the-arithmetic-of-a-heart-attack","/the-missing-denominator","/before-you-know-the-ending","/the-peptide-century","/the-molecules-that-changed-their-minds","/the-hormones-we-forgot","/evolution-of-peptide-hormones","/museum-of-failed-peptides","/evidence-illusion"]:
+                    pdf = Path(directory)/"feature.pdf"
+                    pdf.unlink(missing_ok=True)
+                    try:
+                        result = subprocess.run([chrome, "--headless", "--disable-background-networking",
+                            "--no-pdf-header-footer", "--user-data-dir="+directory+"/profile",
+                            "--print-to-pdf="+str(pdf), f"http://127.0.0.1:{port}"+route],
+                            timeout=20, capture_output=True)
+                    except subprocess.TimeoutExpired:
+                        print("Print timeout", route)
+                        break
+                    if not pdf.exists():
+                        print("Print unavailable", result.stderr[-500:])
+                        break
+                    data = pdf.read_bytes()
+                    count = data.count(b"/Type /Page\\n")
+                    print("Print check",route,len(data),count)
+                    if text_tool:
+                        printed = subprocess.check_output([text_tool, str(pdf), "-"]).decode()
+                        print("Print text",len(printed),"https://" in printed,"NEXT READ" in printed)
         yield get
     finally:
         server.terminate()

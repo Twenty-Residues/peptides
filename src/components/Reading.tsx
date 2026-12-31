@@ -8,7 +8,7 @@ export function Questions() {
     <ul>{questions.map(({ label, path }) => (
       <li key={path}><Link href={path}>
         <span>{label}</span>
-        <span>{feature(path).title} <span aria-hidden="true">→</span></span>
+        <span>{feature(path).title}<span aria-hidden="true">&nbsp;→</span></span>
       </Link></li>
     ))}</ul>
   </section>;
@@ -19,6 +19,6 @@ export function NextRead({ from }: { from: FeaturePath }) {
   return <aside className="reading-next" aria-label="Next read">
     <span>Next read</span>
     <p>{bridge}</p>
-    <Link href={next}>{feature(next).title} <span aria-hidden="true">→</span></Link>
+    <Link href={next}>{feature(next).title}<span aria-hidden="true">&nbsp;→</span></Link>
   </aside>;
 }
