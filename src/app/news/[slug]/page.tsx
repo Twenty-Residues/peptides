@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CATEGORY_LABEL, getStory, news, sortedNews } from "@/lib/news";
+import { published } from "@/lib/editorial";
+import { receptorLinksFor } from "@/lib/receptor-intelligence";
 import { getPeptide } from "@/lib/peptides";
 import { NewsCard, StatusPill, fmtDate } from "@/components/NewsCard";
 import { editorial, site } from "@/lib/site";
@@ -78,6 +80,16 @@ export default async function StoryPage({
   const compounds = s.compounds
     .map((c) => getPeptide(c))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const context = compounds.flatMap(p => {
+    const receptors = receptorLinksFor(p.slug).map(t => ({
+      href: `/receptors/${t.slug}#${p.slug}`, label: `${p.name} at ${t.symbol}`,
+    }));
+    const terms = published.glossary.filter(g => g.compounds.includes(p.slug) &&
+      [s.title, s.dek, ...s.documented].some(line => line.toLowerCase().includes(g.term.toLowerCase())))
+      .map(g => ({ href: "/glossary/" + g.slug, label: g.term }));
+    return [...terms, ...receptors];
+  });
+  const links = Array.from(new Map(context.map(item => [item.href, item])).values()).slice(0, 6);
   const related = sortedNews()
     .filter((n) => n.slug !== s.slug)
     .filter(
@@ -213,6 +225,17 @@ export default async function StoryPage({
           ))}
         </ol>
       </section>
+
+      {links.length > 0 && (
+        <aside className="mt-10 border-t border-line pt-5">
+          <h2 className="font-serif text-xl text-plum">Scientific background</h2>
+          <ul className="mt-3 flex flex-wrap gap-4 text-sm">
+            {links.map(item => <li key={item.href}>
+              <Link href={item.href} className="text-plum-500 underline underline-offset-4">{item.label}</Link>
+            </li>)}
+          </ul>
+        </aside>
+      )}
 
       {s.changelog && s.changelog.length > 0 && (
         <section className="mt-12">

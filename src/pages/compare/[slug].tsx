@@ -26,12 +26,16 @@ export const getServerSideProps: GetServerSideProps<PairProps | ComparatorHtml> 
   return { props: { c, about: pairOf(c).map(entity), ...pairEvidence(pairOf(c)), ...compare(loadData(), c) } };
 };
 
+function comparisonTitle(title: string) {
+  return title.length <= 40 ? title + " — Evidence compared" : title;
+}
+
 export default function ComparisonPage(props: PairProps | ComparatorHtml) {
   if (!("html" in props)) return <PeptidePair {...props} />;
   const { title, description, path, hook, html } = props;
   return (
     <>
-      <PageHead title={title} description={description} path={path} image={path} alt={title + ". " + hook} />
+      <PageHead title={comparisonTitle(title)} description={description} path={path} image={path} alt={title + ". " + hook} />
       <div id="main" dangerouslySetInnerHTML={{ __html: html }} />
     </>
   );
@@ -90,7 +94,7 @@ function PeptidePair({ c, about, members, evidenceHtml, record, sides, shared, t
 
   return (
     <main id="main" className="mx-auto max-w-4xl px-5 py-12 [overflow-wrap:anywhere]">
-      <PageHead title={title} description={c.summary} path={"/compare/" + c.slug} image={"/compare/" + c.slug} alt={title + ". " + c.hook} />
+      <PageHead title={comparisonTitle(title)} description={c.summary.length <= 165 ? c.summary : `Compare ${title} by evidence tier, research findings and limitations. Follow the references for each compound.`} path={"/compare/" + c.slug} image={"/compare/" + c.slug} alt={title + ". " + c.hook} />
       <JsonLd nodes={jsonLd} />
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <ol className="flex flex-wrap items-center gap-1.5">

@@ -2,18 +2,26 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbs } from "@/lib/structured-data";
+import { sortedNews } from "@/lib/news";
+import { site } from "@/lib/site";
+import { breadcrumbs, citation } from "@/lib/structured-data";
 import { complexLinksFor } from "@/lib/structural-pharmacology";
 import { receptorEvidence, receptorFamilies, receptorRows, receptorTargets } from "@/lib/receptor-intelligence";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() { return receptorTargets.map(t => ({ slug: t.slug })); }
+function metadataFor(r: (typeof receptorTargets)[number]) {
+  const title = `${r.symbol} — ${r.name}`;
+  const description = `Explore human ${r.symbol} (${r.accession}), its native ligands and signaling. Compare peptide observations by experimental system and evidence limits.`;
+  return { title, description };
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const r = receptorTargets.find(t => t.slug === slug);
   if (!r) notFound();
-  return { title: `${r.symbol} — ${r.name}`, description: `Human ${r.name} identity, source-linked peptide observations and evidence limits.`, alternates: { canonical: `/receptors/${r.slug}` } };
+  return { ...metadataFor(r), alternates: { canonical: `/receptors/${r.slug}` } };
 }
 
 export default async function ReceptorDossier({ params }: Props) {
@@ -21,10 +29,24 @@ export default async function ReceptorDossier({ params }: Props) {
   const rows = receptorRows();
   const r = rows.find(t => t.slug === slug);
   if (!r) notFound();
+  const { title, description } = metadataFor(r);
+  const papers = [r.identity, ...r.ligands.map(e => e.source_record)];
+  const sources = Array.from(new Map(papers.map(p => [p.href, p])).values());
+  const stories = sortedNews().filter(s => r.ligands.some(e => s.compounds.includes(e.peptide))).slice(0, 3);
+  const profile = {
+    "@type": "WebPage", "@id": r.url + "#page", url: r.url, name: title, description,
+    mainEntity: {
+      "@type": "Protein", "@id": r.url + "#protein", name: r.name, alternateName: r.symbol,
+      identifier: { "@type": "PropertyValue", propertyID: "UniProt", value: r.accession },
+      sameAs: r.identity.href,
+    },
+    citation: sources.map(citation),
+    mentions: r.ligands.map(e => ({ "@id": site.url + "/peptides/" + e.peptide + "#substance", name: e.name })),
+  };
   const family = receptorFamilies.find(f => f.id === r.family)!;
   return (
     <main className="mx-auto max-w-3xl px-6 py-14">
-      <JsonLd nodes={[breadcrumbs([{ name: "Receptor intelligence", path: "/receptors" }, { name: r.symbol, path: `/receptors/${r.slug}` }])]} />
+      <JsonLd nodes={[profile, breadcrumbs([{ name: "Receptor intelligence", path: "/receptors" }, { name: r.symbol, path: `/receptors/${r.slug}` }])]} />
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-muted">
         <Link href="/" className="hover:underline">Home</Link><span aria-hidden>/</span>
         <Link href="/receptors" className="hover:underline">Receptor intelligence</Link><span aria-hidden>/</span>
@@ -71,6 +93,16 @@ export default async function ReceptorDossier({ params }: Props) {
           </article>)}
         </div>
       </section>
+      {stories.length > 0 && (
+        <section className="mt-10">
+          <h2 className="font-serif text-2xl text-plum">News about these peptides</h2>
+          <ul className="mt-3 space-y-3 text-sm">
+            {stories.map(s => <li key={s.slug}>
+              <Link className="text-plum-500 underline underline-offset-4" href={`/news/${s.slug}`}>{s.title}</Link>
+            </li>)}
+          </ul>
+        </section>
+      )}
       <footer className="mt-10 flex flex-wrap gap-4 border-t border-line pt-5 text-sm text-plum-500">
         <Link href={`/receptors#${r.family}`} className="underline underline-offset-4">Back to family matrix</Link>
         {rows.filter(t => t.family === r.family && t.slug !== r.slug).map(t => <Link key={t.slug} href={`/receptors/${t.slug}`} className="font-mono underline underline-offset-4">{t.symbol}</Link>)}
