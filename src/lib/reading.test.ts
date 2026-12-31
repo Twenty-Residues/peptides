@@ -15,7 +15,7 @@ test("each featured essay has one next read and the route visits the whole colle
   let path: FeaturePath = features[0].path;
   while (!seen.has(path)) {
     seen.add(path);
-    const page = readFileSync("src/app"+path+"/page.tsx", "utf8");
+    const page: string = readFileSync("src/app"+path+"/page.tsx", "utf8");
     assert.equal(page.match(/<NextRead /g)?.length, 1, path);
     assert.ok(page.includes('<NextRead from="'+path+'"'), path);
     assert.ok(sitemap.includes(path), path);

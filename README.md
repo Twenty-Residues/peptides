@@ -6,7 +6,7 @@
 
 ## Run locally
 
-Use Node 22, the npm version pinned in [package.json](package.json), and Python 3 for the production crawl. From the repository root, run the following commands and open [localhost:3000](http://localhost:3000).
+Use Node 24, the npm version pinned in [package.json](package.json), and Python 3 for the production crawl. From the repository root, run the following commands and open [localhost:3000](http://localhost:3000).
 
 ```bash
 npm ci --strict-allow-scripts
