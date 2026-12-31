@@ -47,14 +47,14 @@ export default function EvidenceIllusion() {
         <div>
           <span className={st.kicker}>Reading the evidence · 01</span>
           <h1>The Evidence <em>Illusion</em></h1>
-          <p>A paper count can get the right answer twice by mistake.</p>
+          <p>One paper can hide a second trial in plain sight.</p>
         </div>
         <Trace/>
       </header>
 
       <div className={st.intro}>
-        <p>Set three semaglutide papers on a table. Two describe the same trial. The third describes two trials. Count the papers and the trials and both totals come to three.</p>
-        <p>The errors cancel. A change of subject exposes them. Keep only the papers about weight and the count doubles. Keep only the paper about Alzheimer’s disease and it halves.</p>
+        <p>Take the three semaglutide papers above. Two describe the same trial. The third describes two trials. Count the papers and the trials and both totals come to three.</p>
+        <p>The two counting errors cancel each other out. Count papers about weight and the apparent number of trials doubles. Count papers about Alzheimer’s disease and half the trials disappear.</p>
       </div>
 
       <nav className={st.contents} aria-label="Essay sections">
@@ -65,7 +65,7 @@ export default function EvidenceIllusion() {
       <section id="identifiers">
         <span className={st.kicker}>01 / The disappearing bibliography</span>
         <h2>Two addresses for one paper</h2>
-        <p>A retatrutide structure paper has a <a href="https://pubmed.ncbi.nlm.nih.gov/39019866/">PubMed entry</a> and a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11255275/">full text in PubMed Central</a>. The two databases assign different identifiers. Both point to the same digital object identifier (DOI).</p>
+        <p>A retatrutide structure paper has a <a href="https://pubmed.ncbi.nlm.nih.gov/39019866/">PubMed entry</a> and a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11255275/">full text in PubMed Central</a>. Each database assigns its own identifier. Both entries list the same digital object identifier (DOI).</p>
         <Collapse matches={matches}/>
         <details className={st.ledger}>
           <summary>Inspect the {matches.length} DOI matches in the library</summary>
@@ -111,7 +111,7 @@ export default function EvidenceIllusion() {
             </div>
             <div><strong>{row.hr}</strong> ({row.low} to {row.high})</div>
           </div>)}
-          <figcaption>The vertical line marks 1, the value for equal hazards. Both intervals include 1. The point estimate moved, and the trial still did not establish a difference in mortality.</figcaption>
+          <figcaption>Both rows use the same logarithmic scale. The vertical line marks 1, the value for equal hazards. Both intervals include 1. The point estimate moved, and the trial still did not establish a difference in mortality.</figcaption>
         </figure>
         <p>For the current estimate, cite the corrected article. For the history of the change, cite the notice too. Neither use adds a second trial.</p>
         <p className={st.note}>Compare <RecordLink id={tests[0].id}/> with <RecordLink id={tests[1].id}/>. See also the <a href="/retractions">publication notices register</a>.</p>
