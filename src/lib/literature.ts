@@ -7,7 +7,7 @@ export type RecordEntry = Omit<Paper,"uses"> & {
   fields?: MetadataFields;
   uses: {name:string; path:string; context:Context; compounds:string[]}[];
 };
-export const empty = {q:"", compound:"", kind:"", context:"", shared:"", record:""};
+export const empty = {q:"", compound:"", kind:"", context:"", shared:"", record:"", view:"", track:"", decade:"", order:""};
 export type Filters = typeof empty;
 
 export function fragment(filters: Filters) {
