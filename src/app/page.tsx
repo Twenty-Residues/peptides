@@ -201,6 +201,7 @@ export default function Home() {
           <h2 className="mt-2 font-serif text-3xl text-plum group-hover:underline">The Peptide Century →</h2>
           <p className="mt-2 text-ink">Trace a signal from the intestine to the pancreas, then follow a century of questions about what hormones can do.</p>
         </Link>
+        <Link href="/the-body-keeps-time" className="block border-b border-line py-5 font-medium text-plum-500 hover:underline">The Body Keeps Time · What can a single blood sample miss? →</Link>
       </section>
 
       {/* How to read a badge */}
