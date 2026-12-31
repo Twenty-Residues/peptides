@@ -35,6 +35,10 @@ export default function Sources() {
     <p className="text-xs font-semibold uppercase tracking-widest text-plum-500">Research library</p>
     <h1 className="mt-3 font-serif text-4xl text-plum">Scientific literature explorer</h1>
     <p className="mt-4 leading-relaxed text-ink/85">Search cited PubMed, PMC, DOI and ClinicalTrials.gov records. Follow a citation to see where the record appears. Compounds describe the citing pages. A shared citation need not indicate a direct comparison. A trial registration alone does not establish a result.</p>
+    <aside className="mt-5 border-l-4 border-gold bg-surface px-4 py-3 text-sm leading-relaxed">
+      <a href="/evidence-illusion" className="font-semibold text-plum-500 underline underline-offset-4">The Evidence Illusion</a>
+      <span className="ml-2">Trace three semaglutide papers to their trials. See where counting papers goes wrong.</span>
+    </aside>
     <Finder records={[...records.values()].sort((a,b)=>b.uses.length-a.uses.length || a.id.localeCompare(b.id))}/>
   </main>;
 }
