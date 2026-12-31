@@ -80,6 +80,7 @@ export default function Portrait() {
       <h2>A sequence has no clock.</h2>
       <p>Supplying somatropin introduces GH itself. A <Link href="/glossary/secretagogue">secretagogue</Link> acts upstream. Consider <Link href="/peptides/tesamorelin">tesamorelin</Link>, an analogue of <Link href="/glossary/ghrh">growth hormone-releasing hormone</Link>. In a study of 13 healthy men, investigators asked how the pattern of endogenous GH release changed over two weeks.{note(8)}</p>
       <p>One analysis found larger GH pulses without a statistically significant change in their number. A higher average could have hidden that distinction. The study addressed secretion in a small group over a short period. It cannot establish equivalent clinical effects for two different interventions.{note(8)}</p>
+      <p><Link href="/the-body-keeps-time">The Body Keeps Time · Sample two nights of growth hormone pulses →</Link></p>
       <p><Link href="/glossary/igf-1">IGF-1</Link> adds another layer. Its concentration can rise in response to GH, but a downstream measurement cannot reconstruct the timing of every preceding GH pulse.{note(1,8)}</p>
       <blockquote>Read a sequence for identity. Read a structure for arrangement. Read a time series for rhythm. Then ask what changed for the patient.</blockquote>
       <p>Return to the <Link href="/glossary/growth-hormone">growth hormone definition</Link>, compare <Link href="/compare/tesamorelin-vs-cjc-1295">two GHRH analogues</Link>, or explore <Link href="/structures">other receptor structures</Link>.</p>
