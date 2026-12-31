@@ -32,6 +32,7 @@ export default function Century(){
       <p>How do we know what one organ says to another?</p>
     </header>
     <Tour items={stops}/>
+    <p style={{textAlign:"center",marginTop:"1.4rem"}}><Link href="/before-you-know-the-ending">Before You Know the Ending · Choose a headline with only the evidence available then →</Link></p>
     <div className={st.intro}>
       <small>Complete chronology · {stops.length} stops</small>
       <p>In 1902, a pancreas responded to a message from the intestine. By 2026, researchers had asked whether a medicine modeled on a gut signal could slow a disease of the brain.</p>
