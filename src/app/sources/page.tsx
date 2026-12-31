@@ -1,0 +1,34 @@
+import { peptides, type Source } from "@/lib/peptides";
+import { monographReferences } from "@/lib/monograph-references";
+import { complexRows } from "@/lib/structural-pharmacology";
+import { receptorRows } from "@/lib/receptor-intelligence";
+import { sortedNews } from "@/lib/news";
+import { refs } from "@/lib/portrait-sources";
+import { pageMetadata } from "@/lib/editorial";
+import { publicationId, type Paper } from "@/lib/publication-query";
+import { Finder } from "./Finder";
+
+export const metadata = pageMetadata("Publication finder", "Search cited papers and trial records by identifier, then follow each record to its use on Peptides.info.", "/sources");
+
+export default function Sources() {
+  const records = new Map<string,Paper>();
+  function add(source: Source, name: string, path: string) {
+    const id = publicationId(source.href);
+    if (!id) return;
+    const row: Paper = records.get(id) ?? {id, href:source.href, label:source.label, uses:[]};
+    if (!row.uses.some(u=>u.path===path)) row.uses.push({name,path});
+    records.set(id,row);
+  }
+  for (const p of peptides) monographReferences(p).forEach((s,i)=>add(s,p.name+" ["+(i+1)+"]","/peptides/"+p.slug+"#ref-"+(i+1)));
+  for (const c of complexRows()) add(c.citation,c.compound_name+" · "+c.pdb,"/structures#"+c.pdb.toLowerCase());
+  for (const t of receptorRows()) for (const e of t.ligands)
+    add(e.source_record,e.name+" · "+t.symbol,"/receptors/"+t.slug+"#"+e.peptide);
+  refs.forEach((s,i)=>add(s,"191 amino acids · Growth hormone","/guides/recombinant-human-growth-hormone#source-"+(i+1)));
+  for (const n of sortedNews()) for (const s of n.sources) add(s,n.title,"/news/"+n.slug+"#sources");
+  return <main className="mx-auto max-w-3xl px-6 py-14">
+    <p className="text-xs font-semibold uppercase tracking-widest text-plum-500">Research library</p>
+    <h1 className="mt-3 font-serif text-4xl text-plum">Publication finder</h1>
+    <p className="mt-4 leading-relaxed text-ink/85">Search cited PubMed, PMC, DOI and ClinicalTrials.gov records. Open a title to read the source, or follow a citation to see how it was used. A trial registration alone does not establish a result.</p>
+    <Finder records={[...records.values()].sort((a,b)=>b.uses.length-a.uses.length || a.id.localeCompare(b.id))}/>
+  </main>;
+}

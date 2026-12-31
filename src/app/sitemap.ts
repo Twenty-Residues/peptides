@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/compare`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/regulatory`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/news`, lastModified: latest(news.map(n => n.updated ?? n.published)), changeFrequency: "daily", priority: 0.9 },
+    { url: `${base}/sources` },
     { url: `${base}/data`, changeFrequency: "weekly", priority: 0.6 },
     { url: `${base}/methodology`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/about`, changeFrequency: "monthly", priority: 0.6 },

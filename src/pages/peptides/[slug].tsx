@@ -27,7 +27,7 @@ import { researchSnapshot } from "@/components/ResearchSnapshot";
 import { monographReferences } from "@/lib/monograph-references";
 import { complexLinksFor } from "@/lib/structural-pharmacology";
 import { receptorLinksFor } from "@/lib/receptor-intelligence";
-import { atlasFamilyFor } from "@/lib/biological-atlas";
+import { atlasFamilyFor, atlasSelections } from "@/lib/biological-atlas";
 import { registeredClaims } from "@/lib/claim-registry";
 import { editorial, site } from "@/lib/site";
 import { categoriesFor } from "@/lib/categories";
@@ -128,6 +128,19 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
     })),
     ...comparatorPairs().filter(c => c.peptide.slug === p.slug).map(c => ({ slug: c.slug, hook: c.hook, other: c.name })),
   ];
+  const selected = atlasSelections.find(row => row.slug === p.slug);
+  const targets = receptorLinksFor(p.slug);
+  const peers = atlasSelections.flatMap(row => {
+    if (!selected || row.slug === p.slug || row.family !== selected.family) return [];
+    const common = receptorLinksFor(row.slug).filter(t => targets.some(r => t.slug === r.slug));
+    const sameFocus = row.relation === selected.relation && row.focus === selected.focus &&
+      ["Hormone signal", "Receptor agonism", "Molecular interaction"].includes(row.relation);
+    if (!common.length && !sameFocus) return [];
+    const structures = common.flatMap(t => complexLinksFor(row.slug,t.slug)
+      .filter(() => complexLinksFor(p.slug,t.slug).length > 0));
+    return [{ slug: row.slug, name: getPeptide(row.slug)!.name,
+      reason: common.length ? common.map(t => t.symbol).join(" · ") : row.focus, structures }];
+  });
   const history = historySnapshot(p);
   const archive = history && p.changelog
     ? [...p.changelog].sort((a, b) => b.date.localeCompare(a.date))
@@ -148,7 +161,7 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
     research: researchSnapshot(p, entry, labels[entry.status], floor, overdue),
     molecular: molecularPresentation(p),
     atlasFamily: atlasFamilyFor(p.slug) ?? null,
-    receptorLinks: receptorLinksFor(p.slug),
+    receptorLinks: targets, peers,
     complexLinks: complexLinksFor(p.slug),
     overdue,
     dose: doseLink(coverage(p.slug).status),
@@ -156,7 +169,7 @@ export const getServerSideProps = (async ({ params, req, query, res }) => {
 }) satisfies GetServerSideProps;
 
 export default function PeptidePage({
-  imageAlt, history, p, searchIndex, headToHead, entry, cats, related, terms, inTheNews, research, molecular, overdue, dose, atlasFamily, receptorLinks, complexLinks,
+  imageAlt, history, p, searchIndex, headToHead, entry, cats, related, terms, inTheNews, research, molecular, overdue, dose, atlasFamily, receptorLinks, complexLinks, peers,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const { region, status, detail, citation_url, checked_at } = entry;
   const correction = pick(p.slug, CORRECTION_LINES);
@@ -351,6 +364,17 @@ export default function PeptidePage({
             {atlasFamily && <Link href={`/atlas#${p.slug}`} className="mt-3 inline-block text-sm text-plum-500 underline underline-offset-4">Biological atlas: {atlasFamily.name}</Link>}
             {receptorLinks.length > 0 && <div className="mt-3 flex flex-wrap gap-3 text-sm"><span className="text-muted">Receptor observations:</span>{receptorLinks.map(t => <Link key={t.slug} href={`/receptors/${t.slug}#${p.slug}`} className="font-mono text-plum-500 underline underline-offset-4">{t.symbol}</Link>)}</div>}
             {complexLinks.length > 0 && <div className="mt-3 flex flex-wrap gap-3 text-sm"><span className="text-muted">Experimental complexes:</span>{complexLinks.map(c => <Link key={c.pdb} href={`/structures#${c.id}`} className="font-mono text-plum-500 underline underline-offset-4">{c.symbol} · {c.pdb}</Link>)}</div>}
+            {peers.length > 0 && <div className="mt-5 border-t border-line pt-4 text-sm">
+              <h3 className="font-semibold text-plum">Shared targets and pathways</h3>
+              <p className="mt-1 text-muted">A shared target does not establish equivalent effects.</p>
+              <ul className="mt-3 space-y-2">
+                {peers.map(q => <li key={q.slug} className="flex flex-wrap items-baseline gap-x-3">
+                  <a href={`/peptides/${q.slug}#how-it-works`} className="text-plum-500 underline underline-offset-4">{q.name}</a>
+                  <span>{q.reason}</span>
+                  {q.structures.map(c => <a key={c.pdb} href={`/structures#${c.id}`} className="font-mono text-plum-500 underline underline-offset-4">{c.symbol} · {c.pdb}</a>)}
+                </li>)}
+              </ul>
+            </div>}
           </Section>
         )}
 
@@ -531,6 +555,7 @@ export default function PeptidePage({
         {/* References */}
         {refs.length > 0 && (
           <Section id="references" title="References">
+            <a className="mb-4 inline-block text-sm text-plum-500 underline underline-offset-4" href="/sources">Find a publication and follow its citations →</a>
             <ol className="space-y-2">
               {refs.map((r, i) => (
                 <li key={r.href} id={`ref-${i + 1}`} tabIndex={-1}

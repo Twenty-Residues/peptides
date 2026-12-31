@@ -1,3 +1,4 @@
+import { refs } from "@/lib/portrait-sources";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbs, citation } from "@/lib/structured-data";
@@ -10,18 +11,6 @@ const path = "/guides/recombinant-human-growth-hormone";
 const title = "191 Amino Acids — Recombinant Human Growth Hormone";
 const description = "Count the residues of somatropin, rotate the growth hormone receptor complex and find the seven positions missing from its experimental backbone trace.";
 export const metadata = pageMetadata(title, description, path);
-const refs = [
-  ["GENOTROPIN · Somatropin prescribing information, sections 11 and 12", "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=ffebf88b-d257-4542-9808-74d9b7167765"],
-  ["UniProt P01241 · Human somatotropin, sequence and processing", "https://www.uniprot.org/uniprotkb/P01241/entry"],
-  ["Somatrem and the additional methionine · PMID 3296632", "https://pubmed.ncbi.nlm.nih.gov/3296632/"],
-  ["RCSB PDB 3HHR · Experimental coordinates and validation", "https://www.rcsb.org/structure/3HHR"],
-  ["3HHR coordinate file · DBREF, SEQRES, HELIX, SSBOND and remarks 465 and 470", "https://files.rcsb.org/download/3HHR.pdb"],
-  ["de Vos, Ultsch & Kossiakoff · Science, 1992 · PMID 1549776", "https://pubmed.ncbi.nlm.nih.gov/1549776/"],
-  ["Goeddel and colleagues · Nature, 1979 · PMID 386136", "https://pubmed.ncbi.nlm.nih.gov/386136/"],
-  ["Stanley and colleagues · GH pulsatility in healthy men, 2011 · PMID 20943777", "https://pubmed.ncbi.nlm.nih.gov/20943777/"],
-  ["UniProt P10912 · Human growth hormone receptor", "https://www.uniprot.org/uniprotkb/P10912/entry"],
-].map(([label,href])=>({label,href}));
-
 function note(...numbers: number[]) {
   return numbers.map(i=><sup key={i}><a href={`#source-${i}`} aria-label={refs[i-1].label}>[{i}]</a></sup>);
 }
@@ -100,7 +89,7 @@ export default function Portrait() {
       <h2>Check the count</h2>
       <p>For the shortest route through the evidence, compare section 11 of the label with the chain annotation in UniProt. Then search the coordinate file for REMARK 465 and REMARK 470.</p>
       <ol>{refs.map((r,i)=><li id={`source-${i+1}`} key={r.href}><a href={r.href}>{r.label}</a></li>)}</ol>
-      <Link href="/guides">All guides →</Link>
+      <Link href="/sources">Find a paper by identifier</Link> · <Link href="/guides">All guides →</Link>
     </footer>
   </main>;
 }

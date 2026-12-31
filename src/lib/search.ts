@@ -108,6 +108,10 @@ export function buildSearchIndex(): SearchEntry[] {
 
   const pages: [string, string, string, string][] = [
     [
+      "Publication finder", "Find a paper and follow its citations.", "/sources",
+      "publications sources papers literature references citations pubmed pmid doi trial registry",
+    ],
+    [
       "Catalog",
       "Every claim, graded by how well it's proven.",
       "/peptides",
