@@ -20,7 +20,7 @@
     "jsonld": "9cd7dbd4d55165530ef2741aad5b446c4fee33222ee3ce8442f0b378c56d0567"
   },
   "https://peptides.info/before-you-know-the-ending": {
-    "html": "3c51d74e71240917e3320f0d4cadb21f04facb31cb935323061889a3d47d8730",
+    "html": "027c8b0a3355554c7b09bcbf1728685f1afb8bbd1b16c069b769eed59babbcd7",
     "jsonld": "ce9afb0a2f25cec0d548d327ebb7a993fbfd12d8e0b8df046bb686ef2a8752c1"
   },
   "https://peptides.info/bpc-157/dosage": {
@@ -176,7 +176,7 @@
     "jsonld": "9a29ab7935ff0843558a0c377a341c51166694be130946e881dc3edabefef272"
   },
   "https://peptides.info/evidence-illusion": {
-    "html": "721c631e0185f762350cb3ea500b7603b226d973d528af0b13e0d4b6741005eb",
+    "html": "04a6a8dc136bf1c0364b7663a757e7aafbfe923d4b8fd7ac7621967cac221591",
     "jsonld": "823d95a6aa8d8cb914b6d2367b81756cdefeed1ed95932c2c252dd15f2c9d3f9"
   },
   "https://peptides.info/evolution-of-peptide-hormones": {
@@ -1134,6 +1134,10 @@
   "https://peptides.info/the-hormones-we-forgot": {
     "html": "25ace38b3e11ec1bd2b9b8c6a3b87694a9813d9bed03b640cad6547c78737501",
     "jsonld": "d712711434bf1c60147c56468c859ef7ff7e6c2a10424a7a30dea79414c42a08"
+  },
+  "https://peptides.info/the-missing-denominator": {
+    "html": "78905075155949ab84b7b5d9ede8db60b3456da8b88ea400930a0caa381b8235",
+    "jsonld": "4f2d75337e98fb5a21795d60c9b82d54ad260f56e5f2c033fd1e1009568ebc8e"
   },
   "https://peptides.info/the-molecules-that-changed-their-minds": {
     "html": "8d50e36533f105c82a50127a55c2d66c897958d0132a2dd38f8cccd680a9aae4",
