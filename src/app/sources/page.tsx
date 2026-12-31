@@ -38,6 +38,7 @@ export default function Sources() {
     <aside className="mt-5 border-l-4 border-gold bg-surface px-4 py-3 text-sm leading-relaxed">
       <a href="/evidence-illusion" className="font-semibold text-plum-500 underline underline-offset-4">The Evidence Illusion</a>
       <span className="ml-2">Trace three semaglutide papers to their trials. See where counting papers goes wrong.</span>
+      <p className="mt-2"><a href="/museum-of-failed-peptides" className="font-semibold text-plum-500 underline underline-offset-4">The Museum of Failed Peptides</a> · Five histories of hormones, from the source of insulin to a failed heart failure trial.</p>
     </aside>
     <Finder records={[...records.values()].sort((a,b)=>b.uses.length-a.uses.length || a.id.localeCompare(b.id))}/>
   </main>;
