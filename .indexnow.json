@@ -171,6 +171,10 @@
     "html": "a93563778a54377733be898973389d012c1f1ac9ae1effc0449f268ebe27cb09",
     "jsonld": "9a29ab7935ff0843558a0c377a341c51166694be130946e881dc3edabefef272"
   },
+  "https://peptides.info/evidence-illusion": {
+    "html": "c87e286e8b8d512f7365fe2117c2a641a50ec740197c554de267969a53811411",
+    "jsonld": "823d95a6aa8d8cb914b6d2367b81756cdefeed1ed95932c2c252dd15f2c9d3f9"
+  },
   "https://peptides.info/ghk-cu/dosage": {
     "html": "4b1be48a9f07da8481166bed4d3db4d4afdc56e93580a61af5a623f4a7e26327",
     "jsonld": "d220b10e7c653a01e7da87bec58c29c1b9531181171228c10f90d9a1094a9ce9"
@@ -1076,7 +1080,7 @@
     "jsonld": "78acdc91ae0207fa5f887dfc8492138a7af4bd4dfa148b215a8418813c906a85"
   },
   "https://peptides.info/sources": {
-    "html": "6cef8fe0b8c84bceca22863d2c9233eb34afe0c42e67fc137301ea5513636193",
+    "html": "11e810500ab99848039d77687814fa70e4e207ccc6f3c94eea20a204fd38583d",
     "jsonld": "9b7e471122508664fbfc1742dcde1b0a78722647e6807ce1f2b9958def631167"
   },
   "https://peptides.info/ss-31/dosage": {
