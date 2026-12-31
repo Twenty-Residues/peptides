@@ -12,7 +12,7 @@ export function clockTime(slot: number) {
 export function signal(slot: number, onset: number) {
   const pulse = (center: number, width: number) =>
     Math.max(0, 1 - Math.abs(slot - center) / width);
-  return 6 + 24*pulse(6,2) + 90*pulse(onset+3,3) + 30*pulse(onset+10,2);
+  return 6 + 24*pulse(6,2) + 90*pulse(onset+3,3) + 30*pulse(onset+11,2);
 }
 
 export function describe(slot: number, onset: number) {
