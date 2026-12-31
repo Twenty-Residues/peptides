@@ -19,6 +19,10 @@
     "html": "d2529d8dfc20ace7316c0fba82f0fee048df5ae0244313a89742dabe1c0615ca",
     "jsonld": "9cd7dbd4d55165530ef2741aad5b446c4fee33222ee3ce8442f0b378c56d0567"
   },
+  "https://peptides.info/before-you-know-the-ending": {
+    "html": "3c51d74e71240917e3320f0d4cadb21f04facb31cb935323061889a3d47d8730",
+    "jsonld": "ce9afb0a2f25cec0d548d327ebb7a993fbfd12d8e0b8df046bb686ef2a8752c1"
+  },
   "https://peptides.info/bpc-157/dosage": {
     "html": "8ba8e32fa56ed651fd6b6de3c5036c2cf00eae5b0d9e7ef6c832492450ae61d8",
     "jsonld": "53908eff8e4e3869bd79e499219e4d47806cd19b8224cb141aee8d444eb4ac0f"
@@ -172,7 +176,7 @@
     "jsonld": "9a29ab7935ff0843558a0c377a341c51166694be130946e881dc3edabefef272"
   },
   "https://peptides.info/evidence-illusion": {
-    "html": "ee919647446dc80beeac0d7247f054e079de5fa2bd5c2cdefb1ee530e02b999d",
+    "html": "721c631e0185f762350cb3ea500b7603b226d973d528af0b13e0d4b6741005eb",
     "jsonld": "823d95a6aa8d8cb914b6d2367b81756cdefeed1ed95932c2c252dd15f2c9d3f9"
   },
   "https://peptides.info/evolution-of-peptide-hormones": {
@@ -1136,7 +1140,7 @@
     "jsonld": "93f33ef739c8fcc7aeb297842d2cbd1eb121b970a88b4054d0bf0d371642aac3"
   },
   "https://peptides.info/the-peptide-century": {
-    "html": "e1c76ab04757501504dd93481484eab9fe6ed6c67392657335d63e6c9940556b",
+    "html": "14a00b65df80676bfd9428066a1568a1f59f518cf79557243c39df30e5ed5472",
     "jsonld": "75c66b69bd2778dc0aeae9f13a482d977da006bfdffc32536fd773b896a52347"
   },
   "https://peptides.info/thymosin-alpha-1/dosage": {
