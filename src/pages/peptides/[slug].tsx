@@ -347,6 +347,7 @@ export default function PeptidePage({
             <p className="max-w-prose leading-relaxed text-ink/85">
               {p.mechanism}
             </p>
+            {["tesamorelin", "sermorelin", "ipamorelin", "ghrp-2", "ghrp-6", "cjc-1295", "hexarelin"].includes(p.slug) && <Link href="/guides/recombinant-human-growth-hormone#signal" className="mt-4 block text-sm text-plum-500 underline underline-offset-4">How does stimulating GH release differ from supplying the hormone?</Link>}
             {atlasFamily && <Link href={`/atlas#${p.slug}`} className="mt-3 inline-block text-sm text-plum-500 underline underline-offset-4">Biological atlas: {atlasFamily.name}</Link>}
             {receptorLinks.length > 0 && <div className="mt-3 flex flex-wrap gap-3 text-sm"><span className="text-muted">Receptor observations:</span>{receptorLinks.map(t => <Link key={t.slug} href={`/receptors/${t.slug}#${p.slug}`} className="font-mono text-plum-500 underline underline-offset-4">{t.symbol}</Link>)}</div>}
             {complexLinks.length > 0 && <div className="mt-3 flex flex-wrap gap-3 text-sm"><span className="text-muted">Experimental complexes:</span>{complexLinks.map(c => <Link key={c.pdb} href={`/structures#${c.id}`} className="font-mono text-plum-500 underline underline-offset-4">{c.symbol} · {c.pdb}</Link>)}</div>}
