@@ -1,3 +1,4 @@
+import { NextRead } from "@/components/Reading";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/editorial";
@@ -17,7 +18,7 @@ export const metadata = pageMetadata(title, description, path);
 const position = (n:number) => 50 * (1 + Math.log2(n));
 
 export default function Arithmetic() {
-  return <main className={st.page}>
+  return <main data-feature="" className={st.page}>
     <JsonLd nodes={[breadcrumbs([{name:"The Evidence Illusion",path:"/evidence-illusion"},{name:title,path}]),{
       "@type":"Article", headline:title, description, url:site.url+path, datePublished:"2026-12-31",
       publisher:{"@type":"Organization",name:site.name}, citation:[citation(paper)],
@@ -68,7 +69,7 @@ export default function Arithmetic() {
       <h2>What disappeared in the total?</h2>
       <p>Imagine reading a chart that ends at someone’s first heart attack. For the primary analysis, the question is answered. For the person whose chart it is, the next morning matters too.</p>
       <p><a href={table.href}>{table.label} ↗</a><br/><a href={paper.href}>{paper.label} ↗</a></p>
-      <Link href="/the-missing-denominator">See what one dot represents in The Missing Denominator →</Link>
     </footer>
+    <NextRead from="/the-arithmetic-of-a-heart-attack"/>
   </main>;
 }

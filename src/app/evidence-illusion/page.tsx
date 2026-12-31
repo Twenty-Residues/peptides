@@ -1,3 +1,4 @@
+import { NextRead } from "@/components/Reading";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import bibliography from "@/lib/bibliography.json";
@@ -37,7 +38,7 @@ function position(value:number) {
 }
 
 export default function EvidenceIllusion() {
-  return <main className={st.essay}>
+  return <main data-feature="" className={st.essay}>
     <JsonLd nodes={[breadcrumbs([{name:"Literature",path:"/sources"},{name:title,path}]),{
       "@type":"Article", headline:title, description, url:site.url+path, datePublished:"2026-12-31",
       publisher:{"@type":"Organization", name:site.name}, citation:sources.map(citation),
@@ -54,7 +55,7 @@ export default function EvidenceIllusion() {
       </header>
 
       <div className={st.intro}>
-        <p>Take the three semaglutide papers above. Two describe the same trial. The third describes two trials. Count the papers and the trials and both totals come to three.</p>
+        <p>Take the three <Link href="/peptides/semaglutide">semaglutide</Link> papers above. Two describe the same trial. The third describes two trials. Count the papers and the trials and both totals come to three.</p>
         <p>The two counting errors cancel each other out. Count papers about weight and the apparent number of trials doubles. Count papers about Alzheimer’s disease and half the trials disappear.</p>
       </div>
 
@@ -127,12 +128,7 @@ export default function EvidenceIllusion() {
         <aside className={st.end}>
           <h3>Try it on another bibliography.</h3>
           <p>Find the registration number in the methods. Look for it again in the next paper. A repeated number is a reason to read both.</p>
-          <Link href="/the-arithmetic-of-a-heart-attack">Count the people behind a composite endpoint →</Link><br/>
-          <Link href="/the-missing-denominator">See one trial at three scales · The Missing Denominator →</Link><br/>
-          <Link href="/before-you-know-the-ending">Try the editor’s chair · Before You Know the Ending →</Link><br/>
-          <Link href="/the-molecules-that-changed-their-minds#exenatide">When a second trial changes the picture →</Link><br/>
-          <a href="/sources">Explore the literature →</a><br/>
-          <Link href="/museum-of-failed-peptides">Next essay · The Museum of Failed Peptides →</Link>
+          <a href="/sources">Explore the literature →</a>
         </aside>
       </section>
       <footer>
@@ -140,5 +136,6 @@ export default function EvidenceIllusion() {
         <p>Source scope follows the <a href="/methodology">evidence tiers</a>. The phase 3 trial reports are Tier 1. The exploratory follow-up is Tier 2. Registry entries and the correction document study history. The examples are selected, and the DOI comparison uses the Peptides.info bibliography.</p>
       </footer>
     </article>
+    <NextRead from="/evidence-illusion"/>
   </main>;
 }

@@ -1,3 +1,4 @@
+import { NextRead } from "@/components/Reading";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/editorial";
@@ -12,7 +13,7 @@ const description = "Choose a headline for three peptide studies, then open the 
 export const metadata = pageMetadata(title, description, path);
 
 export default function Editor() {
-  return <main className={st.page}>
+  return <main data-feature="" className={st.page}>
     <JsonLd nodes={[breadcrumbs([{name:"The Peptide Century",path:centuryPath},{name:title,path}]), {
       "@type":"Article", headline:title, description, url:site.url+path, datePublished:"2026-12-31",
       publisher:{"@type":"Organization",name:site.name},
@@ -46,8 +47,7 @@ export default function Editor() {
     <footer>
       <h2>Now take the dates away.</h2>
       <p>Imagine the later results had gone the other way. Which of your headlines would need a correction? Which would simply need a sequel?</p>
-      <Link href="/the-missing-denominator">Read the SELECT numbers three ways · The Missing Denominator →</Link><br/>
-      <Link href="/evidence-illusion">Read The Evidence Illusion →</Link>
     </footer>
+    <NextRead from="/before-you-know-the-ending"/>
   </main>;
 }

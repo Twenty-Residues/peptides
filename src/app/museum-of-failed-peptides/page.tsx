@@ -1,3 +1,4 @@
+import { NextRead } from "@/components/Reading";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/editorial";
@@ -41,7 +42,7 @@ function Plate({id}:{id:string}) {
 }
 
 export default function Museum() {
-  return <main className={st.museum}>
+  return <main data-feature="" className={st.museum}>
     <JsonLd nodes={[breadcrumbs([{name:"Literature",path:"/sources"},{name:title,path}]),{
       "@type":"Article",headline:title,description,url:site.url+path,datePublished:"2026-12-31",
       publisher:{"@type":"Organization",name:site.name},citation:exhibits.flatMap(e=>e.sources.map(citation)),
@@ -83,9 +84,8 @@ export default function Museum() {
       <h2>What became obsolete?</h2>
       <p>In the first two cases, a source of supply. In the third, a commercial product. In the fourth, a particular medical use in Europe. In the fifth, a prediction about clinical outcomes failed its test.</p>
       <p>The most revealing object in this museum is the second insulin exhibit. In 1982, innovation changed where insulin came from. In 2008, an inhaler disappeared. Six years later another arrived. The history of one hormone contains all three events.</p>
-      <p><Link href="/evolution-of-peptide-hormones">Continue to The Evolution of Peptide Hormones →</Link></p>
-      <p><Link href="/the-hormones-we-forgot">Four portraits · The Hormones We Forgot →</Link></p>
       <Link href="/sources">Return to the literature explorer →</Link>
     </footer>
+    <NextRead from="/museum-of-failed-peptides"/>
   </main>;
 }

@@ -1,3 +1,4 @@
+import { NextRead } from "@/components/Reading";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { readings } from "@/lib/endocrine-clock";
@@ -13,7 +14,7 @@ const description = "Explore growth hormone and sleep on a 24-hour clock. Compar
 export const metadata = pageMetadata(title+" · Growth hormone and sleep",description,path);
 
 export default function Time() {
-  return <main className={st.page}>
+  return <main data-feature="" className={st.page}>
     <JsonLd nodes={[breadcrumbs([{name:"The Peptide Century",path:"/the-peptide-century"},{name:title,path}]),{
       "@type":"Article", headline:title, description, url:site.url+path, datePublished:"2026-12-31",
       publisher:{"@type":"Organization",name:site.name}, citation:readings.map(citation),
@@ -26,7 +27,7 @@ export default function Time() {
     </header>
     <p>In 1968, eight young adults went to sleep while researchers took blood samples. Over 38 nights, the investigators kept two records. One showed what the brain was doing. The other showed how much growth hormone was circulating.</p>
     <p>In seven participants, a surge in growth hormone accompanied the start of deep sleep. Then the researchers tried a simple change. They delayed sleep. <a href={readings[0].href}>The peak came later too.</a></p>
-    <p>The familiar form of human growth hormone has <Link href="/guides/recombinant-human-growth-hormone">191 amino acids</Link>. Read every one in order and you still won’t know when the next pulse will arrive.</p>
+    <p>The familiar form of human <Link href="/glossary/growth-hormone">growth hormone</Link> has <Link href="/guides/recombinant-human-growth-hormone">191 amino acids</Link>. Read every one in order and you still won’t know when the next pulse will arrive.</p>
     <section id="clock">
       <small>01 / The Endocrine Clock</small>
       <h2>Same hour. Different nights.</h2>
@@ -67,7 +68,7 @@ export default function Time() {
     </section>
     <footer>
       <p>A tube of blood has a time printed on its label. The other time that mattered in this experiment was how long the person had been asleep.</p>
-      <Link href="/guides/recombinant-human-growth-hormone">Read the molecule, one amino acid at a time →</Link>
     </footer>
+    <NextRead from="/the-body-keeps-time"/>
   </main>;
 }
