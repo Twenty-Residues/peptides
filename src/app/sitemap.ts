@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/regulatory`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/news`, lastModified: latest(news.map(n => n.updated ?? n.published)), changeFrequency: "daily", priority: 0.9 },
     { url: `${base}/sources` },
+    { url: `${base}/the-hormones-we-forgot`, lastModified: new Date("2026-12-31") },
     { url: `${base}/evolution-of-peptide-hormones`, lastModified: new Date("2026-12-31") },
     { url: `${base}/museum-of-failed-peptides`, lastModified: new Date("2026-12-31") },
     { url: `${base}/evidence-illusion`, lastModified: new Date("2026-12-31") },

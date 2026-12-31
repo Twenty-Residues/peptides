@@ -50,6 +50,7 @@ export default function Evolution() {
       <small>Afterword · December 31, 2026</small>
       <h2>What counts as a faithful copy?</h2>
       <p>A matching amino acid sequence answers a question about identity. A working pancreas also changes its output over time. Once scientists could reproduce the molecule, they still had to reckon with the rhythm of the organ.</p>
+      <p><Link href="/the-hormones-we-forgot">Next collection · The Hormones We Forgot →</Link></p>
       <Link href="/museum-of-failed-peptides#insulin">Visit the museum’s first insulin exhibit →</Link>
     </footer>
   </main>;
