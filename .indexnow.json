@@ -176,7 +176,7 @@
     "jsonld": "9a29ab7935ff0843558a0c377a341c51166694be130946e881dc3edabefef272"
   },
   "https://peptides.info/evidence-illusion": {
-    "html": "04a6a8dc136bf1c0364b7663a757e7aafbfe923d4b8fd7ac7621967cac221591",
+    "html": "7be7c19bf5ed6538cd8df55eaa3bf7eeb9f64490a1d186777bc585bfcf0d57eb",
     "jsonld": "823d95a6aa8d8cb914b6d2367b81756cdefeed1ed95932c2c252dd15f2c9d3f9"
   },
   "https://peptides.info/evolution-of-peptide-hormones": {
@@ -1131,12 +1131,16 @@
     "html": "01567816f88022bed86ed2c3111c9c5f58580b0800dfada6fac4793323929f60",
     "jsonld": "4dda6e5a335d2af452a79def8caa2877452aaaef30c4e5a0ddcf425c3ef09c18"
   },
+  "https://peptides.info/the-arithmetic-of-a-heart-attack": {
+    "html": "5c6b13b6396c0872afd76567c852b2f853c16495288d357faf192787abd9bcc4",
+    "jsonld": "0d12dd26d331733e8846d1f747e7a2a1bcb46ac8c84782bd954a9678c8882c8d"
+  },
   "https://peptides.info/the-hormones-we-forgot": {
     "html": "25ace38b3e11ec1bd2b9b8c6a3b87694a9813d9bed03b640cad6547c78737501",
     "jsonld": "d712711434bf1c60147c56468c859ef7ff7e6c2a10424a7a30dea79414c42a08"
   },
   "https://peptides.info/the-missing-denominator": {
-    "html": "78905075155949ab84b7b5d9ede8db60b3456da8b88ea400930a0caa381b8235",
+    "html": "facd222241105f2d82b2b037d30870f127a08cdd61218c9cbc878df3740d77b8",
     "jsonld": "4f2d75337e98fb5a21795d60c9b82d54ad260f56e5f2c033fd1e1009568ebc8e"
   },
   "https://peptides.info/the-molecules-that-changed-their-minds": {
