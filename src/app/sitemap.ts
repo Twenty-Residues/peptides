@@ -16,6 +16,7 @@ function latest(dates: (string | null | undefined)[]) {
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url;
   const staticRoutes: MetadataRoute.Sitemap = [
+    { url: base + "/guides/recombinant-human-growth-hormone", lastModified: new Date("2026-12-31") },
     { url: base, changeFrequency: "weekly", priority: 1 },
     { url: `${base}/peptides`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/map`, changeFrequency: "weekly", priority: 0.8 },
