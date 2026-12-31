@@ -1,0 +1,43 @@
+.page {max-width:56rem;margin:auto;padding:2rem clamp(1rem,4vw,2.5rem) 5rem;font-size:1.08rem;line-height:1.68}
+.page nav,.page a {font:600 .92rem/1.6 var(--font-sans)}
+.page a {color:var(--plum-500);text-decoration:underline;text-underline-offset:.2em}
+.page header {margin:3rem auto 1.6rem;text-align:center}
+.page small,.switch legend {font:650 .78rem/1.6 var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--plum-500)}
+.page h1 {font-size:clamp(2.6rem,8vw,5rem);line-height:1.04;margin:.8rem 0 1.2rem;letter-spacing:-.05em}
+.page header p,.page footer p {font:400 1.34rem/1.5 var(--font-serif)}
+.page p {max-width:43rem;margin:1rem auto}
+.page section,.page footer,.switch {margin:3rem auto 0;min-width:0}
+.page h2 {font-size:clamp(1.55rem,4vw,2.15rem);line-height:1.18;margin:.65rem 0 1rem;letter-spacing:-.025em}
+.page section,.page footer {border-top:2px solid var(--plum);padding-top:1.7rem}
+.switch {border:0;padding:0}
+.options {display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-top:.85rem}
+.choice {display:contents}
+.choice label {display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem .5rem;border:1px solid var(--line);border-radius:.55rem;font:600 .9rem/1.35 var(--font-sans);cursor:pointer}
+.choice input {accent-color:var(--plum)}
+.choice label:has(:checked) {background:#f2edf6;border-color:var(--plum);color:var(--plum)}
+.choice label:focus-within,.page summary:focus-visible {outline:3px solid var(--gold);outline-offset:2px}
+.plate {grid-column:1/-1;order:1;background:var(--plum);color:white;padding:clamp(1.2rem,4vw,2.5rem);border-radius:.65rem}
+.choice:has(input:not(:checked)) .plate {display:none}
+.plate strong {font:400 clamp(2.8rem,8vw,5.65rem)/1.1 var(--font-serif);color:var(--gold);letter-spacing:-.04em}
+.plate h2 {color:white;max-width:32ch}
+.plate p {margin:1rem 0 0}
+.rooms {display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.75rem auto}
+.rooms figure {border:1px solid var(--line);border-radius:.6rem;padding:1rem;background:white;color:var(--plum);font:500 .95rem/1.55 var(--font-sans)}
+.rooms strong {display:block;font:600 1.45rem/1.5 var(--font-serif)}
+.rooms svg {display:block;width:100%;margin:1rem 0}
+.rooms p {margin:0}
+.page details {border-bottom:1px solid var(--line)}
+.page summary {font-weight:600;cursor:pointer;padding:1rem 0}
+.page summary:hover {text-decoration:underline}
+@media(max-width:42rem){
+ .rooms,.options {grid-template-columns:1fr}
+ .choice label {justify-content:flex-start;padding-inline:1rem}
+ .page h1 {font-size:clamp(2rem,11vw,4rem)}
+}
+@media print {
+ .options {display:block}
+ .choice label {display:none}
+ .choice:has(input:not(:checked)) .plate,.plate {display:block;background:white;color:black;padding:0}
+ .plate strong,.plate h2 {color:black}
+ .rooms {break-inside:avoid}
+}
