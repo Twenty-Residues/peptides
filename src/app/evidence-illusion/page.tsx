@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import bibliography from "@/lib/bibliography.json";
 import { pageMetadata } from "@/lib/editorial";
@@ -41,7 +42,7 @@ export default function EvidenceIllusion() {
       "@type":"Article", headline:title, description, url:site.url+path, datePublished:"2026-12-31",
       publisher:{"@type":"Organization", name:site.name}, citation:sources.map(citation),
     }]}/>
-    <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/sources">Literature</a> / <span aria-current="page">{title}</span></nav>
+    <nav aria-label="Breadcrumb"><Link href="/">Home</Link> / <a href="/sources">Literature</a> / <span aria-current="page">{title}</span></nav>
     <article>
       <header className={st.hero}>
         <div>
@@ -114,7 +115,7 @@ export default function EvidenceIllusion() {
           <figcaption>Both rows use the same logarithmic scale. The vertical line marks 1, the value for equal hazards. Both intervals include 1. The point estimate moved, and the trial still did not establish a difference in mortality.</figcaption>
         </figure>
         <p>For the current estimate, cite the corrected article. For the history of the change, cite the notice too. Neither use adds a second trial.</p>
-        <p className={st.note}>Compare <RecordLink id={tests[0].id}/> with <RecordLink id={tests[1].id}/>. See also the <a href="/retractions">publication notices register</a>.</p>
+        <p className={st.note}>Read the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11780596/">article</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12123687/">correction</a> in PubMed Central. Compare their library records, <RecordLink id={tests[0].id}/> and <RecordLink id={tests[1].id}/>, or visit the <a href="/retractions">publication notices register</a>.</p>
       </section>
 
       <section id="independence">
