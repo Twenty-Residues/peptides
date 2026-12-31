@@ -15,7 +15,7 @@
  *   node scripts/check-supersession.mjs           # errors fail (exit 1)
  *   node scripts/check-supersession.mjs --write   # also write docs/supersession-check.md
  *
- * Runs under Node ≥ 22.6 via --experimental-strip-types.
+ * Runs under Node 24 via --experimental-strip-types.
  */
 import { pathToFileURL, fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";

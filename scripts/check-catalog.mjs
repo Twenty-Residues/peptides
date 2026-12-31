@@ -19,7 +19,7 @@
  *   node scripts/check-catalog.mjs --strict   # warnings fail too
  *   node scripts/check-catalog.mjs --write    # also write docs/catalog-check.md (editor worklist)
  *
- * Runs under Node ≥ 22.6 via --experimental-strip-types (no build step).
+ * Runs under Node 24 via --experimental-strip-types (no build step).
  */
 import { pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
