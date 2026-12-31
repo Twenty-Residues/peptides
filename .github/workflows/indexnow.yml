@@ -35,7 +35,18 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Compare live pages and notify IndexNow
         working-directory: snapshot
-        run: python3 -u ../scripts/indexnow.py
+        run: |
+          set -euo pipefail
+          python3 -u ../scripts/indexnow.py | tee "$RUNNER_TEMP/indexnow.log"
+          {
+            echo '### Production IndexNow'
+            grep '^Scanned ' "$RUNNER_TEMP/indexnow.log"
+            if git diff --quiet -- .indexnow.json; then
+              grep '^No changed URLs' "$RUNNER_TEMP/indexnow.log"
+            else
+              grep -E '^IndexNow HTTP (200|202) ' "$RUNNER_TEMP/indexnow.log" | cut -d '[' -f1
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Persist acknowledged changes and verify remote state
         working-directory: snapshot
         run: |
@@ -49,4 +60,6 @@ jobs:
           fi
           remote=$(git ls-remote --exit-code origin refs/heads/indexnow-state | cut -f1)
           test "$remote" = "$(git rev-parse HEAD)"
-          echo "Verified IndexNow snapshot $remote"
+          git fetch --depth=1 origin refs/heads/indexnow-state
+          git show FETCH_HEAD:.indexnow.json | cmp - .indexnow.json
+          echo "Verified IndexNow snapshot $remote" | tee -a "$GITHUB_STEP_SUMMARY"
