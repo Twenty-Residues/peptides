@@ -14,7 +14,7 @@
  *   node scripts/check-review.mjs --write    # also write docs/review-check.md (oldest first)
  *
  * The worklist's age column changes daily, so CI regenerates it but does not
- * diff it. Runs under Node ≥ 22.6 via --experimental-strip-types.
+ * diff it. Runs under Node 24 via --experimental-strip-types.
  */
 import { pathToFileURL, fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
