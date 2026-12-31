@@ -1,0 +1,135 @@
+.essay {
+  max-width: 68rem;
+  margin: auto;
+  padding: 1.8rem clamp(1rem, 4vw, 3rem) 5rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.essay a {text-decoration: underline; text-underline-offset: .18em; color: var(--plum-500)}
+.essay a:hover {text-decoration-thickness: 2px}
+.essay button, .ledger summary {cursor: pointer}
+.essay > nav {color: var(--muted); font-size: .825rem; margin-bottom: 1.25rem}
+.hero {
+  background: var(--plum);
+  color: white;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 2rem;
+  border-radius: 1rem;
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+}
+.kicker, .legend, .stack small {
+  text-transform: uppercase;
+  font: 650 .72rem/1.5 var(--font-sans);
+  letter-spacing: .12em;
+  color: var(--plum-500);
+}
+.hero .kicker {color: var(--gold)}
+.hero h1 {font-size: clamp(3rem,6vw,4.9rem); line-height: 1.02; letter-spacing: -.05em; margin: 1.4rem 0; color: white}
+.hero em {display: block; font-weight: normal}
+.hero p {max-width: 27ch; line-height: 1.55; color: var(--plum-050)}
+.hero :focus-visible {outline-color: var(--gold)}
+.trace {min-width: 0}
+.legend {display: flex; justify-content: space-between; color: var(--plum-050); font-size: .62rem}
+.network {display: grid; grid-template-columns: 39% 22% 39%; margin: .4rem 0 .85rem}
+.network > div {display:grid; grid-template-rows:repeat(3,5rem); align-items:center}
+.network a {
+  color: white; text-decoration: none; background: #ffffff0a;
+  padding: .55rem .25rem; border-radius: .4rem; text-align: center;
+  font-size: .9rem; line-height: 1.45; border: 1px solid #ffffff4d;
+}
+.network a[data-lit="true"] {border-color: var(--gold); background: #ffffff12}
+.network a:hover b {text-decoration: underline}
+.network small {display:block; font-family:monospace; font-size: .72rem}
+.network svg {width: 100%; height: 15rem}
+.network path {stroke: #ffffff38}
+.network path[data-lit="true"] {stroke: var(--gold)}
+.options {display:flex; gap:.4rem}
+.options button {
+  flex: 1; font-size: .78rem; padding: .55rem .15rem;
+  border-radius: 2rem; border: 1px solid #ffffff66;
+}
+.options button[aria-pressed="true"] {background: var(--gold); color:var(--plum); border-color:var(--gold); font-weight:650}
+.trace figcaption {font-size:.87rem; line-height:1.5; margin-top:1rem; min-height:3em; color:var(--plum-050)}
+.essay section, .intro, .contents, .essay footer {margin-inline: auto; max-width:42rem}
+.intro {margin-block:clamp(2rem,5vw,4rem); font: 400 clamp(1.18rem,2.2vw,1.46rem)/1.62 var(--font-serif); color:var(--plum)}
+.intro p+p, .essay section > p {margin-top:1rem}
+.contents {display:flex; flex-wrap:wrap; gap:.55rem 1.2rem; font-size:.8rem; font-weight:600; margin-bottom:1.75rem}
+.essay section {border-top:1px solid var(--line); padding:2.6rem 0 3.75rem; scroll-margin-top:5rem}
+.essay h2 {font-size:clamp(1.9rem,4vw,2.6rem); letter-spacing:-.035em; line-height:1.2; margin:.5rem 0 1.25rem}
+.essay h3 {font-size:1.4rem; line-height:1.35}
+.essay section > h3 {margin-top:2.25rem}
+.essay section figure, .test, .end, .pair a {
+  background: var(--surface); padding:clamp(1rem,4vw,2rem); margin:1.6rem 0;
+  border-radius:.8rem; border:1px solid var(--line);
+}
+.essay section figcaption, .note, .essay footer {color:var(--muted); font-size:.9rem; line-height:1.6}
+.counter {display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.7rem; font-size:.93rem}
+.counter b, .cohort strong, .pair strong {font:500 2rem/1.2 var(--font-serif); color:var(--plum); font-variant-numeric:tabular-nums}
+.counter button {background:var(--plum); color:white; border-radius:2rem; padding:.6rem 1rem; font-size:.875rem}
+.stack {display:grid; grid-template-columns:repeat(6,1fr); gap:clamp(.2rem,1.2vw,.85rem); margin:1.6rem 0}
+.stack > div {position:relative; padding-top:78px; text-align:center}
+.stack span {
+  position:absolute; left:0; width:100%; background:var(--plum-050);
+  border:1px solid var(--line); border-radius:4px; color:var(--plum);
+  font: 600 clamp(.55rem,1.5vw,.78rem)/32px monospace;
+}
+.stack[data-joined="true"] span {background:var(--plum); color:white}
+.stack small {color:var(--muted); font-size:.64rem}
+.ledger {font-size:.9rem; color:var(--plum)}
+.ledger summary {font-weight:600}
+.ledger ol {padding-left:1.6rem; list-style:decimal-leading-zero}
+.ledger li {border-top:1px solid var(--line); margin-top:.9rem; padding-top:.9rem; overflow-wrap:anywhere}
+.ledger li div {display:flex; gap:.25rem 1rem; flex-wrap:wrap; font-size:.8rem; margin-top:.4rem}
+.cohort > div {display:flex; align-items:baseline; flex-wrap:wrap; gap:.3rem .5rem; font-size:.95rem}
+.cohort small {margin-left:auto; color:var(--muted)}
+.cohort > div:nth-child(2) {background:var(--plum); height:1.3rem; margin:1.1rem 0; border-radius:3px; overflow:hidden}
+.cohort > div span {background:var(--gold); height:100%}
+.cohort figcaption {margin-top:1.25rem}
+.pair {display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-top:1rem}
+.pair a {display:block; margin:0; text-decoration:none; font-size:.9rem; padding:clamp(.7rem,3vw,1.5rem)}
+.pair strong {display:block; margin:.75rem 0 .2rem}
+.pair small {display:block; text-decoration:underline; font-family:monospace; margin-top:.5rem}
+.plot figcaption {margin-top:.75rem}
+.estimate {margin:1.25rem 0; padding-top:1rem; border-top:1px solid var(--line); font-size:.92rem; font-variant-numeric:tabular-nums}
+.estimate > div:first-child {display:flex; flex-wrap:wrap; justify-content:space-between; gap:.2rem .75rem}
+.estimate span {color:var(--muted)}
+.estimate > div:last-child {text-align:center}
+.axis {height:2.8rem; position:relative; margin:.55rem 0; background:linear-gradient(to right,transparent calc(50% - 1px),var(--muted) calc(50% - 1px),var(--muted) calc(50% + 1px), transparent calc(50% + 1px))}
+.axis i {position:absolute; top:50%; background:var(--plum); height:3px; transform:translateY(-50%)}
+.axis b {position:absolute; top:50%; transform:translate(-50%,-50%); background:var(--gold); border:2px solid var(--plum); border-radius:50%; width:15px; height:15px}
+.test h3 {margin-bottom:1rem}
+.test button {display:flex; align-items:center; gap:.7rem; width:100%; text-align:left; padding:.8rem; border-radius:.5rem; border:1px solid var(--line); font-size:.93rem; line-height:1.45; margin-top:.5rem}
+.test button span {font-weight:700; color:var(--plum-500)}
+.test button:hover, .test button[aria-pressed="true"] {background:var(--plum-050); border-color:var(--plum-500)}
+.test p {font-size:.95rem; margin-top:1rem}
+.end {background:var(--plum-050); margin-bottom:0}
+.end p {margin:.8rem 0}
+.end a {font-weight:600}
+.essay footer {padding-top:1.5rem; border-top:1px solid var(--line); font-size:.82rem}
+.essay footer p+p {margin-top:.75rem}
+@media (prefers-reduced-motion:no-preference) {
+  .stack span {transition:top .4s ease, background-color .3s, color .3s}
+  .network path, .network a {transition:stroke .3s, border-color .3s}
+}
+@media (max-width:50rem) {
+  .hero {grid-template-columns:1fr; gap:1.5rem}
+  .hero h1 {font-size:clamp(2.9rem,10vw,4rem); margin:.65rem 0}
+  .hero em {display:inline}
+  .hero p {max-width:none}
+  .trace {width:100%; max-width:29rem; margin:auto}
+  .options button {font-size:.72rem}
+  .network small {font-size:clamp(.58rem,2.8vw,.72rem)}
+  .network a {font-size:.8rem}
+  .essay section {padding-block:2rem}
+}
+@media (max-width:25rem) {
+  .stack {grid-template-columns:repeat(3,1fr)}
+  .stack span {font-size:.72rem}
+  .contents {display:grid; grid-template-columns:1fr 1fr; gap:.5rem}
+}
+@media print {
+  .hero, .stack, .cohort, .plot {print-color-adjust:exact}
+  .essay figure, .test, .pair {break-inside:avoid}
+}
