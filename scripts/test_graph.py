@@ -1,7 +1,7 @@
 import io
 import unittest
 from contextlib import redirect_stdout, redirect_stderr
-from check_graph import audit, Page
+from check_graph import audit, Page, blocked_header, check_robots
 
 
 class GraphTests(unittest.TestCase):
@@ -25,6 +25,16 @@ class GraphTests(unittest.TestCase):
             ok = audit(html.__getitem__, inventory, links)
         self.assertEqual(ok, not errors.getvalue())
         return errors.getvalue()
+
+    def test_bing_indexability(self):
+        self.assertIn("excludes Bing", self.check({"/": []}, noindex=["/"]))
+        self.assertTrue(Page('<meta name="Bingbot" content="NoIndex,follow">').bing_noindex)
+        self.assertTrue(blocked_header(["bingbot: none"]))
+        self.assertFalse(blocked_header(["googlebot: noindex", "index, follow"]))
+        issues = []
+        check_robots("User-agent: Bingbot\nDisallow: /a\nSitemap: https://example.org/sitemap.xml",
+                     "https://example.org", ["https://example.org/a", "https://example.org/b"], issues)
+        self.assertEqual(issues, ["Bingbot blocked by robots.txt: https://example.org/a"])
 
     def test_static_pages_require_one_self_canonical(self):
         links = {"/": ["/about"], "/about": []}
