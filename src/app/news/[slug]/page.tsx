@@ -191,7 +191,7 @@ export default async function StoryPage({
       </section>
       <ProposeQuestion subject={s.title} />
 
-      <section className="mt-12">
+      <section id="sources" className="mt-12 scroll-mt-24">
         <h2 className="text-sm font-semibold tracking-widest text-plum-500 uppercase">
           Sources
         </h2>
