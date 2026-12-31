@@ -76,7 +76,7 @@ export default function Portrait() {
       <p>Now select <strong>148</strong>. Threonine is present in the record, but only its backbone nitrogen has coordinates. The alpha carbon needed for our trace is missing. At <strong>149–153</strong>, the experiment did not locate the five residues at all. The trace picks up again at 154.{note(5)}</p>
       <blockquote>191 − 1 − 1 − 5 = 184 visible positions.</blockquote>
       <p>Drawing a smooth line across that opening would make an attractive picture. It would also turn missing observations into an invented path.</p>
-      <p>Switch to <a href="#fold">With receptors</a>. One four-helix hormone contacts two copies of the extracellular portion of the growth hormone receptor. The two copies bind different surfaces of the hormone. What the crystal cannot show is the timing of events across a living cell membrane.{note(4,6,9)}</p>
+      <p>Select <strong>With receptors</strong> in the <a href="#fold">structure explorer</a>. One four-helix hormone contacts two copies of the extracellular portion of the growth hormone receptor. The two copies bind different surfaces of the hormone. What the crystal cannot show is the timing of events across a living cell membrane.{note(4,6,9)}</p>
     </section>
     <section className={st.chapter}>
       <small>05 / The recombinant era</small>
@@ -92,7 +92,7 @@ export default function Portrait() {
       <p>Supplying somatropin introduces GH itself. A <Link href="/glossary/secretagogue">secretagogue</Link> acts upstream. Consider <Link href="/peptides/tesamorelin">tesamorelin</Link>, an analogue of <Link href="/glossary/ghrh">growth hormone-releasing hormone</Link>. In a study of 13 healthy men, investigators asked how the pattern of endogenous GH release changed over two weeks.{note(8)}</p>
       <p>One analysis found larger GH pulses without a statistically significant change in their number. A higher average could have hidden that distinction. The study addressed secretion in a small group over a short period. It cannot establish equivalent clinical effects for two different interventions.{note(8)}</p>
       <p><Link href="/glossary/igf-1">IGF-1</Link> adds another layer. Its concentration can rise in response to GH, but a downstream measurement cannot reconstruct the timing of every preceding GH pulse.{note(1,8)}</p>
-      <blockquote>Read a sequence for identity. Read a structure for arrangement. Read a time series for rhythm. Then ask which outcome the patient actually experienced.</blockquote>
+      <blockquote>Read a sequence for identity. Read a structure for arrangement. Read a time series for rhythm. Then ask what changed for the patient.</blockquote>
       <p>Return to the <Link href="/glossary/growth-hormone">growth hormone definition</Link>, compare <Link href="/compare/tesamorelin-vs-cjc-1295">two GHRH analogues</Link>, or explore <Link href="/structures">other receptor structures</Link>.</p>
     </section>
     <footer className={st.sources}>
