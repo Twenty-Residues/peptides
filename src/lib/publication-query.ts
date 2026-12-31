@@ -17,7 +17,7 @@ export function matchesPaper(p: Paper, input: string) {
   const q = input.trim().toLowerCase();
   const id = publicationId(q);
   if (id) return p.id === id;
-  const key = q.replace(/^(pmid|pmcid|doi|trial)\s*:?\s*/,"$1 ");
+  const key = q.replace(/^(pmid|pmcid|doi|trial)\s*:?\s*/, (_, prefix: string) => prefix + " ");
   const name = p.id.toLowerCase();
   if (/^(pmid |pmcid |doi |trial |nct\d|pmc\d|10\.|\d+$)/.test(key))
     return name === key || name.split(" ")[1] === key;
