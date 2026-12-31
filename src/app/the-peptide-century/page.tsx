@@ -54,6 +54,7 @@ export default function Century(){
       <h2>Back to the first experiment</h2>
       <p>Secretin explained how a message could travel. It took another kind of experiment to find out whether changing a message helps a patient. The gap between those questions is where this history keeps unfolding.</p>
       <p>Dates mark selected reports, regulatory decisions and historical events. The collection follows six essays and includes unsuccessful trials. The literature explorer covers the wider bibliography.</p>
+      <p><Link href="/the-body-keeps-time">Inside the 1968 sleep experiment · The Body Keeps Time →</Link></p>
       <Link href="/sources">Open the literature explorer →</Link>
     </footer>
   </main>;
