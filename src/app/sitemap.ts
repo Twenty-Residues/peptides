@@ -7,6 +7,12 @@ import { comparatorPairs, sections } from "@/lib/editorial";
 import { receptorTargets } from "@/lib/receptor-intelligence";
 import { site } from "@/lib/site";
 
+// Listing dates use published records only. Never substitute a build or review date.
+function latest(dates: (string | null | undefined)[]) {
+  const times = dates.flatMap(d => d ? [Date.parse(d)] : []).filter(Number.isFinite);
+  return times.length ? new Date(Math.max(...times)) : undefined;
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url;
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -18,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/atlas`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/compare`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/regulatory`, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${base}/news`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${base}/news`, lastModified: latest(news.map(n => n.updated ?? n.published)), changeFrequency: "daily", priority: 0.9 },
     { url: `${base}/data`, changeFrequency: "weekly", priority: 0.6 },
     { url: `${base}/methodology`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/about`, changeFrequency: "monthly", priority: 0.6 },
@@ -50,7 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const reference: MetadataRoute.Sitemap = sections().filter(s => s.count).flatMap(s => [
-    { url: base + s.path, changeFrequency: "monthly" as const, priority: 0.6 },
+    { url: base + s.path, lastModified: latest(s.entries.map(e => e.updated)), changeFrequency: "monthly" as const, priority: 0.6 },
     ...s.entries.map(e => ({
       url: `${base}${s.path}/${e.slug}`,
       lastModified: e.updated ? new Date(e.updated) : undefined,
