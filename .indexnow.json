@@ -1,6 +1,6 @@
 {
   "https://peptides.info": {
-    "html": "aed159602ba0b42c6e36e055520b6f4aff56fbe8180a9eda094c3c9e576557f9",
+    "html": "f7e2130f73d430d4921e097e5561a8c3bc3d2bd93c057fae20bfacf056ac5255",
     "jsonld": "9b7e471122508664fbfc1742dcde1b0a78722647e6807ce1f2b9958def631167"
   },
   "https://peptides.info/about": {
@@ -1088,7 +1088,7 @@
     "jsonld": "78acdc91ae0207fa5f887dfc8492138a7af4bd4dfa148b215a8418813c906a85"
   },
   "https://peptides.info/sources": {
-    "html": "1090420e29d0bed434da9f8c44447e2a07fc27e9c8b1a867bc44c5ce7e67618f",
+    "html": "e07847c59ebf248fbf1b3bf66130a6bab18d62aa2ab3bb890f6c763d4de483f8",
     "jsonld": "9b7e471122508664fbfc1742dcde1b0a78722647e6807ce1f2b9958def631167"
   },
   "https://peptides.info/ss-31/dosage": {
@@ -1132,8 +1132,12 @@
     "jsonld": "d712711434bf1c60147c56468c859ef7ff7e6c2a10424a7a30dea79414c42a08"
   },
   "https://peptides.info/the-molecules-that-changed-their-minds": {
-    "html": "c6372fe2af75d9aad151e38896b33f995740570b1f7fe5661e0ed33b4a39d187",
+    "html": "8d50e36533f105c82a50127a55c2d66c897958d0132a2dd38f8cccd680a9aae4",
     "jsonld": "93f33ef739c8fcc7aeb297842d2cbd1eb121b970a88b4054d0bf0d371642aac3"
+  },
+  "https://peptides.info/the-peptide-century": {
+    "html": "e1c76ab04757501504dd93481484eab9fe6ed6c67392657335d63e6c9940556b",
+    "jsonld": "75c66b69bd2778dc0aeae9f13a482d977da006bfdffc32536fd773b896a52347"
   },
   "https://peptides.info/thymosin-alpha-1/dosage": {
     "html": "2c072b6fab1bd2be233081546a723fbdee0ad42d2671779505707f995edd7e91",
