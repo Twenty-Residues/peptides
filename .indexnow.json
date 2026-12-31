@@ -176,7 +176,7 @@
     "jsonld": "823d95a6aa8d8cb914b6d2367b81756cdefeed1ed95932c2c252dd15f2c9d3f9"
   },
   "https://peptides.info/evolution-of-peptide-hormones": {
-    "html": "bf40f4bc2e634d8e33ac9b535de4acdde940273d82a8be7aff82abdf4ad23826",
+    "html": "bdc9350a48aadb31c046041657d439225b41bc5aabff95975e9cf689560ac483",
     "jsonld": "79c6130494af56f7d84f68af0ee6ebb311d7eccb9390e0a0eb4f494382792b4b"
   },
   "https://peptides.info/ghk-cu/dosage": {
@@ -784,7 +784,7 @@
     "jsonld": "2c4d7f54532643962f119f8ae620ac040a354fc5edb5d439b62619d38cd6d452"
   },
   "https://peptides.info/museum-of-failed-peptides": {
-    "html": "2c1e2549e7295eeeea16d6729058efa4d982431ab81b521b1be3102bedfb6a89",
+    "html": "a9b9e7558b5b7de9397c69926237d46a34a0ac31a98ad783339eb9bf401e7c69",
     "jsonld": "11f9c97c6621c4a3a525c1945c86763b8982709f7beecf2e651bf3ed0ae96474"
   },
   "https://peptides.info/news": {
@@ -1088,7 +1088,7 @@
     "jsonld": "78acdc91ae0207fa5f887dfc8492138a7af4bd4dfa148b215a8418813c906a85"
   },
   "https://peptides.info/sources": {
-    "html": "b3c1c612cf887d8c219bffcd71b95c88b6d1e13d196c6f0d49aa96ad84e2b179",
+    "html": "85150e9286d88d7e2267766faa31935a7075df17e0a5cdbb2283aeb58ee12cc8",
     "jsonld": "9b7e471122508664fbfc1742dcde1b0a78722647e6807ce1f2b9958def631167"
   },
   "https://peptides.info/ss-31/dosage": {
@@ -1126,6 +1126,10 @@
   "https://peptides.info/tesamorelin/dosage": {
     "html": "01567816f88022bed86ed2c3111c9c5f58580b0800dfada6fac4793323929f60",
     "jsonld": "4dda6e5a335d2af452a79def8caa2877452aaaef30c4e5a0ddcf425c3ef09c18"
+  },
+  "https://peptides.info/the-hormones-we-forgot": {
+    "html": "ea0b207905002f32516f06e6badb6fbb548b78933ca2bc10682bee1767cba2a9",
+    "jsonld": "d712711434bf1c60147c56468c859ef7ff7e6c2a10424a7a30dea79414c42a08"
   },
   "https://peptides.info/thymosin-alpha-1/dosage": {
     "html": "2c072b6fab1bd2be233081546a723fbdee0ad42d2671779505707f995edd7e91",
