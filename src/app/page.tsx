@@ -94,6 +94,11 @@ export default function Home() {
           <div><dt>Cited records</dt><dd>{citedRecords()}</dd></div>
         </dl>
       </section>
+      <div className="mx-auto mt-10 max-w-5xl px-6"><Link href="/guides/recombinant-human-growth-hormone" className="group flex items-center gap-5 rounded-xl bg-plum px-5 py-5 text-surface sm:gap-8 sm:px-8">
+          <span className="font-serif text-6xl text-gold sm:text-7xl">191</span>
+          <span><span className="block text-xs uppercase tracking-widest text-gold">Molecular portrait</span>
+          <span className="mt-1 block font-serif text-xl leading-tight group-hover:underline sm:text-2xl">Growth hormone, one amino acid at a time →</span></span>
+        </Link></div>
 
       {/* Browse by goal */}
       <section className="mx-auto max-w-5xl px-6 pt-16">

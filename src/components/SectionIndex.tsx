@@ -6,6 +6,11 @@ export function SectionIndex({ section: s, children }: { section: Section; child
   return (
     <RecordPage title={s.title} trail={[{ name: s.title, path: s.path }]}>
       <p className="mt-5 max-w-prose text-lg leading-relaxed text-ink/85">{children}</p>
+      {s.path === "/guides" && <div className="mt-8"><Link href="/guides/recombinant-human-growth-hormone" className="group flex items-center gap-5 rounded-xl bg-plum px-5 py-5 text-surface sm:gap-8 sm:px-8">
+          <span className="font-serif text-6xl text-gold sm:text-7xl">191</span>
+          <span><span className="block text-xs uppercase tracking-widest text-gold">Molecular portrait</span>
+          <span className="mt-1 block font-serif text-xl leading-tight group-hover:underline sm:text-2xl">Growth hormone, one amino acid at a time →</span></span>
+        </Link></div>}
       {s.entries.length ? (
         <ul className="mt-10 divide-y divide-line border-y border-line">
           {s.entries.map(e => (

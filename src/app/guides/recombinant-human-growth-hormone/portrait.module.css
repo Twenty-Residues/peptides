@@ -1,0 +1,51 @@
+.article{max-width:1060px;margin:auto;padding:2rem clamp(1rem,4vw,3rem) 6rem;color:var(--color-ink,#2b1b32);line-height:1.7}
+.article a{text-decoration:underline;text-underline-offset:.23em;text-decoration-thickness:1px}
+.article a:hover{color:#975923}
+.article nav,.article small,.article label,.article button,.reader,.sources{font: .88rem/1.55 var(--font-sans,system-ui)}
+.article nav{display:flex;flex-wrap:wrap;gap:.65rem}
+.hero{margin:2rem 0 3rem;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;background:#301933;color:#fff6ed;padding:clamp(1.4rem,5vw,4rem);border-radius:16px;gap:1rem}
+.hero b{font:normal clamp(7rem,18vw,13rem)/.95 var(--font-serif,Georgia);letter-spacing:-.08em;color:#f6cd8a;font-variant-numeric:lining-nums}
+.hero small,.chapter small,.kicker{display:block;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;font-weight:650}
+.hero h1{font:normal clamp(2.1rem,4vw,3.5rem)/1.04 var(--font-serif,Georgia);letter-spacing:-.035em;margin:.8rem 0}
+.hero p{font-size:1.08rem;color:#e7dce5}
+.chapter,.lead,.sources,.caption{max-width:685px;margin:0 auto}
+.chapter{padding:3rem 0 .8rem;scroll-margin-top:4rem}
+.chapter small,.kicker{color:#875626}
+.chapter h2,.sources h2,.lead{font:normal clamp(1.85rem,4vw,2.7rem)/1.15 var(--font-serif,Georgia);letter-spacing:-.03em;margin-top:.65rem}
+.chapter p,.chapter details{margin:1.1rem 0;font-size:1.08rem}
+.chapter summary{cursor:pointer;font-weight:600}
+.chapter sup{font:.75rem system-ui;margin-left:.22rem;color:#804e24}
+.chapter blockquote{border-left:3px solid #c28b50;padding-left:1.3rem;font:1.65rem/1.3 var(--font-serif,Georgia);margin:1.6rem 0}
+.counts,.explorer{margin:1rem auto;border:1px solid #ded4db;border-radius:14px;overflow:hidden;background:#faf6f0}
+.counts{max-width:685px;padding:clamp(1rem,4vw,2rem)}
+.counts strong{font:3rem/1 var(--font-serif,Georgia);margin-right:1rem;color:#53264c}
+.counts>div:last-child{display:flex;align-items:center;font-size:.96rem;min-height:6rem}
+.dots{display:grid;grid-template-columns:repeat(31,1fr);gap:clamp(2px,.45vw,6px);margin:1.6rem 0}
+.dots i{aspect-ratio:1;border-radius:100%;background:#54274e}
+.dots [data-kind=extra]{background:#bc7820}
+.dots [data-kind=empty]{background:#e6deda}
+.dots [data-kind=missing]{background:none;outline:1px solid #54274e}
+.controls{display:flex;flex-wrap:wrap;gap:.4rem}
+.controls button{border-radius:5px;padding:.45rem .72rem;border:1px solid #998694;cursor:pointer}
+.controls button[aria-pressed=true],.controls button:hover{color:white;background:#482244}
+.explorer{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(315px,1fr)}
+.stage{background:radial-gradient(ellipse at center,#45244b,#211229);color:#fff9ea;padding:1.25rem;display:flex;flex-direction:column;justify-content:center;gap:.85rem}
+.stage button[aria-pressed=true],.stage button:hover{background:#ffdc9f;color:#291630}
+.stage canvas{width:100%;height:auto}
+.explorer label{display:flex;align-items:center;gap:.6rem}
+.explorer input{min-width:0;flex:1;accent-color:#a9612a}
+.stage input{accent-color:#ffdb9e}
+.reader{padding:1rem;min-width:0}
+.reader strong{font:1.6rem/1.3 var(--font-serif,Georgia)}
+.reader label{margin:.7rem 0}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;margin-bottom:.85rem}
+.grid button{cursor:pointer;font: .85rem/1.4 monospace;min-height:24px;border-radius:3px;background:#ede4df}
+.grid [data-helix=true]{background:#f6d9a6}
+.grid [data-gap=true]{background:none;border:1px dashed #925977}
+.grid button:hover,.grid button[aria-pressed=true]{background:#452342;color:white}
+.caption{font-size:.87rem;color:#655466;margin-top:1rem}
+.sources{margin-top:3rem;border-top:1px solid #c7b7bd;padding-top:1rem}
+.sources ol{list-style:decimal;padding-left:1.6rem}
+.sources li{margin:.8rem 0;scroll-margin-top:6rem}
+.sources li:target{background:#ffe5b1}
+@media(max-width:760px){.hero,.explorer{grid-template-columns:1fr}.hero b{font-size:7rem}.reader{padding:.7rem}.counts>div:last-child{display:block}.counts strong{display:block;margin-bottom:.6rem}.stage{padding:1rem}.grid button{min-height:28px}}
