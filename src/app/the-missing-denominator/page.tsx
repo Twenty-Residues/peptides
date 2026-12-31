@@ -86,6 +86,7 @@ export default function Denominator() {
     <footer>
       <h2>Which headline stayed with you?</h2>
       <p>If changing the denominator changes how impressed you are, what exactly impressed you in the first place?</p>
+      <Link href="/the-arithmetic-of-a-heart-attack">What can one dark dot contain? The Arithmetic of a Heart Attack →</Link><br/>
       <Link href="/before-you-know-the-ending#semaglutide">Return to 2017, before SELECT reported its answer →</Link>
     </footer>
   </main>;
