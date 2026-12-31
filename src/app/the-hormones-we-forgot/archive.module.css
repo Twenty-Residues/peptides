@@ -1,0 +1,45 @@
+.archive {max-width:66rem;margin:auto;padding:2rem clamp(1rem,4vw,3rem) 5rem;line-height:1.72;color:var(--ink)}
+.archive > nav,.refs {font-size:.84rem}
+.archive a {color:var(--plum-500);text-decoration:underline;text-underline-offset:.22em}
+.archive a:hover {text-decoration-thickness:2px}
+.archive small {display:block;font:650 .72rem/1.5 var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--plum-500)}
+.cover {background:var(--plum);border-radius:1rem;padding:clamp(1.25rem,4vw,3.25rem);margin:1.3rem 0;color:white}
+.cover > small {color:var(--gold)}
+.cover h1 {font-size:clamp(2.55rem,6vw,4.6rem);color:white;letter-spacing:-.045em;line-height:1.08;margin:1rem 0}
+.cover h1 em {white-space:nowrap}
+.cover p {font-size:1.15rem}
+.index {margin-top:2rem}
+.tools,.tools div {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.tools {justify-content:space-between;font-size:.86rem;gap:.9rem;margin-bottom:1.3rem}
+.tools button {cursor:pointer;padding:.55rem .8rem;border-radius:2rem;border:1px solid #ffffff66}
+.tools button[aria-pressed=true] {background:var(--gold);color:var(--plum);border-color:var(--gold);font-weight:600}
+.tools input {accent-color:var(--gold);margin-right:.35rem}
+.cover :focus-visible {outline-color:var(--gold)}
+.cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+.cards a {background:var(--surface);text-decoration:none;display:flex;flex-direction:column;border-radius:.4rem;padding:1.3rem;gap:.85rem;border-top:4px solid var(--line)}
+.cards a:hover {border-color:var(--gold)}
+.cards small {border-bottom:1px solid var(--line);padding-bottom:.65rem;font-size:.66rem}
+.cards strong {font:500 1.17rem/1.35 var(--font-serif);color:var(--plum)}
+.cards span {font-size:.8rem;font-weight:600;margin-top:auto}
+.lead,.archive footer {max-width:42rem;margin:3rem auto;font:400 clamp(1.13rem,2.2vw,1.38rem)/1.65 var(--font-serif);color:var(--plum)}
+.archive p+p {margin-top:1rem}
+.archive article {display:grid;grid-template-columns:15rem minmax(0,1fr);gap:clamp(2rem,5vw,4rem);padding:3.4rem 0;border-top:1px solid var(--line);scroll-margin-top:7rem}
+.archive article:target {border-top:3px solid var(--gold)}
+.archive h2 {font-size:1.92rem;line-height:1.25;margin:.6rem 0 1rem}
+.archive aside a {font:400 .96rem/1.55 var(--font-serif)}
+.story {font-size:1.06rem}
+.archive h3 {font-size:clamp(1.7rem,3vw,2.1rem);letter-spacing:-.025em;line-height:1.25;margin-bottom:1rem}
+.continuation {border-left:3px solid var(--gold);background:var(--surface);margin-top:1.5rem;padding:1.25rem}
+.continuation p,.archive footer h3 {margin-top:.75rem}
+.continuation a,.archive footer > a {display:inline-block;font:600 .9rem/1.5 var(--font-sans);margin-top:.9rem}
+.refs {display:flex;flex-wrap:wrap;gap:.65rem 1.2rem;margin:1.2rem 0 0;font-family:var(--font-sans)}
+.archive footer {border-top:3px solid var(--plum);margin-top:0;padding-top:2rem;font-size:1.1rem}
+.archive footer .refs {margin-bottom:1rem}
+@media(max-width:46rem){
+ .cards,.archive article {grid-template-columns:minmax(0,1fr)}
+ .archive article {gap:1.5rem;padding:2.25rem 0}
+ .cards a {padding:1rem}
+ .tools button {font-size:.78rem;padding:.55rem .63rem}
+ .cover h1 em {display:block}
+ .archive h2 {margin-bottom:.45rem}
+}
