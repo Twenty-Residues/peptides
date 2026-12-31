@@ -7,7 +7,7 @@ import { exhibits, museumPath as path } from "@/lib/museum";
 import st from "./museum.module.css";
 
 const title = "The Museum of Failed Peptides";
-const description = "Five histories of peptide hormones, from animal insulin and pituitary growth hormone to inhaled insulin, nasal calcitonin and a failed heart failure trial.";
+const description = "Five histories of peptide hormones, from animal insulin and pituitary growth hormone to inhaled insulin, nasal calcitonin and an unconfirmed survival benefit.";
 export const metadata = pageMetadata(title,description,path);
 
 // Symbolic catalogue illustrations, not molecular structures or device specifications.
@@ -82,7 +82,7 @@ export default function Museum() {
       <small>Exit label · December 31, 2026</small>
       <h2>What became obsolete?</h2>
       <p>In the first two cases, a source of supply. In the third, a commercial product. In the fourth, a particular medical use in Europe. In the fifth, a prediction about clinical outcomes failed its test.</p>
-      <p>The next time a medicine disappears, look for the date, the decision and the evidence behind it.</p>
+      <p>The most revealing object in this museum is the second insulin exhibit. In 1982, innovation changed where insulin came from. In 2008, an inhaler disappeared. Six years later another arrived. The history of one hormone contains all three events.</p>
       <Link href="/sources">Return to the literature explorer →</Link>
     </footer>
   </main>;
