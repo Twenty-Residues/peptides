@@ -39,6 +39,7 @@ export default function Sources() {
       <a href="/evidence-illusion" className="font-semibold text-plum-500 underline underline-offset-4">The Evidence Illusion</a>
       <span className="ml-2">Trace three semaglutide papers to their trials. See where counting papers goes wrong.</span>
       <p className="mt-2"><a href="/museum-of-failed-peptides" className="font-semibold text-plum-500 underline underline-offset-4">The Museum of Failed Peptides</a> · Follow five hormone therapies through changes in supply, safety, delivery and evidence.</p>
+      <p className="mt-2"><a href="/evolution-of-peptide-hormones" className="font-semibold text-plum-500 underline underline-offset-4">The Evolution of Peptide Hormones</a> · Compare five advances across a century of hormone medicine.</p>
     </aside>
     <Finder records={[...records.values()].sort((a,b)=>b.uses.length-a.uses.length || a.id.localeCompare(b.id))}/>
   </main>;
