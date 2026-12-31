@@ -1,0 +1,22 @@
+.page {max-width:47rem;margin:auto;padding:2rem 1.2rem 5rem;font-size:1.1rem;line-height:1.7}
+.page nav,.page a {font:600 .92rem/1.6 var(--font-sans)}
+.page a {display:inline-block;color:var(--plum-500);text-decoration:underline;text-underline-offset:.24em;margin:.8rem 1rem 0 0}
+.page header {border-block:double 4px var(--plum);padding:2rem 0;text-align:center;margin:3rem 0 1.6rem}
+.page small,.page h3 {font:650 .78rem/1.5 var(--font-sans);text-transform:uppercase;letter-spacing:.1em;color:var(--plum-500)}
+.page h1 {font-size:clamp(2.5rem,8vw,5rem);letter-spacing:-.05em;line-height:1.04;margin:.9rem 0 1.4rem}
+.page h1 em {display:block}
+.page header p,.page footer p {font:400 1.35rem/1.5 var(--font-serif)}
+.page article,.page footer {margin-top:3rem;border-top:2px solid var(--plum);padding-top:2rem;scroll-margin-top:6rem}
+.page h2 {font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.17;margin:.6rem 0 1.2rem}
+.page h3 {margin:2rem 0 .7rem}
+.page details {margin:.7rem 0;border:1px solid var(--line);border-radius:.5rem}
+.page summary {cursor:pointer;padding:1rem;font:600 1.17rem/1.4 var(--font-serif)}
+.page summary span {font:700 .88rem var(--font-sans);margin-right:.75rem;color:var(--plum-500)}
+.page summary:hover {text-decoration:underline}
+.page summary:focus-visible {outline:3px solid var(--gold);outline-offset:3px}
+.page details p {margin:0 1rem 1rem}
+.page details[open] {border-color:var(--plum)}
+.page .seal {margin-top:1.5rem;background:var(--plum);color:white}
+.seal summary {font:600 1rem/1.5 var(--font-sans)}
+.seal summary::marker {color:var(--gold)}
+.seal a {margin:0 1rem 1rem;color:white}
