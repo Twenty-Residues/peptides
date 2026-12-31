@@ -90,6 +90,7 @@ export default function Portrait() {
       <p>For the shortest route through the evidence, compare section 11 of the label with the chain annotation in UniProt. Then search the coordinate file for REMARK 465 and REMARK 470.</p>
       <ol>{refs.map((r,i)=><li id={`source-${i+1}`} key={r.href}><a href={r.href}>{r.label}</a></li>)}</ol>
       <p><Link href="/museum-of-failed-peptides#growth-hormone">From donor tissue to recombinant growth hormone · Museum exhibit 02</Link></p>
+      <p><Link href="/evolution-of-peptide-hormones#recombinant">How recombinant technology changed hormone production</Link></p>
       <Link href="/sources">Find a paper by identifier</Link> · <Link href="/guides">All guides →</Link>
     </footer>
   </main>;
