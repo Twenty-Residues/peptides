@@ -9,11 +9,12 @@ export const portraits = [
     original:pubmed("4749457"),
     heading:"Three letters, two meanings",
     opening:"Read the title slowly. It says stimulation and inhibition in the same breath. The apparent contradiction disappears when you ask which organ is listening.",
-    history:"The original name, gastric inhibitory polypeptide, came from work on stomach acid. In 1973, John Dupré and colleagues reported that GIP also stimulated insulin secretion in people. The stomach had supplied the name. The pancreas supplied a second meaning.",
+    history:"The original name, gastric inhibitory polypeptide, came from work on stomach acid. In 1973, Dupré and colleagues reported that GIP also stimulated insulin secretion in people. The stomach had supplied the name. The pancreas supplied a second meaning.",
     legacy:"Today GIP commonly stands for glucose-dependent insulinotropic polypeptide. The initials survived a change in scientific emphasis. The two names can lead a reader into different decades of the literature on the same hormone.",
     now:"Tirzepatide activates the receptors for GIP and GLP-1. Reading the older name helps explain why a paper about a gut hormone and a modern account of insulin release belong on the same shelf. Tirzepatide is a distinct molecule.",
     path:"/peptides/tirzepatide", link:"Read the tirzepatide monograph",
     refs:[
+      {label:"GIP and gastric secretion",href:pubmed("31536259")},
       {label:"Cho and Kieffer · The history of GIP",href:pubmed("21094898")},
       {label:"EMA · Tirzepatide, section 5.1",href:"https://www.ema.europa.eu/en/documents/product-information/mounjaro-epar-product-information_en.pdf"},
     ],
@@ -46,6 +47,7 @@ export const portraits = [
     path:"/guides/recombinant-human-growth-hormone", link:"Explore growth hormone and its pulses",
     refs:[
       {label:"The history of somatostatin analogs",href:pubmed("16625837")},
+      {label:"Endotext · Growth hormone physiology",href:"https://www.ncbi.nlm.nih.gov/books/NBK279056/"},
       {label:"Octreotide · Pharmacology review",href:pubmed("2558839")},
     ],
   },
