@@ -1,7 +1,7 @@
 import io
 import unittest
 from contextlib import redirect_stdout, redirect_stderr
-from check_graph import audit, Page, blocked_header, check_robots
+from check_graph import check_cids, audit, Page, blocked_header, check_robots
 
 
 class GraphTests(unittest.TestCase):
@@ -25,6 +25,21 @@ class GraphTests(unittest.TestCase):
             ok = audit(html.__getitem__, inventory, links)
         self.assertEqual(ok, not errors.getvalue())
         return errors.getvalue()
+
+    def test_chemical_form_identity(self):
+        url = "https://pubchem.ncbi.nlm.nih.gov/compound/56843331"
+        doc = Page(f'<a href="{url}">PubChem</a>')
+        issues = []
+        check_cids(doc, "/peptides/semaglutide", issues)
+        self.assertTrue(issues)
+        identifier = dict(propertyID="PubChem CID", value="56843331", url=url, name="Lipidated GLP-1 analog")
+        doc.nodes = [{"@type": "MedicalWebPage", "about": [{"identifier": identifier}]}]
+        issues.clear()
+        check_cids(doc, "/peptides/semaglutide", issues)
+        self.assertEqual(issues, [])
+        identifier["value"] = "1"
+        check_cids(doc, "/peptides/semaglutide", issues)
+        self.assertTrue(issues)
 
     def test_bing_indexability(self):
         self.assertIn("excludes Bing", self.check({"/": []}, noindex=["/"]))
