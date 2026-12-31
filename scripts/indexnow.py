@@ -1,6 +1,7 @@
-"""Run after production deploys. First successful scan seeds the Actions cache."""
+"""Run after production deploys. Require the persistent snapshot from indexnow-state."""
 import hashlib
 import json
+import re
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
@@ -66,7 +67,20 @@ def validate(url):
     return url
 
 
+def read_state():
+    previous = json.loads(STATE.read_text())
+    if not isinstance(previous, dict) or ROOT not in previous:
+        raise ValueError("Missing IndexNow baseline root")
+    for url, digest in previous.items():
+        validate(url)
+        if not re.fullmatch("[0-9a-f]{64}", digest):
+            raise ValueError(f"Invalid fingerprint: {url}")
+    return previous
+
+
 def run():
+    previous = read_state()
+    print(f"Restored {len(previous)} IndexNow fingerprints")
     if get(f"{ROOT}/{KEY}.txt").decode().strip() != KEY:
         raise ValueError("IndexNow key unavailable")
     xml = get(ROOT + "/sitemap.xml")
@@ -77,19 +91,21 @@ def run():
         current = dict(zip(urls, pool.map(fingerprint, urls), strict=True))
     if get(ROOT + "/sitemap.xml") != xml:
         raise RuntimeError("Sitemap changed during scan")
-    previous = json.loads(STATE.read_text()) if STATE.exists() else current
     changed = sorted(validate(u) for u in previous.keys() | current.keys()
                      if previous.get(u) != current.get(u))
-    print(f"Scanned {len(current)} pages. {len(changed)} changes. Baseline: {not STATE.exists()}")
+    print(f"Scanned {len(current)} pages. {len(changed)} changes.")
     if changed:
         payload = json.dumps(dict(host=HOST, key=KEY, urlList=changed)).encode()
         request = Request("https://api.indexnow.org/indexnow", data=payload,
                           headers={"Content-Type": "application/json; charset=utf-8"})
         with urlopen(request, timeout=30) as response:
-            if response.status not in (200, 202):
+            if response.url != request.full_url or response.status not in (200, 202):
                 raise RuntimeError(response.status)
-            print("IndexNow", response.status, changed)
-    STATE.write_text(json.dumps(current, sort_keys=True))
+            outcome = "received" if response.status == 200 else "received, key validation pending"
+            print(f"IndexNow HTTP {response.status} ({outcome}), {len(changed)} URLs", changed)
+        STATE.write_text(json.dumps(current, indent=2, sort_keys=True) + "\n")
+    else:
+        print("No changed URLs. No IndexNow request sent.")
 
 
 if __name__ == "__main__":
