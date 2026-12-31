@@ -52,6 +52,8 @@ jobs:
             echo "::error::docs/*-check.md is stale. Run 'npm run check:voice', 'npm run check:catalog' and 'npm run check:supersession' and commit the result."; exit 1; }
       - name: Evidence monitor offline tests
         run: python3 -B scripts/test_evidence_freshness.py
+      - name: IndexNow offline deployment tests
+        run: python3 -B scripts/test_indexnow.py
       - name: Unit tests
         run: npm test
       - name: Typecheck
