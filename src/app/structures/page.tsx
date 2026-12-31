@@ -42,6 +42,7 @@ export default function StructuralPharmacology() {
         <Link href="/atlas" className={linkStyle}>Biological atlas</Link>
         <a href="/data/receptor-structures.json" className={linkStyle}>Structural data (JSON)</a>
       </div>
+      <Link href="/guides/recombinant-human-growth-hormone#fold" className="mt-5 inline-block text-sm text-plum-500 underline underline-offset-4">X-ray case study · Why only 184 of 191 growth hormone residues appear in a backbone trace</Link>
     </header>
     <section className="mt-10">
       <h2 className="font-serif text-2xl text-plum">Deposited complexes</h2>
