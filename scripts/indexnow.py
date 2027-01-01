@@ -3,9 +3,12 @@ from collections import Counter
 import hashlib
 import json
 import re
+import time
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
+from http.client import HTTPException
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
@@ -14,13 +17,27 @@ HOST = "peptides.info"
 ROOT = "https://" + HOST
 KEY = "9297914921b6e5e750a8add33fe81e56"
 STATE = Path(".indexnow.json")
+RETRY_DELAYS = (2, 5)
 
 
-def get(url):
+def fetch(url):
     with urlopen(Request(url, headers={"User-Agent": "Peptides.info IndexNow monitor"}), timeout=25) as response:
         if response.status != 200 or response.url.rstrip("/") != url.rstrip("/"):
             raise ValueError(f"Unexpected response for {url}")
         return response.read()
+
+
+def get(url):
+    """Read a page, retrying temporary failures. The IndexNow POST is never retried."""
+    for delay in RETRY_DELAYS:
+        try:
+            return fetch(url)
+        except (OSError, HTTPException) as error:
+            if isinstance(error, HTTPError) and error.code != 429 and error.code < 500:
+                raise
+            print(f"Retrying {url} in {delay}s: {error!r}")
+        time.sleep(delay)
+    return fetch(url)
 
 
 class Page(HTMLParser):
