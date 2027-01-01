@@ -1,3 +1,4 @@
+import { NextRead } from "@/components/Reading";
 import { refs } from "@/lib/portrait-sources";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
@@ -16,7 +17,7 @@ function note(...numbers: number[]) {
 }
 
 export default function Portrait() {
-  return <main className={st.article}>
+  return <main data-feature="" className={st.article}>
     <JsonLd nodes={[breadcrumbs([{name:"Guides",path:"/guides"},{name:title,path}]),{
       "@type":"Article", headline:title, description, url:site.url+path, datePublished:"2026-12-31",
       publisher:{"@type":"Organization",name:site.name}, citation:refs.map(citation),
@@ -90,9 +91,8 @@ export default function Portrait() {
       <h2>Check the count</h2>
       <p>For the shortest route through the evidence, compare section 11 of the label with the chain annotation in UniProt. Then search the coordinate file for REMARK 465 and REMARK 470.</p>
       <ol>{refs.map((r,i)=><li id={`source-${i+1}`} key={r.href}><a href={r.href}>{r.label}</a></li>)}</ol>
-      <p><Link href="/museum-of-failed-peptides#growth-hormone">From donor tissue to recombinant growth hormone · Museum exhibit 02</Link></p>
-      <p><Link href="/evolution-of-peptide-hormones#recombinant">How recombinant technology changed hormone production</Link></p>
       <Link href="/sources">Find a paper by identifier</Link> · <Link href="/guides">All guides →</Link>
     </footer>
+    <NextRead from="/guides/recombinant-human-growth-hormone"/>
   </main>;
 }

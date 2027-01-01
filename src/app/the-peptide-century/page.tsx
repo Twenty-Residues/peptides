@@ -1,3 +1,4 @@
+import { NextRead } from "@/components/Reading";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/editorial";
@@ -20,7 +21,7 @@ const chapters = [
 
 export default function Century(){
   const refs = new Map(stops.map(s=>[s.source.href,s.source] as const));
-  return <main className={st.page}>
+  return <main data-feature="" className={st.page}>
     <JsonLd nodes={[breadcrumbs([{name:"Literature",path:"/sources"},{name:title,path}]),{
       "@type":"Article",headline:title,description,url:site.url+path,datePublished:"2026-12-31",
       publisher:{"@type":"Organization",name:site.name},citation:[...refs.values()].map(citation),
@@ -54,8 +55,8 @@ export default function Century(){
       <h2>Back to the first experiment</h2>
       <p>Secretin explained how a message could travel. It took another kind of experiment to find out whether changing a message helps a patient. The gap between those questions is where this history keeps unfolding.</p>
       <p>Dates mark selected reports, regulatory decisions and historical events. The collection follows six essays and includes unsuccessful trials. The literature explorer covers the wider bibliography.</p>
-      <p><Link href="/the-body-keeps-time">Inside the 1968 sleep experiment · The Body Keeps Time →</Link></p>
       <Link href="/sources">Open the literature explorer →</Link>
     </footer>
+    <NextRead from="/the-peptide-century"/>
   </main>;
 }

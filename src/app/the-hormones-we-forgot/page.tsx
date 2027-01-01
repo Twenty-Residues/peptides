@@ -1,3 +1,4 @@
+import { NextRead } from "@/components/Reading";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/editorial";
@@ -13,7 +14,7 @@ export const metadata = pageMetadata(title,description,path);
 
 export default function Archive() {
   const sources = portraits.flatMap(e=>[{label:e.paper,href:e.original},...e.refs]);
-  return <main className={st.archive}>
+  return <main data-feature="" className={st.archive}>
     <JsonLd nodes={[breadcrumbs([{name:"Literature",path:"/sources"},{name:title,path}]),{
       "@type":"Article",headline:title,description,url:site.url+path,datePublished:"2026-12-31",
       publisher:{"@type":"Organization",name:site.name},citation:sources.map(citation),
@@ -55,8 +56,7 @@ export default function Archive() {
         <a href="https://pubmed.ncbi.nlm.nih.gov/?term=%22islet+amyloid+polypeptide%22%5BTitle%5D+AND+1800%3A1990%5Bdp%5D">Islet amyloid polypeptide ↗</a>
       </div>
       <p>These live searches illustrate how wording affects retrieval. The dated sources beside each portrait document the history.</p>
-      <p><Link href="/the-molecules-that-changed-their-minds">The Molecules That Changed Their Minds →</Link></p>
-      <Link href="/evidence-illusion">Continue to The Evidence Illusion →</Link>
     </footer>
+    <NextRead from="/the-hormones-we-forgot"/>
   </main>;
 }

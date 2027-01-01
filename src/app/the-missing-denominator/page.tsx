@@ -1,3 +1,4 @@
+import { NextRead } from "@/components/Reading";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/editorial";
@@ -29,7 +30,7 @@ function Room({group:g}: {group: typeof groups[number]}) {
 }
 
 export default function Denominator() {
-  return <main className={st.page}>
+  return <main data-feature="" className={st.page}>
     <JsonLd nodes={[breadcrumbs([{name:"The Evidence Illusion",path:"/evidence-illusion"},{name:title,path}]),{
       "@type":"Article", headline:title, description, url:site.url+path, datePublished:"2026-12-31",
       publisher:{"@type":"Organization",name:site.name}, citation:[citation(paper)],
@@ -40,7 +41,7 @@ export default function Denominator() {
       <h1>The Missing <em>Denominator</em></h1>
       <p>One trial supports three headlines. Each answers a different question.</p>
     </header>
-    <p>In SELECT, 17,604 adults with cardiovascular disease took part in a randomized trial. Researchers counted the first of three events for each participant – cardiovascular death, nonfatal heart attack or nonfatal stroke.</p>
+    <p>In SELECT, 17,604 adults with cardiovascular disease took part in a randomized trial of <Link href="/peptides/semaglutide">semaglutide</Link> versus placebo. Researchers counted the first of three events for each participant – cardiovascular death, nonfatal heart attack or nonfatal stroke.</p>
     <fieldset className={st.switch}>
       <legend>01 / The Headline Switch</legend>
       <div className={st.options}>
@@ -86,8 +87,7 @@ export default function Denominator() {
     <footer>
       <h2>Which headline stayed with you?</h2>
       <p>If changing the denominator changes how impressed you are, what exactly impressed you in the first place?</p>
-      <Link href="/the-arithmetic-of-a-heart-attack">What can one dark dot contain? The Arithmetic of a Heart Attack →</Link><br/>
-      <Link href="/before-you-know-the-ending#semaglutide">Return to 2017, before SELECT reported its answer →</Link>
     </footer>
+    <NextRead from="/the-missing-denominator"/>
   </main>;
 }

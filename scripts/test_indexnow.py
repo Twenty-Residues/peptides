@@ -9,6 +9,21 @@ import indexnow as app
 
 
 class IndexNowTest(unittest.TestCase):
+    @patch.object(app, "read_url")
+    def test_read_timeout_retry(self, read):
+        read.side_effect = [app.URLError(TimeoutError()), b"ok"]
+        self.assertEqual(app.get(app.ROOT), b"ok")
+        self.assertEqual(read.call_count, 2)
+        read.reset_mock()
+        read.side_effect = TimeoutError()
+        with self.assertRaises(TimeoutError):
+            app.get(app.ROOT)
+        self.assertEqual(read.call_count, 2)
+        read.reset_mock()
+        read.side_effect = app.URLError("invalid response")
+        with self.assertRaises(app.URLError):
+            app.get(app.ROOT)
+        self.assertEqual(read.call_count, 1)
     @patch.object(app.time, "sleep")
     @patch.object(app, "urlopen")
     def test_get_retries_temporary_failures(self, urlopen, sleep):

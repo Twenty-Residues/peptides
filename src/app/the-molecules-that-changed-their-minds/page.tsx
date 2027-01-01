@@ -1,3 +1,4 @@
+import { NextRead } from "@/components/Reading";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/editorial";
@@ -12,7 +13,7 @@ const description = "Trace desmopressin, semaglutide and exenatide across medica
 export const metadata = pageMetadata(title,description,path);
 
 export default function Discovery() {
-  return <main className={st.essay}>
+  return <main data-feature="" className={st.essay}>
     <JsonLd nodes={[breadcrumbs([{name:"Literature",path:"/sources"},{name:title,path}]),{
       "@type":"Article",headline:title,description,url:site.url+path,datePublished:"2026-12-31",
       publisher:{"@type":"Organization",name:site.name},
@@ -42,7 +43,7 @@ export default function Discovery() {
             <span aria-hidden="true"><i style={{width:Number(value)*10+"%"}}/></span>
             <b>{Number(value).toFixed(1)}%</b>
           </div>)}
-        <figcaption>Scale from 0 to 10%. The observed difference was 1.5 percentage points. The hazard ratio was 0.80 (95% confidence interval 0.72 to 0.90). The hazard ratio accounts for time to the event.</figcaption>
+        <figcaption>Scale from 0 to 10%. The observed difference was 1.5 percentage points. The hazard ratio was 0.80 (95% confidence interval 0.72 to 0.90). The hazard ratio accounts for time to the event. <Link href="/peptides/semaglutide">Semaglutide profile →</Link></figcaption>
       </figure>}
       <aside><small>What the evidence supports</small>{r.limit}</aside>
       <div className={st.refs}>
@@ -58,8 +59,8 @@ export default function Discovery() {
       <small>Reading room · December 31, 2026</small>
       <h2>Follow the endpoint.</h2>
       <p>A change in clotting factors, a count of heart attacks and a change in a motor score are different kinds of evidence. When a familiar drug appears in a new specialty, start with the outcome the researchers chose. Then ask who was studied, what the comparison was and how long it lasted.</p>
-      <p><Link href="/the-peptide-century">Explore the complete exhibition · The Peptide Century →</Link></p>
       <Link href="/sources">Explore the literature →</Link>
     </footer>
+    <NextRead from="/the-molecules-that-changed-their-minds"/>
   </main>;
 }

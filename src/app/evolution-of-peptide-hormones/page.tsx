@@ -1,3 +1,4 @@
+import { NextRead } from "@/components/Reading";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/editorial";
@@ -13,7 +14,7 @@ export const metadata = pageMetadata(title,description,path);
 const sources = new Map(eras.flatMap(e=>e.sources.map(s=>[s.href,s] as const)));
 
 export default function Evolution() {
-  return <main className={st.history}>
+  return <main data-feature="" className={st.history}>
     <JsonLd nodes={[breadcrumbs([{name:"Literature",path:"/sources"},{name:title,path}]),{
       "@type":"Article",headline:title,description,url:site.url+path,datePublished:"2026-12-31",
       publisher:{"@type":"Organization",name:site.name},citation:[...sources.values()].map(citation),
@@ -50,8 +51,7 @@ export default function Evolution() {
       <small>Afterword · December 31, 2026</small>
       <h2>What counts as a faithful copy?</h2>
       <p>A matching amino acid sequence answers a question about identity. A working pancreas also changes its output over time. Once scientists could reproduce the molecule, they still had to reckon with the rhythm of the organ.</p>
-      <p><Link href="/the-hormones-we-forgot">Next collection · The Hormones We Forgot →</Link></p>
-      <Link href="/museum-of-failed-peptides#insulin">Visit the museum’s first insulin exhibit →</Link>
     </footer>
+    <NextRead from="/evolution-of-peptide-hormones"/>
   </main>;
 }
