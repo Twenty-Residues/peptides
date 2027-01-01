@@ -43,6 +43,18 @@ class IndexNowTest(unittest.TestCase):
             app.get(app.ROOT)
         urlopen.assert_called_once()
 
+    def test_footer_year_is_ignored(self):
+        def digest(body):
+            with patch.object(app, "get", lambda url: f"<body>{body}</body>".encode()):
+                return app.fingerprint(app.ROOT)["html"]
+
+        footer = "<p>GH</p><span>© <!-- -->{}<!-- --> <!-- -->Twenty Residues</span>"
+        self.assertEqual(digest(footer.format(2027)), digest(footer.format(2028)))
+        self.assertEqual(digest(footer.format(2027)),
+                         app.hashlib.sha256("GH © 2027 Twenty Residues".encode()).hexdigest())
+        self.assertNotEqual(digest("Trial 2027"), digest("Trial 2028"))
+        self.assertNotEqual(digest("© 2027 Publisher"), digest("© 2028 Publisher"))
+
     @patch.object(app, "urlopen")
     def test_structured_only_and_migration(self, post):
         ld = '{"name":"GH","id":1}'
