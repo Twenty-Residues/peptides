@@ -8,7 +8,6 @@ from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from http.client import HTTPException
 from pathlib import Path
-from urllib.error import URLError
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from urllib.parse import urlsplit
@@ -21,18 +20,6 @@ STATE = Path(".indexnow.json")
 RETRY_DELAYS = (2, 5)
 
 
-def get(url):
-    # Retry a stalled production read once. Never replay the notification POST.
-    try:
-        return read_url(url)
-    except (TimeoutError, URLError) as error:
-        if isinstance(error, URLError) and not isinstance(error.reason, TimeoutError):
-            raise
-        print(f"Read timed out for {url}, retrying once")
-        return read_url(url)
-
-
-def read_url(url):
 def fetch(url):
     with urlopen(Request(url, headers={"User-Agent": "Peptides.info IndexNow monitor"}), timeout=25) as response:
         if response.status != 200 or response.url.rstrip("/") != url.rstrip("/"):
