@@ -18,6 +18,9 @@ ROOT = "https://" + HOST
 KEY = "9297914921b6e5e750a8add33fe81e56"
 STATE = Path(".indexnow.json")
 RETRY_DELAYS = (2, 5)
+# The footer year changes on every page each January. Hash it as a fixed year,
+# 2027 because existing snapshots were recorded with it.
+FOOTER_YEAR = re.compile(r"© \d{4} (?=Twenty Residues\b)")
 
 
 def fetch(url):
@@ -82,6 +85,7 @@ def fingerprint(url):
     page.feed(get(url).decode())
     page.close()
     content = " ".join(" ".join(page.parts).split())
+    content = FOOTER_YEAR.sub("© 2027 ", content)
     if not content:
         raise ValueError(url)
     if page.ld is not None:
