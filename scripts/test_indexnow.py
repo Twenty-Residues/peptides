@@ -2,7 +2,8 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
+from urllib.error import HTTPError, URLError
 
 import indexnow as app
 
@@ -23,6 +24,39 @@ class IndexNowTest(unittest.TestCase):
         with self.assertRaises(app.URLError):
             app.get(app.ROOT)
         self.assertEqual(read.call_count, 1)
+    @patch.object(app.time, "sleep")
+    @patch.object(app, "urlopen")
+    def test_get_retries_temporary_failures(self, urlopen, sleep):
+        page = MagicMock()
+        page.__enter__.return_value.status = 200
+        page.__enter__.return_value.url = app.ROOT
+        page.__enter__.return_value.read.return_value = b"ok"
+
+        def http_error(code):
+            return HTTPError(app.ROOT, code, "error", {}, None)
+
+        urlopen.side_effect = [URLError(TimeoutError("timed out")), http_error(503), page]
+        self.assertEqual(app.get(app.ROOT), b"ok")
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], list(app.RETRY_DELAYS))
+
+        urlopen.reset_mock()
+        urlopen.side_effect = TimeoutError()
+        with self.assertRaises(TimeoutError):
+            app.get(app.ROOT)
+        self.assertEqual(urlopen.call_count, len(app.RETRY_DELAYS) + 1)
+
+        urlopen.reset_mock()
+        urlopen.side_effect = http_error(404)
+        with self.assertRaises(HTTPError):
+            app.get(app.ROOT)
+        urlopen.assert_called_once()
+
+        urlopen.reset_mock()
+        urlopen.side_effect = [page]
+        page.__enter__.return_value.url = app.ROOT + "/moved"
+        with self.assertRaises(ValueError):
+            app.get(app.ROOT)
+        urlopen.assert_called_once()
 
     @patch.object(app, "urlopen")
     def test_structured_only_and_migration(self, post):
