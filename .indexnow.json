@@ -1,6 +1,6 @@
 {
   "https://peptides.info": {
-    "html": "e14ad0641825103b328a177e9f2668e182157bdba58f7a05b720692e43833a65",
+    "html": "8cc55655cc95c5e123480a9bc0e9751cf8f2dbdebb34d2883d9068e08d233540",
     "jsonld": "9b7e471122508664fbfc1742dcde1b0a78722647e6807ce1f2b9958def631167"
   },
   "https://peptides.info/about": {
@@ -20,7 +20,7 @@
     "jsonld": "9cd7dbd4d55165530ef2741aad5b446c4fee33222ee3ce8442f0b378c56d0567"
   },
   "https://peptides.info/before-you-know-the-ending": {
-    "html": "21acb19e054732fb723483c9ef7997a23fc0d48d5ee926b3037299b8903bb720",
+    "html": "27f895f84110df58b5eaa727d77165ed2646690f49eaba841ca09808e33c16be",
     "jsonld": "ce9afb0a2f25cec0d548d327ebb7a993fbfd12d8e0b8df046bb686ef2a8752c1"
   },
   "https://peptides.info/bpc-157/dosage": {
@@ -176,11 +176,11 @@
     "jsonld": "9a29ab7935ff0843558a0c377a341c51166694be130946e881dc3edabefef272"
   },
   "https://peptides.info/evidence-illusion": {
-    "html": "ca6a2295e349bcdcde0922bd47d66124f5f0642a24e6c50a8f9e273cdc10dbf0",
+    "html": "eb9069a8b44d9bdadb1ef5ca7b1c798677d85ae3ae5c551b0414e5571a2b27ae",
     "jsonld": "823d95a6aa8d8cb914b6d2367b81756cdefeed1ed95932c2c252dd15f2c9d3f9"
   },
   "https://peptides.info/evolution-of-peptide-hormones": {
-    "html": "66260d300feae1895200978026a9c1c2ac047e31ac0b727bafa6b97932f95de7",
+    "html": "e2f531ef21a5b4a75e12a0090b13eea45795836d1eac7606bf55443585ba00a3",
     "jsonld": "79c6130494af56f7d84f68af0ee6ebb311d7eccb9390e0a0eb4f494382792b4b"
   },
   "https://peptides.info/ghk-cu/dosage": {
@@ -700,7 +700,7 @@
     "jsonld": "778228cc6cd72e3e913c9f280f7807cbc2f458e474ad5c8d26f2fb840259d3a7"
   },
   "https://peptides.info/guides/recombinant-human-growth-hormone": {
-    "html": "95f870c3d5e3e4bfde1979d876b2989431bf5a16c5e9ea79dfe47e5adb944ba7",
+    "html": "eab2d6f84ec1b2c33d6401ac1fdde625946c3816fb77fc8789f36c5a137d672a",
     "jsonld": "3f35c904fcbdbdb418f75500a7c1555fcfdbdb67f03888aa83a40c13226e16a5"
   },
   "https://peptides.info/hexarelin/dosage": {
@@ -788,7 +788,7 @@
     "jsonld": "2c4d7f54532643962f119f8ae620ac040a354fc5edb5d439b62619d38cd6d452"
   },
   "https://peptides.info/museum-of-failed-peptides": {
-    "html": "29ed0ff5f756984e6c76c4202a120baa3688eb3fdbc57756b509eb58689861ea",
+    "html": "2d96ef5c0c801826be337b05ea793b0fd319759765e69800538f4f727be14bab",
     "jsonld": "11f9c97c6621c4a3a525c1945c86763b8982709f7beecf2e651bf3ed0ae96474"
   },
   "https://peptides.info/news": {
@@ -1132,27 +1132,27 @@
     "jsonld": "4dda6e5a335d2af452a79def8caa2877452aaaef30c4e5a0ddcf425c3ef09c18"
   },
   "https://peptides.info/the-arithmetic-of-a-heart-attack": {
-    "html": "732d3e682e624197efcb3181011fe687503b7114926129470d910d8743145882",
+    "html": "cf72f5d2c441daac4e1d08e85b8a0db81a3888e40525c6add5017e7088a16e2b",
     "jsonld": "0d12dd26d331733e8846d1f747e7a2a1bcb46ac8c84782bd954a9678c8882c8d"
   },
   "https://peptides.info/the-body-keeps-time": {
-    "html": "667b43a579f68217f0d0359ccfa1e37e77b67dae97051cd73909d1064f471dd6",
+    "html": "414de104bba1a4095c41d3f39806fe30b21a9d76566ef46faeb8a8f12eb3a797",
     "jsonld": "2a7f6eee74d7c2133c95824ab62b17acf22fed1f49c3239401267dac93dc471a"
   },
   "https://peptides.info/the-hormones-we-forgot": {
-    "html": "208de80709c4d058c11339386ff8ead49dc992a71da50f8be2180bc9dccb7061",
+    "html": "43b6cf2d615632d48417b0c6a93531f57b7d7a99f6ffd30e99ce572b0781da27",
     "jsonld": "d712711434bf1c60147c56468c859ef7ff7e6c2a10424a7a30dea79414c42a08"
   },
   "https://peptides.info/the-missing-denominator": {
-    "html": "4ea667f4a72b9dfb42822228a2d6612155ad74f660f050f7d2f2b9e37e77f6a5",
+    "html": "f72254e86bd46d601249c0ad99ed38a8833e18b0bf9656a6cbcb77d7b8d9e5d1",
     "jsonld": "4f2d75337e98fb5a21795d60c9b82d54ad260f56e5f2c033fd1e1009568ebc8e"
   },
   "https://peptides.info/the-molecules-that-changed-their-minds": {
-    "html": "7abb221b49cb7dc6ff7a3f9a75ef19580aa2dc40434ace5efc3fe5898bfec3f9",
+    "html": "1e14481c09d5be9bc64b69b8bfe7def7980646a1a4c48f3bced931d97f283c80",
     "jsonld": "93f33ef739c8fcc7aeb297842d2cbd1eb121b970a88b4054d0bf0d371642aac3"
   },
   "https://peptides.info/the-peptide-century": {
-    "html": "75cad8341ecd9aee0161bef9df70d73b44ec23430c5c577d4221f81725d65bef",
+    "html": "f2e59d7ee1fe396907581a7904589f5f0586edd2dafef02a64d2da0bb3f77ea9",
     "jsonld": "75c66b69bd2778dc0aeae9f13a482d977da006bfdffc32536fd773b896a52347"
   },
   "https://peptides.info/thymosin-alpha-1/dosage": {
