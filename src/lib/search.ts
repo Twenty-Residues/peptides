@@ -112,6 +112,12 @@ export function buildSearchIndex(): SearchEntry[] {
       "publications sources papers literature references citations pubmed pmid doi trial registry",
     ],
     [
+      "Peptide software registry",
+      "Browse sequence-analysis tools, research software and databases with license notes.",
+      "/software",
+      "software tools registry github open source bioinformatics sequence analysis databases proteomics",
+    ],
+    [
       "Catalog",
       "Every claim, graded by how well it's proven.",
       "/peptides",
