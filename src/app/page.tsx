@@ -51,6 +51,11 @@ const tools = [
     description: "Cross-reference catalog entries with fixed PubChem records.",
   },
   {
+    href: "/sequences",
+    title: "Sequence reference",
+    description: "Review published sequence representations and their structural caveats.",
+  },
+  {
     href: "/research-network",
     title: "Research evidence network",
     description: "Trace published claims to the fixed records cited beside them.",
