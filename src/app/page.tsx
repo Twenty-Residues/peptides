@@ -50,6 +50,11 @@ const tools = [
     title: "Molecular identifiers",
     description: "Cross-reference catalog entries with fixed PubChem records.",
   },
+  {
+    href: "/research-network",
+    title: "Research evidence network",
+    description: "Trace published claims to the fixed records cited beside them.",
+  },
 ];
 
 export default function Home() {
