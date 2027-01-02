@@ -99,6 +99,11 @@ test("the first result is the page a reader means", () => {
   for (const [want, queries] of Object.entries(cases)) for (const q of queries) assert.equal(top(q), want, q);
 });
 
+test("molecular identifier crosswalk is discoverable by name and purpose", () => {
+  assert.ok(hits("molecular identifiers").includes("/identifiers"));
+  assert.ok(hits("PubChem compound crosswalk").includes("/identifiers"));
+});
+
 test("a page named by the query is always listed", () => {
   for (const t of published.glossary) assert.ok(hits(t.term).includes(`/glossary/${t.slug}`), t.term);
 });
