@@ -23,7 +23,6 @@ export default function IdentifiersPage() {
         url: site.url + "/identifiers",
         dateModified: identifiersReviewedOn,
         creator: { "@type": "Organization", name: site.org, url: site.url },
-        license: "https://creativecommons.org/licenses/by/4.0/",
         variableMeasured: ["PubChem CID", "CAS Registry Number", "amino-acid sequence", "chemical entity scope"],
         distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: site.url + "/data/identifiers.json" },
       }) }} />
