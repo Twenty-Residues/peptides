@@ -45,6 +45,11 @@ const tools = [
     title: "Software & databases",
     description: "Explore computational tools and peptide research resources.",
   },
+  {
+    href: "/identifiers",
+    title: "Molecular identifiers",
+    description: "Cross-reference catalog entries with fixed PubChem records.",
+  },
 ];
 
 export default function Home() {
