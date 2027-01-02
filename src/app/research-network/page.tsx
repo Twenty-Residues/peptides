@@ -13,7 +13,7 @@ export default function ResearchNetworkPage() {
   const network = evidenceNetwork();
   const sources = network.nodes.filter(node => node.type === "source");
   const peptides = network.nodes.filter(node => node.type === "peptide");
-  const claims = network.nodes.filter(node => node.type === "claim");
+  const claims = network.nodes.filter(node => node.type === "claim" || node.type === "statement");
   const byKind = [...new Set(sources.map(source => source.sourceKind))].sort();
 
   return (
