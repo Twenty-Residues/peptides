@@ -12,7 +12,7 @@ const html = renderToStaticMarkup(createElement(Home));
 test("homepage exposes the three research tools and all topic filters", () => {
   assert.equal(html.match(/<h1\b/g)?.length, 1);
   const tools = html.match(/<nav aria-label="Research tools".*?<\/nav>/s)?.[0] ?? "";
-  for (const path of ["/atlas", "/receptors", "/structures"]) {
+  for (const path of ["/atlas", "/receptors", "/structures", "/software"]) {
     assert.ok(tools.includes(`href="${path}"`), path);
   }
   for (const { slug } of categories) {
