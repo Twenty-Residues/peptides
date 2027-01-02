@@ -15,6 +15,7 @@ export type SourceKind =
 export type EvidenceNode =
   | { id: string; type: "peptide"; label: string; slug: string }
   | { id: string; type: "claim"; label: string; peptide: string; claimId: string; tier: number; kind: "efficacy" | "regulatory" }
+  | { id: string; type: "statement"; label: string; peptide: string; statementId: string; statementKind: "safety" }
   | { id: string; type: "source"; label: string; url: string; sourceKind: SourceKind; recordId: string | null };
 
 export type EvidenceEdge = {
@@ -100,7 +101,7 @@ export function evidenceNetwork() {
     for (const [index, item] of (peptide.safety ?? []).entries()) {
       if (item.source) {
         const safetyId = `safety:${peptide.slug}:${index + 1}`;
-        nodes.push({ id: safetyId, type: "claim", label: item.text, peptide: peptide.slug, claimId: safetyId, tier: 0, kind: "regulatory" });
+        nodes.push({ id: safetyId, type: "statement", label: item.text, peptide: peptide.slug, statementId: safetyId, statementKind: "safety" });
         edges.push({ from: peptideId, to: safetyId, relation: "has-claim" });
         addSource(safetyId, item.source, "has-safety-record");
       }
