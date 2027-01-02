@@ -40,6 +40,11 @@ const tools = [
     title: "Structural pharmacology",
     description: "Find experimental structures and their PDB records.",
   },
+  {
+    href: "/software",
+    title: "Software & databases",
+    description: "Explore computational tools and peptide research resources.",
+  },
 ];
 
 export default function Home() {
