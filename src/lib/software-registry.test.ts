@@ -13,12 +13,13 @@ test("software registry entries have unique identifiers and upstream repositorie
 });
 
 test("uncertain and data-only license cases are visibly cautious", () => {
-  for (const id of ["macrel", "peptide-shaker", "satpdb"]) {
+  for (const id of ["peptide-shaker", "satpdb", "peplife2"]) {
     const record = softwareRecords.find(item => item.id === id);
     assert.ok(record);
     assert.equal(softwareLicenseCaution(record), true);
   }
   assert.equal(softwareLicenseCaution(softwareRecords.find(item => item.id === "peptides-py")!), false);
+  assert.equal(softwareLicenseCaution(softwareRecords.find(item => item.id === "macrel")!), false);
 });
 
 test("registry distinguishes software from reference-database entries", () => {
