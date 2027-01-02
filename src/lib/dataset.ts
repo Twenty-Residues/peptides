@@ -241,6 +241,7 @@ const CORE_FILES: DataFile[] = [
   { path: "receptor-structures.json", what: "Selected experimental receptor–ligand complexes: PDB versions, EMDB maps, global resolution, sources and limitations." },
   { path: "receptors.json", what: "Human receptor identities and ligand observations with evidence types, fixed sources, limits and claim permalinks." },
   { path: "evidence-network.json", what: "Peptide, registered-claim and source-record nodes with explicit citation relationships; edges record provenance, not proof." },
+  { path: "sequences.json", what: "Published monograph sequence representations, editorial caveats, source links and explicit missing-field status." },
   { path: "biological-atlas.json", what: "Biological families, relationship types, mechanism passages and linked claim records." },
   {
     path: "claim-revisions.json",

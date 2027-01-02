@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/news`, lastModified: latest(news.map(n => n.updated ?? n.published)), changeFrequency: "daily", priority: 0.9 },
     { url: `${base}/sources` },
     { url: `${base}/identifiers`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/sequences`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/research-network`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${base}/the-body-keeps-time`, lastModified: new Date("2026-12-31") },
     { url: `${base}/the-arithmetic-of-a-heart-attack`, lastModified: new Date("2026-12-31") },
