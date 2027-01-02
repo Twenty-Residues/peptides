@@ -118,7 +118,7 @@ export function evidenceNetwork() {
     edges,
     counts: {
       peptides: nodes.filter(node => node.type === "peptide").length,
-      claims: nodes.filter(node => node.type === "claim").length,
+      claims: nodes.filter(node => node.type === "claim" || node.type === "statement").length,
       sources: nodes.filter(node => node.type === "source").length,
       citationEdges: edges.filter(edge => edge.relation !== "has-claim").length,
     },
