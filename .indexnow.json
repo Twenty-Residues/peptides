@@ -1,1170 +1,1174 @@
 {
   "https://peptides.info": {
-    "html": "02706930d5d6e1870927071b92be13fbc226bdd07e4f4b5da59fe4ee5539f94e",
+    "html": "db9eab3a1818f266d6206760697f76297a30370c2a57adce79ee429eab74131b",
     "jsonld": "9b7e471122508664fbfc1742dcde1b0a78722647e6807ce1f2b9958def631167"
   },
   "https://peptides.info/about": {
-    "html": "79122849a873cc2b83d113819471be6da899cb7a554582d9a8ca07063c009773",
+    "html": "34ea05335c21f31647f6eb4f9bf9fc7bff05c7ede4d8aaf5d7b35030685034cb",
     "jsonld": "9b7e471122508664fbfc1742dcde1b0a78722647e6807ce1f2b9958def631167"
   },
   "https://peptides.info/afamelanotide/dosage": {
-    "html": "6cc65d488bf316c7284a3e4b226581783d5ebe60d21a2d986946252999b6cf8d",
+    "html": "9da3b0bcfdda88c31271a3c5a9d29c37334685b7deec2399318054ab72a5727d",
     "jsonld": "fc2ed980233a8ee625759f6b9ab37e4f95793ff91322205c196535d2eb27d85e"
   },
   "https://peptides.info/aod-9604/dosage": {
-    "html": "28fe3e186ab64ad639b6c48d9b2ab8c35d11e6056538b1455237b81b576020ea",
+    "html": "8f7cf5a4ce83e4a86efda1de98a11bae96dad23d8525d996d04a882e743afcc2",
     "jsonld": "2c56e4156fba9de0299c8498fcccd36b7665c8a5f648e02c121e0d47adb11a0a"
   },
   "https://peptides.info/atlas": {
-    "html": "d26b426b2c0ca0b2b85814f6f1efa9d159f7a2cbdae8589d13408cd856bd3188",
+    "html": "669f4b5bab0ca0e8f597beeca04c000c4f7f1357137138a9043edd25d585e0d7",
     "jsonld": "9cd7dbd4d55165530ef2741aad5b446c4fee33222ee3ce8442f0b378c56d0567"
   },
   "https://peptides.info/before-you-know-the-ending": {
-    "html": "27f895f84110df58b5eaa727d77165ed2646690f49eaba841ca09808e33c16be",
+    "html": "526d07f0db8a1d53b93b34f0c1aaad2fe2266d5d80a512006bb900e9d96bdf07",
     "jsonld": "ce9afb0a2f25cec0d548d327ebb7a993fbfd12d8e0b8df046bb686ef2a8752c1"
   },
   "https://peptides.info/bpc-157/dosage": {
-    "html": "14842a6e7ff45e4c0b81e9fa3a32278d756a83cdf32fa9cd62945a6c2e04c794",
+    "html": "b688ba39c9f81908881a878707764311896d772f70be60abf45856638cc577e6",
     "jsonld": "53908eff8e4e3869bd79e499219e4d47806cd19b8224cb141aee8d444eb4ac0f"
   },
   "https://peptides.info/bremelanotide/dosage": {
-    "html": "645065574445641a9787a514dff7ddd05d8665b7b0ab17c047b6ff3736d06562",
+    "html": "a883cf2c2fbba4a64626181543060cb93d3eac02d80067ae4116d5b9fac2ff3a",
     "jsonld": "8de3a764a65124b24e26cb6a0233bdec8f45be70c3d77ce2197b349cee8c12c1"
   },
   "https://peptides.info/cagrilintide/dosage": {
-    "html": "83cab602a3fed6d1d6e8c8531b3cb0af9cdc2d235eff499ead6409e94cdea11b",
+    "html": "f8e7a803263362db942c273df0c289cc8b97e36b93b5e067bf84abe4ce9e571d",
     "jsonld": "73be3ddf66fba49f14de29f3b37fc503a2e3084743b5515f20cba21f3ad62294"
   },
   "https://peptides.info/cjc-1295/dosage": {
-    "html": "05dfb51a1f46aaf9b02cd5c22623ae1a796082377cedeedb25c574a1158621af",
+    "html": "fd1db01162dc122543b183d9d4e64deb1bbe322eaa1cfc5cdb7a8c113e7835e3",
     "jsonld": "5b749e16af3535f80510af0eacdbb3a78893029d7b151b5d646423c063624b35"
   },
   "https://peptides.info/compare": {
-    "html": "d98086b00eef1afd241df21e0efdf76cc6fec51a251960aae542ce8cf329d694",
+    "html": "8b879637272e5e69516119117fffd9b83150bc985433c54085a1816a30a9fd81",
     "jsonld": "de5b98ad403fe12fb762515bf3b9ae2c0113c6337612a7e21520a3b3fcc197d7"
   },
   "https://peptides.info/compare/bpc-157-vs-collagen": {
-    "html": "0be9e8ec219721a412f65d5df81fbbe113540dbf0dd7fd0ac5f304eb10f244a5",
+    "html": "c0214178f43743d59852ae2299e15a153fd20370c9c71a5bcd646df0220fd796",
     "jsonld": "851dd2e088cce53a4130594256c7ea841d0f7f6d08435868db15fd1bbd564ba2"
   },
   "https://peptides.info/compare/bpc-157-vs-tb-500": {
-    "html": "d7fbc815eacd2327d4b9e43e9b5e91333aff2194010aa20db5254813212c1582",
+    "html": "141e60a7f54576603c055ba3d7b1fbb7c5c7912c85e5fffb97d13bb6f732ed64",
     "jsonld": "6ed3a5c3a36fe5a865a475752a780aa95cef6a4cc3bfebda662d36562ff08867"
   },
   "https://peptides.info/compare/bremelanotide-vs-melanotan-ii": {
-    "html": "cb827c1783d433bff71143234b09663f74a98e3875136de25f1e8328bf536241",
+    "html": "d8a66c42faa01348158cafa3cb7343fcfd978c69924e8c67e40945d3d3bcf35a",
     "jsonld": "cfdfb66787aafb48debd7cf036f1b568950fcb783e4d72c010a3dc716eb5c041"
   },
   "https://peptides.info/compare/cjc-1295-vs-ipamorelin": {
-    "html": "84bacaaa2895f21de05c50fe77090dd76264dd59de4fb25ca8a9da72090fba6c",
+    "html": "03d0d898cae14411804f8b7018f785c58f3d194788397a28d504f763d2d5cfc6",
     "jsonld": "67bcf8080c77206ef5febaa752a0dfcbf98aa45392df0def9a578832d6f6ad30"
   },
   "https://peptides.info/compare/ghk-cu-vs-tretinoin": {
-    "html": "931208e71b0384a35477a5d98310e490b770cdd44dc7a62c992eeb991276042e",
+    "html": "415a9b41d4d85df4149a3106d69be87dd3ae16febc69f1d85b0f1cf7d145ecc0",
     "jsonld": "2b814b1b953abf5ca995914a0332563999ed53901f072cd28690b6e85007db92"
   },
   "https://peptides.info/compare/ghrp-2-vs-ghrp-6": {
-    "html": "92e04e713bd710e4d1cf3574f04baf25d43c6d7c8edc7edcc298558d22d8fbeb",
+    "html": "c6c30cbc776faa83fd0ada50ffb76dc00aece141cd4767fad4f89d42b0bb615d",
     "jsonld": "7c355a6d21f389925f36d2f7c5c73c34f9917f746ecc25213cd46c36e419fb82"
   },
   "https://peptides.info/compare/hexarelin-vs-ghrp-2": {
-    "html": "d15bb9288645bb49ac182f558f5cfda79cba1580925df4ab46c55aa7a6a7b425",
+    "html": "80e2637068878400b88ab3ded70dfc11c4d74cf68c2dacf5ff4a6062e788df33",
     "jsonld": "47bbc08520a57d20de5b3deabd89823167259a831d6fdb39cb59e745949d91ba"
   },
   "https://peptides.info/compare/hexarelin-vs-ghrp-6": {
-    "html": "6cc41e50c6bc6ad7e3bc8e1150ceb32f2fd1a96c8a424eaab589f79dbef6500d",
+    "html": "9641f02d90d803a7b1e4dd528c0d224c296d3bf85001dc36c313b7a02fbbf9d2",
     "jsonld": "af16cdf302daad462315878e074bf9c6c3e438d37a2d259011eba11a47dd4af4"
   },
   "https://peptides.info/compare/hexarelin-vs-ipamorelin": {
-    "html": "c81c4c2464d0cfab404089adec18bb886aedb6f8f0106c33f9a598ed6dfbcd94",
+    "html": "63d38262802484e8c8bea6d3e5638f9d7c72ec1a335e6677a156e0f57478c199",
     "jsonld": "3bece958ad0728fa53a7e77c4a154cb5325334c16cfa469ab2936e063acbf00d"
   },
   "https://peptides.info/compare/ipamorelin-vs-ghrp-2": {
-    "html": "1b56765564d38f41e6ec437ac4fdd8bc9eae63cbccd546057d111504a9ef3a92",
+    "html": "6fc07d00633e4794ef1c5e5f93c682ef5cb0d46f82a219de2f7b3d42152bd24b",
     "jsonld": "52453ed20133cb0468247b9a29036143dc0e4dd01565eac4d7e82f9ce913d10e"
   },
   "https://peptides.info/compare/ipamorelin-vs-ghrp-6": {
-    "html": "63dddc4660b4cceee27fa8797d94f09f424aed54245ba3ea58daaab1683ebe4a",
+    "html": "59ce9521a861626788d7f1e6e664748831d03e546ae8e085fe079eecd89e38cc",
     "jsonld": "33fd42e1290113975ee0ccf984b4692455a443ed44e4aa8b1a1acb2f6affbf8c"
   },
   "https://peptides.info/compare/kpv-vs-ll-37": {
-    "html": "ba30cd5806d18f362b1dae191e277e2d9e7b712e547af1f22ccacc0ecc62a49c",
+    "html": "7a8e4dbdc77a90e737e0e5fe334f50c9293146eb8beb31890320f05fe3d249d1",
     "jsonld": "2dc9781fe6b94427db24c4aedb63f70f1e320e66cfee5e0da972a8e4f74779f0"
   },
   "https://peptides.info/compare/liraglutide-vs-cagrilintide": {
-    "html": "74a9419ae268e696434c6747f011dbe6ad9923bd364d874c5d18d0c739bbdd85",
+    "html": "4973f39a6f4e4bbbe9c228dd7db25f4d926aab3b475beb09e80cf517d5c167d1",
     "jsonld": "f01a22c872e1df6973f4394cea53296735173571e7b8c3df68759fa1bf7e19d9"
   },
   "https://peptides.info/compare/melanotan-ii-vs-afamelanotide": {
-    "html": "66060071d99959402b9447a4bdd14f5ebcfb237edcb2d4b82a4b66f52701d661",
+    "html": "2398db5686418e04abdbb08b6d15cea227dbb09e23f63842bcec97435f8e8288",
     "jsonld": "903f27fb2268e881618f398b08415e091af1a17817281e9b2a519fff4e75e183"
   },
   "https://peptides.info/compare/mots-c-vs-epithalon": {
-    "html": "2dfed3392426382b2a4087c81f925a84d2f28601006c9436b0e9e81d501bb199",
+    "html": "f2ac4391e6416949bec3d7694fb926c47470215f47067adf64cc627a77ec4b81",
     "jsonld": "4d1101a0c0252ec734bb24140c0e903e2d465436815f561cfd53448b454bd391"
   },
   "https://peptides.info/compare/selank-vs-semax": {
-    "html": "99c749c3b269906129c34280b7440d7c9fb61dc218065c2ee38f06e258b3f8cc",
+    "html": "8a50aa5306501f95fbeb2ae432c61f9255e86f59272b5ad20b8761dc88bff93a",
     "jsonld": "ff47692970256d89f6637bb31f9831e1045a08c69c138796259f60a637447611"
   },
   "https://peptides.info/compare/semaglutide-vs-bariatric-surgery": {
-    "html": "6952fcd6705b3e7d6d77075a3b369b79a65ebbc99abb2e6e200151b7e0d180c8",
+    "html": "e4befc91434c4c87583088590a6585de99c31ef50e2495195c35dcb57b9a80ba",
     "jsonld": "655b256633e8e3b0dd35d1111fdc0edfa5daf3fd5cd763726f92e4ccb646da5b"
   },
   "https://peptides.info/compare/semaglutide-vs-cagrilintide": {
-    "html": "ce3687b283eacc1fe62371bddc555a6b1c0085029d929e780cabbff837c83f33",
+    "html": "d526f77ba2699e699be3ca21bef1d8bd638b3267c7852ed83a099fd68c05f956",
     "jsonld": "45957882aaf7c77c4800df27c6350386bfd150cc030cb83c28b27223e5c0e443"
   },
   "https://peptides.info/compare/semaglutide-vs-liraglutide": {
-    "html": "e7ec2af08b85849359adf4af850890a6fd6b4757472a54fa5c2b508e4937f5d9",
+    "html": "c497852a834a7ddae5732b497b6c62ab360fb73e03181ab30cff1476112c1b28",
     "jsonld": "4f73928e9e4b68756cf8962a3ebb307bdb40cc9aace05849524b8c1af1e22151"
   },
   "https://peptides.info/compare/semaglutide-vs-retatrutide": {
-    "html": "004d09e5d6f75bf1ad0ce069f98041a167ec2cbdb05c440bf3e7759558a63cd8",
+    "html": "94ed9d9cdaecc1f3679e84248ca3e83446f6b7d092ec201a1a9c906eadb5de91",
     "jsonld": "3615b925f550b5b10ea3539d6441e8b4d75eff043a57fecd9198d1678ac1fa1e"
   },
   "https://peptides.info/compare/semaglutide-vs-tirzepatide": {
-    "html": "199f2a4935e8e084fd34892f22dbcdcbcd8a1e018ebb6cf12d5f792d0a96c9da",
+    "html": "a29e0b939c56a0a98a67afdba7e65a25d0ec710edd588b529aeff584797ae70d",
     "jsonld": "0f40a134eece762f24dc07558e6517cc69e80503ba48ba29bc087b3dd52e3c19"
   },
   "https://peptides.info/compare/semax-vs-dihexa": {
-    "html": "74df06407aea3f3554946becb158c509dad4f66d5796570df76653fe76975913",
+    "html": "3f95b97fa18ba35b852b4e5d894c7bde63019afd4a9f5758bbb0392407ca4005",
     "jsonld": "9645425804e9e2734e1113d4d038f49950a5dbb04f6514b6d5558fd3c30c58d8"
   },
   "https://peptides.info/compare/sermorelin-vs-ghrp-2": {
-    "html": "5a661db3dbe77ca1af8e57ea11491902231f2ce03ef92554b805b04e2fffd6df",
+    "html": "23f437375e5e2a707a20726409556cdd9292e1f063e84f1108998928ddd00279",
     "jsonld": "e86a7a17f0b6a62237b490a1a464b8db53ed8179ca309e8a20c8b399b6a9c789"
   },
   "https://peptides.info/compare/sermorelin-vs-tesamorelin": {
-    "html": "82c9c55a13f03286bac289908347650f809f04ee84724bc548c34b6f4abac8be",
+    "html": "d3086b137298180dc75412fd6892f819240508bc89b43b1e3bced7384e720b6f",
     "jsonld": "96ea80efb8d99a97b44dc690922c8016042a1aa88e689b0750d0a1e91f3a13d4"
   },
   "https://peptides.info/compare/ss-31-vs-mots-c": {
-    "html": "54a798322c545e804eab0ca493ddce01943b88b2ae742a081b8526c5b8d2b74d",
+    "html": "4d2139e2f7ae9322a61a6b2c3b25f2cdc345e6361b94fab20d21cf413ed7bf66",
     "jsonld": "7d02de4756abdaf3db22e20cf9370e1fa2f08f619c9940f91584f4b5fecaccb4"
   },
   "https://peptides.info/compare/tesamorelin-vs-cjc-1295": {
-    "html": "62783cf428f2fe791921142e081faf9f6e7a28bc1b26110f6c380cc9fb44d1a0",
+    "html": "bcf0a1f36252a038778ab21a71fcf86418a4702b3865b56a639a7c0d52f116c1",
     "jsonld": "f817d860f4868f548b7145802560c2f2ccace67debfc5748baad14385ed6e7e6"
   },
   "https://peptides.info/compare/tirzepatide-vs-cagrilintide": {
-    "html": "a040257f44724e06e5cda062d62434cefb51a440e7dfb6e5766b0a7e8e59e4d9",
+    "html": "e2dce07638d4bc8b04810868ec64e28d09a3157559daa93a85ceaa9827924264",
     "jsonld": "8905f5e4ceb4c96712b27b5ad513f8fabd2abf317f2f484b3f3f2f028f87aded"
   },
   "https://peptides.info/compare/tirzepatide-vs-liraglutide": {
-    "html": "8a755b50bcdce561f3d558c00c8f2362108d2491d1116132362bc388e79a85b7",
+    "html": "8930c7a670b25f1ea81ceff0389bb7248ecbde8ca0ec7e6a8db47dc8c2c1eb8f",
     "jsonld": "2a03c23da2b366d42935583bda6497b184ae90b536690fab0cd68adf7ec27fc3"
   },
   "https://peptides.info/compare/tirzepatide-vs-retatrutide": {
-    "html": "8df4c8de63c02d7795493ff73a22178a9aef4977ffa792bf43f67c09312eeb65",
+    "html": "56af1b46821e9e779a121984e2ae75cd1d248a7efc8380a18abe391b1c7eed14",
     "jsonld": "f4983568bda199fcdd6507223dcbe36c3ac2afbcec6244d2abf92f4073ba4f22"
   },
   "https://peptides.info/data": {
-    "html": "1bf6088e3557fb7a241d43521f8f7f454cee5f846c5eef5b83dca5a744eba1fb",
+    "html": "f0348233401db3dc8a2f63a25a6c30ddeb6b59ea47a37d5144a945dfa8822809",
     "jsonld": "c4b65e60a83ab3100bb24677b4ffd2b4135d37734808bc6a03fbc0629a55a9e1"
   },
   "https://peptides.info/dihexa/dosage": {
-    "html": "7f12697f85e623daff67363b3e9383bb17abad4f97f0b3244e8e6253e945234a",
+    "html": "1e09a79cf4e1ff207c3c34aff7769828b52aa195c9d861ce8aa8f9c6f2f97d4e",
     "jsonld": "381678003c6d3f46b8d82588622940c4117733653ec6c9075f65451ec73b9600"
   },
   "https://peptides.info/dsip/dosage": {
-    "html": "fa98ee1b303cd8aceeb03ee464d483bd1c7c1af3e44011c58ff5a6da22b43eda",
+    "html": "13467a3c3e522c30a2f7462e0ea0d4e740ef0f8fc765535f4ec2187e3f421abb",
     "jsonld": "1b26c1e80808110782ca04c3781b657d8be0d6b393ddbec7087050670d0d9af5"
   },
   "https://peptides.info/epithalon/dosage": {
-    "html": "19567a55ac702f9ea3540123bef949dcb993424a8ed22ee0d33b24742fb78de3",
+    "html": "a93dcfd6d9f022f57b98138185254bb2ca6fba59dcf76dccc69e4e16cece11ed",
     "jsonld": "9a29ab7935ff0843558a0c377a341c51166694be130946e881dc3edabefef272"
   },
   "https://peptides.info/evidence-illusion": {
-    "html": "eb9069a8b44d9bdadb1ef5ca7b1c798677d85ae3ae5c551b0414e5571a2b27ae",
+    "html": "b8507993082e16faeea50d2274086085f9d2060f20c2c1075726f12acb5ea392",
     "jsonld": "823d95a6aa8d8cb914b6d2367b81756cdefeed1ed95932c2c252dd15f2c9d3f9"
   },
   "https://peptides.info/evolution-of-peptide-hormones": {
-    "html": "e2f531ef21a5b4a75e12a0090b13eea45795836d1eac7606bf55443585ba00a3",
+    "html": "a4a3460b4ca4fba479efb7e1039b83fcf32b217e3dce669b9388305630e9ae6e",
     "jsonld": "79c6130494af56f7d84f68af0ee6ebb311d7eccb9390e0a0eb4f494382792b4b"
   },
   "https://peptides.info/ghk-cu/dosage": {
-    "html": "c58ebffe7fe4ccf8909c889dd30b13fc073948a18fe1d4717a2b8fd7e41870db",
+    "html": "f7ecfe6232d57f710ebf1170da96660e00955a1bae9e5a7bbc1cb0047a80dc2b",
     "jsonld": "d220b10e7c653a01e7da87bec58c29c1b9531181171228c10f90d9a1094a9ce9"
   },
   "https://peptides.info/ghrp-2/dosage": {
-    "html": "2daa1c091427385832e30f9685217b4a928e38e00ba2c0162f4275b85edf3d61",
+    "html": "7f0671f1d6426ef3c03038cf8dabe8cd2f242a048ec7b467aa3b1e708855ecb1",
     "jsonld": "00e57cd5826fb32dae6aeb97189662c4e76b42780db13be6bfd8254679dd863e"
   },
   "https://peptides.info/ghrp-6/dosage": {
-    "html": "aecf750291895e4ff224b9c397302d748e3617c2eeee17ade6b8a73487370f3a",
+    "html": "6923463f70a4de1ed2f35912186417a8885eb9264838ad0f6af7cb61762f94d4",
     "jsonld": "84af4fb8f7f2ae73929ba0f17350938767f3fa8e7defa223d54397aeedf1660e"
   },
   "https://peptides.info/glossary": {
-    "html": "5f4e8c49397cc480b8395d19fc203758a9ca434f9cf4fdcd77389f917212c124",
+    "html": "f0aab533e31df574d9680ac3505dbe8db3e4bb943e24ca86be04fc291e7f1ee9",
     "jsonld": "e3eff07eb58a2b3e3d18daa9dda7638450eb81fcbe7da1c131f52f52e8686d8d"
   },
   "https://peptides.info/glossary/503a": {
-    "html": "df95a85949908910d5ac37a04a6a2eb02b319b5f9ad1e6ef227891de35fc7b56",
+    "html": "ea5e6aced1733999e417a84bd7cf8784eef8375e1245b72f5a00e622d05d53ad",
     "jsonld": "12ad73546184bd516adf1b3819d5451812b5b2d457655ce798d5d2bd8b81d38d"
   },
   "https://peptides.info/glossary/503b": {
-    "html": "13840babd49aca3377f1e3e4b2b6f0742923c7e23dc5acf7d158568042698a4a",
+    "html": "4f93b5f88bad2bba3c13f91a6c0b5119c02fb62fc6e1a4096301b5fe8740a6d5",
     "jsonld": "7bee8b975cdacbf99dab15496f321fb25209c8b81b892f0b2d827eb479ec6310"
   },
   "https://peptides.info/glossary/absolute-risk": {
-    "html": "f6457aab7ec3e45ea59b4d0f595875eace9d74f57a1a75244e61ac063f65a420",
+    "html": "76427502cffae7fe39f827eec7a7ff9a64f7d5e4bc06b5d89e27f1d9baba9567",
     "jsonld": "f4703921de7e8060b34f13ff7b6bc9e460ba947bc260b10873ef68cac143f2af"
   },
   "https://peptides.info/glossary/acetate-salt": {
-    "html": "5c2d194f1ac78f79e324984bd063998bfe2d9f8dfd354ce6e645240a1369c945",
+    "html": "cc081ead22a2b9e3927f10db6c76a70b21e6578eb0764f80307a2fa5440cf089",
     "jsonld": "ab55d0142e5b876edef4369b331a0260b279e8bf69e3ee241565b1bcc40dda71"
   },
   "https://peptides.info/glossary/acetylation": {
-    "html": "5526d2b317155405ef5c24156e0f3d9cb42bde5df2414959d47808fff30969dc",
+    "html": "04f7594f93ac380cfbdb5d19264488d55bd05319eeaaba6bc95caad9aac27993",
     "jsonld": "1eb44ad66064ef6395bfbc1d1752a4be083fa4cbb798fcf7c990e06b55664fd6"
   },
   "https://peptides.info/glossary/acylation": {
-    "html": "fb79553758e3486385f48208ee4890c526126d8c3e4f79b7e938f2389837c2d7",
+    "html": "f1b989432d4fc1ec1a2d4e43ea42d00a950568c651aa9d33c224825dc0368c6d",
     "jsonld": "d5d9ca6882895b97bdac500a76ce296c842756d44ee969bce5299b30449e99f9"
   },
   "https://peptides.info/glossary/adverse-event": {
-    "html": "7346f58d9916f7a9fb2cc675245bcb1704f2099d5e6956a62d9618a44062ac41",
+    "html": "ae0934fd80c6342273d0a85ab08d0ac242dee48466f39e162855120c441fcc79",
     "jsonld": "09bc3036a9eca01d203f50b3a0d2c19b6e7c62d42cee6c93e9b4f415baf2c169"
   },
   "https://peptides.info/glossary/affinity": {
-    "html": "d01251ccc28fd6e7e6fe094b04835cc063a9378688f68226067d4bc19c065b3b",
+    "html": "3106e86dab4bc4e2b828a1042157a085809908309712a1b200a1c3bf5c5d48aa",
     "jsonld": "d5e53f60aa574b60a15ebc39b8512f670ac05b2393fa30bba4d05f0c7a15cdfe"
   },
   "https://peptides.info/glossary/agonist": {
-    "html": "859dd1e8a93b18dd811b667f779281ae40f52e62ed1d88af275d1d1e810cb25d",
+    "html": "e6662eba681bd640512cc58f55e0f1e68ee4bf0eba57507bce170c054dc3ce85",
     "jsonld": "b00141e1347ba7c88e633514bd8ec011b4bddb48e35a3e4291249e2791660a88"
   },
   "https://peptides.info/glossary/albumin-binding": {
-    "html": "82a406f7132e4fe6f015c370d7f34f6a98203a902545215317e49a9a1e58d421",
+    "html": "162a9e07a35ae66731af0b7aee1a13b7f8d16c2e1b4d4d1a7fa450d50b7fa785",
     "jsonld": "8a5abc92fec9872348a8d7e66227384f4df7b5fa2a89345009679ad57435a71c"
   },
   "https://peptides.info/glossary/allosteric-modulator": {
-    "html": "9a3779719d51fbc505c6ea3d92fa2f4052dc7e01fc02ba2889eb0c931bb0e3f7",
+    "html": "d38d93fdd38f9eb8de337240d137575794432a39f82636d739d1a101f36b125b",
     "jsonld": "5e49122d25c80e1751b0baa4123820d08d80f93a6c8390c3ab9d6a85537093cd"
   },
   "https://peptides.info/glossary/alpha-msh": {
-    "html": "aff63f93dd70a88ad0f9b3007d18cb208f2aa573202cb342659812f68400c756",
+    "html": "ecaaa44b16e92be12027c7ee8af2234d7e31973adef396a075e92b1b526fd8bb",
     "jsonld": "2004ad925bc1974ef96bdc52b56be98fa8f391bb063bda8babfba3c6f1f2d9e6"
   },
   "https://peptides.info/glossary/amidation": {
-    "html": "5f55eff8414db995da54e3fa40f9aad3085a01c1e6dd093685cbed089a1ff9a5",
+    "html": "97c1463fc91b696ca52b5f43935ccb6405615cea5689ea95474efe21f692cf00",
     "jsonld": "f5dae7c8cd8fb692d58dff3942bc6cb12dbb855e3ab391b30b5b97698beda702"
   },
   "https://peptides.info/glossary/amino-acid": {
-    "html": "f0fd6109032ca4e5e745d6a3f0b98637fb5b19b26ba6386f0593b29b2c8814b7",
+    "html": "21694114ad59573728d3a43ad91d513b83ecb6f77cb7c7ffa418a07e9c7d79d8",
     "jsonld": "ae5dff7df5cbdf5d75072b464cd772e4a3b39de8844cdd4a3d2345b66451a5b3"
   },
   "https://peptides.info/glossary/amylin": {
-    "html": "37fb149f3d0a184dc606b6a319321911ef615b233f0e9c74ad497b4e9871a503",
+    "html": "1a86608a828d172ab79685062e430d970f2da3316a546c3f32e054d52f564b63",
     "jsonld": "44904cb996803acd179238af8158c9a652d975d3066ca92ba603c20b01a96261"
   },
   "https://peptides.info/glossary/analog": {
-    "html": "70367fd03297d1518934d64d6523b6e92caa266fd8e38dd05a32206f06a470f1",
+    "html": "b51b578a0330ea7a7c8cc0bf204e7ccbd51199ac3f61585fd325f5e1c75988e4",
     "jsonld": "16735f8497b67a4143ef401878d4fe9cf17d650d23b70b3073a4eb2f4b8f5685"
   },
   "https://peptides.info/glossary/angiogenesis": {
-    "html": "f7b7a0eb336d3bb455546ed5294b0a282c2f4f3b5e8c80a603e0d433119fd9dc",
+    "html": "ca223108a4842c7c5846e77ed49fea626363948a07db32fff6b78f07df238932",
     "jsonld": "4f4ca0a1b43f81748f5760c323bc71126a9ceed3ba99719c9cff41f905c4f978"
   },
   "https://peptides.info/glossary/animal-model": {
-    "html": "b6727c62dfbccd120b716488b0c4b35ce7d06fa5ae8debe4527503be8b6bddfd",
+    "html": "e7c620548baaacc8e9dd5112a4bfc70f8eb6067caf28223399bacc3659476309",
     "jsonld": "39f0478ca7642e81e6235bbd261fb604b09b6cb207647308ee8557f8428c0088"
   },
   "https://peptides.info/glossary/antagonist": {
-    "html": "5b7460bb3b8b15d49eca8bd1369d79a25233fb6ec707c83a614f86d20e2e7ec2",
+    "html": "30a7796f8bb902328fc969c72c8b319763ae0f0ab8e7af7eb3a3dc4ffc9de725",
     "jsonld": "7409f705a2c0b83b86349577c90b163317ff5d451c75d6df5d819f62b601506e"
   },
   "https://peptides.info/glossary/auc": {
-    "html": "129f674d4e1d0fcc1e3bdb10610df70627c481c85ec5782e084a780dba29d6a0",
+    "html": "8d75232ad15ec44695e3b4049f003aa32062dca262b0698ae55526aab8ca766d",
     "jsonld": "206c055839d60d5b489ff7d2c9756a387fde8f8fb3de882b23dcf7fb669439fc"
   },
   "https://peptides.info/glossary/bdnf": {
-    "html": "a471d4cd680aa3b0a08cbb06a3b022e5616bda876a0d9cfb724332baea2a3056",
+    "html": "2450a787023a935a1e7563b04464395bb05767b1ff5e09292b5a34c375a67d90",
     "jsonld": "84400d8b5b34c04dc898c30504433e9c2057b01576d5e2197ae5df1b43966d36"
   },
   "https://peptides.info/glossary/bioavailability": {
-    "html": "fba13cf9924844aafe769ca71895a93af7dad9688531e5f668fdb5b6d73787de",
+    "html": "db74464dca033b23734ff69c3218f46aca17e85ff04352a8adc857a842ff51c5",
     "jsonld": "d5aefe522e9dec53fbf5a8206c60fe3e8e0d4d34b14998feae7cbd22ca33eca8"
   },
   "https://peptides.info/glossary/boxed-warning": {
-    "html": "b5ec881922154d8160d7a0e6dcceedd44d067d9b50145ec3292220857574734d",
+    "html": "be8c60560ec2e8078e76e18966811221466a031ad96d041f24de57ec9172e979",
     "jsonld": "6d321ba211de64cf53576410ba067fd22808b2ebff3b59ecc538bde3cf1b91bf"
   },
   "https://peptides.info/glossary/bulk-drug-substance": {
-    "html": "323c96f45726ec1345e1bae2a87891580d61dcb705c0cec538b5a3ad06f435b0",
+    "html": "db7faf1b7d1161b61df0070906cd07bca6f66f6bed38dec2e23a94e2eea72b79",
     "jsonld": "d8d590e017f8405e0d9e176eafc8b961ec493e56514bdb9debc6fb4086da6a1d"
   },
   "https://peptides.info/glossary/c-terminus": {
-    "html": "3f019d000806b5904f586ad2b54812b4e59a91b98b34934325fdbed02079723f",
+    "html": "61f171d7dc816116110956336c3f4f48b8762890d7505e21229c0b6e00f2f40b",
     "jsonld": "2281de26b5a9d92917efcbcf96b1b960b5b1facebeb36c658c627074f0213cce"
   },
   "https://peptides.info/glossary/case-series": {
-    "html": "57fb239c1e6a00bc0c4891c83b5fc34af24bcdb7597d24200227533684350f20",
+    "html": "7d2dd18955e02e8a12af7a9892267b9cf15b4b1ace54b50e31335bf22f73273e",
     "jsonld": "db2df28e41547f8d9b4edaaa74cd75742150955aaeb005ead825be34613c9adf"
   },
   "https://peptides.info/glossary/cathelicidin": {
-    "html": "1f7f07779e185d083e135e9c1c91f9ebdbd6a8ab3dfbc60914895073a871fd03",
+    "html": "20d89dfdfd9c79af3a137bb48003dc9f5a6e4452fef023112e7c60dc74746c8d",
     "jsonld": "89270a138045ed55f1c5bf5264e060aecd1025454eeb9c54ed748066b4a38f11"
   },
   "https://peptides.info/glossary/certificate-of-analysis": {
-    "html": "3b33c0f2fb2e949c3be1807de824999364d5c880b33de8e7475ab2ecc76ee1e6",
+    "html": "06c12148c07c928d44a1ab9554ca1afe3337d1161ce5a2ad9dd46bf4a3e9d74d",
     "jsonld": "cad5647258508d5c7e415c17708646ec21576ef2299aad2e1a391e2ab7145ae5"
   },
   "https://peptides.info/glossary/clearance": {
-    "html": "bb28335c402cf48eaac72fe119b04953b31b3aef2e4c02e0da8402c0d3cba268",
+    "html": "bfec134950ba6a3f57c55dbc0ad7b70c0767ad4099ac67a378322cd56b4098ae",
     "jsonld": "1a60f56f190de5a7917cfa32acb16f83ee0a7c733f180e276630f106f6f10cc9"
   },
   "https://peptides.info/glossary/clinical-trial-registry": {
-    "html": "f4bc967f0882fa73bcb506516981bcb2ed29c73194304d98fd2765ce69336daf",
+    "html": "e9040198e772ae49274155a74c558931a443a1d751aff17f381f51aa7fcce7b9",
     "jsonld": "d461e93da26dacdf5c146c0a776f658dd16774835dd902b07cfcbe4153797d6e"
   },
   "https://peptides.info/glossary/cmax": {
-    "html": "5f12fbef032f91db314391fff165c736f385004140e520edd80694e5f22a31d1",
+    "html": "48ef4b2336b8ca8e335462019de92f1e97cac5debbd7df455bc5277a5b092a20",
     "jsonld": "8b299302d3aa4493078c22ba66d57c1c87012653d709d7fe28be0031e86492f2"
   },
   "https://peptides.info/glossary/cohort-study": {
-    "html": "c6875cffc2d175b1a45056e83b91f601f2202e627f522723cbb5b49043e1aa19",
+    "html": "fecf0b8d21784365faff9d6f04d7953ffbd21398bc21847e21ecfd1aa6b4c6bb",
     "jsonld": "73169b2e9894ce7aa2a785362addac0d1881fc74d07fcc098eb1b8a78fcd7f91"
   },
   "https://peptides.info/glossary/collagen": {
-    "html": "3caaa304e3d5d73ac66a07e5805a2403ae1b7757f46fa0036d1240ed27aa221d",
+    "html": "79e449b8e9a2de7d2193d95d68f6a4ed5a15462bd3524c1468337620b1e84d6e",
     "jsonld": "828638612ca219f29f363bc29ada5897c919102b4dc01060680c26a98231b3f4"
   },
   "https://peptides.info/glossary/compounding-pharmacy": {
-    "html": "7733678db5a7bfc296e9d6ad83eafdd6e57932a454c57ddcca8df4dff02b2c4d",
+    "html": "e419fd3749b8c959f5f05100b0aa2b54cccad63c47cd16780ee700d057abf7cf",
     "jsonld": "55a2f0461c6d89a2923d39c70f0de513f0e9e149f69ec122d90fbb2ca7be059b"
   },
   "https://peptides.info/glossary/confidence-interval": {
-    "html": "f36510c119ad287f059bb55bbdbffc5c1c7d365f6b61570c9bd70337be8c90ff",
+    "html": "0da412c3f78b7fa609d5aa5b5dbe3288405924eac666507acdf8e136277c2037",
     "jsonld": "c7ec5531f531c2f8fbc58890f7526b4d2e4b5e1cab0eb747098a3c827a873394"
   },
   "https://peptides.info/glossary/contraindication": {
-    "html": "c952e3a1ae179df2ff8c0f817150c4657e0e9660efe42c6625bce16f30c52ea3",
+    "html": "84c3444cea50dd32e86eface58b2ee7a2cf0ca7ff41c523450c2db6009ed604a",
     "jsonld": "57fd670a8339a3df8e857b178fc5c9c18e249401388a867b1ceb585698857a3c"
   },
   "https://peptides.info/glossary/copper-complex": {
-    "html": "0d169afd26d640a16bd33c7edb6d9050c0b361a2028b06ef7a7d7c4cd6ed2aaf",
+    "html": "395581d00452c7536096bed67fc1a4bcf0fa3aa469ec9a2fba37c56aed83bd09",
     "jsonld": "6881673f72d16e94c1fccb457c9ae307b4ab8bdb431f08bd26c2b348575f5e5f"
   },
   "https://peptides.info/glossary/crossover-trial": {
-    "html": "0c1c1f26bd0db6cdf3f6e2a5feb40ddede3f4b0941740cba47dfbb6c433fe642",
+    "html": "5c79705d16db6a61cc3216631b9a44fa09efea57a2b0b0ebfa7c010f9fc17424",
     "jsonld": "5c17b5e7cd9c64b359ad6883c492edae76ce804def1ed4149dcbfb6d27bce06d"
   },
   "https://peptides.info/glossary/cyclization": {
-    "html": "8f8f28e2b314bdf3644c0dd94fe8cc623f1794e520d818520b85c45ca03ce795",
+    "html": "c83a4e12c808c6d52a16fb96dbf3d524d8d737a50648a80ee1680e03439e1358",
     "jsonld": "c8411b673dda42d8ff781b6aaa7f9161127f86122229772693fe587b17bf395f"
   },
   "https://peptides.info/glossary/d-amino-acid": {
-    "html": "7ce408072c5532133ccc721d1f0259ee699a9a8b49bef9669ced7504c0c63fd6",
+    "html": "d7ee08d992f2eb6e4e52e124868d77fcc5ee119f44bc0eacee734f0457e8016e",
     "jsonld": "577488a30f0932ac068ac31bf1973e78ea0aa7c9bc31c00e48e950f7d5b17ffb"
   },
   "https://peptides.info/glossary/desensitization": {
-    "html": "34053077acf010ea72d0a420a72661f60e2033791973adbd8da07cf32db99a26",
+    "html": "0ae9fa4f7add2e2590db127c2cb892dfbecbe2caedbd5dc9593853f973efaf71",
     "jsonld": "a539a23992cbe205c46fd548a7f18e9a0808e9bfc45f5248d103fc4d816635bb"
   },
   "https://peptides.info/glossary/disulfide-bond": {
-    "html": "1a96730f5c0c12e86ea67410b62bf511fddb32d05791bba2f2ccf0b50f5734cd",
+    "html": "2a6a52b243225e82913a7fc646eea74a8ab223bddf63778f4b999934971db14c",
     "jsonld": "5fcc6162d4400f7264bddde5c7f717e1639e13c32d6d0a242053d542c2197720"
   },
   "https://peptides.info/glossary/double-blind": {
-    "html": "8ec6841458133c6eaab1fc54246463899c14fb6445e83998c8aa00d59508aace",
+    "html": "5eaa239337d47ec57a800b2d3a626546b261c0cf3df5dbaed042297779ecadb1",
     "jsonld": "ac451babeb7089f36879a2d82a0d5ac5a0fe3eecb0f62dcbea2e4bbe567db210"
   },
   "https://peptides.info/glossary/dpp-4": {
-    "html": "ededcee6a6e176e2e8bbdcc68e2ab8841c9b967a0f38afb169ee3ade0264d808",
+    "html": "ac54be51a228e682daa2a14755a5adada2739091918f34137fb57b629effae35",
     "jsonld": "4f4e0a8f2b9004f48acaded04684ff7aa6e9bc69a028a6fbac2279cd11f90769"
   },
   "https://peptides.info/glossary/efficacy": {
-    "html": "09771cfda18d1d730260617cba7bae479e44a978542bc068dba895b7b1204e18",
+    "html": "7bab3e9a00c61eb448ab9a455b37cb1d95cda44f3acd49eae678029bd9bd4564",
     "jsonld": "33ea792f2227559b27d68c059bcc587763d1b77ad2ec568eac4d2416aa00ec46"
   },
   "https://peptides.info/glossary/evidence-tier": {
-    "html": "4ff576301e5b6677da188691f28851a5a404d9339967271503be617ccd8ba875",
+    "html": "83678d1cb593a168cd96ac8353fc9642ad2445fa1c08ac1a488ee327a686af03",
     "jsonld": "dcc9a99c2b34ce37fb12a2956f90c1f782abd652883c8d8f0ef24a43a9e22dfc"
   },
   "https://peptides.info/glossary/expression-of-concern": {
-    "html": "5a00a97f1cd9db570ab5f755d24e8a17c47680ae716b370a9a8393ee36d03a01",
+    "html": "335e7791ededcbbfc7197c0a7c7f8bb1cf894b7086362592d7759dffd131db4a",
     "jsonld": "0ca5c540fbd09240983ece844ae37fd866ec70c8f4cce5061910bb214161a4a1"
   },
   "https://peptides.info/glossary/extracellular-matrix": {
-    "html": "e9f9ce91b9f9426f48d3cb03a279c1510566996d87107e7835fa99b2ace551cc",
+    "html": "6bdfa33503035a0ae343b551cfc2284d8d3f0f6608ecf2bba4a3b940499be43a",
     "jsonld": "c901ee6c8bf4417fdda0dffdce41a194108595b789848e2c388eed0276cc23ad"
   },
   "https://peptides.info/glossary/first-pass-metabolism": {
-    "html": "2638da7b907193df5f38385d6b666b65dfb1a108db79bd030415a1a98619aaa7",
+    "html": "8c846310a41278f0d77b82617a1edecc5389dbaedc180ac1d16093d92ab1ad19",
     "jsonld": "efb8cb16fd893fb5750a5debb5dfe56be7a48e6300c8ce3ffcb58ea4795dd2f6"
   },
   "https://peptides.info/glossary/fragment": {
-    "html": "466ba68bae6cdb296da0b926cbd4434bce0faca02a1d3395c779afabe2dc6fb4",
+    "html": "454d8ae93b61d63723cba37314b8b20214a042010d1085517d852ad0b43f8cc6",
     "jsonld": "7be0aadb4db80a71903617febe825f8f69b1c6ff7415863fb2a681f827c70330"
   },
   "https://peptides.info/glossary/ghrelin-receptor": {
-    "html": "05813f3bbbd3db886f9643c37054c09490cda57e248e6595be6bbd774e628660",
+    "html": "836ddcce655f24dc5a3ffe76c21a910bfc49409836dec50dee91466b677de757",
     "jsonld": "fac291f01e49debad6687902e657a71d86391f88b2ad91e3e28462884ecf812e"
   },
   "https://peptides.info/glossary/ghrh": {
-    "html": "30d9d04f2b25f9f853c78e00a403039619b266374a70e6be47fcac886084e34a",
+    "html": "0e35723f09e4101096180aa8628b3d5733de2a36bf8c5843c93d6d8c8459ab7d",
     "jsonld": "3574eabedce5ee3755705f1db4ed445df68f653d9d9f6dfbb76b19b06b065625"
   },
   "https://peptides.info/glossary/gip": {
-    "html": "e66f9e4b95ed11a455938c6ebddbd0a10f3079e4125f0c611faaa8050d7ed8f1",
+    "html": "15844084ae0a2a66bbff3e35eae7cb21729c8d187e9d316520956a67b6941e45",
     "jsonld": "6c691a67d142e61658e89e2b4e0478833902a7ed0ac39902c367ccb46935f883"
   },
   "https://peptides.info/glossary/glp-1": {
-    "html": "8fd4dbf584900713003cc5401e45cfae124466ac32885651ca8957683f3e6797",
+    "html": "e45b15ef484021e55eade6ce54acf5155a2f98d3629d99010fee7688bde6920a",
     "jsonld": "8ccf980151e7e7d4872cf515432cb6cf3a71ca8f54262cc0a4a01c6aad9eeb04"
   },
   "https://peptides.info/glossary/glucagon-receptor": {
-    "html": "2841298ee2d8a919846c69f80419e4b720001881ae88261d8d274498c26b2d46",
+    "html": "6411689c1450ff1a2cdde5bbd664370193630d805ac37ebf7e753257880f603f",
     "jsonld": "fc684e4d671b6b3e35e8db069ed663736dd4f14d5dce04b4e076b85bd0df4fc8"
   },
   "https://peptides.info/glossary/growth-hormone": {
-    "html": "c54e5d37bce8b9b421abab23296142d69889410e0e519f24072087ff63f2ecc8",
+    "html": "91cf80b684252ebeb5b71beca4be5844b011d75ab32fad421cb3adbefaf1370a",
     "jsonld": "48e5bba095dbbe8e709adab39604b36501b4310a7183bee32fab378f1b35ef8b"
   },
   "https://peptides.info/glossary/half-life": {
-    "html": "af84ea5346737ed4f7d507a882f5417eb39078d564bca34a61efaf3dcf8a2fe8",
+    "html": "d118bd06fd65bbda5720d67f5f9bc73533a6c85d405cc395d4a090ea487df94a",
     "jsonld": "7145d02358f189d666c05cbe9eac3fabed1b0af3dce394139053b5b0b5f4fd33"
   },
   "https://peptides.info/glossary/hazard-ratio": {
-    "html": "b11e86e7b31a461c5a97464020dcd030dc4b60e02600aa76c7541e40795199e8",
+    "html": "937f715c5977ee49176d90446a6483578ff0dee770aac6d4473671c9e249872c",
     "jsonld": "7545eb581a95e235138891b2fc672b6d0b24f3f82b7e07414e5632ae08644a08"
   },
   "https://peptides.info/glossary/hgf-c-met": {
-    "html": "74f1407daefba293c629d68abe795b02ace7f02ce14ff44581b267b3230fe2a7",
+    "html": "1fba6c7ffb4a6304fdaa5443a76c1cbf76f8bc92da67fcf42d488817a3592323",
     "jsonld": "5e7413c20a772f0ff44da16d833fb6176d6feeb6e9d9c6fe6a186c42b8d679b3"
   },
   "https://peptides.info/glossary/igf-1": {
-    "html": "05a9a212512b835d2b53bb80b1effc3751b6fc461e685d470aa8ea532ae0d6ec",
+    "html": "451826bd7b71b0471831b22a21102bb577288934f8390a6ac012f7080be9b674",
     "jsonld": "94079fdefaae5b70add13af1ae7c8e3b24a5621d854ca210de1aa876e82f86fe"
   },
   "https://peptides.info/glossary/import-alert": {
-    "html": "d926b0e93497d86da687934da645dd1156d82fb1497b141845da6f6472af68c5",
+    "html": "bd447c07bf601114ddfb0c0cedf6b3abbb11c959733170052815a5c117eee153",
     "jsonld": "ccd8af8aa3837b7f144951b851df3763320f8fab0a05bc63f402e3e149b33ea2"
   },
   "https://peptides.info/glossary/in-vitro": {
-    "html": "9e6cb4a6dc321a4d216576b6340c067e732741586b5fb31b43f2048d3438334b",
+    "html": "f39465e8747d1abd027104758e9d32ffcf35d88911f5cb2f594559733f5786fa",
     "jsonld": "29764defaf63b164873ba305b840008ff3fc36b32c64b0be573c6ed46d827f08"
   },
   "https://peptides.info/glossary/in-vivo": {
-    "html": "3ca2407bfdf9e3a1dc9cf1f6c6ddc7db068a49ec8076b921b5df4532add24b44",
+    "html": "65f91637c7ca0859c03b9a155ca922d503f773af43e8ca4a76bc25c7e809c617",
     "jsonld": "d8d158c0d3eae00769288ac5d858503848759bf5c2f358608f80edd5746ab157"
   },
   "https://peptides.info/glossary/incretin": {
-    "html": "d3bd4f4e29cda2e71b1dc86dce9a21468a598c5b3432f1a58e66426f05837eb8",
+    "html": "cc33de4469174bc46988755611042560911218c667202a00cc1d881670f83233",
     "jsonld": "99768f0f629ad99b39887760571d393f0d95ca8f530766c6efcc6da422ef5d99"
   },
   "https://peptides.info/glossary/intention-to-treat": {
-    "html": "bf87a736ca5791d63eb80358eb97416dc2b6c6c18952acef33a30e75dc0d2e93",
+    "html": "3539cdf297ca9787aeea512914ee3aaf5d77825ed89c13fb5ba417f4e7007d34",
     "jsonld": "1f387855e8cd6cf374b8afc1b27b8ccd5752f44cef043036cb472add9e186941"
   },
   "https://peptides.info/glossary/intranasal": {
-    "html": "a6680b00683b3a49e8eda00ed9b8b44b1f7a0ed4621c7114cb1d93a255ffa308",
+    "html": "9f22579bfce21eb0fa2bd48a2ae89c07f51d27ae9a9ae836d1d32a716c9edfea",
     "jsonld": "7a785d9751313c095c020913e052ba4cb17edfeead669c37f9cdb5f11c73a949"
   },
   "https://peptides.info/glossary/intravenous": {
-    "html": "3a8ffb8a703693922ccdbec08513d3d10641bdf95fd565edc1d6c725a3999203",
+    "html": "94047ee3c8a1dfe368e9f0ef6544244fd5beba82322130e0148b040bb5f314e6",
     "jsonld": "242ca13d68e4b8618335a4d87ee6b836cc18e54245f4253028f877b7f3a58dfc"
   },
   "https://peptides.info/glossary/investigational-new-drug": {
-    "html": "131ee3d533d972790b06e25a004b35639c2a21aa9f0d6a531b1e2d5ce24c8f64",
+    "html": "16ec6631e24a9a3defcf311ba8cea3e3e26839deda20fbbefe7cc4830086edf0",
     "jsonld": "4e766e71261bf3d856814a423ef3c9328ec90bd2cbe67265b5303b6c2acf7915"
   },
   "https://peptides.info/glossary/ligand": {
-    "html": "fa19bd7cfbe59a63674a4ab15c3a4d147df848dc90042835662b9f3b82c52faf",
+    "html": "6ef13c53e3bd5616c0dc2e758a4a77ea74a6548d328e70fd6f21fe5cd98c702e",
     "jsonld": "6e99265111b8e3a9b6d4c5de52e4b238ec24cdde962e81edf67264b2045dd624"
   },
   "https://peptides.info/glossary/lipidation": {
-    "html": "64e549d7909459277ab2251f458e4c5e38be23b203e0aabdd8e5fc2922180d5e",
+    "html": "2f69053c3726637c6ad94c247368e6896294c394aa32aeb90e8f27402c8b2de7",
     "jsonld": "3ac130a3ebe165d79c7a8f4dcb2875d8ed58f483c38c4880c77e7afc7234a3bd"
   },
   "https://peptides.info/glossary/mc1r": {
-    "html": "d8a9144f58729993bb5e8e7c15559254e806116e45a1c01d73d17796bbcc3ba5",
+    "html": "77daf2194bfa6729b3e752ae46da22e250b24dcfd867eca0bca1900424a3ff0a",
     "jsonld": "1abc93e8b7f779cb476c79de2d5f572cea820b4a1818982c2c3391b4412ee812"
   },
   "https://peptides.info/glossary/mc4r": {
-    "html": "057184d4e519e7b9d27d775fb4be59aaa275130985df0e437339c0613fa5d70a",
+    "html": "ab612e1fbd3452ca51c4c97468744d555bf952909dc2178a4e8b02e2909672fd",
     "jsonld": "87ff5ae565537fadb61d3c460e83135ff765a6c5a153ae85e162c2f95135f51a"
   },
   "https://peptides.info/glossary/melanocortin": {
-    "html": "735efe7ff661503785adb06dcaf68cfeb233e67ca3145552e5cb67849c173504",
+    "html": "1bbc6807ce44b177a78e3cb868d48f7934ca6890480bc07a90a9a00c9b48eacf",
     "jsonld": "814f73c1c4f13fc64868c1a52f78b62bdc91b8f7136e0ebe8b27fe299c587076"
   },
   "https://peptides.info/glossary/meta-analysis": {
-    "html": "117f4d832bea5d777d3a6849f663500b146ca5e667caf3034dba6bdeb9f9230b",
+    "html": "f2b66bdb5030610eaf4d5163b4aa7cdbb0e3d15a46b5c7811ec11316251d5e13",
     "jsonld": "bf45f3a04f5f0d5960a612f8bbf01bd1eaf83676ba37317c84e8cb56adeac23f"
   },
   "https://peptides.info/glossary/mitochondrial-peptide": {
-    "html": "81d525f3da262b6f955a63dc503e85dfb5d529de24cf1f00fcbd84b806e683eb",
+    "html": "86646c006724f1e3e54b5cc260bef39b1279d53d96a184b63dec4e8d9ebe20ee",
     "jsonld": "24fc0425e1bad2db462d84011816eb3cf8b978e2433d1d1aa3779ec532462a1a"
   },
   "https://peptides.info/glossary/molecular-weight": {
-    "html": "7cbe354ba835fcdbf581cc5ecd78b7facd0d9cbb232486bec239229ad270482b",
+    "html": "c1f65ba5d0e791dd31535c9bd441b144506da7d3709cdf4c8673dd7d0a5fac53",
     "jsonld": "5abec483ac2cdfffde929d0dc5659b96d7798596c04b92698b28dbe9a8ae6229"
   },
   "https://peptides.info/glossary/n-terminus": {
-    "html": "6618b6ae884e1cacdce82b70ceef0bf6b41d85e8bbd08d6b8fdabfaef55b16eb",
+    "html": "0daf28677ef1fd55e380ded6457f3a06b88d3bd87aa75ed838a165e3d4c1e9b9",
     "jsonld": "fb1571355413ad0544bc8022b1de3eb39fb46b3b973fa20d96dd2956efccdfc1"
   },
   "https://peptides.info/glossary/new-drug-application": {
-    "html": "fd776745c836f19c41565c6b917ca7c33e1f05f0398f75a9d02779cd061cadd1",
+    "html": "cbd003789bd717e31041a6cc839ed88965c3e3030863b3641ac4e4e778ad5684",
     "jsonld": "f5c6faf8b2c15e238b7837816c7ab3e43559b537db582959d34abd1ccada1eb0"
   },
   "https://peptides.info/glossary/nf-kb": {
-    "html": "f7ab40368456ba6f592dd863d0931a0e82e201bfbe0250258b0644845e817823",
+    "html": "3db5d68116fd7025dcf4b1296de3dec54b145ac49d76f539a3620495151a3433",
     "jsonld": "610c24f18a5c0011948ba63998ede689f2e0ad2cef4d2128796fa231e34ea049"
   },
   "https://peptides.info/glossary/off-label": {
-    "html": "811408349410952087bf7653ae1ac2887ef0b4cab3c6126c36da787f3b4f6108",
+    "html": "3fb9f2739177edfa61bd53c70bfbaeef0337f4f442dcbb11cf654c558d4c823e",
     "jsonld": "bb48737623fd5f2bb0a9e65c938903ec9edd64e424fcedef0bfee4f26a34c4b9"
   },
   "https://peptides.info/glossary/open-label": {
-    "html": "093c7996cf10bb81b5f5dc68135d590098b515f9448e4943c301da610a693477",
+    "html": "54295b859ee5f779f203b6507662689860be8188e33031afee48a04c154adfd5",
     "jsonld": "9128d46d361a5f3d9f7d7e3a197718458bc7e077b3ac7630870c0c0da811bbcb"
   },
   "https://peptides.info/glossary/orphan-drug": {
-    "html": "c74f4eb5c2d7ae5284941d2743464fb581747ad2b5c2bca79de4b56cde904717",
+    "html": "5aa124baad66ceb839907bcf1d3fcc94a65c8d556bfe0b93a813dd0b5d2502e9",
     "jsonld": "d0cd91e04d38c418fb05c4ad2259680a7c12c1b02203bd7c6e7ef0f90b52484e"
   },
   "https://peptides.info/glossary/p-value": {
-    "html": "fdae6f002c3205416b26c7cc57cdfa7dbb6f715ac319047a00633fec6518790c",
+    "html": "c7c84681316a0b00b533505a49d5c55526d0abfeb91df6e6d31bd9ccd73a7d2d",
     "jsonld": "c0015956f1439ea87dfaf20eaff41e79c69f80cc05f8544660e439c016847c8c"
   },
   "https://peptides.info/glossary/partial-agonist": {
-    "html": "a9cd9f942b4637ac7e660891a8c6ef3262a6d5381c9f4bcaaf48205d521d9a1e",
+    "html": "07961ed32f4fe6159e7ee8e74d4a67712b809ab1a2c240a0f00442a46d6021b9",
     "jsonld": "520ac1b22b1782703bd926f13988c1c9b445ffbb1ebbfc8206e9cb50d35b0c0a"
   },
   "https://peptides.info/glossary/pegylation": {
-    "html": "c5b3ca59c5026d6041afc928bfa7a4994a0abf5d219a90ba33cd15f807bac711",
+    "html": "b40ede1c5ec9f75420c3dcb9669143ade0bae97b3ef05b74889ebd816ee3f375",
     "jsonld": "fc045b5fde6d62488dd0c5a98530fd6236eb816fafb6124b0db895476d5991b1"
   },
   "https://peptides.info/glossary/peptidase": {
-    "html": "63787f4394a8f834854e48d5bf95f1473ae301342cfdfc9d7f2a08dc85a2626e",
+    "html": "bcf904dd810cf8e2cfe57a6c9495c105f22d811b25b177a0138bd067b5326375",
     "jsonld": "8b391a2c2a9d0a938dfa5b7a7d26e3de88c651998c61dc7938d8a4eec1e70fdc"
   },
   "https://peptides.info/glossary/peptide": {
-    "html": "692b68604f901022f9b5d490aa523c2d43fbb4e8899697839b2df9783de565e6",
+    "html": "7ab8049b558bf9cb600526bf8c37f2b116b35639b413d8d096516333a55f9e5d",
     "jsonld": "1c5c612db9b0be9479c4974a6661817e13ff976346205429c2e464332695d597"
   },
   "https://peptides.info/glossary/peptide-bond": {
-    "html": "8b17e1c7825ccc57c009ebad84356d248e4df8396c3f1ce900ef79af6657b428",
+    "html": "7854be1f3beae00d90165df13747e2efd2f45b837437d19b5f1b03c3047eeae9",
     "jsonld": "c6e9db63d5751c7047a7eea5950e6a9974b0782cd9a2821859141983752e9e56"
   },
   "https://peptides.info/glossary/pharmacodynamics": {
-    "html": "9cf5ac51defdcccc5be836fbf0a9031ade8a49021a67827859f451cc88b736b9",
+    "html": "2bd0a59008800e28da7b8af5d8c5eb1412dbcbdfd18992323801230ff6c86e8f",
     "jsonld": "57d333b1dcd0443270b296594d54c2106534b14d0a47644b0bcf4ccbd71fd8ef"
   },
   "https://peptides.info/glossary/pharmacokinetics": {
-    "html": "aa9be5c68ecc01e9ea7b0182b9c82490990a8a9d6b82f3b2abf595976ffda9d7",
+    "html": "5f82a53cfd8fcecccfab6bd80687b4e17cf46761bfa45a327fc4ffca5c696c84",
     "jsonld": "83cb8ada4a379244edc8332118b7030c00f208bd2b2f0b4b289a1714252389d8"
   },
   "https://peptides.info/glossary/phase-1": {
-    "html": "2ddbd8c14ad9e231df9f53b6663d803d122043d56fe0f5c857e536aa792df4e2",
+    "html": "c0383246838d9f3573f8faca5040763b176dcf676a8b162de55a212e2eb31317",
     "jsonld": "217123619617485123efc8977ec8a51d21a63215836eac8bec93d0a46003f43f"
   },
   "https://peptides.info/glossary/phase-2": {
-    "html": "67391ca61d99187984d78f7e54715d6ec5bf194c80f1a4bd306bd3b6d7e194d9",
+    "html": "1b26ccce5d60ebf5fb5142441a9d385ea695efad7e7019e0332656bf86565ab0",
     "jsonld": "e835d41d1f5a8a37c93954e4c7e1e45bf2deac335bbc6a887dd5e848beb8e81a"
   },
   "https://peptides.info/glossary/phase-3": {
-    "html": "eaf19165bf3ce0bd46b2ecc2ccb2e48b7d10225e8e7d73b3f0ac5e04712ed91b",
+    "html": "e67fd41c7d23270ba10bb44c08c9a65e275664e65f21485e9c6a1cdfa0f0c6b0",
     "jsonld": "4f6cafcb62a349d5462184595ec1d92951119e3bde4ccf1984f3cfda036f3c35"
   },
   "https://peptides.info/glossary/pivotal-trial": {
-    "html": "a2f0c33a1289c896b598837dec1b3689de18680379350404b03e35142be69bf4",
+    "html": "ac9cdbf6aa6e6c7d8192ebd8fdffa92a7a6716c054debb59e1535dc288177c03",
     "jsonld": "1687d7bee86f4056dcf9f6f3646e7cf411be7b3bb7727d23a3fa37687366e21a"
   },
   "https://peptides.info/glossary/placebo": {
-    "html": "63257795c160ec8ad7781348d734173d076ce2e63edfb832e476d92f5ffdab27",
+    "html": "88b6a55116f9d7bb4703436a91e2bca26c79eb1b5b9808632cceae44f427d7f8",
     "jsonld": "cadc5763e398f6864a7012f188d4925e3066bc3cc70ebe756a5ea95ecab5573f"
   },
   "https://peptides.info/glossary/potency": {
-    "html": "b1aa701247473cd6870a65937fdb1d5166130e1653550731c21b5d2c53b63aa6",
+    "html": "165b9886ba10c107c11394c0ce3ab6ef1a3db68f24c75984b92773b4dae29920",
     "jsonld": "8ad23a083aa8dda65d6f4c781b116b1f40ef58c1bb3c56e324ac859347242f68"
   },
   "https://peptides.info/glossary/preclinical": {
-    "html": "c4063a0119ed297367e8d70859b07c24710183529490544fa92ebabb244e5fb4",
+    "html": "d1714ca4d04d66d26d6e63760c30fa8108a696dbbc9f4acf04dd2c31dfee44b9",
     "jsonld": "65b8b5a1b1ed5aa6e8ee8a80e0dc559628a1d1db603ff0c45be7ad259e8ea909"
   },
   "https://peptides.info/glossary/primary-endpoint": {
-    "html": "c5d41d8251b7499ebd3f84a172ce2ffc5de5f6987208d597b9a1b0d7e622458a",
+    "html": "7715f678b91b0c62aa8c4cbf6678f49e538dcbf3894713df9d1ca003a4a893e3",
     "jsonld": "6dbe473a31477cb1ac72fe5c12a60dbde48bcfd7fcd0677912d2ea2fcba70e12"
   },
   "https://peptides.info/glossary/prohormone": {
-    "html": "b6bac0246f49626579e771f7995ad1d440ee926df727df135878ada4e250f277",
+    "html": "92d7acb24b5c913f81f6accf8584a09b5bd4cb0d62141d638fce0fe9089faf1d",
     "jsonld": "b116149041536a6e1aca25155c62178911d01681f91217305d7f3b1031ad611d"
   },
   "https://peptides.info/glossary/protein": {
-    "html": "3448b4fd79044a12bcbee06807b1f5baabd44574a1990747a5122faf407d1c6f",
+    "html": "ea373d8ca066bc0aa94171fbec03a9d8423a9c05325e869971a3ab96b043b815",
     "jsonld": "27ed468dc53c423d7b4cbd643e674e96d8645b766c9a2e59b38787fab3c06517"
   },
   "https://peptides.info/glossary/publication-bias": {
-    "html": "c65d7c9e8911cea1f808b244d7bae6a40289551b5c2cbb553fed48dbca0704d4",
+    "html": "44f264ef83986e8df30d3eb5ecd085dc900ba1f107f181030abd0ce979c699c3",
     "jsonld": "a83d3a33cb21df9f70486069dcd2f0986b912e8503659b5cf2b3715804f16bba"
   },
   "https://peptides.info/glossary/randomized-controlled-trial": {
-    "html": "01cde050ebb11619f4c76c362b74cc2d5af9c127a402ab4e8ae98744063386c8",
+    "html": "4cc748d548ad39df5b064743b5470e532c91b2ccd444e304a0376d0b34c88123",
     "jsonld": "efc42f5d957e942b08c8717cee794d595067e25c8aeb1630e70ac5d765dccf7d"
   },
   "https://peptides.info/glossary/receptor": {
-    "html": "f83233405497d0e3efc48c3a822cf754bbb1bc8c156990bd35b8315a83a53858",
+    "html": "5229d4469c23157f25205ef8f45fe7e0dff034ecc32283ec8d730bf3cbbd3c68",
     "jsonld": "afe0f4b724d97f67d023ff5f4e282a605cf76ed4932fc72fa19badb5373013ee"
   },
   "https://peptides.info/glossary/relative-risk": {
-    "html": "724206d51caf66f9c89ee07bf1251c97a98e8277d4acff9b7bbc130d87d8efd7",
+    "html": "f5da8b0fb9781fecdcdf654243872751008a7921d1d93a8baeaf9e610ceae723",
     "jsonld": "89d4307d647f63051ac2a2abcc2e75c6d4110affc7459b5356ac33417b4c3953"
   },
   "https://peptides.info/glossary/research-use-only": {
-    "html": "e78e4255edd601b6e185aba7a6071fab170bef23597f86e42949968b9cf1876c",
+    "html": "7b0b79191d37aacb761bf8fac1bcfd10cff8565c210d175817526edda3ef2b98",
     "jsonld": "c80ae35878ba967c97da5e0e016f0fff15ef9ae53df794481aa75039257a9a9f"
   },
   "https://peptides.info/glossary/residue": {
-    "html": "15a44ec5c88c6e394c1300be87ac5282dca66ddddd871c02044757d4efcce92d",
+    "html": "b58fe4311567de05660bbf2198438c18236acccac3a585452b1a31a774459256",
     "jsonld": "815086703a5f146728d554a47a62dd49e14e4a838e9e36ca259ce418d2110076"
   },
   "https://peptides.info/glossary/retraction": {
-    "html": "dc3e92e7c0ea6a66dd719b803d3e8c077954b5043458c22f293b0c9db6bc877a",
+    "html": "87f9572ff47ef2b6d0a0ee49b1288aa60743c4f177f0c6f28625ff0df721f57f",
     "jsonld": "884a0a78f434ea4da332c4d190fc6f075078662268c8a6b57f4f47197eb0236f"
   },
   "https://peptides.info/glossary/secondary-endpoint": {
-    "html": "89fe5702db8f5a205c9d29479a36240b81bff0d0f722ebfa4208a8ab456ae2e9",
+    "html": "651e24193f5890039060ad34aa46fb7883e8a1b3c60092465e804814ea2c74e8",
     "jsonld": "729b849ee993a616f85327ac1c9b12b6c9d877f595a080cfcf08c769ac9e071d"
   },
   "https://peptides.info/glossary/secretagogue": {
-    "html": "b95929ade52966a84af8fd0ef389df05e6457d4de8d8ded8b81da14b75352c05",
+    "html": "4d3524b8a401f87f9599e67fccea1f13aedc023b51210117ba1d596c7d8e590f",
     "jsonld": "5d9c3c74de00934115175ad823194ef7125ac27c77550c48c8dd77f47e4e4801"
   },
   "https://peptides.info/glossary/selectivity": {
-    "html": "08df30afbe7b9e012331d563262b00b05284d2d916b5da50ab7bf50d9168021e",
+    "html": "cb7dd394a8a44677f89e85d5bd1f0d1c0bc3ba3559ece952a9416986275658c5",
     "jsonld": "5a3e4b57fcf977176b3024cb99e82c4dc267f21ba6f0d1aae67e1232a1622c0b"
   },
   "https://peptides.info/glossary/sequence": {
-    "html": "9a2cbd42220837101f88020dffa350cbe5f31975655c8a27ac5d0f0680bb0780",
+    "html": "0c58fe2120edcc43d290d6fbcb5dc6fe44e2438950f5c47fdefd8a9db4b98f93",
     "jsonld": "98b1b37a790e50af9a44f0cd7bf55a078566b8831801129280885a907574f262"
   },
   "https://peptides.info/glossary/somatostatin": {
-    "html": "1d73bfb217cd952fbd92dae79302d2fb91604fc43c518b20ce67e53a993e57bd",
+    "html": "0bc2b8ee53461119e191c65b0d396724c72bb596591f597386662251c8bb970b",
     "jsonld": "d40068b1e8ef7c4bddca7ddfcc61eb0bb7ed9885a589303f288f869892ee750e"
   },
   "https://peptides.info/glossary/steady-state": {
-    "html": "d2f0e7f03f268c6ad2006c2e5cc34f70f750c360546276a0e6ce3697f40774d9",
+    "html": "90fa33e0b4255a98027be943ad95a4dbac0bfd16efa9345e68f2bad2e2287814",
     "jsonld": "fede053c1c3978343c83a8899a853d79fbd113a706110823da56c9f42221b555"
   },
   "https://peptides.info/glossary/subcutaneous": {
-    "html": "896ed2917dcb3986ccbf36b3cf0e32ced9a550f6a296a990983d8e33683f59da",
+    "html": "a74d736cdee040b5cc96bd02b81ee5ec74c3051ac157c073a654e80dad4bfb8f",
     "jsonld": "a5afac3c2685494e5887a874e274622136e133495f1f5a1f001798cdeb9c34f7"
   },
   "https://peptides.info/glossary/surrogate-endpoint": {
-    "html": "08c619abade193e54de58c4460743cc5a33f79d00ce7a50115a4534eeda4270f",
+    "html": "7105cdd534a67d32485c07b9720e703ee4253bf8520c141c7fe367187e71dfb6",
     "jsonld": "b12c23f0218492f0cd2f5d313e5f4f48d490db3f8ef825b52d6fdac356090eea"
   },
   "https://peptides.info/glossary/systematic-review": {
-    "html": "6d14f9f34f4d9cde0a8206b50650ae6da7a9e8d225e9e659713745c538d9498c",
+    "html": "ce3e15736fe839f45da858b13e42a0e7fe92851b5235ca43182f6990d75770ae",
     "jsonld": "d9f00293cd68e8a0c20ff9ae6fab611c627bedb9d4b05408641d6379ae3ef7f8"
   },
   "https://peptides.info/glossary/telomerase": {
-    "html": "ff58947b35577c66fc496bcfb1626f3b02a5f9dd238c3c518bc723ebfc65ec23",
+    "html": "2c3c86cfa8d7712a6b9d1e1d3c4f65369e8b65ff2a9c9c3068d2954249748454",
     "jsonld": "8b8e1f2cd775168a20db382ca214809cf97d3756cddf18f15c1ee3c4e9ff21cd"
   },
   "https://peptides.info/glossary/thymosin": {
-    "html": "fe98b8fc12c842c0dc0808cfb9778b63bbd9e182284755ef1019bfe7ea571267",
+    "html": "2c1370e43b4112b6914a5b5e27afb9768726d89adcad87212f59086329533c4c",
     "jsonld": "50339c44e433ec506f25992b158c52a6de575dd9fe72c87fcd5322dfbda6436f"
   },
   "https://peptides.info/glossary/topical": {
-    "html": "33582daa385759129b2e15422a492447fd9c6713d6ff04be2979a024caafc8a8",
+    "html": "37043d23590ceaf112c74ff3eefbd92098f74716d7bf65412f19297efe8b23fb",
     "jsonld": "a988932513d3d8eacc466a8f94102c70f462453fe4c42ff3cb567c9f487f4219"
   },
   "https://peptides.info/glossary/trifluoroacetate": {
-    "html": "ecf5b3ea69bf3ae44597228236974c43ff676b3f85766033dcce400cf6c15caf",
+    "html": "ccc6e06d78082c5769befad4ed217f50ce3db9b5b8562ab25e31929fe9d28486",
     "jsonld": "ba959f1b764385e304beab2e5725ac778b66b7fe2fa642fdfe846998db1c4acd"
   },
   "https://peptides.info/glossary/volume-of-distribution": {
-    "html": "a3899dfbf411cc16b9b427c5cb61cbc301f4420026f4b2fcf9621fe4f5031f54",
+    "html": "2f6adf7604187af873f68810ba92c299f7f6c540ebd815eaadf45c3f62a35f4a",
     "jsonld": "b5ec95c319d5157dbef365b1138c08a78c347888867c1fece7f8a09e8250318b"
   },
   "https://peptides.info/guides": {
-    "html": "5a5b1424d494e786704d0e0cc764d8e9a5b51245bc239c2572f422ee21b51468",
+    "html": "0ff26c0747aa7dced4a3625e3866e8beec1c2b4b9cee51ecd98eb47ab92e73ff",
     "jsonld": "6e1e90dd72c6e89fb52247b9b37a1b4bbdd81fa2dcbdbb249f1f9fc7807f7904"
   },
   "https://peptides.info/guides/evidence-tiers": {
-    "html": "5943032dfad845941a53cac5e36dae8d9e3adfece27bc557625d35440b030a35",
+    "html": "321fce5ad946c3ace61bf51e4442ae57997f36ff8fd5ec9d1f6a74921e50aecb",
     "jsonld": "ab166b5c24c4bfdbc62b9937828415f3706c067121650a5f22dc250dd76f0e16"
   },
   "https://peptides.info/guides/how-to-read-a-monograph": {
-    "html": "4faca21f44d062c7a8d6c860d578a6ab89943e3617b3f5f9268ca0cd5a38b24d",
+    "html": "f21b119ec7b0bda2edde6669bc0cfbbb5a7420b70c832c5bd76d1281ebbfd1d3",
     "jsonld": "b6dc79febd426a4e512f383dc86ca5c34b20328df8fb22e41f572f0f868c8db4"
   },
   "https://peptides.info/guides/peptide-vs-protein": {
-    "html": "80a4896cd595ab65d953742a47ef6785bf0806d2ce6aed4a821437db370e8cd4",
+    "html": "7716b4680fec8b0219e0664d152d4e0665c9be141a9845144571d9fc6318d30f",
     "jsonld": "778228cc6cd72e3e913c9f280f7807cbc2f458e474ad5c8d26f2fb840259d3a7"
   },
   "https://peptides.info/guides/recombinant-human-growth-hormone": {
-    "html": "eab2d6f84ec1b2c33d6401ac1fdde625946c3816fb77fc8789f36c5a137d672a",
+    "html": "73f6087c44894e7a2d7f3474dec35b40ba5394cdda2ddde9baab4b1bc952b2f2",
     "jsonld": "3f35c904fcbdbdb418f75500a7c1555fcfdbdb67f03888aa83a40c13226e16a5"
   },
   "https://peptides.info/hexarelin/dosage": {
-    "html": "34a85e5e57cd0e05278ac81335b4ae90bdcedea836bd793a184aace6d5a74fc3",
+    "html": "1666d26ae17fbf6a79c4ace057270c5353187b0eb1090ec7d873a24ef410bc31",
     "jsonld": "a34a982524286910f3265ea43fcbd81b833b4820bdac6f10141bea896054b384"
   },
   "https://peptides.info/humanin/dosage": {
-    "html": "7f47607ccf62f7bf87e654393b97b234447075dab5ce701393636f8adb524222",
+    "html": "719760ccf6abc75fcd58c2054da29b0aa496706af40522545e908411ec7292b9",
     "jsonld": "fc4bdc432e5359a4461a179974105aa1dc137c2566ee44e3ed6a2d27146ccd3a"
   },
+  "https://peptides.info/identifiers": {
+    "html": "1a913253a5877db32a7bb15acd59848dac0b4ec1315aa229112f8afaef63c9ff",
+    "jsonld": "a6e1d9400210070436ab1ca22925ab85b76b28c4a88e5afb14434a19243b395e"
+  },
   "https://peptides.info/ipamorelin/dosage": {
-    "html": "0e432537325a539512d4a4ae11fc450edc5cedb15261cc735d503b0e989a05ef",
+    "html": "5404740889dcec9b96456f2fd81f2ccf8ffca8bf774da9b34bf0dc8edbd13404",
     "jsonld": "2b82733ab7d8725d00bdd12bdc8cafa549efa7a0ca8d48e9637b887005927ef4"
   },
   "https://peptides.info/jurisdictions": {
-    "html": "a1c5214c32b0a0d8aa5e5a37d4d30e773de88e99ef2dc14159ffccda1ad111db",
+    "html": "8593143bb1e7568dcc0ea94fec5bd13dfef28b3948686c32862d0d6439883147",
     "jsonld": "778e745afbf25f61fbc89c9d458bc826a5bbf7351004f205ca259f63b2150cae"
   },
   "https://peptides.info/jurisdictions/au": {
-    "html": "658d97f699aca02a15511937196317266ec10a90dd9bef34e1cb459279336728",
+    "html": "58621bd2ec5a614e137b1c19c18ba21a6bacaa82467e06970f477d4cf1b1484f",
     "jsonld": "ac5b239b1ce658b92b3d1c87e40ce2d40ae1c6255f175348bc7b203c181ffc6b"
   },
   "https://peptides.info/jurisdictions/ca": {
-    "html": "c2c2541cd9ef8fa9b66bd252be38cd3236a987d341033c2152ca452073b2de4a",
+    "html": "6eab932778c9017b88f61160930d75a21d49b7a3c0ab3c94c9b1051ef402f78f",
     "jsonld": "d2ec326ff353af7af401afee169a0edfe6a3f3257cc681628cbe00965fad2d7c"
   },
   "https://peptides.info/jurisdictions/eu": {
-    "html": "13ef5a7e0a20b9a220d4af5fc5ba720cc2005ca3fd4b2a51476fce900bdddca6",
+    "html": "a4bf4c7e3d02d96b38a853d2455077e2b24576df9a43fa77d8a4f56df3106929",
     "jsonld": "e7d68297c330307c27bd97b767b468568cd3864b78665d7c40a7911521ceb215"
   },
   "https://peptides.info/jurisdictions/uk": {
-    "html": "8619cc647db93dc89ec4368505310c75b68f53809eb160b0fea996a6076322b8",
+    "html": "e9215159abcfba6197de9f8b5ce489941056b939ebdd72ebaa2f9862447e5d09",
     "jsonld": "b4ad606ef798e3539a26eb01719c12cb9f1ee8a18a77167c7c092e0413c10cba"
   },
   "https://peptides.info/jurisdictions/us-503a": {
-    "html": "e9790abd03e78db799184142340420af553f3850cc006a00f54dac5fcec57c26",
+    "html": "91bf5cee38594019bafd975e9eb9f7340d10de2bfbfefcfff749303c4b85f2db",
     "jsonld": "4e7be7076d7c4410cd5bb1d3f04c68bd1929f8e4ac0319fecc01fd6b4dd815a5"
   },
   "https://peptides.info/jurisdictions/us-503b": {
-    "html": "cd787c7cb6741037e455a3b8710c2ed92bc87d18c500f779754e177dad23236d",
+    "html": "333b342fff2e16de86b8a76cddabc945a78b71d3af765563936e4c50c2863aba",
     "jsonld": "e2cf537c09643d94600e75acfffd08609686f5b23041c315f206ee1f797732f1"
   },
   "https://peptides.info/jurisdictions/us-bulk-drug-substances": {
-    "html": "4365cea9c84b2f73f99cf6b05569002dfb40d0404ffd804957da02f5f698fe55",
+    "html": "92f399ed9c4d4cd664199d71a68a9677b5b09081f048e947f8fbacf000f3f887",
     "jsonld": "b22f028fb12184f120e0cc3b86a0ad4a6339a6eff32674ef8c363bd83ffd9170"
   },
   "https://peptides.info/jurisdictions/us-customs": {
-    "html": "12a9c7b3120603ced308d7a59d577e8acb12e12e6042f8c554a2fdefe6ffdd5f",
+    "html": "211bcbfacb17d67fa5e792cfc23c09577e0753afd54a804f08e61fa94c0c70bd",
     "jsonld": "9795f57c0149e353f6b859fa052efdaa05753a4e3a44bd0fe961b32f7d7afed2"
   },
   "https://peptides.info/jurisdictions/us-import-alert-66-80": {
-    "html": "dcec2132b6685b8d0feaabf2eef2d34006df92736826fa343bcb7dab02cfd9db",
+    "html": "e41d7583483294bb4ce0c8f375f99e3ae92e7650f18792a67f5c2d7d0c84fc71",
     "jsonld": "e7af78a522003ecd81199a5a425ea92046a07f35af020bcab8ec3b07dcce55cb"
   },
   "https://peptides.info/kisspeptin/dosage": {
-    "html": "03205e46380d0bfe66129b7e78732426fdb6b85da2f116f8c4a71145c80ff6bf",
+    "html": "38d9ad3f83ac0ad981419e01e5439da12905ec8b426a375d1a2ddb497d651ecc",
     "jsonld": "168183eefb5ffc1680debb1e690d085df0bedd684be3f7b511c364c9fb336936"
   },
   "https://peptides.info/kpv/dosage": {
-    "html": "c6fdbb3fa3b7b309a6175b0b64468c4b45b3e7ae400cb0bd649be6fde9ccbc65",
+    "html": "95fcff5c17a59334a7d65ffc8e84d70a49134c8f65d6234a9fa382076462c7e3",
     "jsonld": "f24bd3ed60c19f037be3e5645ef68359a06a658237b226e733a5750a8182fc63"
   },
   "https://peptides.info/liraglutide/dosage": {
-    "html": "6b197c68418194274a72ab333c0d9bd3a19a4916f654eea68ebb786e8a61885e",
+    "html": "bbd9f9410e33dd3767ebadc75efc2131bd7bdbf9c515070c320c2fd24bb615a0",
     "jsonld": "d079d6ecdb577a2d57da33a631f158546cd06dc0d9076244558ae4e43ecf786e"
   },
   "https://peptides.info/ll-37/dosage": {
-    "html": "78582feb2e1cae070e46e42001fdb04da1ff60f4216b79357e1d815c66e5e648",
+    "html": "7487f934e83f4ed7e624e71460928d6460db17bd151a6f813bafeff7787a536b",
     "jsonld": "324a99d4bebf023ef2ec105366259e1ed06cfc29c45b6a15a6f2172aefa998f9"
   },
   "https://peptides.info/map": {
-    "html": "2af4e6ecfdab22305aca7cc9102f6b97fa412bcbb680cd94affc5a2300b4254d",
+    "html": "310025780432931b5a5f53cf6606f3f45925c3371fb52dcf4dc0e962ad5cce14",
     "jsonld": "1636e28e9f7d80dd12f3c7aca1eeb0d1a0587794cd14c8cd7f9c96d2e3edd314"
   },
   "https://peptides.info/melanotan-ii/dosage": {
-    "html": "e29af3df73a2204282e4246f0c48129c2a46bf2cfac6a8f8f4f88b8bc056e8ec",
+    "html": "9101ae8e12dfd98bcad7cbf866574b991039ac88e15d0de9732e8416a566684d",
     "jsonld": "ff7725d12248c4936bece23e16ec8660c99d88ae5294b25e5df2e5642b929cee"
   },
   "https://peptides.info/methodology": {
-    "html": "7464412c9c4f61aca24275507a29edee0c9dcde9b6e76e62ceb0d47865d46a71",
+    "html": "705b8e36ad1d9dcfcb01135b938a783f236f7176186e099b110c5e0e1ccd80c4",
     "jsonld": "9b7e471122508664fbfc1742dcde1b0a78722647e6807ce1f2b9958def631167"
   },
   "https://peptides.info/mots-c/dosage": {
-    "html": "a17383d3f3a49bc8bde9a91df51c73123f438a6c62b60c8a6275718d54b09413",
+    "html": "2f6c38636d94566f9e63bcbba91587f809808eb0580bb5c145b8aada5ac7ad40",
     "jsonld": "2c4d7f54532643962f119f8ae620ac040a354fc5edb5d439b62619d38cd6d452"
   },
   "https://peptides.info/museum-of-failed-peptides": {
-    "html": "2d96ef5c0c801826be337b05ea793b0fd319759765e69800538f4f727be14bab",
+    "html": "726c7351e10dadf0800e8dae06467dcd468c759133ca1ee3cda221d760491c78",
     "jsonld": "11f9c97c6621c4a3a525c1945c86763b8982709f7beecf2e651bf3ed0ae96474"
   },
   "https://peptides.info/news": {
-    "html": "2cbf93a7084ecd6d0dee28bf0a12f264392231a1c66f723c817484957304d1d6",
+    "html": "ad047a13abc873bcd52ad900ef46b76a3ce25f90a1277a6844e991c00a24664d",
     "jsonld": "c0ef861b071f720011059a7cb77ff799658e2183247fd8800fcc8a2808447f05"
   },
   "https://peptides.info/news/bremelanotide-reconnect-desire-distress-sexual-events": {
-    "html": "e6408ae865c4f296dbebc747e24af44a26ce58d20d415572fae7c0ebcba7b7c2",
+    "html": "b0fa106a5c5e0e1a0f355638a9757066497bd4f08a275b4a229e154d63948e9b",
     "jsonld": "dc8335bf63f4b3518295f997754c8092222fd15ddc7fe6bee0e3ba0e5053c1b9"
   },
   "https://peptides.info/news/doj-charges-two-counterfeit-ozempic-scheme-september-2026": {
-    "html": "cf83ed3d27f8875fd0fe6630f9ffc181261759f44b7c4d75c0db61d5c562c44f",
+    "html": "90e7dbf804d120f80a1c6c248068314ebf61ed0280a2c2e01f2672c152123684",
     "jsonld": "891aac10c7a4ed00562e2714328a14869a6193d0c98cb00240ecb5a6e0f49fec"
   },
   "https://peptides.info/news/fda-advisory-committee-votes-six-peptides-compounding-july-2026": {
-    "html": "dec74ceb47320a25e005e7ae6d209299cf6375817586320b285dbe0d8e72743c",
+    "html": "21714681e01af3b6cd5b684d330fe45e57e13720fc9c7ae24458c23152aa1b53",
     "jsonld": "7442d089522e3c5fb4acab94b181f996164091b5e223628ef2824497b9e88f85"
   },
   "https://peptides.info/news/fda-approves-glemway-cagrisema-december-2026": {
-    "html": "e19640ed7adb60db439853bd3824d1318d930a28e7dee14d7187f57236a92de0",
+    "html": "e10ab28d8acc7013d4a2e16c412b14f257d8f20270dd6e746c71040006062844",
     "jsonld": "56827791170caaff3eebc47fbff4269097f29028809c1789338049e87972e818"
   },
   "https://peptides.info/news/fda-approves-ozempic-pill-25-mg-december-2026": {
-    "html": "b9df75cec6d745bda14737394488298b227c647389c76ef3f17f76c524531db9",
+    "html": "acbbfa35ca7d939a6b6e89564a81900e5fdef4bfaccc390fa7669526709d603d",
     "jsonld": "1c9abcaabf151913a1ee80ec6381ccab1ad9eac05d46e9c40e2e6256038d3cba"
   },
   "https://peptides.info/news/fda-import-alert-66-80-september-2026": {
-    "html": "2b51193fe542e9ceed18b13f4586a854a2b198a0849023abeacc87be9e52376e",
+    "html": "d213b1ace5219d3b13bafd12622d15e70556fd3b826c25911ecfb12efb0c48ed",
     "jsonld": "a6d3dc47c7d247c135ad02318e68030501cd19613d96a2bd98b55af7d3a5c038"
   },
   "https://peptides.info/news/fda-warning-letters-five-peptide-sellers-august-2026": {
-    "html": "436f841b7a8305223b38b540a2393d6d9a92d8ccbceae883c2eed7787b5977cf",
+    "html": "c16f6a4044d0efa9eb0e4beac01161f39dec9e8c0eb028c27f5096ebec81ed78",
     "jsonld": "45e4c1b4610da209cc07db0b77f0edb40a82381fc814cee0e7cdf702ea496d7d"
   },
   "https://peptides.info/news/fda-warning-letters-nine-telehealth-glp1-december-2026": {
-    "html": "a878a992a840c92c91122ce875c4521c7cc65c1f8c8fb265218936895d80f7b6",
+    "html": "e3c7d577bfe9880d35b53a62d9a2380a991685c4a46e9e4fe6de4c9ada1cc248",
     "jsonld": "20495dc1f9d70d9c2671ac424ca5048fc3834ed0d8b477509b5ee54663ac7361"
   },
   "https://peptides.info/news/lilly-sues-six-retatrutide-sellers-august-2026": {
-    "html": "a7b46e6cca7bb3ecf3eadba230fe3e80fb1bec5b3cc80836c44f1ced382cbb15",
+    "html": "b04e7c12d02531a91745166db12aba9d9cf83314247f24b612e0e56b08830433",
     "jsonld": "0ccfc6e73800fc191e2bbf97ef2c5ed34fd32cc58cb2068d641be8b426ee7b47"
   },
   "https://peptides.info/news/novo-cagrisema-early-responders-redefine-1-november-2026": {
-    "html": "87650983400e7ecb075a494dbf90fe684f5b03125ec6c8d75d707ebfcea9ec60",
+    "html": "20515e354e9e06729b7a93811a7226ca2f71d5b4d25c70e539ae5c0e0e3e943b",
     "jsonld": "66e1fcf985f3e25b335e0f81c6f0d4f1cb95d1ea7a9de0df51a1aa81aaf336ec"
   },
   "https://peptides.info/news/novo-cagrisema-redefine-1-women-menopause-october-2026": {
-    "html": "ff0b2644a3f87ccfd6e36535da283f660b0de557a20c9f5dd07620da1eb160e2",
+    "html": "686ac95017f0ad5a3f24703c8bacd1b31ef9bed464b67a4dfba9a21f75563034",
     "jsonld": "a44e2d3aa2b2d8c5583eefea0c3b99e4c408f836fdc50b70ca9ed03af9d3322a"
   },
   "https://peptides.info/news/novo-cagrisema-redefine-9-lower-doses-november-2026": {
-    "html": "e0b51d5699ab621975bf9f2c73aab441bd8189534244dbc294482730063bbfe9",
+    "html": "5c7ce499441869e0bb4a63780104417e04aeee34d736f4c7c05603eb51504b18",
     "jsonld": "f67a2721e49fe13f6ea5af3bb7b3f4c365cd6b85e163356f521768d381bf0c8d"
   },
   "https://peptides.info/news/novo-semaglutide-mash-aasld-november-2026": {
-    "html": "c7c4437812b6d4dc95ae7a2c3ad6f7cbe1354ec16f832bcd4a2edb5b82340aae",
+    "html": "158ffaee15f6a120662c7d2650750d9f7ab43a7fabb2ae9c40d317108b861e04",
     "jsonld": "4c0bd34dc77f822163a3f24098519539ea61ef2f5aed77bc03f12e054b7a3745"
   },
   "https://peptides.info/news/novo-wegovy-food-noise-real-world-obesityweek-november-2026": {
-    "html": "3b329b06b2c86b121212007c694c410b22dc018d5c432f62ccd44fbd9fe30b4f",
+    "html": "0ed477f713f7e11d3f495c493d3236d1972c4cd68f383cce509e39f7fe86eb34",
     "jsonld": "6d9169d13c981bc452cf81b0b70bb4bdba9b3707c686967f3fb5facc28bf4b2e"
   },
   "https://peptides.info/news/novo-wegovy-liver-fat-step-up-easd-october-2026": {
-    "html": "93352a5a8de712d4eaaf7c3697ff4fb280c102495a12c659f7228bc86b11cbae",
+    "html": "ceb46d0f545e101b6e7c622038956f333df3312042febb2370f0abe2d86e2ad6",
     "jsonld": "4316ecd88aa2e716cf8fc64318b147df3be7b21996d963ce33c37cce757fa261"
   },
   "https://peptides.info/news/novo-wegovy-menopause-lancet-december-2026": {
-    "html": "3fe08afe6745b603d185282a7f5aa97f1b5559f072e0a57d85f12cff32a54893",
+    "html": "16a7ef1c781e4fa6503d7a545f870f7e775768f7a4a9d70181850b839e6fb7f7",
     "jsonld": "9a5fba21b7068c46531cdc3de58d98261dad7710e3b1d66be607dae77a2df40b"
   },
   "https://peptides.info/news/peptide-seller-owner-sentenced-70-months": {
-    "html": "8905d2c47e3f13b77c9ae78efad782774e941f6e2c19843b29b6b905943ec3ed",
+    "html": "642d0234926a1a81875bf0053c9a0c2b5a615700360e98ff0f99eedd422f626b",
     "jsonld": "86ed457c286ad7ab595ebf0192c8d8344761a3fded3695f02a2d8ffd690b3ab4"
   },
   "https://peptides.info/news/retatrutide-knee-osteoarthritis-nejm-phase-3-2026": {
-    "html": "d0f3f73a6bf89c1e72d62b7b3d5940dfea66a6df93a98107c1bc32fd6018cd48",
+    "html": "e49ff33ac6f842bdc1f09beae96b011dd35de9d9e96abe2bc4ccd0636f76bfc5",
     "jsonld": "32893f2be24cf2595e7345a6e61c2eb36ec00f811ca8e71b6cbfafce2b4e9829"
   },
   "https://peptides.info/news/retatrutide-meta-analysis-dom-november-2026": {
-    "html": "056ef5b80026405409f2ca7d900b11586f9509f2607689b6aa9895e2726710de",
+    "html": "442bf1a1b5109c6ce4bcd1ee4423185a0b8ce9f96ab17c631bf656aaeac9578c",
     "jsonld": "bb7ed8f40c709f5605a5021a92dc99c328fc997b0f231c8842400f35bf2caaf7"
   },
   "https://peptides.info/news/retatrutide-meta-analysis-naunyn-schmiedeberg-december-2026": {
-    "html": "a972157cb29a859fff6b90d9617ac3e9d15799f6ee7f2c768cb246f5cf21409b",
+    "html": "41b436ac7a4ebbe87df5885bc38ae6602ba9c58936070f86a4157e82becc46bf",
     "jsonld": "41ef86283192828c5ec5730e246f9cec6c5fee030a9a2bacec8e8820416f663b"
   },
   "https://peptides.info/news/retatrutide-metabolomics-phase-2-jcem-october-2026": {
-    "html": "c76d4cc6b8c97f0789bf7bb50da8d4395073ddcdf39fe3bbf74e54e7ebfb4edd",
+    "html": "e147f7dc42e4dda5e7068e0a71ae7729ad531cc0d62f2dba1a07f4d4b7fca6c4",
     "jsonld": "aeda8c67d28af2b1b84f5c24aa7ed61467fc7a01e068a8bea50af73aa54acd37"
   },
   "https://peptides.info/news/retatrutide-sleep-apnea-nejm-phase-3-2026": {
-    "html": "43d5b91e96571c8ca20cec212e5205759a56f65817747481f1bcf39b2d0ae89b",
+    "html": "b63c4fd6200030fd1c0b319b4ff4e7dfc9f6bde4dc72b303310cd75d25bb2688",
     "jsonld": "2f222bc5ee609c88b254b0b7f97fc92ab3da5d5b777f304a0733b16472c35eb5"
   },
   "https://peptides.info/news/retatrutide-triumph-1-phase-3-topline": {
-    "html": "19e9ccc97c6c44ddee47d884ec08fd30253c6942b5029b8478f89574e0d3b382",
+    "html": "c34e93dc76cbf12582aea870c380a72ebfd16c14db397a39583e4f93fe906d51",
     "jsonld": "e2bcd75927c11f916ffa5aae4f3ffa3ba7960a6ca8e706d5828a6537f3a7f6c9"
   },
   "https://peptides.info/news/vyleesi-bremelanotide-lactation-label-2026": {
-    "html": "87bf65d6671a9f37200ec1319042db2707e34d2e9a3546c02d9d748a7fee8e5d",
+    "html": "1210a27f5d604c760fa1fe25baa6a9f1c256d212464b4515d524f2bfb1c93f7f",
     "jsonld": "47add59221abb97e2054666271d7191f66e4f8a684c18e200ff2e2c773d6e66d"
   },
   "https://peptides.info/peptides": {
-    "html": "07819b0b014e2ed819bc39af79119c998b1264fc6fd711dd3a2e34ea2611eb4f",
+    "html": "1eaec9c41c85d353b8197b5fb98b9030b5aa671133719c42a7075ee0b1254134",
     "jsonld": "b91c4d2ede695ab8ffabcdacba37105d8fe8f8fb64517d2778a838488a23f1d3"
   },
   "https://peptides.info/peptides/afamelanotide": {
-    "html": "0ef433c1362647023d17383563555779ef23e629a6e6e00bc1960d515207d91c",
+    "html": "80628d9be30a1bafe9bb1c2efd90be8c480fd2753649f0da3119160fe9d60a9b",
     "jsonld": "09150b2e10dbf22f02b28d211408761a81009239598f3e191552f5241f589696"
   },
   "https://peptides.info/peptides/aod-9604": {
-    "html": "427c4bd0854e6dbcb367ee54205ddb0a7eec9f64a1a39b20fb5266ed481c4733",
+    "html": "3124eae58c4d0cc9fcd98fb20dde44cd17e282d65f4e441ec7630797784d1a5e",
     "jsonld": "912cd794b2e2ab345c85c3086f5bd68fb0290f2ab9b6f6f78e22c96d0e1d97ce"
   },
   "https://peptides.info/peptides/bpc-157": {
-    "html": "335847485667311dae42031adec77a2fe1e7f7e6a2ac5b3174f0abe0ab6b65a9",
+    "html": "fb7be05c79d220a7f6886b0612c9f09d52bf470bde661c47c32067436a04bc9c",
     "jsonld": "9ad4dc2b92e91572a88744ed0fc242f47857bf2bfa8f92996663c520adf24842"
   },
   "https://peptides.info/peptides/bremelanotide": {
-    "html": "442abad08fa87e43e652a29804650a9dccf066e33b529a658d154bfc00d9242a",
+    "html": "c81b54027d5b160d4d639b53fe3c77de17f44197dfb07cdffa4ce0782c211c20",
     "jsonld": "fd58009f077133026942bc573d88d2192ce6b5a1822cfe12d4fb158b03bb0796"
   },
   "https://peptides.info/peptides/cagrilintide": {
-    "html": "04183e5dedd12024345b66a9af385c39a279163622a81ada41f446009f0a9c8c",
+    "html": "a2f2cbb95dabc946f5eb997c3409aac6f5659fc89848abb0b3a0bba3cc879a31",
     "jsonld": "d44f659399cafb76af7adb2b7c55c33cb1327e51872dd87ebcfb7fd11f1ce591"
   },
   "https://peptides.info/peptides/cjc-1295": {
-    "html": "469a37a5e2872880224c7d77dd34c00675129bdfaf6de89cbad7f5ae1e1c1424",
+    "html": "eeb53b927d0663bbb5966887872267fe1d5e06287e58775cf4cdda24502f8166",
     "jsonld": "198f8c0ad0a0405c7c2dbb491bac4776508b1a88d6952834afb3cdd23049272e"
   },
   "https://peptides.info/peptides/dihexa": {
-    "html": "8357851dfbd831e4738f363789742535ddb651dba09f7cab138dde29739bf6ac",
+    "html": "08a137ca86a4b46c7bd7c51eb383e4b2e331fd60a9aa69a6e45360d8218cb9bd",
     "jsonld": "333973a5d834e8397848558445bbf4020da4960605d6a8338a0e7c6ba591a600"
   },
   "https://peptides.info/peptides/dsip": {
-    "html": "2ffec2074cef1f95bb3b92d83cfa238c199bfd5ce46d61d9e50bf3b72034849f",
+    "html": "2de60017eaacfadf365836ea31e270e0d93a886605cb71905aa2b79df9c0ae26",
     "jsonld": "2f505b8bca6b0cfdc6201a913a7a535d42f9dc7de87c3405389a48ecfb49e6ae"
   },
   "https://peptides.info/peptides/epithalon": {
-    "html": "a6788cf8f7dbb7f1298ca7d80cb04eff1bc4935435e3c63645505e6367154f67",
+    "html": "fb1c4ac458c927126fec5ad9eb079905d83e85d538e9d1365337c5a6c3b0ee07",
     "jsonld": "893914feb677de45838715ad67d82fe99b391e67c3da3fabcf6a6bd0e70f8fb4"
   },
   "https://peptides.info/peptides/ghk-cu": {
-    "html": "a9f53708b80df8fa768fdb10ca217378ac1d767e3c5ea6909468b04eeedb3b04",
+    "html": "882c1469802d9c0e314f04bd68cee8b727774e9be64b7101df4a1bab11e1ff20",
     "jsonld": "d6cbe200b21c4232a464779730ee341fc1303db06031c75c535fdd03c85c2f5d"
   },
   "https://peptides.info/peptides/ghrp-2": {
-    "html": "b5653a4fd500e18693cf02d6d53ae0ac6405428ac9fa3a4be1a15352db0211cd",
+    "html": "ddcde3a358ae5565c86ab7271a726fe9f8f49ea9d12ded8c262c5a33b6cec35e",
     "jsonld": "8ac606fbc23fa67a5aebe2ed2c89d749832dbdd3672b841aefbcd355ab5c60f2"
   },
   "https://peptides.info/peptides/ghrp-6": {
-    "html": "55d3936133513212296af3841241da7f3b38552ead89b7e32e0eafd89a8376d7",
+    "html": "004f084499800a7492a4c9c584cbe5067f1ca8090c6542575523da4a2b698073",
     "jsonld": "21a366bc127a8df930a991b4fd7da6a56ecd487224c95558292f05b90d252a6b"
   },
   "https://peptides.info/peptides/hexarelin": {
-    "html": "4ce8b44d57459b6f0ede86804aee00ff881f8fe2a0813251e54a3169158c7948",
+    "html": "fba64982f5a1c5ed8cc8afc06fc13e8e38122fb97b854be00f7a86c712ba5ba7",
     "jsonld": "f6ed8ef68ba477b4af692dec3110a19e35e45276631758258d1b5718afa86a14"
   },
   "https://peptides.info/peptides/humanin": {
-    "html": "b2b44f4df92bc4026571ada925a938ddd32d59b7d2e47d59efa024cd3db058ec",
+    "html": "452723c005a36fff2cd4ee2cbcc28b4eb5ec8be85e5f2b678ad16b72d73b672f",
     "jsonld": "115c1d8c3db0e42ec8ca3ba672d14ca9ee7d2f8f63536ad0361f7c49d838175d"
   },
   "https://peptides.info/peptides/ipamorelin": {
-    "html": "c39548b53af6aa40f54addab2fc86e4785bd4463e5f6d0608c7244ae2c7903dd",
+    "html": "5e6bf908e502fb58a8ba040bbdedad6992ee90ac18b5525f6cc17be8fdde6ec0",
     "jsonld": "48ffd38861406f1ab0c10b873bee857461dd45fc5b2694a0bf407c3bd9dbf389"
   },
   "https://peptides.info/peptides/kisspeptin": {
-    "html": "6ffee3a9dee683b24e9b2c51a3f037e549dba323205878bc7e2e5bda7999a850",
+    "html": "96b2b924f1acfe3492589cf357e1cd682f23f670527c7a38370af0f498d4bcbe",
     "jsonld": "4426f59f31ee00fe17fccbfb02c41e82943c8885c49c48fbedccaf05426bc559"
   },
   "https://peptides.info/peptides/kpv": {
-    "html": "4ffe69b6455abba72382f6b7707d59fd1a92227a9cae85bd803e598e560516df",
+    "html": "04482bd3f4c5f9b3bdac4a00f370f8b1757f924521dfe050ddc4266a28b9282f",
     "jsonld": "95ffa0d8be9c7abe7101771bfcb078cb67c9e46ebb2fc0ae496128cc8ebaae3e"
   },
   "https://peptides.info/peptides/liraglutide": {
-    "html": "2b305a55d8bc9077dea3a1f1167bc5051e5d28d11ad47614a06689bf943161a7",
+    "html": "c8b2f12e7510b9c01df933170d45981da693b83c52268004137fdf79341aa05c",
     "jsonld": "55aecd6450d6b91b97a3b762935234a81079233bb59534ac5ecc07bd7a7f25c4"
   },
   "https://peptides.info/peptides/ll-37": {
-    "html": "fad85d7f9c5fb3482e3a8bf664fa37a6439666272c4eefb2b10ef805e1f02363",
+    "html": "952c679973f296e885008f6dd4011a844a22e85f1fe140eecd11af5ed7715757",
     "jsonld": "0e1720d35bed5cefcc9e0f63081b3cb51dfc4828a94b39ce4898b7ceaab01b4b"
   },
   "https://peptides.info/peptides/melanotan-ii": {
-    "html": "8ba3991d3acfbae419eb836aa4831eae5a8a95d73ff4204af10de1d120b8d5d2",
+    "html": "5b1108a3ead28fa6e49ee40dec6e83388b27bb9bc1827582d3d17f779eeadd03",
     "jsonld": "d8da613e00b8b1b8ae08ec254465580962378a1f2b99f06efad5058126b1a6ed"
   },
   "https://peptides.info/peptides/mots-c": {
-    "html": "aad82c5e0055cf5cfc857ec17584b11b7982ca662954567aa15cc4c9b5135520",
+    "html": "d5e92ca1eb5d2e8d2fb6fa4ba6d737902d8897517d67b8e5475e342ae70533c2",
     "jsonld": "2ad2312fa8379412d74522b74d8d72396c8e6c9b30cd8dd208cc719d6fd4ea14"
   },
   "https://peptides.info/peptides/retatrutide": {
-    "html": "9ce49817c822e6cae7afc2f7ca3f48df1028dee323765843642528f29108afe4",
+    "html": "7b75334d916552f0da1fcd214f046aec6dd843c38eb3a21aaaafad564560f6ff",
     "jsonld": "9f1c9e7228c4b607589a70ff1731f5983517f4abd8ec6e8c52dd85e814e78c6a"
   },
   "https://peptides.info/peptides/selank": {
-    "html": "0fd12eaffffc6a1bba4ea8c6dc3f95b3838a30504db0c5b5922d385c4faef51f",
+    "html": "be5f4a5b4aed6458832d500b79a27926369f0180cd8e312db2d2be5c6223aec0",
     "jsonld": "a5c7d225c4035ffacdb7cccf4ebd6bb80f093f6bb63cf280faa763267f2250ea"
   },
   "https://peptides.info/peptides/semaglutide": {
-    "html": "aa428338b73013bd68d3327760d17f9a19cb4f26228abac61c4e64fb9437295d",
+    "html": "9c27e79db14fdf48894eaa4efcc4f0b09bdb5962b83aae384ab7a9191c29d711",
     "jsonld": "191f89b61a70266693ff0ad01c495bd245d0e434509d7e19b9531ba1709a9937"
   },
   "https://peptides.info/peptides/semax": {
-    "html": "80856f55c84359276f98e2e1e7b81e4591fdd9edee8af69145913e8494640637",
+    "html": "e48e3b68f6c36bd4ab7b746eb814ab9b724e20c26d5c2ccb0eebd0da45360017",
     "jsonld": "37a3d3faedeb932a315899cb495ba592b4f988e0dccbcd0299003d36d6191b47"
   },
   "https://peptides.info/peptides/sermorelin": {
-    "html": "00de567df36adacddcf1fa7d0e3cbb15afb15dd6255f254416fe339b176292d3",
+    "html": "650bcabb3b3d66ccd86592080f9f3392f98b89fd9acf5b31f70ee4852264ebae",
     "jsonld": "77454bb0bc8882bd0c3f83ce428f8901ae9f377f1bc6c2ae7170be77514d94bc"
   },
   "https://peptides.info/peptides/ss-31": {
-    "html": "0e9441af7d249c1371d5ba0d85f123033a0b22e2e3e8e0d4763f827d0cb57aaa",
+    "html": "f755b71db19c19408a2b316a00d0233539e3c629808227abec027b1dcb573001",
     "jsonld": "9da9471ad0d01bcf627887bf07f8e39aa11ab283579b0ce51f4ad90afb4e456f"
   },
   "https://peptides.info/peptides/tb-500": {
-    "html": "6330a004d241536d01ddd137699928cada2dd911cd38173019f751d53758bb88",
+    "html": "5b5e4f27e8a5536f62fc406a587a99b7a6535e7eef4bf98716a1d3c2d46fc70e",
     "jsonld": "f34f1e38baa8f32439787f85736259491e88a4eccedf4c428c5874e946997d56"
   },
   "https://peptides.info/peptides/tesamorelin": {
-    "html": "f6cbd3ce727bd5ba15fb86bf7651244f83849adc4fc43e0657313aa7f57b528b",
+    "html": "3385a960a4e3116526a4a4138eb2badd9501c5638639d0e29685907720798451",
     "jsonld": "2c48677bdae52e97f2ec39f376d896d9dd18219e7887e4cd41c38cbd53e17b3a"
   },
   "https://peptides.info/peptides/thymosin-alpha-1": {
-    "html": "c0ddb88bf34616f329922d92157c66bc82cd1951ce2ad11ef685b9c9dd748481",
+    "html": "9c735047859241d7772b008f9a285cb426180650a2421c6c12bf87ca8c15f11c",
     "jsonld": "af2b7b136af11387c7b315989051aa8c82cb77ff0caf29d3aa7b376a99769471"
   },
   "https://peptides.info/peptides/thymosin-beta-4": {
-    "html": "997d14878c0ca65e12942b52619719fb3455197a6aaeb4d1a99f9e274eecc399",
+    "html": "2246754f01042b1fd3716cd58ed7ff25cbbef39f1cb14553e4f021b88768366c",
     "jsonld": "693a7476634a760fe612e542afac2535c615e092d53a0d26a804087c74ce2097"
   },
   "https://peptides.info/peptides/tirzepatide": {
-    "html": "1afae18b8aff8cadb9a5f4bf132ca87af0ac9175937f2bcd19a05f3894fb9911",
+    "html": "26a6e502197e19058c56df654196e16ae9058dd7ae8b5294f2e6657ab4f408eb",
     "jsonld": "d402ee0f090584177a94c73afcb323a42fadc28aa86414c47340dcc3e66286a8"
   },
   "https://peptides.info/privacy": {
-    "html": "7bd006af4570d614213dd7253dc039c5980888fcbdb82d1792d73648ff9ffd02",
+    "html": "622def7ad9bb995ae0600a70fad1f9ceb809061fa0db15b84dc947bf9ed1d2a0",
     "jsonld": "9b7e471122508664fbfc1742dcde1b0a78722647e6807ce1f2b9958def631167"
   },
   "https://peptides.info/receptors": {
-    "html": "c46ea62902e975649ef6c7aba7b9caffa71bf7ed70fd7de7fb2cd9daf434d126",
+    "html": "a52f59fa8bd754990f0e19f3c240b471247397cf0978f04e021c2771d0008749",
     "jsonld": "9b7e471122508664fbfc1742dcde1b0a78722647e6807ce1f2b9958def631167"
   },
   "https://peptides.info/receptors/gcgr": {
-    "html": "b0f8cb205899a736b263a120e4cef28c096ffdd6d09d8becf36876dcd5fb0407",
+    "html": "38d266ba7405384d083042061773bf3c1c9ccc6a896877a250a1f601ac880cbe",
     "jsonld": "0b7cc05854758cd9b966ec2724b0ddf7807326ac54c4fa220ff5e07fb062474b"
   },
   "https://peptides.info/receptors/ghsr": {
-    "html": "87c0b821a0e6f207e068411ee006ebb96f0493e9b8fc7f29058e4b6da1b15ddf",
+    "html": "357b6ed53cd8468067a4bab75035d3bdeebfef38c4c39c76f26a97215b1b2e2b",
     "jsonld": "4fec739d12596abdd8d0007d6b45034a8e953b689896f63066a3251e26363b07"
   },
   "https://peptides.info/receptors/gipr": {
-    "html": "9de8d3298d4be88f851d7ea274eb17a048e975a5b854c58e3bcee5eef9f09af5",
+    "html": "134deeba4ec702740d02dded913bd588a26a250567e847931390f25b7244c790",
     "jsonld": "1d7750b7aaacb16447b4b9b15b8ac920a4db8da60868f521e56cd9441a21864e"
   },
   "https://peptides.info/receptors/glp1r": {
-    "html": "4a775904ea219de86cda52e261cc5ecce79137e71d6cdc494364e747c84f49fe",
+    "html": "e0561ce6b63491bc5d37c2b570f8300019ab10780fd296f92eed65abad37937d",
     "jsonld": "46cda70a6c4b4f1f37cf6865bf1f300f4878bdeede3edd5c0a6db3e485a3e136"
   },
   "https://peptides.info/receptors/mc1r": {
-    "html": "e59ae6dee95e4fe8938dab607a84b43afb9648e9180782a1db7703053890995d",
+    "html": "063e44149155c50b215a2fb471ddf030b52d2bcabb4957b7045c38ea16b75b5b",
     "jsonld": "0fdcf0f25d9de1ba72f87141d388e01a8ab4c14cabad57aa9417936181409f09"
   },
   "https://peptides.info/receptors/mc3r": {
-    "html": "46b414514ab58e85b13dc187c1adb2614dcbe007c5bc31f548a5d82726c8f3b7",
+    "html": "2d88ce7a3c8ac6f8e0e8bfbed77f3e329d2423dfec159feedf693b235f7abde4",
     "jsonld": "32be714be19d7501e80dd7c4402dc1dde372e050bdd31d3e74015f1155b41370"
   },
   "https://peptides.info/receptors/mc4r": {
-    "html": "6e80553e64f8946137cc277a9d30a64a5872bb05dd83ee678b0aab90d2aabe28",
+    "html": "ed769589b46172711fff8abbedf803bc8afbe3e117c9390d67ad390066122f9c",
     "jsonld": "8973aa0c29e975ba29bac4071e48eeaa7a2c1a62ab3492c41d2e3029c9781771"
   },
   "https://peptides.info/receptors/mc5r": {
-    "html": "5c4dbc2444f21c604c83df6145590875cbf7ad819fe538c428ef070fb72ea872",
+    "html": "9d8746f016ff963fff3fb6a44f70c840cc723b025c1269fcc0f6e52de3015367",
     "jsonld": "cac673e5e1c8a91d463f3870813e9cb06fb9c4834ee02181c4d1e4d3b527c6e6"
   },
   "https://peptides.info/regulatory": {
-    "html": "d446a81fd2616f507acea4cf480caca93fb8715f76309b7ae5bd218f3b01c06a",
+    "html": "8be94aa1815fda5c5a7aa9b447921a01609686487148020d9925f62afe5b1c29",
     "jsonld": "4ed25ead56e07616cdefb4e784162b0bc2335cf6cfcc9be80c24629be71e99d9"
   },
   "https://peptides.info/retatrutide/dosage": {
-    "html": "d7619f486ad472aa16b8a62eaa85e227357802359cedadd90ca852a43996b0ca",
+    "html": "e5232ae2d0d3d3607b63916f99dbf5bc8d9eac5308f54532972ffda306bee547",
     "jsonld": "526c1b40229693a82b137b6e4a03b56944bda5cd1c23cd3f49d3f7690251cdee"
   },
   "https://peptides.info/retractions": {
-    "html": "e8d5fad59912c25a35234006a2e6a410100a5415b5df2f6be6e8946f7214f6af",
+    "html": "28ffd1e68dbccc7a1f6554e9ac55ed9a0f7fbd33b58c6c8ad237bcc05a9be430",
     "jsonld": "c26570e91ac96e24b7de4deb3d8a11535bc07d5ac47421a85eb79f8d1c99cd77"
   },
   "https://peptides.info/selank/dosage": {
-    "html": "076de0ca17cf880729b49d1f9c6fec7f7b266e457576cd43c54a92720c7f980a",
+    "html": "e9e7910606ded1223ecbd4121083e927181b6a2baf5d3589276bd1d17cc01b36",
     "jsonld": "864231c6fbfc90e88b7b2ebdab5fce9ecc38115e896b0746a19c09fdb9ef3bb4"
   },
   "https://peptides.info/semaglutide/dosage": {
-    "html": "9caaa28def0134aaecce8d124e85ddb2f945e5d8421caf7a8256e2dffbf991d9",
+    "html": "487052e497bbf9227b6fff453de38a3c97a9e3da2007ab83b07621ed254b0679",
     "jsonld": "bb904dc81d5fffce10f74e28714622ae05d71041faa0c07ad1093f1ffe3ae27d"
   },
   "https://peptides.info/semax/dosage": {
-    "html": "81fe8cf274e216f197027c389d31cd277611340d3540dd366a87122296b04ad1",
+    "html": "c30d422c9ac5f57483bd4fac5fa81b676f413b7d08735a517673eedab852bc70",
     "jsonld": "543ef39b555f96cc58b81a2773fe4d7107e352ba56ae29dda6a8007df9a64517"
   },
   "https://peptides.info/sermorelin/dosage": {
-    "html": "5155cd9ae716198b39584361e594523d2f288fe10bf8e02af96a4383d817f1a4",
+    "html": "935d1afc3ab45648b75fcd160d0d9b67adbb44b0de054706be1c3b04b3a945a5",
     "jsonld": "78acdc91ae0207fa5f887dfc8492138a7af4bd4dfa148b215a8418813c906a85"
   },
   "https://peptides.info/sources": {
-    "html": "8ff8a8238066f321f9bb44c0a873d36be74ae4b33e0541f794b1e8ff1ef670be",
+    "html": "26cf2224d411fab5087ca9deac94f99791b7e2227f3dc9bcf528926bef4aa38d",
     "jsonld": "9b7e471122508664fbfc1742dcde1b0a78722647e6807ce1f2b9958def631167"
   },
   "https://peptides.info/ss-31/dosage": {
-    "html": "6c7ebc16674a13e9ebf2ff569d44d9278f4409a00787743135527b6f18ac737f",
+    "html": "07b0704c286c9312d6dcf3ff25d9113a43721fa9b86991b29333cc35601c49a3",
     "jsonld": "603aba32eb511ec8d99c134ce32233400014315f7616c42c9b1f69a6f9c5cc4c"
   },
   "https://peptides.info/stacks": {
-    "html": "be1604682a26aecd22b2d6df35cfab640b1ae6c9ba212f104940dddc80c4dfe0",
+    "html": "c388a4e698767a61d69ba18dca61f18228f8c03e37b58dedb783fc33bdfeac44",
     "jsonld": "0810793f43c7907d696af4504607449578e4bba161888481199ce5fd869c496f"
   },
   "https://peptides.info/stacks/bpc-157-tb-500": {
-    "html": "fe79f8c1b32ea828998b3a81ff760127ca12f6ce457ecf1a0e92aca41a657654",
+    "html": "62ba2f8e87081b4bee41b7579468a36625dbc3b97f76b516b4a34c5e5fe7a0d8",
     "jsonld": "ed7705bddf79cec58e02b26883b3f4df96dc0db8d2dd5a0b3c6eda4e1453ca32"
   },
   "https://peptides.info/stacks/cjc-1295-ipamorelin": {
-    "html": "2ff508ed29ea35719d5b43ad6f27a30994e7a4917074962fc34ffb198fa0b9ad",
+    "html": "18d725b3e199fd8b16206d656c6382c5fb9172452dfa1a01b9b5e048f10cf641",
     "jsonld": "1f862fc4f2780f331495cbaa78d3c0b62d668485df7142533606eebaf9bb4bbf"
   },
   "https://peptides.info/stacks/ghk-cu-bpc-157-tb-500": {
-    "html": "55e28d35fae867cac27e8d99be35b2b2bf485b01450f7677821cbe2b215ca208",
+    "html": "487d62f70cbd045bbfc64f090b610c285327fca0f13e402b69f620c1b5d91069",
     "jsonld": "872de2e32f09d7b1aacb1bb401c385eef5834a9281c9812d3b5877599d6a65aa"
   },
   "https://peptides.info/structures": {
-    "html": "2f247e426f6b9da37944c054a5a2b75762275e3f1db8e30db485fc3d58c7325d",
+    "html": "72b751642d2ae95554ca2ba56c285ae1b12df53631655c767e731f8574b4f517",
     "jsonld": "e27de30555a8c1d614748dbb24d1ca305a23117eb0e84b6502443adc36d5b10e"
   },
   "https://peptides.info/tb-500/dosage": {
-    "html": "cfd73c4ec217f562df81892e5b4c26a9fc2638786b6217e43611ab769ffc6948",
+    "html": "866a702d7f85ed772e29b4a5c090818d0f0246686eaa775a772e8ee8af8d6add",
     "jsonld": "082e44c495256a7bea94d510fd3be96fbc9b77f6fbc5de36b75e82499d5339e2"
   },
   "https://peptides.info/terms": {
-    "html": "ae8e067b73e45a964445464e2cfa7a2f8121730eedb8de2a98a041ec54f716ef",
+    "html": "b3777e876801e81026b04b4dc3b917a789b9bfdc5e2e07af51e8dd1f7a2556ae",
     "jsonld": "9b7e471122508664fbfc1742dcde1b0a78722647e6807ce1f2b9958def631167"
   },
   "https://peptides.info/tesamorelin/dosage": {
-    "html": "40f21bfed2d98aa0f15870da8ea79508d0357ed80cf0ada20f9215266be9f1f5",
+    "html": "c1a5bce92e3e57b8bada2aaf4673ee0d20b0bb5fb58f24823fdcf07f93714f36",
     "jsonld": "4dda6e5a335d2af452a79def8caa2877452aaaef30c4e5a0ddcf425c3ef09c18"
   },
   "https://peptides.info/the-arithmetic-of-a-heart-attack": {
-    "html": "cf72f5d2c441daac4e1d08e85b8a0db81a3888e40525c6add5017e7088a16e2b",
+    "html": "b442f360b41803c60e77cf93bfe50f10ed39161ff50696bb737e98f001c8eaa5",
     "jsonld": "0d12dd26d331733e8846d1f747e7a2a1bcb46ac8c84782bd954a9678c8882c8d"
   },
   "https://peptides.info/the-body-keeps-time": {
-    "html": "414de104bba1a4095c41d3f39806fe30b21a9d76566ef46faeb8a8f12eb3a797",
+    "html": "982deeac26b464f76690d2b75be6f624ae6d4ffc53809a971f08dd1a20d5852e",
     "jsonld": "2a7f6eee74d7c2133c95824ab62b17acf22fed1f49c3239401267dac93dc471a"
   },
   "https://peptides.info/the-hormones-we-forgot": {
-    "html": "43b6cf2d615632d48417b0c6a93531f57b7d7a99f6ffd30e99ce572b0781da27",
+    "html": "f2bbe8970a0a37e30411f22b7397caa8345dfe85cb3240e8685c07a06547fc47",
     "jsonld": "d712711434bf1c60147c56468c859ef7ff7e6c2a10424a7a30dea79414c42a08"
   },
   "https://peptides.info/the-missing-denominator": {
-    "html": "f72254e86bd46d601249c0ad99ed38a8833e18b0bf9656a6cbcb77d7b8d9e5d1",
+    "html": "270ac2f34b5b0e463351363a95c84086a4a79968f39f070087b760bbe14bdbb1",
     "jsonld": "4f2d75337e98fb5a21795d60c9b82d54ad260f56e5f2c033fd1e1009568ebc8e"
   },
   "https://peptides.info/the-molecules-that-changed-their-minds": {
-    "html": "1e14481c09d5be9bc64b69b8bfe7def7980646a1a4c48f3bced931d97f283c80",
+    "html": "ce6c1e79ca350b16123e663477ef8e21e71d93a01464f913ad2f4279e8761af7",
     "jsonld": "93f33ef739c8fcc7aeb297842d2cbd1eb121b970a88b4054d0bf0d371642aac3"
   },
   "https://peptides.info/the-peptide-century": {
-    "html": "f2e59d7ee1fe396907581a7904589f5f0586edd2dafef02a64d2da0bb3f77ea9",
+    "html": "aa1f3ece69b52fca062ef0144ddef57a61dfaf590024782313a6664471b5e9de",
     "jsonld": "75c66b69bd2778dc0aeae9f13a482d977da006bfdffc32536fd773b896a52347"
   },
   "https://peptides.info/thymosin-alpha-1/dosage": {
-    "html": "5603f0bd14ea8e22b8506a7879b03c9720d75cebb0287e927e34deb927e5f2ca",
+    "html": "befdef1b64e4f934dfd72848e7d24d673e165e8d150ec112780f353348d0a74c",
     "jsonld": "a9de169b0e266c9b5fb547dab0596c50a09f8f8b3bcbfc996ad5600061002ab0"
   },
   "https://peptides.info/thymosin-beta-4/dosage": {
-    "html": "6d1f9bef99fe3c4e82303dc0f47d5a7cd8dd19a7d3e889bd9a3c4e2763f24a14",
+    "html": "0af044829b76c3e530b272805e567bd8c946f7dc11a8612b9b60278eaaade0b4",
     "jsonld": "e6efb0387fad726e9d1cc38a607b47223ac7e45995236bfc5e45ac0f0c91e3a1"
   },
   "https://peptides.info/tirzepatide/dosage": {
-    "html": "a927eb21fb600eb24005defa8d49ed9808ec4747cc901cfbe2070600f12b0280",
+    "html": "6d219e8c636bab31d4c0eb09cf39d6fc08654f390dbccac7869b5ac111c952c4",
     "jsonld": "f4dd11dcb387d757ebe0f717fe51d9baa37c1b9ca1b21b79d6c4ee9fd6bc6091"
   }
 }
