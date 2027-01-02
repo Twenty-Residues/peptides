@@ -37,6 +37,7 @@ export const footerNav: readonly NavItem[] = [
   { href: "/receptors", label: "Receptor intelligence" },
   { href: "/structures", label: "Structural pharmacology" },
   { href: "/identifiers", label: "Molecular identifiers" },
+  { href: "/research-network", label: "Research evidence network" },
   compare,
   { href: "/stacks", label: "Stacks" },
   { href: "/guides", label: "Guides" },
