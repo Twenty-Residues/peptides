@@ -1,5 +1,5 @@
 export type SoftwareKind = "Sequence analysis" | "Feature extraction" | "Cheminformatics" | "Antimicrobial discovery" | "Proteomics" | "Reference database";
-export type LicenseStatus = "MIT" | "GPL-3.0" | "CC BY 4.0 data; verify software terms" | "MIT code / CC BY 4.0 data" | "Review upstream terms" | "No license declared";
+export type LicenseStatus = "MIT" | "GPL-3.0" | "CC BY 4.0 data; verify software terms" | "Review upstream terms" | "No license declared";
 
 export type SoftwareRecord = {
   id: string;
@@ -51,8 +51,8 @@ export const softwareRecords: readonly SoftwareRecord[] = [
     kind: "Antimicrobial discovery",
     summary: "Computational identification and characterization of antimicrobial peptides in metagenomic and genomic data.",
     repository: "https://github.com/BigDataBiology/macrel",
-    license: "Review upstream terms",
-    reuse: "Repository metadata has reported an Other / NOASSERTION license value. Do not assume source-code reuse is permitted; inspect the current LICENSE and obtain clarification if needed.",
+    license: "MIT",
+    reuse: "The current upstream README declares MIT for Macrel as a whole. Retain the upstream notice and review dependencies and bundled assets separately before redistribution.",
     evidence: "Repository README and GitHub license metadata.",
   },
   {
@@ -81,8 +81,8 @@ export const softwareRecords: readonly SoftwareRecord[] = [
     kind: "Reference database",
     summary: "Curated peptide and protein half-life records with assay context, modifications, sequence information and source references.",
     repository: "https://github.com/raghavagps/PEPlife2",
-    license: "MIT code / CC BY 4.0 data",
-    reuse: "The repository identifies MIT for software and CC BY 4.0 for its database content. Preserve attribution and verify the current license files and record-level source rights.",
+    license: "CC BY 4.0 data; verify software terms",
+    reuse: "The upstream README identifies CC BY 4.0 for the database. Do not infer that the website or software code carries the same license; verify source-code terms separately and preserve database attribution.",
     evidence: "Project README; Alam et al., bioRxiv (2025), doi:10.1101/2025.05.13.653654.",
   },
 ];
